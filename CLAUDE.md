@@ -186,6 +186,13 @@ links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 
   the café/filter sheets sit on top of the keyboard and the focused field scrolls into view; the tab bar hides.
   Fields focus inside the tap (iOS only opens the keyboard then); Enter: price/brand → Opslaan, note → name, name → Plaatsen,
   café search → closes the keyboard. While a new price is typed (`.pricing`) notes/recent reports hide so the form fits.
+- After a saved price: `cheers()` – the screen fills with beer (foam, bubbles, "Proost!") and drains away in ~2.6 s
+  (pointer-events none; reduced motion = light flash only) (user idea Dec 2026).
+- Aanpassen / Weghalen (pils/edit.sql, also in schema.sql): each report/note carries a random `edit_key` kept only in
+  this browser (localStorage `pilsMine`, 24 h); RPC `pils_retract(key)` sets hidden+retracted within 24 h, retracted rows
+  don't count for the 10-minute rule. UI: "Prijs fout? Aanpassen" in the note step, and in the café sheet "Jouw melding:
+  € x · Aanpassen · Weghalen" (second tap "Zeker weten?") / "Jouw notitie · Weghalen". Aanpassen = filled-in form; saving
+  retracts the old report and adds the new one. Until the SQL has run (`editOn` probe) none of this shows.
 - Design (Dec 2026, unslop direction A + B/D): calm light base map in every theme = OpenFreeMap "positron" vector
   tiles drawn by MapLibre GL 4.7.1 inside Leaflet (`site/vendor/leaflet-maplibre-gl.js`, vendored) with blue water /
   green parks, locked to Amsterdam + margin (`BOUNDS` in pils.js, minZoom 11; user wish Dec 2026); fallback OSM raster with a CSS filter. Flat white price tags, price text in the bucket colour, no legend; cafés without a price are quiet grey

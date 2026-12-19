@@ -57,6 +57,23 @@
     if (!res.ok) throw new Error(res.status + " " + path);
     return res.json();
   }
+  // ------------------------------------------------------------ your own reports/notes (Aanpassen / Weghalen)
+  // Every new report/note gets a random edit_key that only this browser keeps; pils_retract(key) hides it within 24 h
+  // (pils/edit.sql). Until that SQL has run (`editOn` probe) nothing changes.
+  let editOn = false;
+  const MINE_TTL = 24 * 3600e3;
+  const mine = () => (store.get("pilsMine", []) || []).filter((m) => m && Date.now() - m.at < MINE_TTL);
+  const keepMine = (list) => store.set("pilsMine", list.slice(-60));
+  const newKey = () => (crypto.randomUUID ? crypto.randomUUID()
+    : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join(""));
+  const myLast = (place, kind) => mine().filter((m) => m.place === place && m.kind === kind).sort((a, b) => b.at - a.at)[0] || null;
+  async function retract(key) {
+    const res = await fetch(API + "/rpc/pils_retract", { method: "POST", body: JSON.stringify({ key }),
+      headers: headers({ "Content-Type": "application/json" }) });
+    if (!res.ok) throw new Error("net");
+    keepMine(mine().filter((m) => m.key !== key));
+    return res.json();
+  }
   function addPrices(rows) {
     for (const r of rows) {
       if (!SIZES[r.size]) continue;
@@ -73,12 +90,15 @@
         for (const p of seed.places) places.set(p.id, p);
       }
       if (ONLINE) {
-        const [extra, rows, notesProbe] = await Promise.all([
+        const [extra, rows, notesProbe, editProbe] = await Promise.all([
           api("/pils_places?select=id,name,lat,lng").catch(() => []),
           api("/pils_prices?select=place_id,size,happy_hour,price,n,last_at"),
           api("/pils_notes?select=place_id&limit=1").then(() => true, () => false),
+          fetch(API + "/rpc/pils_retract", { method: "POST", body: '{"key":"probe"}', headers: headers({ "Content-Type": "application/json" }) })
+            .then((res) => res.ok, () => false),
         ]);
         notesOn = notesProbe;
+        editOn = editProbe;
         for (const p of extra) places.set(p.id, { ...p, user: true });
         prices = new Map(); addPrices(rows);
       }
@@ -320,6 +340,44 @@
     return null;
   }
 
+  // change your own report: the form again, filled in; saving replaces the old one (retract + new report)
+  function editMine(id, my) {
+    const p = places.get(id);
+    if (!p || !my) return;
+    select(p, score(id));
+    const head = el("div", { class: "ps-head" },
+      el("div", { class: "ps-name" }, el("h2", { class: "ps-title", text: p.name }), el("p", { class: "ps-sub", text: tr("Pas je melding aan") })),
+      el("div", { class: "ps-icons" }, iconBtn("close", tr("Sluiten"), { onclick: closeSheet })));
+    sheet(head, form(id, null, my));
+    $("#pils-sheet").classList.add("pricing");
+    const f = $("#pils-sheet .pf-price");
+    f.focus(); f.select();
+    requestAnimationFrame(() => focusMap(p));
+  }
+  // "Weghalen": a second tap confirms
+  function removeBtn(key, done, label = tr("Weghalen")) {
+    const b = el("button", { type: "button", class: "ps-link danger", text: label, onclick: async () => {
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = tr("Zeker weten?"); return; }
+      b.disabled = true;
+      try { await retract(key); done(); }
+      catch { b.disabled = false; toast(tr("Kon niet weghalen. Probeer het opnieuw.")); }
+    } });
+    return b;
+  }
+  async function afterRetract(id, text) {
+    await refreshPlace(id).catch(() => {});
+    feedAt = 0; drawMarkers(); if (mode === "list") { await loadFeed().catch(() => {}); drawList(); }
+    openPlace(id);
+    toast(text);
+  }
+  function mineLine(id) {
+    const my = editOn ? myLast(id, "report") : null;
+    if (!my) return null;
+    return el("p", { class: "ps-mine" },
+      el("span", { text: `${tr("Jouw melding")}: ${eur(my.price)} ${SIZE_LABEL[my.size].toLowerCase()}${my.hh ? " · " + tr("happy hour") : ""}` }),
+      el("button", { type: "button", class: "ps-link", text: tr("Aanpassen"), onclick: () => editMine(id, my) }),
+      removeBtn(my.key, () => afterRetract(id, tr("Je melding is weggehaald."))));
+  }
   async function openPlace(id, focusPrice = false) {
     const p = places.get(id);
     if (!p) return;
@@ -362,7 +420,7 @@
       f.hidden = true;
     }
     sheet(head, hero, extra, tip, acts,
-      ONLINE ? f : el("p", { class: "ps-none", text: tr("Prijzen toevoegen kan binnenkort.") }), recent);
+      ONLINE ? f : el("p", { class: "ps-none", text: tr("Prijzen toevoegen kan binnenkort.") }), mineLine(id), recent);
     requestAnimationFrame(() => focusMap(p));
     setTimeout(() => focusMap(p), 400);                     // again once a map move (shared link, search) has settled
     if (focusPrice && f) { if (!f.hidden) f.querySelector(".pf-price").focus(); else acts.querySelector(".ps-alt").click(); }
@@ -391,6 +449,11 @@
     const by = (n) => (n.name ? "— " + n.name : "");                  // no date (user wish Dec 2026)
     tip.replaceChildren(el("blockquote", { class: "ps-tip" }, el("span", { text: `“${list[0].body}”` }), by(list[0]) ? el("small", { text: by(list[0]) }) : null));
     tip.hidden = false;
+    const myNote = editOn ? myLast(id, "note") : null;
+    if (myNote && list.some((n) => n.body === myNote.body)) {
+      tip.append(el("p", { class: "ps-mine" }, el("span", { text: tr("Jouw notitie") + ": “" + myNote.body + "”" }),
+        removeBtn(myNote.key, () => afterRetract(id, tr("Je notitie is weggehaald.")))));
+    }
     if (list.length > 1) {
       recent.before(el("div", { class: "ps-more-notes" }, el("h3", { text: tr("Meer notities") }),
         ...list.slice(1).map((n) => el("p", {}, el("span", { text: `“${n.body}”` }), by(n) ? el("small", { text: " " + by(n) }) : null))));
@@ -400,7 +463,10 @@
   function askNote(id) {
     const p = places.get(id);
     const head = el("div", { class: "ps-head" },
-      el("div", { class: "ps-name" }, el("h2", { class: "ps-title", text: p ? p.name : "" }), el("p", { class: "ps-sub", text: tr("Bedankt! Je prijs staat erop.") })),
+      el("div", { class: "ps-name" }, el("h2", { class: "ps-title", text: p ? p.name : "" }),
+        el("p", { class: "ps-sub" }, document.createTextNode(tr("Bedankt! Je prijs staat erop.") + " "),
+          editOn && myLast(id, "report") ? el("button", { type: "button", class: "ps-link", text: tr("Prijs fout? Aanpassen"),
+            onclick: () => editMine(id, myLast(id, "report")) }) : null)),
       el("div", { class: "ps-icons" }, iconBtn("close", tr("Sluiten"), { onclick: closeSheet })));
     const body = el("textarea", { class: "pf-note", maxlength: "140", rows: "3", enterkeyhint: "next",
       onkeydown: (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!next.disabled) askName(); } },
@@ -421,7 +487,9 @@
         const n = withName ? name.value.trim() : "";
         if (withName) store.set("pilsName", n);
         try {
-          await post("notes", { place_id: id, body: body.value.trim(), name: n || null });
+          const key = editOn ? newKey() : null;
+          await post("notes", { place_id: id, body: body.value.trim(), name: n || null, ...(key ? { edit_key: key } : {}) });
+          if (key) keepMine([...mine(), { key, kind: "note", place: id, body: body.value.trim(), at: Date.now() }]);
           closeSheet();
           toast(tr("Bedankt voor je tip!"));
         } catch (e) { msg.textContent = tr(ERR[e.message] || ERR.net); btn.disabled = false; }
@@ -436,9 +504,9 @@
     }
     body.focus({ preventScroll: true });
   }
-  function form(id, main) {
-    let size = main ? main.size : store.get("pilsSize", "vaasje");
-    let hh = false;
+  function form(id, main, preset = null) {          // preset: your own report, when you change it ("Aanpassen")
+    let size = preset ? preset.size : main ? main.size : store.get("pilsSize", "vaasje");
+    let hh = preset ? preset.hh : false;
     const seg = el("div", { class: "pf-seg", role: "radiogroup", "aria-label": tr("Maat") },
       ...Object.keys(SIZES).map((s) => el("button", { type: "button", role: "radio", "data-size": s,
         "aria-checked": String(s === size), text: SIZE_LABEL[s], title: `${SIZES[s] / 10} cl`,
@@ -449,28 +517,39 @@
       autocomplete: "off", maxlength: "6", enterkeyhint: "done", oninput: () => { btn.disabled = valid() === null; msg.textContent = ""; } });
     const hhBtn = el("button", { class: "pf-chip", type: "button", "aria-pressed": "false", text: tr("Happy hour"),
       onclick: () => { hh = !hh; hhBtn.setAttribute("aria-pressed", String(hh)); } });
+    if (hh) hhBtn.setAttribute("aria-pressed", "true");
     const brand = el("input", { class: "pf-brand", type: "text", maxlength: "30", placeholder: tr("Merk, bijv. Heineken"), autocomplete: "off", enterkeyhint: "done", hidden: true });
     const brandBtn = el("button", { class: "pf-chip", type: "button", text: "+ " + tr("Merk"),
       onclick: () => { brandBtn.hidden = true; brand.hidden = false; brand.focus(); } });
     const msg = el("p", { class: "pf-msg", role: "status" });
     const btn = el("button", { class: "ps-go pf-save", type: "submit", text: tr("Opslaan"), disabled: true });
+    if (preset) {
+      price.value = preset.price.toFixed(2).replace(".", ",");
+      btn.disabled = false;
+      if (preset.brand) { brand.value = preset.brand; brand.hidden = false; brandBtn.hidden = true; }
+    }
     return el("form", { class: "pils-form", onsubmit: (e) => {
       e.preventDefault();
       const v = valid();
       if (v === null) { msg.textContent = tr(ERR.check); price.focus(); return; }
-      submit(id, { size, price: Math.round(v * 100) / 100, happy_hour: hh, brand: brand.value.trim() || null }, btn, msg);
+      submit(id, { size, price: Math.round(v * 100) / 100, happy_hour: hh, brand: brand.value.trim() || null }, btn, msg, preset ? preset.key : null);
     } },
-      el("h3", { text: main ? tr("Wat betaalde je?") : tr("Nog geen prijs. Weet jij wat een vaasje hier kost?") }),
+      el("h3", { text: main || preset ? tr("Wat betaalde je?") : tr("Nog geen prijs. Weet jij wat een vaasje hier kost?") }),
       el("div", { class: "pf-line" }, el("label", { class: "pf-field" }, el("span", { text: "€" }), price), seg),
       el("div", { class: "pf-chips" }, hhBtn, brandBtn), brand, btn, msg);
   }
-  async function submit(id, body, btn, msg) {
+  async function submit(id, body, btn, msg, replaceKey = null) {
     if (btn.disabled) return;
     btn.disabled = true;
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     const say = (t) => { if (msg) msg.textContent = t; else btn.textContent = t; };
     try {
-      await post("reports", { place_id: id, ...body });
+      const key = editOn ? newKey() : null;
+      if (replaceKey) await retract(replaceKey).catch(() => {});       // "Aanpassen": the old report goes, the new one comes
+      await post("reports", { place_id: id, ...body, ...(key ? { edit_key: key } : {}) });
+      if (key) keepMine([...mine(), { key, kind: "report", place: id, size: body.size, price: body.price,
+        hh: !!body.happy_hour, brand: body.brand || null, at: Date.now() }]);
+      cheers();
       say(tr(body.confirm ? "Bedankt, bevestigd" : "Bedankt, opgeslagen"));
       await refreshPlace(id).catch(() => {});
       feedAt = 0; await loadFeed();
@@ -485,6 +564,19 @@
       say(tr(ERR[e.message] || ERR.net));
       btn.disabled = false;
     }
+  }
+
+  // celebration after a saved price (user idea Dec 2026): the screen fills up with beer, foam on top, then it drains away.
+  // Purely decorative (pointer-events: none), ~2.4 s; with reduced motion only "Proost!" fades in and out.
+  function cheers() {
+    const old = $("#beer-fill"); if (old) old.remove();
+    const beer = el("div", { class: "bf-beer" }, el("div", { class: "bf-foam" }),
+      ...Array.from({ length: 18 }, (_, i) => el("i", { style: `left:${(i * 37 + 7) % 100}%;animation-delay:${(i % 6) * 0.12 + 0.3}s;` +
+        `--s:${4 + (i * 5) % 7}px;--d:${1.1 + (i % 4) * 0.25}s` })));
+    const box = el("div", { id: "beer-fill", class: "beer-fill", "aria-hidden": "true" }, beer, el("b", { class: "bf-text", text: tr("Proost!") }));
+    document.body.append(box);
+    if (navigator.vibrate) { try { navigator.vibrate(30); } catch { /* not allowed */ } }
+    setTimeout(() => box.remove(), 2600);
   }
 
   let toastTimer = null;

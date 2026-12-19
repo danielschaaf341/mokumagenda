@@ -23,6 +23,7 @@ naar verhouding (prijs per liter), maar toont gewoon de echte prijs. Toevoegen g
 1. Maak een gratis account op supabase.com en een nieuw project (regio: West EU / Frankfurt of Ierland).
    Het databasewachtwoord heb je verder niet nodig; bewaar het wel ergens.
 2. Ga in het project naar **SQL Editor → New query**, plak de hele inhoud van `pils/schema.sql` en klik **Run**.
+   (Bestaand project? Dan alleen de nieuwe stukken: `pils/notes.sql` voor notities, `pils/edit.sql` voor Aanpassen/Weghalen.)
 3. Ga naar **Project Settings → API** (of **Data API**) en kopieer:
    - **Project URL** (iets als `https://abcdefgh.supabase.co`)
    - de **anon / public** key (een lange tekst die met `eyJ…` begint, of een nieuwe `sb_publishable_…` key).

@@ -1056,3 +1056,39 @@ html.kb-open .tabbar { visibility: hidden; }
   .filter-sheet { transition: transform .18s ease-out, bottom .2s ease; } }
 .pils-sheet.pricing .ps-notes, .pils-sheet.pricing .ps-more-notes, .pils-sheet.pricing .ps-recent { display: none; }
 .pils-sheet > input.pf-brand { display: block; width: 100%; }
+
+/* Pils: beer celebration after a saved price (pils.js cheers) */
+.beer-fill { position: fixed; inset: 0; z-index: 1400; pointer-events: none; overflow: hidden; }
+.bf-beer { position: absolute; left: -5%; right: -5%; bottom: 0; height: 100%; transform: translateY(105%);
+  background: linear-gradient(180deg, #f7c548 0%, #eea825 45%, #d98a12 100%);
+  animation: bfRise 2.6s cubic-bezier(.3,.7,.2,1) forwards; }
+.bf-foam { position: absolute; left: 0; right: 0; top: -26px; height: 62px;
+  background: radial-gradient(circle at 50% 100%, #fffdf4 0 70%, transparent 71%) 0 0 / 46px 30px repeat-x,
+    radial-gradient(circle at 50% 100%, #fffaea 0 70%, transparent 71%) 23px 6px / 46px 30px repeat-x; }
+.bf-foam::after { content: ""; position: absolute; left: 0; right: 0; top: 29px; bottom: 0;
+  background: linear-gradient(#fffaea, #fbecc0); box-shadow: 0 6px 14px rgba(255,255,255,.45); }
+.bf-beer i { position: absolute; bottom: -10px; width: var(--s, 6px); height: var(--s, 6px); border-radius: 50%;
+  background: rgba(255,255,255,.55); animation: bfBubble var(--d, 1.4s) ease-in infinite; }
+.bf-text { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(.6); opacity: 0;
+  font: 800 clamp(2.6rem, 12vw, 4.5rem)/1 system-ui, -apple-system, sans-serif; color: #5c3a00; letter-spacing: -.02em;
+  text-shadow: 0 2px 0 rgba(255,255,255,.5); animation: bfText 2.6s ease forwards; }
+@keyframes bfRise { 0% { transform: translateY(105%); } 36%, 66% { transform: translateY(9%); }
+  100% { transform: translateY(105%); animation-timing-function: ease-in; } }
+@keyframes bfBubble { from { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(-110vh); opacity: .2; } }
+@keyframes bfText { 0%, 28% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 40% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+  48%, 64% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 76%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .bf-beer { display: none; }
+  .beer-fill { background: rgba(247,197,72,.35); }
+}
+
+/* Pils: your own report/note – Aanpassen / Weghalen */
+.ps-mine { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--chip); font-size: .88rem; color: var(--muted);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.ps-mine span { flex: 1 1 100%; color: var(--text); }
+.ps-link { border: 0; background: none; padding: 4px 0; font-weight: 600; color: var(--text); text-decoration: underline;
+  text-underline-offset: 3px; font-size: inherit; }
+.ps-link.danger { color: var(--muted); }
+.ps-link.danger[data-sure] { color: #b8432c; }
+.ps-sub .ps-link { padding: 0; font-size: inherit; }
+.ps-notes .ps-mine { margin-top: 8px; }
