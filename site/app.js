@@ -1103,10 +1103,13 @@ load();
 (function fixViewport() {
   const vv = window.visualViewport, root = document.documentElement, tb = document.querySelector(".tabbar");
   const set = () => {
-    const gap = vv && vv.scale <= 1.01 ? Math.max(0, Math.round(vv.height + vv.offsetTop - window.innerHeight)) : 0;
+    // the layout viewport (what position:fixed hangs from). Not innerHeight: on iOS that shrinks with the keyboard
+    // like the visual viewport does, which made the keyboard look absent and left the sheet under it.
+    const H = document.documentElement.clientHeight || window.innerHeight;
+    const gap = vv && vv.scale <= 1.01 ? Math.max(0, Math.round(vv.height + vv.offsetTop - H)) : 0;
     root.style.setProperty("--kb-gap", gap + "px");
     // keyboard open: lift the bottom sheets above it and fit them in the visible part, so you see what you type
-    const kb = vv && vv.scale <= 1.01 ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0;
+    const kb = vv && vv.scale <= 1.01 ? Math.max(0, Math.round(H - vv.height - vv.offsetTop)) : 0;
     const typing = kb > 80 && document.activeElement && document.activeElement.matches("input, textarea");
     root.classList.toggle("kb-open", !!typing);
     root.style.setProperty("--kb", (typing ? kb : 0) + "px");
@@ -1126,8 +1129,17 @@ load();
   document.addEventListener("focusin", (e) => {
     const t = e.target;
     if (!t.matches || !t.matches("input:not([type=checkbox]), textarea") || !t.closest(".map-sheet, .filter-sheet")) return;
+    // scroll only the sheet itself (scrollIntoView would also scroll the page, and on iOS that moves the visible area)
+    const reveal = () => {
+      set();
+      const box = t.isConnected && t.closest(".map-sheet, .filter-sheet");
+      if (!box || document.activeElement !== t) return;      // the field is gone (next step) or no longer focused
+      const r = t.getBoundingClientRect(), b = box.getBoundingClientRect();
+      if (r.top < b.top + 8 || r.bottom > b.bottom - 8) box.scrollTo({ top: box.scrollTop + r.top - b.top - Math.max(8, (b.height - r.height) / 2), behavior: "smooth" });
+    };
     setTimeout(set, 50);
-    setTimeout(() => { set(); t.scrollIntoView({ block: "center", behavior: "smooth" }); }, 350);
+    setTimeout(reveal, 350);
+    setTimeout(reveal, 700);                                // iOS reports the keyboard height late at times
   });
   if (tb && window.ResizeObserver) new ResizeObserver(set).observe(tb);
   set();
