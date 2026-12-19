@@ -304,6 +304,8 @@
     route: '<path d="M3 11 21 3l-8 18-2-8z"/>',
     share: '<path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/>',
+    trash: '<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>',
   };
   function iconBtn(kind, label, props = {}) {
     const b = el(props.href ? "a" : "button", { class: "ps-ib", "aria-label": label, title: label, ...(props.href ? {} : { type: "button" }), ...props });
@@ -355,9 +357,9 @@
     requestAnimationFrame(() => focusMap(p));
   }
   // "Weghalen": a second tap confirms
-  function removeBtn(key, done, label = tr("Weghalen")) {
-    const b = el("button", { type: "button", class: "ps-link danger", text: label, onclick: async () => {
-      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = tr("Zeker weten?"); return; }
+  function removeBtn(key, done) {
+    const b = iconBtn("trash", tr("Weghalen"), { onclick: async () => {
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.classList.add("sure"); b.textContent = tr("Weghalen?"); return; }
       b.disabled = true;
       try { await retract(key); done(); }
       catch { b.disabled = false; toast(tr("Kon niet weghalen. Probeer het opnieuw.")); }
@@ -373,9 +375,10 @@
   function mineLine(id) {
     const my = editOn ? myLast(id, "report") : null;
     if (!my) return null;
-    return el("p", { class: "ps-mine" },
-      el("span", { text: `${tr("Jouw melding")}: ${eur(my.price)} ${SIZE_LABEL[my.size].toLowerCase()}${my.hh ? " · " + tr("happy hour") : ""}` }),
-      el("button", { type: "button", class: "ps-link", text: tr("Aanpassen"), onclick: () => editMine(id, my) }),
+    return el("div", { class: "ps-mine" },
+      el("span", { class: "pm-label", text: tr("Jouw prijs") }),
+      el("b", { text: eur(my.price) + (my.size === "fluitje" ? " fl" : "") + (my.hh ? " · HH" : "") }),
+      iconBtn("edit", tr("Aanpassen"), { onclick: () => editMine(id, my) }),
       removeBtn(my.key, () => afterRetract(id, tr("Je melding is weggehaald."))));
   }
   async function openPlace(id, focusPrice = false) {
@@ -451,7 +454,7 @@
     tip.hidden = false;
     const myNote = editOn ? myLast(id, "note") : null;
     if (myNote && list.some((n) => n.body === myNote.body)) {
-      tip.append(el("p", { class: "ps-mine" }, el("span", { text: tr("Jouw notitie") + ": “" + myNote.body + "”" }),
+      tip.append(el("div", { class: "ps-mine" }, el("span", { class: "pm-label", text: tr("Jouw notitie") }),
         removeBtn(myNote.key, () => afterRetract(id, tr("Je notitie is weggehaald.")))));
     }
     if (list.length > 1) {
@@ -464,9 +467,12 @@
     const p = places.get(id);
     const head = el("div", { class: "ps-head" },
       el("div", { class: "ps-name" }, el("h2", { class: "ps-title", text: p ? p.name : "" }),
-        el("p", { class: "ps-sub" }, document.createTextNode(tr("Bedankt! Je prijs staat erop.") + " "),
-          editOn && myLast(id, "report") ? el("button", { type: "button", class: "ps-link", text: tr("Prijs fout? Aanpassen"),
-            onclick: () => editMine(id, myLast(id, "report")) }) : null)),
+        (() => {                                 // "€ 3,40 staat erop" + a pencil to fix a typo (user wish: no extra text)
+          const my = editOn ? myLast(id, "report") : null;
+          if (!my) return el("p", { class: "ps-sub", text: tr("Bedankt! Je prijs staat erop.") });
+          return el("p", { class: "ps-sub ps-saved" }, el("span", { text: `${eur(my.price)} ${tr("staat erop")} ✓` }),
+            iconBtn("edit", tr("Prijs aanpassen"), { class: "ps-ib sm", onclick: () => editMine(id, my) }));
+        })()),
       el("div", { class: "ps-icons" }, iconBtn("close", tr("Sluiten"), { onclick: closeSheet })));
     const body = el("textarea", { class: "pf-note", maxlength: "140", rows: "3", enterkeyhint: "next",
       onkeydown: (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!next.disabled) askName(); } },

@@ -2,7 +2,9 @@
 
 Personal site that collects events from favourite Amsterdam venues into one calendar.
 Python scrapers → `data/events.json` (+ `status.json`, `events.ics`) → static Dutch site in `site/`
-→ GitHub Pages, refreshed **daily** by `.github/workflows/update.yml` (~06:00 Europe/Amsterdam; user wish Dec 2026).
+→ GitHub Pages, refreshed **every 3 days** by `.github/workflows/update.yml` (~06:00 Europe/Amsterdam on day 1, 4, 7 … 31
+of the month, or when the data is 4+ days old; user wish Dec 2026). The site hides past days by the visitor's own clock.
+The scheduled Claude task (Melkweg snapshot, Instagram, QA) runs on the same days at 04:41.
 
 ## Layout
 
@@ -190,8 +192,8 @@ links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 
   (pointer-events none; reduced motion = light flash only) (user idea Dec 2026).
 - Aanpassen / Weghalen (pils/edit.sql, also in schema.sql): each report/note carries a random `edit_key` kept only in
   this browser (localStorage `pilsMine`, 24 h); RPC `pils_retract(key)` sets hidden+retracted within 24 h, retracted rows
-  don't count for the 10-minute rule. UI: "Prijs fout? Aanpassen" in the note step, and in the café sheet "Jouw melding:
-  € x · Aanpassen · Weghalen" (second tap "Zeker weten?") / "Jouw notitie · Weghalen". Aanpassen = filled-in form; saving
+  don't count for the 10-minute rule. UI is icons, hardly any text (user wish): note step "€ x staat erop ✓" + pencil; café sheet
+  "Jouw prijs € x" + pencil + trash (first tap turns it into a red "Weghalen?") / "Jouw notitie" + trash. Aanpassen = filled-in form; saving
   retracts the old report and adds the new one. Until the SQL has run (`editOn` probe) none of this shows.
 - Design (Dec 2026, unslop direction A + B/D): calm light base map in every theme = OpenFreeMap "positron" vector
   tiles drawn by MapLibre GL 4.7.1 inside Leaflet (`site/vendor/leaflet-maplibre-gl.js`, vendored) with blue water /
@@ -232,7 +234,7 @@ shows it any more.
 - `MAY_BE_EMPTY = True` on a module: 0 events is not an error (small venues with empty agendas).
 - **Quality check** (QA.md): `overrides.json` corrections per event id are applied after every scrape
   (`run.apply_overrides`; invalid ones are ignored, `hide` drops the event). Every event carries `added`
-  (first-seen date); the daily Claude task reviews events added since `_last_review`. Systematic errors are
+  (first-seen date); the Claude task (every 3 days) reviews events added since `_last_review`. Systematic errors are
   fixed in scrapers/base rules instead. Venues marked "buiten Amsterdam" in venues.json are dropped.
 
 ## Quirks worth remembering
@@ -249,7 +251,7 @@ shows it any more.
 - jazzin's De Richel data was wrong (invented café nights, duplicate titles) → `richel.py` (WP REST
   `evenementen` + detail pages for time/price); De Richel is in `jazzin.OWN_SCRAPER_VENUES`.
 - Melkweg serves GitHub Actions an empty 200 page → `melkweg.URLS` tries /en/ and no-www too, then falls back
-  to `snapshots/melkweg.json` (≤ 3 days old), which the daily Claude task writes with
+  to `snapshots/melkweg.json` (≤ 3 days old), which the Claude task (every 3 days, same days as the update) writes with
   `python -m scrapers.melkweg --snapshot` (Melkweg doesn't block the cloud session).
 - Workflow guard: GitHub starts cron jobs hours late; scheduled runs proceed unless data/events.json was
   already generated today (Amsterdam). Quote step names that contain a colon (YAML!).

@@ -1082,13 +1082,15 @@ html.kb-open .tabbar { visibility: hidden; }
   .beer-fill { background: rgba(247,197,72,.35); }
 }
 
-/* Pils: your own report/note – Aanpassen / Weghalen */
-.ps-mine { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--chip); font-size: .88rem; color: var(--muted);
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
-.ps-mine span { flex: 1 1 100%; color: var(--text); }
-.ps-link { border: 0; background: none; padding: 4px 0; font-weight: 600; color: var(--text); text-decoration: underline;
-  text-underline-offset: 3px; font-size: inherit; }
-.ps-link.danger { color: var(--muted); }
-.ps-link.danger[data-sure] { color: #b8432c; }
-.ps-sub .ps-link { padding: 0; font-size: inherit; }
+/* Pils: your own report/note – edit / remove icons */
+.ps-mine { margin: 12px 0 0; padding: 6px 6px 6px 12px; border-radius: 12px; background: var(--chip);
+  display: flex; align-items: center; gap: 8px; font-size: .9rem; }
+.ps-mine .pm-label { color: var(--muted); }
+.ps-mine b { font: 600 .95rem "JetBrains Mono", ui-monospace, monospace; margin-right: auto; }
+.ps-mine .pm-label:only-of-type { margin-right: auto; }
+.ps-mine .ps-ib { background: var(--card); }
+.ps-ib.sure { width: auto; padding: 0 12px; border-radius: 999px; background: #b8432c; color: #fff; font-size: .82rem; font-weight: 600; }
 .ps-notes .ps-mine { margin-top: 8px; }
+.ps-saved { display: flex; align-items: center; gap: 8px; }
+.ps-ib.sm { width: 28px; height: 28px; }
+.ps-ib.sm svg { width: 15px; height: 15px; }
