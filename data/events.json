@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-19T10:46:15+01:00",
+ "generated": "2026-12-19T21:05:08+01:00",
  "window_days": 42,
- "count": 1105,
+ "count": 1101,
  "events": [
   {
    "id": "eye-1633828",
@@ -45,21 +45,6 @@
    "kind": "series",
    "all_day": true,
    "source": "framerframed",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "bellevue-run5811",
-   "title": "Het Zouthuis",
-   "venue": "Theater Bellevue",
-   "start": "2026-11-18T20:00:00+01:00",
-   "url": "https://www.theaterbellevue.nl/agenda/het-zouthuis-rgcp",
-   "category": "theatre",
-   "end": "2026-12-19T20:00:00+01:00",
-   "status": "normal",
-   "image": "https://img.theaterbellevue.nl/VGHCLRypE6goE2N9oBXL32PAUxNZDz4roaLE9Rtu-8I/c:4917:2778:nowe:49:2016/s:690:390:1/aHR0cHM6Ly93d3cudGhlYXRlcmJlbGxldnVlLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWczMjE5NF9vcmlnLmpwZw",
-   "kind": "series",
-   "subtitle": "Dronken Mensen · Bellevue op Locatie",
-   "source": "bellevue",
    "added": "2026-12-02"
   },
   {
@@ -228,19 +213,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "w139-44407-1797508800-1797703200",
-   "title": "Para-siting: Sore Spots",
-   "venue": "W139",
-   "start": "2026-12-17T12:00:00+01:00",
-   "url": "https://w139.nl/event/para-siting-sore-spots/",
-   "category": "other",
-   "end": "2026-12-19T18:00:00+01:00",
-   "status": "normal",
-   "kind": "event",
-   "source": "w139",
-   "added": "2026-12-02"
-  },
-  {
    "id": "cafevoorwaarts-145-1797552000-1797724799",
    "title": "Laura van der Spek: Playground",
    "venue": "Café Voorwaarts",
@@ -340,30 +312,6 @@
    "added": "2026-12-10"
   },
   {
-   "id": "concertgebouw-e527276decbd",
-   "title": "Concertgebouworkest Kinderconcert: Kleine Sheku en het dierenorkest (4+)",
-   "venue": "Het Concertgebouw",
-   "start": "2026-12-19T11:00:00+01:00",
-   "url": "https://www.concertgebouw.nl/concerten/45892415-concertgebouworkest-kinderconcert-kleine-sheku-en-het-dierenorkest-4",
-   "category": "music",
-   "status": "normal",
-   "kind": "event",
-   "source": "concertgebouw",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "concertgebouw-e31afb2cca51",
-   "title": "Concertgebouworkest Kinderconcert: Kleine Sheku en het dierenorkest (4+)",
-   "venue": "Het Concertgebouw",
-   "start": "2026-12-19T13:00:00+01:00",
-   "url": "https://www.concertgebouw.nl/concerten/45892414-concertgebouworkest-kinderconcert-kleine-sheku-en-het-dierenorkest-4",
-   "category": "music",
-   "status": "normal",
-   "kind": "event",
-   "source": "concertgebouw",
-   "added": "2026-12-02"
-  },
-  {
    "id": "qfactory-6f8767c6-25de-47f3-80a3-20df3e4e9694",
    "title": "Luminosity - This Is Trance! 19 Year Anniversary",
    "venue": "Q-Factory",
@@ -408,21 +356,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "bijlmerparktheater-1702-202612191400",
-   "title": "Kerstvakantie: Samar en de bange koning (8+)",
-   "venue": "Bijlmer Parktheater",
-   "start": "2026-12-19T14:00:00+01:00",
-   "url": "https://www.bijlmerparktheater.nl/agenda/kerstvakantie-samar-en-de-bange-koning-8-zw38",
-   "category": "theatre",
-   "status": "normal",
-   "price": "€ 12,50",
-   "image": "https://img.bijlmerparktheater.nl/8VQ8J4qGwO1trK7bgEtupLMqT0B0yWwqblMwqTNCJ6w/c:3767:2129:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cuYmlqbG1lcnBhcmt0aGVhdGVyLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxMTY0NV9vcmlnLmpwZw",
-   "kind": "event",
-   "subtitle": "George Tobal Producties & Theater de Krakeling · VOORSTELLING MET RANDPROGRAMMA",
-   "source": "bijlmerparktheater",
-   "added": "2026-12-02"
-  },
-  {
    "id": "amsterdamalternative-23828",
    "title": "Centre of Attention: MOVE programme",
    "venue": "Buurtwerkplaats Noorderhof",
@@ -454,19 +387,6 @@
    "added": "2026-12-03"
   },
   {
-   "id": "joesgarage-eee66c717979",
-   "title": "Give away shop",
-   "venue": "Joe's Garage",
-   "start": "2026-12-19T14:00:00+01:00",
-   "url": "https://radar.squat.net/en/event/amsterdam/joes-garage/2026-12-19/give-away-shop",
-   "category": "other",
-   "status": "normal",
-   "kind": "weekly",
-   "subtitle": "Elke za 14:00",
-   "source": "joesgarage",
-   "added": "2026-12-14"
-  },
-  {
    "id": "amsterdamalternative-23639",
    "title": "pos winterwende | 14:00 - 00:00",
    "venue": "POS (possibilities open studio)",
@@ -478,18 +398,6 @@
    "kind": "event",
    "subtitle": "goatmother (live), Maroïn, mul/ANNA, Pala10, saroo (live), silver pearl, teben, Touching Feelings",
    "source": "amsterdamalternative",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "concertgebouw-cdbf77100f10",
-   "title": "Kerstmatinee: Sing-Along met Loes Luca",
-   "venue": "Het Concertgebouw",
-   "start": "2026-12-19T14:15:00+01:00",
-   "url": "https://www.concertgebouw.nl/concerten/43931230-kerstmatinee-sing-along-met-loes-luca",
-   "category": "music",
-   "status": "normal",
-   "kind": "event",
-   "source": "concertgebouw",
    "added": "2026-12-02"
   },
   {
@@ -537,51 +445,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "bijlmerparktheater-1702-202612191500",
-   "title": "Kerstvakantie: Samar en de bange koning (8+)",
-   "venue": "Bijlmer Parktheater",
-   "start": "2026-12-19T15:00:00+01:00",
-   "url": "https://www.bijlmerparktheater.nl/agenda/kerstvakantie-samar-en-de-bange-koning-8-zw38",
-   "category": "theatre",
-   "status": "normal",
-   "price": "€ 12,50",
-   "image": "https://img.bijlmerparktheater.nl/8VQ8J4qGwO1trK7bgEtupLMqT0B0yWwqblMwqTNCJ6w/c:3767:2129:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cuYmlqbG1lcnBhcmt0aGVhdGVyLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxMTY0NV9vcmlnLmpwZw",
-   "kind": "event",
-   "subtitle": "George Tobal Producties & Theater de Krakeling · VOORSTELLING MET RANDPROGRAMMA",
-   "source": "bijlmerparktheater",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "kleinekomedie-3442-202612191500",
-   "title": "Rayen Panday & Friends",
-   "venue": "De Kleine Komedie",
-   "start": "2026-12-19T15:00:00+01:00",
-   "url": "https://www.dekleinekomedie.nl/agenda/rayen-panday-friends-zvw8",
-   "category": "theatre",
-   "status": "normal",
-   "price": "€ 13,00–€ 31,50",
-   "image": "https://img.dekleinekomedie.nl/F1JQln3SZ5IS_X94ele_dUCEkHa4kxFLnZteoOih1zQ/c:4002:2260:nowe:0:2880/s:690:390:1/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzc5Nl9vcmlnLmpwZw",
-   "kind": "event",
-   "subtitle": "Wonderful Christmastime · Maximaal 8 kaarten per voorstellingsreeks per adres",
-   "source": "kleinekomedie",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "bellevue-6039-202612191500",
-   "title": "De Schrijfkamer 1.0",
-   "venue": "Theater Bellevue",
-   "start": "2026-12-19T15:00:00+01:00",
-   "url": "https://www.theaterbellevue.nl/agenda/de-schrijfkamer-1-0-ty2y",
-   "category": "talk",
-   "status": "normal",
-   "price": "€ 5,00",
-   "image": "https://img.theaterbellevue.nl/Ue9vlasTnp952oiStBzDZ0QVtN6KSDEzU6x4pHhMYJY/c:1080:610:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cudGhlYXRlcmJlbGxldnVlLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWczMjI2Nl9vcmlnLmpwZw",
-   "kind": "event",
-   "subtitle": "Hannah van Lunteren, Momo Samwel, Dinda Provily, Roziena Salihu & Etchica Voorn",
-   "source": "bellevue",
-   "added": "2026-12-08"
-  },
-  {
    "id": "jazzin-9faa160ecbae",
    "title": "DJAM combo optredens & jamsessie",
    "venue": "Zaal 100",
@@ -620,46 +483,6 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-06"
-  },
-  {
-   "id": "carre-run17106",
-   "title": "40e Wereldkerstcircus",
-   "venue": "Carré",
-   "start": "2026-12-19T16:00:00+01:00",
-   "url": "https://carre.nl/voorstelling/wereldkerstcircus-2627",
-   "category": "theatre",
-   "end": "2027-01-03T16:00:00+01:00",
-   "status": "normal",
-   "kind": "series",
-   "subtitle": "circus",
-   "source": "carre",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "concertgebouw-393584d30ae7",
-   "title": "Celebrate Christmas: Wishful Singing & VOCES8 Scholars Ensemble",
-   "venue": "Het Concertgebouw",
-   "start": "2026-12-19T16:00:00+01:00",
-   "url": "https://www.concertgebouw.nl/concerten/43497501-celebrate-christmas-wishful-singing-voces8-scholars-ensemble",
-   "category": "music",
-   "status": "sold_out",
-   "kind": "event",
-   "source": "concertgebouw",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "muziekgebouw-15952-202612191610",
-   "title": "Schemeren",
-   "venue": "Muziekgebouw aan 't IJ",
-   "start": "2026-12-19T16:10:00+01:00",
-   "url": "https://www.muziekgebouw.nl/nl/agenda/schemeren-zrzw",
-   "category": "music",
-   "status": "normal",
-   "image": "https://img.muziekgebouw.nl/YsIWbA-tawEzifE5j0PWvDeVwEHR8mf1-ReLIBFsJyo/c:3821:2160/s:690:390:1/aHR0cHM6Ly93d3cubXV6aWVrZ2Vib3V3Lm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWc4NjY1NV9vcmlnLmpwZw",
-   "kind": "event",
-   "subtitle": "Amsterdam Light Festival",
-   "source": "muziekgebouw",
-   "added": "2026-12-08"
   },
   {
    "id": "rodehoed-334",
@@ -729,19 +552,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "comedycafe-10003393-1797703200-1797710400",
-   "title": "Cocktails & Comedy",
-   "venue": "Comedy Café",
-   "start": "2026-12-19T18:00:00+01:00",
-   "url": "https://www.comedycafe.nl/agenda/cocktails-comedy-20/",
-   "category": "theatre",
-   "end": "2026-12-19T20:00:00+01:00",
-   "status": "normal",
-   "kind": "event",
-   "source": "comedycafe",
-   "added": "2026-12-02"
-  },
-  {
    "id": "recurring-5881cc1ac209",
    "title": "Community Kitchen: vegan diner (op donatie)",
    "venue": "De Sering",
@@ -784,20 +594,6 @@
    "subtitle": "Minifestival van soul en gospelqueen en neemt Ruben Hein en Marlon Pichel mee",
    "source": "paradiso",
    "added": "2026-12-02"
-  },
-  {
-   "id": "mkz-21ba7c2bde45",
-   "title": "MKZ Eetcafé",
-   "venue": "MKZ",
-   "start": "2026-12-19T19:00:00+01:00",
-   "url": "https://radar.squat.net/en/node/596296",
-   "category": "food",
-   "status": "cancelled",
-   "price": "€5",
-   "kind": "weekly",
-   "subtitle": "Elke do, vr, za 19:00",
-   "source": "mkz",
-   "added": "2026-12-15"
   },
   {
    "id": "melkweg-28491",
@@ -897,6 +693,20 @@
    "added": "2026-12-02"
   },
   {
+   "id": "carre-run17106",
+   "title": "40e Wereldkerstcircus",
+   "venue": "Carré",
+   "start": "2026-12-19T20:00:00+01:00",
+   "url": "https://carre.nl/voorstelling/wereldkerstcircus-2627",
+   "category": "theatre",
+   "end": "2027-01-03T16:00:00+01:00",
+   "status": "normal",
+   "kind": "series",
+   "subtitle": "circus",
+   "source": "carre",
+   "added": "2026-12-02"
+  },
+  {
    "id": "cinetol-111716921",
    "title": "Melis’in Bandosu (Melis Erdoğan Band)",
    "venue": "Cinetol",
@@ -905,7 +715,7 @@
    "category": "music",
    "end": "2026-12-19T23:30:00+01:00",
    "status": "normal",
-   "price": "€ 16,75–€ 19,75",
+   "price": "€16,75",
    "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/3117/eventpublicationitem/1460492/PHOTO-2026-11-02-13-30-03-4f31.jpg",
    "kind": "event",
    "subtitle": "Melis’in Bandosu",
@@ -1050,20 +860,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "rialto-2224",
-   "title": "You Can See Everything (Voorpremière)",
-   "venue": "Rialto De Pijp",
-   "start": "2026-12-19T20:00:00+01:00",
-   "url": "https://depijp.rialtofilm.nl/nl/films/you-can-see-everything",
-   "category": "film",
-   "end": "2026-12-19T23:05:00+01:00",
-   "status": "sold_out",
-   "image": "https://depijp.rialtofilm.nl/prod/media/you-can-see-everything-poster.jpg?guid=f55e2962-831e-4074-b1d6-aa730bed53b5",
-   "kind": "event",
-   "source": "rialto",
-   "added": "2026-12-02"
-  },
-  {
    "id": "ita-1121",
    "title": "Wuthering Heights",
    "venue": "Stadsschouwburg (ITA)",
@@ -1093,21 +889,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "kleinekomedie-3442-202612192015",
-   "title": "Rayen Panday & Friends",
-   "venue": "De Kleine Komedie",
-   "start": "2026-12-19T20:15:00+01:00",
-   "url": "https://www.dekleinekomedie.nl/agenda/rayen-panday-friends-zvw8",
-   "category": "theatre",
-   "status": "sold_out",
-   "price": "€ 13,00–€ 31,50",
-   "image": "https://img.dekleinekomedie.nl/F1JQln3SZ5IS_X94ele_dUCEkHa4kxFLnZteoOih1zQ/c:4002:2260:nowe:0:2880/s:690:390:1/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzc5Nl9vcmlnLmpwZw",
-   "kind": "event",
-   "subtitle": "Wonderful Christmastime · Maximaal 8 kaarten per voorstellingsreeks per adres",
-   "source": "kleinekomedie",
-   "added": "2026-12-02"
-  },
-  {
    "id": "concertgebouw-6d159557a72e",
    "title": "Feestconcert met Lorenzo Viotti",
    "venue": "Het Concertgebouw",
@@ -1117,20 +898,6 @@
    "status": "normal",
    "kind": "event",
    "source": "concertgebouw",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "muziekgebouw-15491-202612192015",
-   "title": "¡Feliz Navidad!",
-   "venue": "Muziekgebouw aan 't IJ",
-   "start": "2026-12-19T20:15:00+01:00",
-   "url": "https://www.muziekgebouw.nl/nl/agenda/feliz-navidad-jf63",
-   "category": "music",
-   "status": "normal",
-   "image": "https://img.muziekgebouw.nl/Hu0PWINB3bht-Na74yRsiKqcCcc4QMzE0HgrvQt3IPs/c:5417:3064:nowe:54:1183/s:690:390:1/aHR0cHM6Ly93d3cubXV6aWVrZ2Vib3V3Lm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWc4NDMzOV9vcmlnLmpwZw",
-   "kind": "event",
-   "subtitle": "Cantoría",
-   "source": "muziekgebouw",
    "added": "2026-12-02"
   },
   {
@@ -1173,21 +940,6 @@
    "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/32/eventpublicationitem/1462569/Scherm%C2%ADafbeelding-2026-11-06-om-22.04.17-aad8.png",
    "kind": "event",
    "source": "splendor",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "bellevue-5915-202612192030",
-   "title": "Motherland: The return of Katinka",
-   "venue": "Theater Bellevue",
-   "start": "2026-12-19T20:30:00+01:00",
-   "url": "https://www.theaterbellevue.nl/agenda/motherland-the-return-of-katinka-8428",
-   "category": "theatre",
-   "status": "normal",
-   "price": "€ 23,00",
-   "image": "https://img.theaterbellevue.nl/0wawZKLntFYWJ30nDILnHT4zhafyJfTzvxcAvHBXrWI/c:1553:878/s:690:390:1/aHR0cHM6Ly93d3cudGhlYXRlcmJlbGxldnVlLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWczMDM2MF9vcmlnLmpwZw",
-   "kind": "event",
-   "subtitle": "Jip Smit · dernière",
-   "source": "bellevue",
    "added": "2026-12-02"
   },
   {
@@ -1323,21 +1075,6 @@
    "kind": "event",
    "source": "ingang",
    "added": "2026-12-11"
-  },
-  {
-   "id": "radion-111707702",
-   "title": "RADION Invites SPANDAU20",
-   "venue": "Radion",
-   "start": "2026-12-19T23:00:00+01:00",
-   "url": "https://radionamsterdam.stager.co/shop/default/events/111707702",
-   "category": "club",
-   "end": "2026-12-20T07:00:00+01:00",
-   "status": "normal",
-   "price": "€ 16,50–€ 25,00",
-   "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/46/eventpublicationitem/1451273/SPND20-Radion26-artwork-lineup-3300.jpeg",
-   "kind": "event",
-   "source": "radion",
-   "added": "2026-12-02"
   },
   {
    "id": "bitterzoet-cc5ea77a-3848-4fc4-803b-db986cf61046",
@@ -1692,7 +1429,7 @@
    "start": "2026-12-20T14:15:00+01:00",
    "url": "https://www.concertgebouw.nl/concerten/44148383-thomas-oliemans-cor-bakker-en-bert-van-den-brink-van-brel-tot-bennett",
    "category": "music",
-   "status": "normal",
+   "status": "sold_out",
    "kind": "event",
    "source": "concertgebouw",
    "added": "2026-12-02"
@@ -1920,6 +1657,21 @@
    "subtitle": "Diva's op Stal",
    "source": "bellevue",
    "added": "2026-12-02"
+  },
+  {
+   "id": "jazzin-44dee669a8c6",
+   "title": "Daan Herweg Trio",
+   "venue": "De Boule de Boule",
+   "start": "2026-12-20T16:00:00+01:00",
+   "url": "https://www.debouledeboule.amsterdam/",
+   "category": "jazz",
+   "end": "2026-12-20T23:59:00+01:00",
+   "status": "normal",
+   "price": "gratis",
+   "kind": "event",
+   "free": true,
+   "source": "jazzin",
+   "added": "2026-12-19"
   },
   {
    "id": "garagenoord-1acbe136-ff70-4988-8f8b-3e3e8774e740",
@@ -2933,7 +2685,7 @@
    "start": "2026-12-22T15:00:00+01:00",
    "url": "https://www.muziekgebouw.nl/nl/agenda/kerstspel-nwkv",
    "category": "music",
-   "status": "normal",
+   "status": "sold_out",
    "image": "https://img.muziekgebouw.nl/u02ooRn07IsskW0bNEUKnp2QjENIPPzjyNjClCP0AQ8/c:5472:3092:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cubXV6aWVrZ2Vib3V3Lm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWc4NDM0Ml9vcmlnLkpQRw",
    "kind": "event",
    "subtitle": "Nieuw Vocaal Amsterdam + Holland Baroque",
@@ -3037,7 +2789,7 @@
    "start": "2026-12-22T19:30:00+01:00",
    "url": "https://www.muziekgebouw.nl/nl/agenda/kerstspel-5pww",
    "category": "music",
-   "status": "normal",
+   "status": "sold_out",
    "image": "https://img.muziekgebouw.nl/_D5-zow0AFE4fz8683g7RizBynYEOVySTqHxde-LOe8/c:5472:3092:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cubXV6aWVrZ2Vib3V3Lm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWc4NDM0Nl9vcmlnLkpQRw",
    "kind": "event",
    "subtitle": "Nieuw Vocaal Amsterdam + Holland Baroque",
@@ -3261,7 +3013,7 @@
    "start": "2026-12-23T13:30:00+01:00",
    "url": "https://www.muziekgebouw.nl/nl/agenda/kerstspel-fkvx",
    "category": "music",
-   "status": "normal",
+   "status": "sold_out",
    "image": "https://img.muziekgebouw.nl/1v4-Qd_SzPfBEd39PFbWj3Gtjft0tWRDzGAgTG4a-C4/c:5472:3092:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cubXV6aWVrZ2Vib3V3Lm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWc4NDM1NF9vcmlnLkpQRw",
    "kind": "event",
    "subtitle": "Nieuw Vocaal Amsterdam + Holland Baroque",
@@ -3678,6 +3430,20 @@
    "added": "2026-12-12"
   },
   {
+   "id": "mkz-21ba7c2bde45",
+   "title": "MKZ Eetcafé",
+   "venue": "MKZ",
+   "start": "2026-12-24T19:00:00+01:00",
+   "url": "https://radar.squat.net/en/node/596297",
+   "category": "food",
+   "status": "cancelled",
+   "price": "€5",
+   "kind": "weekly",
+   "subtitle": "Elke do, vr, za 19:00",
+   "source": "mkz",
+   "added": "2026-12-15"
+  },
+  {
    "id": "jazzin-d72d832f06f5",
    "title": "Ola Rud",
    "venue": "Pompstation",
@@ -4050,6 +3816,19 @@
    "subtitle": "holiday clubnacht",
    "source": "instagram",
    "added": "2026-12-16"
+  },
+  {
+   "id": "joesgarage-eee66c717979",
+   "title": "Give away shop",
+   "venue": "Joe's Garage",
+   "start": "2026-12-26T14:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/joes-garage/2026-12-26/give-away-shop",
+   "category": "other",
+   "status": "cancelled",
+   "kind": "weekly",
+   "subtitle": "Elke za 14:00",
+   "source": "joesgarage",
+   "added": "2026-12-14"
   },
   {
    "id": "jazzin-9eb1e973abc2",
@@ -4510,8 +4289,8 @@
    "added": "2026-12-06"
   },
   {
-   "id": "jazzin-621979db6e59",
-   "title": "Christmas Sunday with Golden boy Graves",
+   "id": "jazzin-338dda7034bf",
+   "title": "After Christmas Sunday with Golden boy Graves",
    "venue": "Contra",
    "start": "2026-12-27T16:00:00+01:00",
    "url": "https://contra.weticket.io/christmas-afterparty-with-golden-boy-graves",
@@ -4519,7 +4298,7 @@
    "status": "normal",
    "kind": "event",
    "source": "jazzin",
-   "added": "2026-12-06"
+   "added": "2026-12-19"
   },
   {
    "id": "concertgebouw-95937318e76d",
@@ -6030,6 +5809,18 @@
    "added": "2026-12-02"
   },
   {
+   "id": "jazzin-104a0a18d0cd",
+   "title": "T.B.A.",
+   "venue": "Café Parisius",
+   "start": "2027-01-01T17:30:00+01:00",
+   "url": "http://jazzfry.nl/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
+   "added": "2026-12-19"
+  },
+  {
    "id": "mezrab-4885",
    "title": "NO EVENT!",
    "venue": "Mezrab",
@@ -6265,6 +6056,18 @@
    "subtitle": "Olga Zuiderhoek + Gerard Bouwhuis",
    "source": "muziekgebouw",
    "added": "2026-12-02"
+  },
+  {
+   "id": "jazzin-a28f0492ed99",
+   "title": "T.B.A.",
+   "venue": "Café Parisius",
+   "start": "2027-01-02T18:00:00+01:00",
+   "url": "http://jazzfry.nl/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
+   "added": "2026-12-19"
   },
   {
    "id": "comedycafe-10003624-1798912800-1798920000",
@@ -7494,7 +7297,7 @@
    "start": "2027-01-07T20:30:00+01:00",
    "url": "https://www.frascatitheater.nl/nl/agenda/silence-of-the-dogs-12fx",
    "category": "theatre",
-   "status": "normal",
+   "status": "sold_out",
    "price": "€ 14,00–€ 20,00",
    "image": "https://img.frascatitheater.nl/P9LNCcMwYqWHtTVvrebVSBM4WVHd7G1ONWcKwmdY24k/c:3500:1978:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cuZnJhc2NhdGl0aGVhdGVyLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcyNTQ4MV9vcmlnLmpwZw",
    "kind": "event",
@@ -7530,6 +7333,18 @@
    "all_day": true,
    "source": "instagram",
    "added": "2026-12-04"
+  },
+  {
+   "id": "jazzin-d4e99cceab37",
+   "title": "Nick van den Bos",
+   "venue": "Café Parisius",
+   "start": "2027-01-08T17:30:00+01:00",
+   "url": "http://jazzfry.nl/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
+   "added": "2026-12-19"
   },
   {
    "id": "jazzin-04217d24155a",
@@ -7639,7 +7454,7 @@
    "url": "https://carre.nl/voorstelling/rufus-wainwright-metropole-orkest",
    "category": "music",
    "end": "2027-01-08T21:30:00+01:00",
-   "status": "normal",
+   "status": "sold_out",
    "kind": "event",
    "subtitle": "Wainwright Does Weill",
    "source": "carre",
@@ -7950,6 +7765,18 @@
    "status": "normal",
    "kind": "event",
    "source": "occii",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "jazzin-5490b1723185",
+   "title": "Nick van den Bos",
+   "venue": "Café Parisius",
+   "start": "2027-01-09T18:00:00+01:00",
+   "url": "http://jazzfry.nl/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
    "added": "2026-12-19"
   },
   {
@@ -8904,7 +8731,7 @@
    "url": "https://carre.nl/voorstelling/yentl-en-de-boer-rekhalzen",
    "category": "theatre",
    "end": "2027-01-12T21:30:00+01:00",
-   "status": "normal",
+   "status": "sold_out",
    "kind": "event",
    "subtitle": "Rekhalzen",
    "source": "carre",
@@ -9682,6 +9509,18 @@
    "added": "2026-12-05"
   },
   {
+   "id": "jazzin-4350a5730246",
+   "title": "T.B.A.",
+   "venue": "Café Parisius",
+   "start": "2027-01-15T17:30:00+01:00",
+   "url": "http://jazzfry.nl/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
+   "added": "2026-12-19"
+  },
+  {
    "id": "debalie-123515",
    "title": "Plein Publiek: Dana Nechushtan",
    "venue": "De Balie",
@@ -10261,6 +10100,31 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-07"
+  },
+  {
+   "id": "jazzin-fc6d0774bebc",
+   "title": "Vivienne ChuLiao",
+   "venue": "Café Parisius",
+   "start": "2027-01-16T18:00:00+01:00",
+   "url": "http://jazzfry.nl/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "comedycafe-10003625-1800122400-1800129600",
+   "title": "Cocktails & Comedy",
+   "venue": "Comedy Café",
+   "start": "2027-01-16T18:00:00+01:00",
+   "url": "https://www.comedycafe.nl/agenda/cocktails-comedy-34/",
+   "category": "theatre",
+   "end": "2027-01-16T20:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "comedycafe",
+   "added": "2026-12-19"
   },
   {
    "id": "splendor-111735932",
@@ -12345,6 +12209,18 @@
    "added": "2026-12-18"
   },
   {
+   "id": "jazzin-3bf4e7c19ab5",
+   "title": "T.B.A.",
+   "venue": "Café Parisius",
+   "start": "2027-01-22T17:30:00+01:00",
+   "url": "http://jazzfry.nl/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
+   "added": "2026-12-19"
+  },
+  {
    "id": "debalie-124139",
    "title": "Plein Publiek: Asmae Amaddaou",
    "venue": "De Balie",
@@ -12904,6 +12780,18 @@
    "subtitle": "In gesprek met Coen Verbraak: live radioprogramma over persoonlijke verhalen en thema's die menig mens bezighoudt. · IJzaal",
    "source": "tolhuistuin",
    "added": "2026-12-13"
+  },
+  {
+   "id": "jazzin-de2c2621e4d8",
+   "title": "T.B.A.",
+   "venue": "Café Parisius",
+   "start": "2027-01-23T18:00:00+01:00",
+   "url": "http://jazzfry.nl/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
+   "added": "2026-12-19"
   },
   {
    "id": "ita-2044",
@@ -14653,6 +14541,19 @@
    "added": "2026-12-18"
   },
   {
+   "id": "mezrab-5147",
+   "title": "Tuna Comedy Contest: Newbie of the Year",
+   "venue": "Mezrab",
+   "start": "2027-01-28T20:30:00+01:00",
+   "url": "https://mezrab.nl/events/tuna-comedy-contest-newbie-of-the-year/",
+   "category": "theatre",
+   "end": "2027-01-28T22:30:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "mezrab",
+   "added": "2026-12-19"
+  },
+  {
    "id": "ita-1069",
    "title": "Before / After: The Ceremony",
    "venue": "Stadsschouwburg (ITA)",
@@ -14737,6 +14638,18 @@
    "kind": "event",
    "subtitle": "Münchener Kammerorchester + Bas Wiegers",
    "source": "muziekgebouw",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "jazzin-44c625076fc5",
+   "title": "T.B.A.",
+   "venue": "Café Parisius",
+   "start": "2027-01-29T17:30:00+01:00",
+   "url": "http://jazzfry.nl/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
    "added": "2026-12-19"
   },
   {
@@ -15108,6 +15021,18 @@
    "kind": "event",
    "subtitle": "Voorstelling | 8+",
    "source": "brakkegrond",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "concertgebouw-a1856cc95fef",
+   "title": "Concertgebouworkest Annual Gala met Klaus Mäkelä",
+   "venue": "Het Concertgebouw",
+   "start": "2027-01-29T20:30:00+01:00",
+   "url": "https://www.concertgebouw.nl/concerten/45896889-concertgebouworkest-annual-gala-met-klaus-makela",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "source": "concertgebouw",
    "added": "2026-12-19"
   },
   {
