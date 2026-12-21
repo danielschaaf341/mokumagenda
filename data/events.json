@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-21T22:16:05+01:00",
+ "generated": "2026-12-21T22:28:03+01:00",
  "window_days": 42,
- "count": 1062,
+ "count": 1071,
  "events": [
   {
    "id": "eye-1633828",
@@ -242,18 +242,6 @@
    "added": "2026-12-09"
   },
   {
-   "id": "vrankrijk-ab69f9df4593",
-   "title": "Amsterdam Street Medics",
-   "venue": "Vrankrijk",
-   "start": "2026-12-21T00:00:00+01:00",
-   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2026-12-21/amsterdam-street-medics",
-   "category": "other",
-   "status": "normal",
-   "kind": "event",
-   "source": "vrankrijk",
-   "added": "2026-12-02"
-  },
-  {
    "id": "instagram-fchyena-freubelclub-20261221",
    "title": "Hyena's Freubel Club: Angry Birds 3",
    "venue": "FC Hyena",
@@ -364,18 +352,6 @@
    "subtitle": "14 films: Apollo 13, Conte d’hiver, Ghost Dog: The Way of the Samurai, Good Will Hunting, Home Alone, Les Amants du Pont-Neuf …",
    "source": "filmhallen",
    "added": "2026-12-02"
-  },
-  {
-   "id": "joesgarage-a0d9f0d72327",
-   "title": "Voku for covering medical expenses affecting our comrade",
-   "venue": "Joe's Garage",
-   "start": "2026-12-21T19:00:00+01:00",
-   "url": "https://radar.squat.net/en/event/amsterdam/joes-garage/2026-12-21/voku-covering-medical-expenses-affecting-our-comrade",
-   "category": "food",
-   "status": "normal",
-   "kind": "event",
-   "source": "joesgarage",
-   "added": "2026-12-16"
   },
   {
    "id": "melkweg-27985",
@@ -515,21 +491,6 @@
    "kind": "event",
    "subtitle": "Performances met literatuur, kunst, impro en bingo, als vooruitblik op (Voorheen) Nacht van het Absurdisme. · Impro Focus, BIMHUIS & Space is the Place",
    "source": "bimhuis",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "rialto-0c1dc324124d",
-   "title": "Rumble in Hong Kong with the Shaw Brothers",
-   "venue": "Rialto De Pijp",
-   "start": "2026-12-21T21:15:00+01:00",
-   "url": "https://depijp.rialtofilm.nl/nl/specials/rumble-in-hongkong-with-the-shaw-brothers",
-   "category": "film",
-   "end": "2027-02-26T21:15:00+01:00",
-   "status": "normal",
-   "image": "https://depijp.rialtofilm.nl/prod/media/specialbeeld_web_klein.jpg?guid=f67a778a-6a9d-430e-a86c-e03b1dfc543f",
-   "kind": "series",
-   "subtitle": "8 films: Come Drink With Me - Rumble in Hong Kong, Intimate Confessions of a Chinese Courtesan - Rumble in Hong Kong, Killer Constable - Rumble in Hong Kong, King Boxer - Rumble in Hong Kong, The 36th Chamber of Shaolin - Rumble in Hong Kong …",
-   "source": "rialto",
    "added": "2026-12-02"
   },
   {
@@ -1207,11 +1168,11 @@
   },
   {
    "id": "vrankrijk-ea52bc04680a",
-   "title": "WTF Queer Wednesday",
+   "title": "WTF Queer Wednesday/ Lonely Xmas Potluck",
    "venue": "Vrankrijk",
    "start": "2026-12-23T19:30:00+01:00",
-   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2026-12-23/wtf-queer-wednesday",
-   "category": "food",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2026-12-23/wtf-queer-wednesday-lonely-xmas-potluck",
+   "category": "other",
    "end": "2026-12-24T00:00:00+01:00",
    "status": "normal",
    "kind": "event",
@@ -2101,6 +2062,20 @@
    "added": "2026-12-21"
   },
   {
+   "id": "raum-e_tu22g",
+   "title": "Love on the Rocks",
+   "venue": "Club RAUM",
+   "start": "2026-12-26T23:00:00+01:00",
+   "url": "https://www.clubraum.nl/events/love-on-the-rocks",
+   "category": "club",
+   "end": "2026-12-27T07:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
+   "kind": "event",
+   "source": "raum",
+   "added": "2026-12-21"
+  },
+  {
    "id": "paradiso-2913084",
    "title": "Hang Youth: Hardkoor Nachtmis",
    "venue": "Paradiso",
@@ -2329,6 +2304,20 @@
    "subtitle": "Dolfijn met benen",
    "source": "amsterdamalternative",
    "added": "2026-12-02"
+  },
+  {
+   "id": "bret-e_gj33w",
+   "title": "PEEK A BOO",
+   "venue": "BRET",
+   "start": "2026-12-27T16:00:00+01:00",
+   "url": "https://www.bret.bar/ticketshop",
+   "category": "club",
+   "end": "2026-12-28T00:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a1c4f1-ff63-7000-9a3b-b8a1bf720900",
+   "kind": "event",
+   "source": "bret",
+   "added": "2026-12-21"
   },
   {
    "id": "jazzin-5dd6e9d3e30c",
@@ -2850,6 +2839,21 @@
    "status": "normal",
    "kind": "event",
    "source": "comedycafe",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "rialto-0c1dc324124d",
+   "title": "Rumble in Hong Kong with the Shaw Brothers",
+   "venue": "Rialto De Pijp",
+   "start": "2026-12-28T21:15:00+01:00",
+   "url": "https://depijp.rialtofilm.nl/nl/specials/rumble-in-hongkong-with-the-shaw-brothers",
+   "category": "film",
+   "end": "2027-02-26T21:15:00+01:00",
+   "status": "normal",
+   "image": "https://depijp.rialtofilm.nl/prod/media/specialbeeld_web_klein.jpg?guid=f67a778a-6a9d-430e-a86c-e03b1dfc543f",
+   "kind": "series",
+   "subtitle": "8 films: Come Drink With Me - Rumble in Hong Kong, Intimate Confessions of a Chinese Courtesan - Rumble in Hong Kong, Killer Constable - Rumble in Hong Kong, King Boxer - Rumble in Hong Kong, The 36th Chamber of Shaolin - Rumble in Hong Kong …",
+   "source": "rialto",
    "added": "2026-12-02"
   },
   {
@@ -3820,6 +3824,20 @@
    "added": "2026-12-03"
   },
   {
+   "id": "raum-e_9muwe",
+   "title": "ONWARD 48H",
+   "venue": "Club RAUM",
+   "start": "2027-01-01T01:00:00+01:00",
+   "url": "https://www.clubraum.nl/events/onward-48h",
+   "category": "club",
+   "end": "2027-01-03T01:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
+   "kind": "event",
+   "source": "raum",
+   "added": "2026-12-21"
+  },
+  {
    "id": "garagenoord-70b83455-2c73-4669-95f3-5f80a12d3efa",
    "title": "GN NYE",
    "venue": "Garage Noord",
@@ -3832,6 +3850,20 @@
    "kind": "event",
    "source": "garagenoord",
    "added": "2026-12-15"
+  },
+  {
+   "id": "bret-e_vzgsq",
+   "title": "PALET NEW YEARS MORNING",
+   "venue": "BRET",
+   "start": "2027-01-01T04:00:00+01:00",
+   "url": "https://www.bret.bar/ticketshop",
+   "category": "club",
+   "end": "2027-01-01T11:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a241a0-5fb9-7000-a48d-c871840eeee8",
+   "kind": "event",
+   "source": "bret",
+   "added": "2026-12-21"
   },
   {
    "id": "skatecafe-eb72cc21-3823-4b0f-bb78-44db2b98a876",
@@ -6412,6 +6444,20 @@
    "added": "2026-12-11"
   },
   {
+   "id": "raum-e_3sxj7",
+   "title": "amore",
+   "venue": "Club RAUM",
+   "start": "2027-01-10T13:00:00+01:00",
+   "url": "https://www.clubraum.nl/events/amore",
+   "category": "club",
+   "end": "2027-01-11T01:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
+   "kind": "event",
+   "source": "raum",
+   "added": "2026-12-21"
+  },
+  {
    "id": "muziekgebouw-15828-202701101300",
    "title": "SoundLAB workshop",
    "venue": "Muziekgebouw aan 't IJ",
@@ -8099,6 +8145,20 @@
    "added": "2026-12-05"
   },
   {
+   "id": "raum-e_wky3d",
+   "title": "Eric Cloutier, GNMR, Namer",
+   "venue": "Club RAUM",
+   "start": "2027-01-15T23:00:00+01:00",
+   "url": "https://www.clubraum.nl/events/eric-cloutier-gnmr-namer",
+   "category": "club",
+   "end": "2027-01-16T07:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
+   "kind": "event",
+   "source": "raum",
+   "added": "2026-12-21"
+  },
+  {
    "id": "garagenoord-a69a4cc6-73bf-4095-8f1f-84cfa37a0436",
    "title": "Sub Basics, nthng, Lara Renner",
    "venue": "Garage Noord",
@@ -8713,6 +8773,20 @@
    "subtitle": "Gysèle, Akemio Grey and more tba · Studios",
    "source": "ot301",
    "added": "2026-12-06"
+  },
+  {
+   "id": "raum-e_69pg8",
+   "title": "BLANKA, I-RO, Nørbak",
+   "venue": "Club RAUM",
+   "start": "2027-01-16T23:00:00+01:00",
+   "url": "https://www.clubraum.nl/events/blanka-i-ro-norbak",
+   "category": "club",
+   "end": "2027-01-17T07:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
+   "kind": "event",
+   "source": "raum",
+   "added": "2026-12-21"
   },
   {
    "id": "garagenoord-750876bd-5c8b-4234-a307-7e3f66890e59",
@@ -10931,6 +11005,20 @@
    "added": "2026-12-19"
   },
   {
+   "id": "raum-e_h5wbs",
+   "title": "Altinbas All Night Long",
+   "venue": "Club RAUM",
+   "start": "2027-01-22T23:00:00+01:00",
+   "url": "https://www.clubraum.nl/events/altinbass-all-night-long",
+   "category": "club",
+   "end": "2027-01-23T07:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
+   "kind": "event",
+   "source": "raum",
+   "added": "2026-12-21"
+  },
+  {
    "id": "garagenoord-48693bdb-a7f8-42b2-9152-55466eb7b477",
    "title": "333 - 3 YEARS",
    "venue": "Garage Noord",
@@ -11431,6 +11519,20 @@
    "subtitle": "Retro Cassetta · Muziek",
    "source": "ita",
    "added": "2026-12-13"
+  },
+  {
+   "id": "raum-e_e7hpn",
+   "title": "QEONE 5YRS",
+   "venue": "Club RAUM",
+   "start": "2027-01-23T23:00:00+01:00",
+   "url": "https://www.clubraum.nl/events/qeone-5yrs",
+   "category": "club",
+   "end": "2027-01-24T07:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
+   "kind": "event",
+   "source": "raum",
+   "added": "2026-12-21"
   },
   {
    "id": "garagenoord-3dec7aeb-faa1-49ad-a651-7bf04878aab0",
@@ -13427,6 +13529,34 @@
    "added": "2026-12-19"
   },
   {
+   "id": "bret-e_8er5c",
+   "title": "SHONKY - ALL NIGHT LONG",
+   "venue": "BRET",
+   "start": "2027-01-29T23:00:00+01:00",
+   "url": "https://www.bret.bar/ticketshop",
+   "category": "club",
+   "end": "2027-01-30T06:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a1ef10-4794-7000-9fca-faed09c9cd50",
+   "kind": "event",
+   "source": "bret",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "raum-e_qxg2h",
+   "title": "Alex Kassian All Night Long",
+   "venue": "Club RAUM",
+   "start": "2027-01-29T23:00:00+01:00",
+   "url": "https://www.clubraum.nl/events/alex-kassian-all-night-long",
+   "category": "club",
+   "end": "2027-01-30T07:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
+   "kind": "event",
+   "source": "raum",
+   "added": "2026-12-21"
+  },
+  {
    "id": "garagenoord-0efba924-c101-4a23-b0c3-f22a92dbddcb",
    "title": "amz, Shannen SP, awhlkuhn, april222.",
    "venue": "Garage Noord",
@@ -13559,21 +13689,6 @@
    "kind": "event",
    "subtitle": "ITA / Matthijs IJgosse / Magne van den Berg · Jeugd en familie",
    "source": "ita",
-   "added": "2026-12-21"
-  },
-  {
-   "id": "thuishaven-20270130enzosiragusa10hrs",
-   "title": "Enzo Siragusa 10HRS",
-   "venue": "Thuishaven",
-   "start": "2027-01-30T13:00:00+01:00",
-   "url": "https://thuishaven.nl/30-jan-enzo-siragusa-10hrs-hou/",
-   "category": "club",
-   "end": "2027-01-30T23:00:00+01:00",
-   "status": "normal",
-   "price": "€33,50",
-   "kind": "event",
-   "subtitle": "House",
-   "source": "thuishaven",
    "added": "2026-12-21"
   },
   {
@@ -13991,6 +14106,34 @@
    "added": "2026-12-21"
   },
   {
+   "id": "bret-e_8ednc",
+   "title": "MR. BELT & WEZOL PRESENT THE CUCKOO'S NEST",
+   "venue": "BRET",
+   "start": "2027-01-30T23:00:00+01:00",
+   "url": "https://www.bret.bar/ticketshop",
+   "category": "club",
+   "end": "2027-01-31T05:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a21d31-14fb-7000-b9bd-1755cfbac028",
+   "kind": "event",
+   "source": "bret",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "raum-e_gjc4w",
+   "title": "Garçon, Nera, Woody92",
+   "venue": "Club RAUM",
+   "start": "2027-01-30T23:00:00+01:00",
+   "url": "https://www.clubraum.nl/events/garcon-nera-woody92",
+   "category": "club",
+   "end": "2027-01-31T07:00:00+01:00",
+   "status": "normal",
+   "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
+   "kind": "event",
+   "source": "raum",
+   "added": "2026-12-21"
+  },
+  {
    "id": "garagenoord-355b53b8-d78e-43ea-b4d7-7f024ce67664",
    "title": "nexşê lerîn w/ DJ Fart in the Club, Anna Kost, Sarkawt Hamad",
    "venue": "Garage Noord",
@@ -14181,20 +14324,6 @@
    "kind": "event",
    "subtitle": "Retro Cassetta / Alyson Sillon · Expo",
    "source": "ita",
-   "added": "2026-12-21"
-  },
-  {
-   "id": "thuishaven-20270131morganseatree5hrs",
-   "title": "Morgan Seatree 5HRS",
-   "venue": "Thuishaven",
-   "start": "2027-01-31T13:00:00+01:00",
-   "url": "https://thuishaven.nl/31-jan-thuishaven-w-morgan-seatree-5hrs-tra/",
-   "category": "club",
-   "end": "2027-01-31T23:00:00+01:00",
-   "status": "sold_out",
-   "kind": "event",
-   "subtitle": "Hard House",
-   "source": "thuishaven",
    "added": "2026-12-21"
   },
   {
