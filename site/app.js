@@ -433,6 +433,8 @@ function parseWeekly(ev) {
 
 function renderList() {
   const list = $("#list");
+  const series = $("#series");
+  $("#week").after(series);   // its own place (Week view / empty list); out of #list before that is emptied
   const days = new Map();
   const saved = state.view === "saved";
   for (const ev of state.events) {
@@ -470,6 +472,7 @@ function renderList() {
     count += evs.length;
   }
   list.replaceChildren(frag);
+  if (!saved && list.firstElementChild) list.firstElementChild.after(series);   // "Loopt nu" under the first day (user wish Dec 2026)
   renderDayStrip([...days.keys()]);
   if (!count) list.innerHTML = saved
     ? (EN ? '<p class="empty">Nothing saved yet.<br>Tap ☆ on an event to keep it here.</p>'
@@ -600,7 +603,7 @@ function render() {
   if (state.view === "map") { markPilsSeen(); renderMapView(); return; }
   if (state.view === "saved") { $("#series").hidden = true; $("#weekly").hidden = true; renderList(); return; }
   renderSeries();
-  if (state.view === "list") renderList(); else renderWeek();
+  if (state.view === "list") renderList(); else { $("#week").after($("#series")); renderWeek(); }
 }
 
 // ---------------------------------------------------------------- header title, tab bar, filter badge

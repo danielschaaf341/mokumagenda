@@ -138,7 +138,7 @@ Validation (`Event.validate`) runs in run.py; invalid events are dropped with a 
 
 ## Site filters
 
-"Loopt nu" (kind=series) is collapsed by default (state remembered). **Weekly items (kind=weekly) are shown as a
+"Loopt nu" (kind=series) is collapsed by default (state remembered) and sits under the first day of the list / under the week grid (user wish Dec 2026). **Weekly items (kind=weekly) are shown as a
 normal event on every day they run** (app.js `expandWeekly`, 6 weeks ahead, user wish Dec 2026: "Eten" must list
 all food places on each day) – there is no separate "Vaste prik" list any more. Days/time are parsed from the
 subtitle "Elke wo, do 12:00–14:00 · …" – keep that format in scrapers and recurring.json. Don't add a weekly
@@ -254,7 +254,7 @@ shows it any more.
 - jazzin's De Richel data was wrong (invented café nights, duplicate titles) → `richel.py` (WP REST
   `evenementen` + detail pages for time/price); De Richel is in `jazzin.OWN_SCRAPER_VENUES`.
 - Melkweg serves GitHub Actions an empty 200 page → `melkweg.URLS` tries /en/ and no-www too, then falls back
-  to `snapshots/melkweg.json` (≤ 3 days old), which the Claude task (every 3 days, same days as the update) writes with
+  to `snapshots/melkweg.json` (≤ 7 days old, so one missed task run is no problem), which the Claude task (every 3 days, same days as the update) writes with
   `python -m scrapers.melkweg --snapshot` (Melkweg doesn't block the cloud session).
 - Workflow guard: GitHub starts cron jobs hours late; scheduled runs proceed unless data/events.json was
   already generated today (Amsterdam). Quote step names that contain a colon (YAML!).

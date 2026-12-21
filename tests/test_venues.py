@@ -531,7 +531,9 @@ def test_melkweg_snapshot_fallback(tmp_path, monkeypatch):
     snap.write_text(_json.dumps({"fetched": _dt.now().isoformat(), "events": [item]}))
     evs = melkweg.parse(melkweg.fetch(Empty(), FIXTURE_DATE), FIXTURE_DATE)
     assert [e.title for e in evs] == ["Test Band"] and evs[0].category == "music"
-    snap.write_text(_json.dumps({"fetched": (_dt.now() - _td(days=4)).isoformat(), "events": [item]}))
+    snap.write_text(_json.dumps({"fetched": (_dt.now() - _td(days=6)).isoformat(), "events": [item]}))
+    assert melkweg.parse(melkweg.fetch(Empty(), FIXTURE_DATE), FIXTURE_DATE)  # survives a missed 3-day task
+    snap.write_text(_json.dumps({"fetched": (_dt.now() - _td(days=8)).isoformat(), "events": [item]}))
     with pytest.raises(ValueError):
         melkweg.fetch(Empty(), FIXTURE_DATE)
 

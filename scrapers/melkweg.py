@@ -24,10 +24,11 @@ PROFILE_CATEGORY = {
 URLS = (HOMEPAGE, "https://www.melkweg.nl/en/agenda/", "https://melkweg.nl/nl/agenda/")
 
 
-# Fallback for GitHub Actions: the daily Claude task (which Melkweg does not block) saves a trimmed copy
-# of the agenda here with `python -m scrapers.melkweg --snapshot`; used when it is at most 3 days old.
+# Fallback for GitHub Actions: the Claude task (every 3 days) (which Melkweg does not block) saves a trimmed copy
+# of the agenda here with `python -m scrapers.melkweg --snapshot`; used when it is at most 7 days old
+# (the task runs every 3 days, so one or even two missed runs still leave a usable copy).
 SNAPSHOT = Path(__file__).resolve().parent.parent / "snapshots" / "melkweg.json"
-SNAPSHOT_MAX_AGE = timedelta(days=3)
+SNAPSHOT_MAX_AGE = timedelta(days=7)
 KEEP = ("name", "startTime", "startDate", "endDate", "isPrivateEvent", "profile", "tags", "isCancelled",
         "isMovedToNewDate", "isSoldOut", "isMultiDayEvent", "artists", "url")
 
