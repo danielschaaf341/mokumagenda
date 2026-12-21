@@ -66,7 +66,7 @@ const EN_TEXT = {
   "1 melding": "1 report",
   "meldingen": "reports",
   "laatst": "last",
-  "Klopt nog": "Still right", "Alle cafés": "All cafés", "Meer notities": "More notes", "Jouw prijs": "Your price", "Aanpassen": "Change", "Weghalen": "Remove", "Weghalen?": "Remove?", "staat erop": "is on the map", "Prijs aanpassen": "Change price",
+  "Klopt nog": "Still right", "Alle cafés": "All cafés", "Meer notities": "More notes", "Jouw prijs": "Your price", "Mijn locatie": "My location", "Locatie niet gevonden. Zoek de plek op de kaart en tik erop.": "Location not found. Find the spot on the map and tap it.", "Aanpassen": "Change", "Weghalen": "Remove", "Weghalen?": "Remove?", "staat erop": "is on the map", "Prijs aanpassen": "Change price",
   "Je melding is weggehaald.": "Your report has been removed.", "Je notitie is weggehaald.": "Your note has been removed.",
   "Jouw notitie": "Your note", "Pas je melding aan": "Change your report",
   "Kon niet weghalen. Probeer het opnieuw.": "Couldn't remove it. Please try again.", "Proost!": "Cheers!", "Bedankt! Je prijs staat erop.": "Thanks! Your price is on the map.",
@@ -178,7 +178,7 @@ const state = {
   search: "",
   clubMode: store.get("clubMode", "on"),          // on | only | off
   freeOnly: store.get("freeOnly", false),
-  design: "beeld",
+  design: "programma",
   weekOffset: 0,
   mapDay: /^\d{4}-\d{2}-\d{2}$/.test(urlParams.get("dag") || "") ? urlParams.get("dag") : null,  // null = today
   mapRange: "day",                                  // day | weekend | week
@@ -497,8 +497,8 @@ function renderDayStrip(keys) {
 }
 
 function setDesign(name) {
-  const ok = ["beeld", "compact", "programma"]; // beeld default; compact + programma (unslop variant, Dec 2026) as options
-  state.design = ok.includes(name) ? name : "beeld";
+  const ok = ["programma", "beeld"];   // programma = default for everyone (user wish Dec 2026); compact was removed
+  state.design = ok.includes(name) ? name : "programma";
   document.documentElement.dataset.design = state.design;
   document.querySelectorAll("#design-panel button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.design === state.design)));
   store.set("design", state.design);
@@ -860,7 +860,9 @@ function bind() {
     if (!d) return;
     setDesign(d); render();
   });
-  setDesign(new URLSearchParams(location.search).get("design") || store.get("design", "beeld"));
+  // once for everyone: earlier choices (beeld/compact) are reset to programma; choosing beeld again afterwards sticks
+  if (!store.get("designV2", false)) { store.set("design", "programma"); store.set("designV2", true); }
+  setDesign(new URLSearchParams(location.search).get("design") || store.get("design", "programma"));
   $("#free-btn").addEventListener("click", () => {
     state.freeOnly = !state.freeOnly; store.set("freeOnly", state.freeOnly); render();
   });

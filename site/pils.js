@@ -595,23 +595,40 @@
     toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
   }
   // optional "where am I" button: only a blue dot on the map, nothing is stored or sent
-  function locate(btn) {
-    if (!("geolocation" in navigator)) return;
-    btn.setAttribute("aria-busy", "true");
+  function locate(btn, zoom = 15, onFail = null) {
+    if (!("geolocation" in navigator)) { if (onFail) onFail(); return; }
+    if (btn) btn.setAttribute("aria-busy", "true");
     navigator.geolocation.getCurrentPosition((pos) => {
-      btn.removeAttribute("aria-busy");
+      if (btn) btn.removeAttribute("aria-busy");
       const ll = [pos.coords.latitude, pos.coords.longitude];
       if (meMarker) meMarker.remove();
       meMarker = L.circleMarker(ll, { radius: 7, color: "#fff", weight: 2.5, fillColor: "#2563eb", fillOpacity: 1, interactive: false }).addTo(map);
-      map.setView(ll, Math.max(map.getZoom(), 15));
-    }, () => btn.removeAttribute("aria-busy"), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+      map.flyTo(ll, Math.max(map.getZoom(), zoom), { duration: 0.8 });   // a jump of many zoom levels left a grey band
+    }, () => { if (btn) btn.removeAttribute("aria-busy"); if (onFail) onFail(); },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
   }
 
   // ------------------------------------------------------------ add a café that is missing
   function setAddMode(on) {
     addMode = on;
-    $("#pils-note").textContent = on ? tr("Tik op de kaart waar het café zit.") : "";
-    $("#pils-note").hidden = !on;
+    const note = $("#pils-note");
+    note.replaceChildren();
+    note.hidden = !on;
+    note.style.marginBottom = "";
+    if (!on) return;
+    // you are often standing in the café: one tap jumps the map to where you are, then tap the spot (user idea Dec 2026)
+    const failed = () => { me.hidden = true; text.textContent = tr("Locatie niet gevonden. Zoek de plek op de kaart en tik erop."); };
+    const text = el("span", { text: tr("Tik op de kaart waar het café zit.") });
+    const me = el("button", { type: "button", class: "pn-locate", onclick: () => locate(me, 18, failed) });
+    me.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    me.append(document.createTextNode(tr("Mijn locatie")));
+    note.append(text, me);
+    note.classList.add("pn-add");
+    // float over the top of the map instead of pushing it down (moving the map left a grey band in the map layer)
+    note.style.marginBottom = -note.offsetHeight + "px";
+    // location already allowed earlier? then jump there straight away
+    if (navigator.permissions && !meMarker) navigator.permissions.query({ name: "geolocation" })
+      .then((st) => { if (st.state === "granted" && addMode) locate(me, 18, failed); }).catch(() => {});
     if (on && mode !== "map") setMode("map");
   }
   function pickSpot(ll) {
@@ -701,6 +718,7 @@
     try { await load(); } catch (e) {
       console.error(e);
       $("#pils-note").hidden = false;
+      $("#pils-note").classList.remove("pn-add");
       $("#pils-note").textContent = tr("Kon de prijzen niet laden. Probeer het later opnieuw.");
     }
     if (!map) initMap();

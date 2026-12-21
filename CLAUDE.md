@@ -146,10 +146,10 @@ view/period, a **Filters button** with badge = number of active filters – in e
 removable pills for active filters), **bottom tab bar** Lijst · Week · Pils · Bewaard (own view `?view=bewaard`:
 only starred events from today on, filters don't apply; floating pill ≥ 900 px), and a **filter sheet** (swipe
 down to close on phones) with Wanneer, Wat, Clubavonden, Prijs, Plekken, Weergave and a live "Toon N events"
-button. All filter choices incl. Wanneer are remembered (localStorage). Design: **beeld** (default),
-**compact** or **programma** (`?design=`, remembered). Programma = the unslopped variant (made with the unslop
+button. All filter choices incl. Wanneer are remembered (localStorage). Design: **programma** (default for everyone
+since Dec 2026 – earlier choices were reset once via `designV2`) or **beeld** (`?design=`, remembered); compact was removed. Programma = the unslopped variant (made with the unslop
 plugin by @heydamir, CC BY 4.0): warm paper/ink chrome, mono time column, category dot, posters carry the colour; its CSS
-is one block at the end of style.css – Beeld and Compact stay untouched. The list starts today (past days of yesterday's data are hidden).
+is one block at the end of style.css – Beeld stays untouched. The list starts today (past days of yesterday's data are hidden).
 Per day, timed events come first; date-only events (all_day) follow under a small "Tijd nog onbekend" heading
 (user wish Dec 2026: they cluttered the top of each day). Better still: get the time from the source – many
 venue pages show it (see `_cards.fetch_detail_times`, Lofi via its Weeztix shop JSON).
@@ -180,7 +180,8 @@ links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 
   of the last 10 visible reports per café/size within 18 months. Ranking/colour use price per litre of the café's best
   size (so a fluitje counts by volume) but show the real price ("fl" = fluitje); no per-litre toggle, no "nearby"
   (user wish Dec 2026). Colour buckets in €/l: < 12, 14, 16, 18, ≥ 18. Adding = the "+" in the header (search a
-  café → price form; "Café staat er niet bij?" → tap the map; long-press works too).
+  café → price form; "Café staat er niet bij?" → tap the map; long-press works too). In that tap-the-map step a hint floats
+  over the map with a "Mijn locatie" button (flies to you at zoom 18; automatic when location is already allowed).
 - `site/pils/config.js` holds the REST base + public anon key (safe to publish); empty = read-only cafés.
   The update workflow pings the API daily so the free project doesn't pause.
 - Visitor text (café names, brands) is only ever set with textContent.

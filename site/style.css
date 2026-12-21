@@ -227,8 +227,8 @@ main { padding: 0 16px 24px; max-width: 900px; margin: 0 auto; }
 .design-pick button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 12px; font-size: .85rem; }
 .design-pick button[aria-checked="true"] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
 
-/* shared: horizontal day strip (compact + beeld) */
-html[data-design="compact"] .daystrip, html[data-design="beeld"] .daystrip {
+/* horizontal day strip (beeld) */
+html[data-design="beeld"] .daystrip {
   display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 10px -16px 0; padding: 0 16px 4px;
   position: sticky; top: var(--header-h, 150px); z-index: 3; background: var(--bg);
 }
@@ -276,29 +276,8 @@ html[data-design="poster"] .ev-title { font-family: "Archivo Black", sans-serif;
 html[data-design="poster"] .ev-cat { background: var(--c); color: #0d0d0d; padding: 0 6px; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; }
 html[data-design="poster"] .series-card, html[data-design="poster"] .weekly { border-radius: 0; }
 
-/* ---------------------------------------------------------------- COMPACT */
-html[data-design="compact"] body { font-size: 15px; }
-html[data-design="compact"] .day h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; padding: 12px 0 4px; color: var(--muted); border-bottom: 1px solid var(--line); }
-html[data-design="compact"] .day h2 .rel { color: var(--accent); }
 .day h3.untimed { grid-column: 1 / -1; margin: 10px 0 2px; font-size: .74rem; font-weight: 600; color: var(--muted);
   text-transform: uppercase; letter-spacing: .06em; }
-html[data-design="compact"] .ev {
-  grid-template-columns: 44px 1fr 30px; background: none; border-radius: 0; border-left: 0;
-  border-bottom: 1px solid var(--line); padding: 6px 0; margin: 0; align-items: center;
-}
-html[data-design="compact"] .ev-time { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .8rem; font-weight: 500; color: var(--muted); }
-html[data-design="compact"] .ev-body { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
-html[data-design="compact"] .ev-title { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; }
-html[data-design="compact"] .ev-title::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--c); margin-right: 7px; vertical-align: 2px; }
-html[data-design="compact"] .ev-meta { flex: none; margin: 0; max-width: 42%; }
-html[data-design="compact"] .ev-venue { font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html[data-design="compact"] .ev-cat, html[data-design="compact"] .ev-sub { display: none; }
-html[data-design="compact"] .ev-status { font-size: .6rem; }
-html[data-design="compact"] .star { width: 30px; height: 30px; font-size: 1.05rem; }
-html[data-design="compact"] .ev { grid-template-columns: 44px 1fr 60px; }
-html[data-design="compact"] .ev .ev-actions { flex-direction: row; }   /* side by side keeps rows one line high */
-html[data-design="compact"] .share { width: 30px; height: 30px; }
-html[data-design="compact"] .share svg { width: 17px; height: 17px; }
 
 /* ---------------------------------------------------------------- BEELD */
 html[data-design="beeld"] {
@@ -1094,3 +1073,12 @@ html.kb-open .tabbar { visibility: hidden; }
 .ps-saved { display: flex; align-items: center; gap: 8px; }
 .ps-ib.sm { width: 28px; height: 28px; }
 .ps-ib.sm svg { width: 15px; height: 15px; }
+/* add a café: "Mijn locatie" next to the hint */
+.pils-note.pn-add { display: flex; align-items: center; gap: 10px; background: var(--beer, #f6e7c1); color: var(--beer-ink, #5c4100); }
+.pils-note.pn-add[hidden] { display: none; }
+.pils-note.pn-add span { flex: 1; }
+.pn-locate { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 7px 12px;
+  background: var(--card); color: var(--text); font-weight: 600; font-size: .85rem; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.pn-locate[aria-busy="true"] { opacity: .6; }
+.pn-locate[hidden] { display: none; }
+.pils-note.pn-add { position: relative; z-index: 600; box-shadow: 0 4px 14px rgba(0,0,0,.14); }
