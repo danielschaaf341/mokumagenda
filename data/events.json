@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-21T22:28:03+01:00",
+ "generated": "2026-12-21T22:48:55+01:00",
  "window_days": 42,
- "count": 1071,
+ "count": 1081,
  "events": [
   {
    "id": "eye-1633828",
@@ -6849,6 +6849,21 @@
    "added": "2026-12-02"
   },
   {
+   "id": "melkweg-28936",
+   "title": "Cheeky Monday: GRIDLOK!",
+   "venue": "Melkweg",
+   "start": "2027-01-11T23:00:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/cheeky-11-01-2027",
+   "category": "club",
+   "end": "2027-01-12T04:00:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/9957c5cf-de5b-4d63-9f67-c32bf367ce10/jan-2027-banner.jpg",
+   "kind": "event",
+   "subtitle": "Gridlok / 48Past / Adi-J / Lirios / A-Kid",
+   "source": "melkweg",
+   "added": "2026-12-21"
+  },
+  {
    "id": "mediamatic-a183c890fe78",
    "title": "Open Weekly Tours",
    "venue": "Mediamatic",
@@ -7791,6 +7806,7 @@
    "start": "2027-01-15T19:00:00+01:00",
    "url": "https://www.melkweg.nl/nl/agenda/80s-verantwoord-15-01-2027",
    "category": "club",
+   "end": "2027-01-15T23:00:00+01:00",
    "status": "normal",
    "image": "https://assets.melkweg.nl/eventpages/b1f310e1-8b46-4f4c-a13f-5e4ae7029889/FB---EVENT-–-80s-2027.png",
    "kind": "event",
@@ -9603,6 +9619,21 @@
    "kind": "event",
    "source": "rialto",
    "added": "2026-12-08"
+  },
+  {
+   "id": "melkweg-28937",
+   "title": "Cheeky Monday: MRM COLLECTIVE!",
+   "venue": "Melkweg",
+   "start": "2027-01-18T23:00:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/cheeky-18-01-2027",
+   "category": "club",
+   "end": "2027-01-19T04:00:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/2ee76be5-c8f0-48ae-a066-2433c0c22e30/jan-2027-banner.jpg",
+   "kind": "event",
+   "subtitle": "MRM Collective // Sændo / Chaz T / Neo / Noya / Silver / PJK / Fabski / Odyssey / WLLM / A-Kid",
+   "source": "melkweg",
+   "added": "2026-12-21"
   },
   {
    "id": "hartwigproxy-b37c3e92d00b",
@@ -12114,6 +12145,21 @@
    "added": "2026-12-15"
   },
   {
+   "id": "melkweg-28940",
+   "title": "Cheeky Monday: ANT TC1!",
+   "venue": "Melkweg",
+   "start": "2027-01-25T23:00:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/cheeky-25-01-2027",
+   "category": "club",
+   "end": "2027-01-26T04:00:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/55958fc8-8f98-448a-ba87-10fdffc02b38/jan-2027-banner.jpg",
+   "kind": "event",
+   "subtitle": "Ant TC1 / Ter3nce / Serpnt / Tamza / A-kid",
+   "source": "melkweg",
+   "added": "2026-12-21"
+  },
+  {
    "id": "ketelhuis-e402c8fb49f8",
    "title": "Onwards and Sideways",
    "venue": "Het Ketelhuis",
@@ -13692,6 +13738,21 @@
    "added": "2026-12-21"
   },
   {
+   "id": "thuishaven-20270130enzosiragusa10hrs",
+   "title": "Enzo Siragusa 10HRS",
+   "venue": "Thuishaven",
+   "start": "2027-01-30T13:00:00+01:00",
+   "url": "https://thuishaven.nl/30-jan-enzo-siragusa-10hrs-hou/",
+   "category": "club",
+   "end": "2027-01-30T23:00:00+01:00",
+   "status": "normal",
+   "price": "€33,50",
+   "kind": "event",
+   "subtitle": "House",
+   "source": "thuishaven",
+   "added": "2026-12-21"
+  },
+  {
    "id": "concertgebouw-d11c00185d13",
    "title": "KleuterSinfonietta: StuiterStokken (4 en 5 jaar)",
    "venue": "Het Concertgebouw",
@@ -13841,6 +13902,20 @@
    "kind": "event",
    "subtitle": "grundeis, golden apes, pam risourié, silk, the pool of tears",
    "source": "amsterdamalternative",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "melkweg-29001",
+   "title": "Striptopia",
+   "venue": "Melkweg",
+   "start": "2027-01-30T19:00:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/striptopia-30-01-2027",
+   "category": "theatre",
+   "end": "2027-01-30T22:00:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/4fc6c542-75e8-4f30-90c3-bba1cbe3975d/270130_Striptopia_Banner_16x9.jpg",
+   "kind": "event",
+   "source": "melkweg",
    "added": "2026-12-21"
   },
   {
@@ -14162,6 +14237,36 @@
    "added": "2026-12-21"
   },
   {
+   "id": "melkweg-28663",
+   "title": "Blendsworld",
+   "venue": "Melkweg",
+   "start": "2027-01-30T23:00:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/blendsworld-30-01-2027",
+   "category": "club",
+   "end": "2027-01-31T06:00:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/c7fc1c50-e412-4585-8beb-9d1edcc92395/Banner.png",
+   "kind": "event",
+   "subtitle": "A-Z: Funky QLA / Henry X b2b Piero Farho / Kitty Amor / Mörda / Ricks / Thakzin / Host: Gary Black",
+   "source": "melkweg",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "melkweg-28743",
+   "title": "TONY JUNIOR PRESENTS",
+   "venue": "Melkweg",
+   "start": "2027-01-30T23:00:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/tony-junior-presents-30-01-2027",
+   "category": "club",
+   "end": "2027-01-31T06:00:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/f7ccc75a-de38-47c1-93ba-3ac994c3920e/Nieuw-project-(6).jpg",
+   "kind": "event",
+   "subtitle": "lineup (a-z): Anouque / Beau Collins / Imarly / Raveyed / RSCL / Rul3 / S3PPA / Tina Turnup / TONY JUNIOR",
+   "source": "melkweg",
+   "added": "2026-12-21"
+  },
+  {
    "id": "radion-111725666",
    "title": "RADION Resident Night",
    "venue": "Radion",
@@ -14324,6 +14429,20 @@
    "kind": "event",
    "subtitle": "Retro Cassetta / Alyson Sillon · Expo",
    "source": "ita",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "thuishaven-20270131morganseatree5hrs",
+   "title": "Morgan Seatree 5HRS",
+   "venue": "Thuishaven",
+   "start": "2027-01-31T13:00:00+01:00",
+   "url": "https://thuishaven.nl/31-jan-thuishaven-w-morgan-seatree-5hrs-tra/",
+   "category": "club",
+   "end": "2027-01-31T23:00:00+01:00",
+   "status": "sold_out",
+   "kind": "event",
+   "subtitle": "Hard House",
+   "source": "thuishaven",
    "added": "2026-12-21"
   },
   {
@@ -14624,6 +14743,19 @@
    "added": "2026-12-21"
   },
   {
+   "id": "melkweg-27559",
+   "title": "almost monday",
+   "venue": "Melkweg",
+   "start": "2027-01-31T19:00:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/almost-monday-31-01-2027",
+   "category": "music",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/fe7cea4b-f13a-41f9-95d2-8448a323df2a/almostmonday-2026-cms.jpg",
+   "kind": "event",
+   "source": "melkweg",
+   "added": "2026-12-21"
+  },
+  {
    "id": "pllek-528d4d97129a",
    "title": "ART BATTLE PLLEK",
    "venue": "Pllek",
@@ -14647,6 +14779,19 @@
    "kind": "event",
    "subtitle": "Dirty Storytelling!",
    "source": "nieuweanita",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "melkweg-27417",
+   "title": "Infloyd",
+   "venue": "Melkweg",
+   "start": "2027-01-31T19:30:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/infloyd-31-01-2027",
+   "category": "music",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/bd1ba1e3-b577-4c32-aae4-7da94c849150/IF251.jpg",
+   "kind": "event",
+   "source": "melkweg",
    "added": "2026-12-21"
   },
   {
