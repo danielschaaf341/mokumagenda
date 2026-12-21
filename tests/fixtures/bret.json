@@ -1,0 +1,86 @@
+[
+ {
+  "sqid": "e_gj33w",
+  "name": "PEEK A BOO",
+  "location": "BRET",
+  "imagePath": "files/01a1c4f1-ff63-7000-9a3b-b8a1bf720900",
+  "start": {
+   "t": "2026-12-27T15:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  },
+  "end": {
+   "t": "2026-12-27T23:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  }
+ },
+ {
+  "sqid": "e_vzgsq",
+  "name": "PALET NEW YEARS MORNING",
+  "location": "BRET",
+  "imagePath": "files/01a241a0-5fb9-7000-a48d-c871840eeee8",
+  "start": {
+   "t": "2027-01-01T03:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  },
+  "end": {
+   "t": "2027-01-01T10:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  }
+ },
+ {
+  "sqid": "e_8er5c",
+  "name": "SHONKY - ALL NIGHT LONG",
+  "location": "BRET",
+  "imagePath": "files/01a1ef10-4794-7000-9fca-faed09c9cd50",
+  "start": {
+   "t": "2027-01-29T22:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  },
+  "end": {
+   "t": "2027-01-30T05:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  }
+ },
+ {
+  "sqid": "e_8ednc",
+  "name": "MR. BELT & WEZOL PRESENT THE CUCKOO'S NEST",
+  "location": "BRET",
+  "imagePath": "files/01a21d31-14fb-7000-b9bd-1755cfbac028",
+  "start": {
+   "t": "2027-01-30T22:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  },
+  "end": {
+   "t": "2027-01-31T04:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  }
+ },
+ {
+  "sqid": "e_fmch9",
+  "name": "LOLA w/ DAVID VUNK, FUNK FUSION &  ROZIE ",
+  "location": "BRET",
+  "imagePath": "files/01a27434-4b12-7000-876c-46eed83ea8f2",
+  "start": {
+   "t": "2027-02-05T22:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  },
+  "end": {
+   "t": "2027-02-06T04:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  }
+ },
+ {
+  "sqid": "e_t4c8g",
+  "name": "LOCKY PRESENTS NEVER MIND THE B**LOCKS (18+)",
+  "location": "BRET",
+  "imagePath": "files/01a24036-7a14-7000-b68d-76767493c1b1",
+  "start": {
+   "t": "2027-02-26T22:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  },
+  "end": {
+   "t": "2027-02-27T05:00:00+00:00",
+   "z": "Europe/Amsterdam"
+  }
+ }
+]

@@ -870,6 +870,18 @@
    "address": "1e van Swindenstraat 511, Amsterdam",
    "source": "osm:straat",
    "note": "straatniveau"
+  },
+  "BRET": {
+   "lat": 52.389853,
+   "lng": 4.836764,
+   "address": "Orlyplein 76, 1043 DP, Amsterdam",
+   "source": "osm:adres"
+  },
+  "Club RAUM": {
+   "lat": 52.391332,
+   "lng": 4.831052,
+   "address": "Humberweg 3, 1043 AC, Amsterdam",
+   "source": "osm:adres"
   }
  },
  "aliases": {

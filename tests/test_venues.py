@@ -241,6 +241,29 @@ def test_weticket_venues():
     assert by_title(gn, "Kynant").start == datetime(2026, 11, 28, 23, 30, tzinfo=TZ)
 
 
+
+def test_celebratix_venues():
+    from scrapers import bret, raum
+    br = bret.parse(load_fixture("bret"), FIXTURE_DATE)
+    shonky = by_title(br, "SHONKY")
+    assert shonky.start == datetime(2027, 1, 29, 23, 0, tzinfo=TZ)  # feed is UTC
+    assert shonky.end == datetime(2027, 1, 30, 6, 0, tzinfo=TZ) and shonky.category == "club"
+    assert shonky.image.startswith("https://img.celebratix.io/files/")
+    raw = load_fixture("raum")
+    ra = raum.parse(raw, FIXTURE_DATE)
+    love = by_title(ra, "Love on the Rocks")
+    assert love.start == datetime(2026, 12, 26, 23, 0, tzinfo=TZ)
+    assert love.url == "https://www.clubraum.nl/events/love-on-the-rocks" and love.image
+    assert not any("passe" in e.title.lower() for e in ra)  # year pass (runs till 2028) is no event
+    assert len({e.id for e in ra}) == len(ra)
+    # sold-out block on the programme page; a programme item without a feed match stays date-only
+    extra = ('<a href="/events/x-night" class="event-block w-inline-block"><div class="event-date-numbers">'
+             '<div class="date">Sat</div><div class="date">06</div><div class="date">03</div>'
+             '<div class="date">27</div></div><div class="event-name">X Night</div><div class="sold-out-block">'
+             '<div class="sold-out"><div>SOLD OUT</div></div></div></a>')
+    x = by_title(raum.parse({"program": raw["program"] + extra, "feed": raw["feed"]}, FIXTURE_DATE), "X Night")
+    assert x.all_day and x.status == "sold_out" and x.start.date() == date(2027, 3, 6)
+
 def test_fchyena_specials_only():
     from scrapers import fchyena
     assert fchyena.nth_weekday(2026, 12, 1, 3) == date(2026, 12, 15)  # third Tuesday

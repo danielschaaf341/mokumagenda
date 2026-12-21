@@ -28,6 +28,8 @@ Recon date: 2026-11-23. Build status updated after phase 2–4 (see "Status" col
 | Kriterion | `kriterion` | **via Filmvandaag JSON-LD** (kriterion.nl = Cloudflare Turnstile) | ⚠️ thin: Sneak Preview + late-night |
 | LAB111 | `lab111` | WP REST + post pages – written & tested, **disabled** | ⛔ site serves a bot-check page to our identified UA |
 | Garage Noord *(added)* | `garagenoord` | WeTicket RSS feed (garagenoord.weticket.io) – exact times | ✅ incl. "bar40" nights |
+| BRET *(added Dec 2026)* | `bret` | bret.nl = 403; real site bret.bar (Wix) → its agenda embeds a Celebratix shop: public list JSON `shop.celebratix.io/proxy/api/shop/v1/events?channel=fuef7` – exact times + posters (per-event endpoint is behind DataDome → not used) | ✅ |
+| Club RAUM *(added Dec 2026)* | `raum` | clubraum.nl/program (Webflow HTML: slug, title, DD MM YY, SOLD OUT) + Celebratix list JSON (channel szraj) for times/posters, matched by date; year passes skipped | ✅ |
 | Skatecafé *(added)* | `skatecafe` | WeTicket RSS feed (skatecafe.weticket.io); skatecafe.nl itself = bot check | ✅ |
 | Ingang *(added)* | `ingang` | WeTicket RSS feed (ingang.weticket.io) | ✅ (few events) |
 | FC Hyena *(added)* | `fchyena` | /films → Specials collection → /specials/<slug> prose dates + "elke derde dinsdag" rule | ✅ specials only (thin) |
