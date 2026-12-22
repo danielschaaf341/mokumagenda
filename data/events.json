@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-22T04:43:49+01:00",
+ "generated": "2026-12-22T04:58:01+01:00",
  "window_days": 42,
- "count": 1069,
+ "count": 1072,
  "events": [
   {
    "id": "eye-1633828",
@@ -225,6 +225,19 @@
    "subtitle": "Cheeky x Junglism / Bojcot / Multiplex (DJ set) / Majestic b2b Spud / FLF / Default b2b Vita Noctis",
    "source": "melkweg",
    "added": "2026-12-02"
+  },
+  {
+   "id": "instagram-18081690932725109",
+   "title": "Pre-kerstavond",
+   "venue": "De Nieuwe Anita",
+   "start": "2026-12-22T00:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhNAYPQtcxe/",
+   "category": "other",
+   "status": "normal",
+   "kind": "event",
+   "all_day": true,
+   "source": "instagram",
+   "added": "2026-12-22"
   },
   {
    "id": "concertgebouw-9fefa925973f",
@@ -1560,6 +1573,20 @@
    "added": "2026-12-16"
   },
   {
+   "id": "instagram-18126305096291105",
+   "title": "Kerstontbijt + voorpremière You Can See Everything",
+   "venue": "FC Hyena",
+   "start": "2026-12-26T10:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhFodhGjQJf/",
+   "category": "film",
+   "status": "normal",
+   "price": "€ 32,50",
+   "kind": "event",
+   "subtitle": "Ontbijt 10:15, film 11:15",
+   "source": "instagram",
+   "added": "2026-12-22"
+  },
+  {
    "id": "joesgarage-eee66c717979",
    "title": "Give away shop",
    "venue": "Joe's Garage",
@@ -2387,6 +2414,20 @@
    "kind": "event",
    "source": "nachbar",
    "added": "2026-12-02"
+  },
+  {
+   "id": "instagram-18086708744558433",
+   "title": "La Bola Negra (voorpremière)",
+   "venue": "Cinecenter",
+   "start": "2026-12-28T00:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhItRfCE9v6/",
+   "category": "film",
+   "status": "normal",
+   "kind": "event",
+   "all_day": true,
+   "subtitle": "Engels ondertiteld",
+   "source": "instagram",
+   "added": "2026-12-22"
   },
   {
    "id": "vrankrijk-1ccf59acc9b5",
@@ -4735,6 +4776,20 @@
    "added": "2026-12-02"
   },
   {
+   "id": "richel-15594",
+   "title": "Passe Partout Stadsdichtersgala: Voorronde + Finale",
+   "venue": "Theater De Richel",
+   "start": "2027-01-06T00:00:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/passe-partout-stadsdichtersgala-voorronde-finale/",
+   "category": "talk",
+   "status": "normal",
+   "kind": "event",
+   "all_day": true,
+   "subtitle": "Poëzie",
+   "source": "richel",
+   "added": "2026-12-02"
+  },
+  {
    "id": "concertgebouw-ee37a0ef2b29",
    "title": "Gratis Lunchconcert: Nederlandse Strijkkwartet Academie",
    "venue": "Het Concertgebouw",
@@ -4802,19 +4857,6 @@
    "kind": "event",
    "subtitle": "ITA / Eline Arbo · Theater",
    "source": "ita",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "richel-15594",
-   "title": "Passe Partout Stadsdichtersgala: Voorronde + Finale",
-   "venue": "Theater De Richel",
-   "start": "2027-01-06T19:30:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/passe-partout-stadsdichtersgala-voorronde-finale/",
-   "category": "talk",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Poëzie",
-   "source": "richel",
    "added": "2026-12-02"
   },
   {
