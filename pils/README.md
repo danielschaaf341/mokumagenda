@@ -9,21 +9,21 @@ toevoegen (zonder account); niemand kan iets wijzigen of wissen. Jij modereert a
 |---|---|
 | Cafés (± 770) | `site/pils/places.json` – kroegen, bars, clubs en brouwerijen uit OpenStreetMap + alle podia uit de agenda (venues.json), gemaakt met `python pils/fetch_places.py` (© OpenStreetMap-bijdragers, ODbL) |
 | Cafés die bezoekers toevoegen | Supabase-tabel `places` |
-| Prijsmeldingen | Supabase-tabel `reports` (maat vaasje 25 cl of fluitje 20 cl, prijs € 1–15, happy hour, merk) |
+| Prijsmeldingen | Supabase-tabel `reports` (maat vaasje 25 cl, pint 50 cl of een andere maat zoals 0,4 l, prijs € 1–15, happy hour, merk) |
 | Wat de app leest | views `pils_prices` (mediaan van de laatste 10 meldingen per café en maat, 18 maanden), `pils_recent`, `pils_places` |
 | Database-regels | `pils/schema.sql` – alleen toevoegen; max. 20 meldingen per uur per netwerk, dezelfde melding niet binnen 10 minuten, max. 5 nieuwe cafés per uur |
 | Koppeling | `site/pils/config.js` (`api` + publieke `key`) |
 | Wakker houden | de dagelijkse workflow roept de database één keer aan (gratis Supabase pauzeert na een week stilte) |
 
-Geen pint: die is per ml bijna altijd goedkoper en maakt de vergelijking scheef. De ranglijst rekent een fluitje
-naar verhouding (prijs per liter), maar toont gewoon de echte prijs. Toevoegen gaat via de + rechtsboven.
+Een café toont op de kaart en in Top zijn vaasje; alleen als dat onbekend is de pint of een andere maat, met de maat
+erbij ("€ 6,50 pint"). Kleur en volgorde gaan naar verhouding (prijs per liter). Toevoegen gaat via de + rechtsboven.
 
 ## Eenmalig instellen (± 5 minuten)
 
 1. Maak een gratis account op supabase.com en een nieuw project (regio: West EU / Frankfurt of Ierland).
    Het databasewachtwoord heb je verder niet nodig; bewaar het wel ergens.
 2. Ga in het project naar **SQL Editor → New query**, plak de hele inhoud van `pils/schema.sql` en klik **Run**.
-   (Bestaand project? Dan alleen de nieuwe stukken: `pils/notes.sql` voor notities, `pils/edit.sql` voor Aanpassen/Weghalen.)
+   (Bestaand project? Dan alleen de nieuwe stukken: `pils/notes.sql` voor notities, `pils/edit.sql` voor Aanpassen/Weghalen, `pils/sizes.sql` voor pint en andere maten.)
 3. Ga naar **Project Settings → API** (of **Data API**) en kopieer:
    - **Project URL** (iets als `https://abcdefgh.supabase.co`)
    - de **anon / public** key (een lange tekst die met `eyJ…` begint, of een nieuwe `sb_publishable_…` key).

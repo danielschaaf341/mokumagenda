@@ -11,8 +11,21 @@
   const CENTER = [52.3702, 4.8952];
   // the map stays on Amsterdam (all cafés lie within 52.29–52.42 N, 4.79–5.04 E) plus a margin (user wish Dec 2026)
   const BOUNDS = [[52.26, 4.70], [52.45, 5.12]];
-  const SIZES = { vaasje: 250, fluitje: 200 };              // ml; no pint (always cheaper per ml, user wish Dec 2026)
-  const SIZE_LABEL = { vaasje: tr("Vaasje"), fluitje: tr("Fluitje") };
+  // sizes (user wish Dec 2026): vaasje, pint, or 'cl<n>' for any other glass ('cl40' = 0,4 l); no fluitje any more
+  const NAMED = { vaasje: 25, pint: 50 };                   // cl
+  const cl = (size) => NAMED[size] || Number((/^cl(\d{2,3})$/.exec(size) || [])[1]) || 0;     // 0 = unknown size
+  const sizeName = (size) => (NAMED[size] ? tr(size === "pint" ? "Pint" : "Vaasje") : cl(size) ? String(cl(size) / 100).replace(".", ",") + " l" : size);
+  const sizeWord = (size) => sizeName(size).toLowerCase();
+  // what someone types: 0,4 (l), 40 (cl) or 400 (ml) → 'cl40'; 25/50 cl are the vaasje and the pint; null = not a glass
+  const parseSize = (text) => {
+    const v = Number(text.toLowerCase().replace(/[\sa-z]/g, "").replace(",", "."));
+    const n = Math.round(v <= 1 ? v * 100 : v <= 100 ? v : v / 10);
+    return !(v > 0) || n < 10 || n > 100 ? null : n === 25 ? "vaasje" : n === 50 ? "pint" : "cl" + n;
+  };
+  // the sizes a café has a price for: the vaasje first, then pint, then the rest from small to large
+  const sizesOf = (o) => Object.keys(o || {}).filter((s) => cl(s)).sort((a, b) =>
+    (a === "vaasje" ? 0 : a === "pint" ? 1 : cl(a) + 2) - (b === "vaasje" ? 0 : b === "pint" ? 1 : cl(b) + 2));
+  const sizeTag = (size) => (size === "vaasje" ? "" : sizeWord(size));      // said next to a price unless it is a vaasje
   const BUCKETS = [12, 14, 16, 18];                         // €/l: vaasje € 3,00 · 3,50 · 4,00 · 4,50
 
   let map = null, priced = null, dots = null, pickMarker = null, selMarker = null, meMarker = null, flashId = null;
@@ -20,7 +33,7 @@
   const isOld = (iso) => iso && Date.now() - new Date(iso) > OLD_DAYS * 864e5;
   const fmtMonth = new Intl.DateTimeFormat(LOCALE, { month: "long", year: "numeric" });
   let places = new Map();          // id -> {id, name, lat, lng, user?}
-  let prices = new Map();          // id -> {vaasje?:{price,n,last}, fluitje?:…, hh: {vaasje?…}}
+  let prices = new Map();          // id -> {vaasje?:{price,n,last}, pint?:…, cl40?:…, hh: {vaasje?…}}
   let loaded = null, lastFetch = 0, addMode = false;
   let notesOn = false;             // true once the `notes` table exists in Supabase (pils/notes.sql)
   let mode = store.get("pilsMode3", "map");                 // map | list ("Top") – Pils opens on the map (user wish Dec 2026)
@@ -39,7 +52,7 @@
     return n;
   };
   const eur = (x) => "€ " + Number(x).toFixed(2).replace(".", ",");
-  const perL = (x, size) => x / SIZES[size] * 1000;
+  const perL = (x, size) => x / cl(size) * 100;
   const fmtDate = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short" });
   const ago = (iso) => {
     const d = Math.floor((Date.now() - new Date(iso)) / 864e5);
@@ -61,6 +74,7 @@
   // Every new report/note gets a random edit_key that only this browser keeps; pils_retract(key) hides it within 24 h
   // (pils/edit.sql). Until that SQL has run (`editOn` probe) nothing changes.
   let editOn = false;
+  let sizesOn = false;             // true once pils/sizes.sql has run: Pint and "Andere maat" can be saved
   const MINE_TTL = 24 * 3600e3;
   const mine = () => (store.get("pilsMine", []) || []).filter((m) => m && Date.now() - m.at < MINE_TTL);
   const keepMine = (list) => store.set("pilsMine", list.slice(-60));
@@ -76,7 +90,7 @@
   }
   function addPrices(rows) {
     for (const r of rows) {
-      if (!SIZES[r.size]) continue;
+      if (!cl(r.size)) continue;
       const p = prices.get(r.place_id) || { hh: {} };
       (r.happy_hour ? p.hh : p)[r.size] = { price: Number(r.price), n: r.n, last: r.last_at };
       prices.set(r.place_id, p);
@@ -90,15 +104,17 @@
         for (const p of seed.places) places.set(p.id, p);
       }
       if (ONLINE) {
-        const [extra, rows, notesProbe, editProbe] = await Promise.all([
+        const [extra, rows, notesProbe, editProbe, sizesProbe] = await Promise.all([
           api("/pils_places?select=id,name,lat,lng").catch(() => []),
           api("/pils_prices?select=place_id,size,happy_hour,price,n,last_at"),
           api("/pils_notes?select=place_id&limit=1").then(() => true, () => false),
           fetch(API + "/rpc/pils_retract", { method: "POST", body: '{"key":"probe"}', headers: headers({ "Content-Type": "application/json" }) })
             .then((res) => res.ok, () => false),
+          api("/rpc/pils_sizes").then(() => true, () => false),
         ]);
         notesOn = notesProbe;
         editOn = editProbe;
+        sizesOn = sizesProbe;
         for (const p of extra) places.set(p.id, { ...p, user: true });
         prices = new Map(); addPrices(rows);
       }
@@ -130,19 +146,18 @@
     link: "Links kunnen niet in een notitie.",
   };
 
-  // a café's best deal: the size (vaasje/fluitje) with the lowest price per litre, so a cheap-looking fluitje
-  // doesn't beat a fair vaasje (user wish Dec 2026). Shown as the real price; "fl" marks a fluitje.
+  // a café's price on the map and in Top: the vaasje when known (so cafés compare like for like), else the pint, else
+  // another size. Always the real price, with the size said next to it when it isn't a vaasje ("€ 6,50 pint", user wish
+  // Dec 2026); colour and ranking go by volume.
   function score(id) {
     const p = prices.get(id);
     if (!p) return null;
-    let best = null;
-    for (const s of Object.keys(SIZES)) if (p[s]) {
-      const l = perL(p[s].price, s);
-      if (!best || l < best.value) best = { value: l, liter: l, size: s, price: p[s].price, last: p[s].last,
-        label: eur(p[s].price) + (s === "fluitje" ? " fl" : "") };
-    }
-    return best;
+    const s = sizesOf(p)[0];
+    if (!s) return null;
+    const l = perL(p[s].price, s);
+    return { value: l, liter: l, size: s, price: p[s].price, last: p[s].last };
   }
+  const priceKids = (s) => [document.createTextNode(eur(s.price)), sizeTag(s.size) ? el("small", { text: sizeTag(s.size) }) : null];
   // cafés without a price: tiny and light (there are ~600), a bit bigger only when zoomed in; easy to tap via `tolerance`
   const bucket = (liter) => BUCKETS.filter((b) => liter >= b).length;    // 0 cheap … 4 dear
 
@@ -212,7 +227,7 @@
         continue;
       }
       const icon = L.divIcon({ className: "pm-wrap", iconSize: null, iconAnchor: [0, 0],
-        html: `<span class="pm b${bucket(s.liter)}${isOld(s.last) ? " old" : ""}${p.id === flashId ? " flash" : ""}">${s.label}</span>` });   // our own number, not user text
+        html: el("span", { class: `pm b${bucket(s.liter)}${isOld(s.last) ? " old" : ""}${p.id === flashId ? " flash" : ""}` }, ...priceKids(s)) });
       L.marker([p.lat, p.lng], { icon, title: p.name, riseOnHover: true, zIndexOffset: 1000 - Math.round(s.liter * 10) })
         .on("click", () => openPlace(p.id)).addTo(priced);
     }
@@ -249,14 +264,14 @@
     }
     // a plain top list (user wish Dec 2026: no chalkboard): ten cheapest, then "Net gemeld", then the rest
     const parts = [el("h2", { class: "pl-head pl-title", text: tr("Goedkoop bier vind je hier") }),
-      el("p", { class: "pl-note", text: tr("Vaasje 25 cl · een fluitje telt naar verhouding") })];
+      el("p", { class: "pl-note", text: tr("Vaasje 25 cl · andere maten tellen naar verhouding") })];
     if (!list.length) parts.push(el("p", { class: "pils-empty", text: tr(ONLINE ? "Nog geen prijzen. Tik op + om de eerste toe te voegen." : "Nog geen prijzen.") }));
     else parts.push(el("div", { class: "pl-top" }, ...list.slice(0, 10).map((r, i) => plainRow(r, i + 1))));
     const recent = feed.filter((f) => places.has(f.place_id)).slice(0, 6);
     if (recent.length) parts.push(el("h2", { class: "pl-head", text: tr("Net gemeld") }), el("div", { class: "pl-feed" },
       ...recent.map((f) => el("button", { type: "button", class: "pf-item", onclick: () => openPlace(f.place_id) },
         el("b", { class: "mono", text: eur(f.price) }),
-        el("span", { text: [places.get(f.place_id).name, SIZE_LABEL[f.size] || f.size, f.happy_hour ? tr("happy hour") : null,
+        el("span", { text: [places.get(f.place_id).name, sizeName(f.size), f.happy_hour ? tr("happy hour") : null,
           f.confirm ? tr("bevestigd") : null].filter(Boolean).join(" · ") }),
         el("small", { text: since(f.created_at) })))));
     if (list.length > 10) parts.push(el("h2", { class: "pl-head", text: tr("Verder") }), ...list.slice(10, 200).map((r, i) => plainRow(r, i + 11)));
@@ -266,18 +281,18 @@
   function cafeRow(p, onclick) {
     const sc = score(p.id);
     return el("button", { class: "pl-row cafe-row" + (sc ? "" : " no-price"), type: "button", onclick },
-      sc ? el("span", { class: "cr-price", text: sc.label }) : null,
+      sc ? el("span", { class: "cr-price" }, ...priceKids(sc)) : null,
       el("span", { class: "pl-main" }, el("b", { text: p.name }),
         el("small", { text: p.addr || (p.user ? tr("Toegevoegd door een bezoeker") : tr("adres onbekend")) })));
   }
   function plainRow(r, rank) {
     const p = prices.get(r.p.id) || {};
-    const meta = [r.s ? SIZE_LABEL[r.s.size] : tr("nog geen prijs"), r.s && isOld(r.s.last) ? tr("oude prijs") : null, r.p.addr]
+    const meta = [r.s ? (r.s.size === "vaasje" ? sizeName(r.s.size) : null) : tr("nog geen prijs"), r.s && isOld(r.s.last) ? tr("oude prijs") : null, r.p.addr]
       .filter(Boolean).join(" · ");
     return el("button", { class: "pl-row" + (rank && rank <= 3 ? " podium" : ""), type: "button", onclick: () => openPlace(r.p.id) },
       el("span", { class: "pl-rank", text: rank ? String(rank) : "" }),
       el("span", { class: "pl-main" }, el("b", { text: r.p.name }), el("small", { text: meta })),
-      r.s ? el("span", { class: "pl-price" + (rank && rank <= 3 ? ` b${bucket(r.s.liter)}` : ""), text: r.s.label }) : null);
+      r.s ? el("span", { class: "pl-price" + (rank && rank <= 3 ? ` b${bucket(r.s.liter)}` : "") }, ...priceKids(r.s)) : null);
   }
 
   // ------------------------------------------------------------ café sheet
@@ -323,7 +338,7 @@
   function select(p, s) {
     if (!map) return;
     if (selMarker) selMarker.remove();
-    const tag = el("span", { class: "pm pm-sel" + (s ? "" : " none") }, document.createTextNode(s ? s.label : p.name));
+    const tag = el("span", { class: "pm pm-sel" + (s ? "" : " none") }, ...(s ? priceKids(s) : [document.createTextNode(p.name)]));
     selMarker = L.marker([p.lat, p.lng], { icon: L.divIcon({ className: "pm-wrap", iconSize: null, iconAnchor: [0, 0], html: tag }),
       interactive: false, zIndexOffset: 5000, keyboard: false }).addTo(map);
   }
@@ -336,10 +351,10 @@
     const now = map.latLngToContainerPoint([p.lat, p.lng]);
     map.panBy(now.subtract(target), { animate: true });
   }
-  // the main price of a café: the normal (not happy-hour) vaasje, else the fluitje
+  // the main price of a café: the normal (not happy-hour) vaasje, else the pint, else another size
   function mainPrice(pr) {
-    for (const s of Object.keys(SIZES)) if (pr[s]) return { size: s, ...pr[s] };
-    return null;
+    const s = sizesOf(pr)[0];
+    return s ? { size: s, ...pr[s] } : null;
   }
 
   // change your own report: the form again, filled in; saving replaces the old one (retract + new report)
@@ -377,7 +392,7 @@
     if (!my) return null;
     return el("div", { class: "ps-mine" },
       el("span", { class: "pm-label", text: tr("Jouw prijs") }),
-      el("b", { text: eur(my.price) + (my.size === "fluitje" ? " fl" : "") + (my.hh ? " · HH" : "") }),
+      el("b", { text: eur(my.price) + (sizeTag(my.size) ? " " + sizeTag(my.size) : "") + (my.hh ? " · HH" : "") }),
       iconBtn("edit", tr("Aanpassen"), { onclick: () => editMine(id, my) }),
       removeBtn(my.key, () => afterRetract(id, tr("Je melding is weggehaald."))));
   }
@@ -399,12 +414,12 @@
     let hero = null, acts = null, extra = null, sizeLine = null;
     if (main) {
       const old = isOld(main.last);
-      sizeLine = el("span", { class: "ps-size", text: `${SIZE_LABEL[main.size].toLowerCase()} · ${SIZES[main.size] / 10} cl` });
+      sizeLine = el("span", { class: "ps-size", text: sizeWord(main.size) + (NAMED[main.size] ? ` · ${cl(main.size)} cl` : "") });
       hero = el("div", { class: "ps-hero" + (old ? " old" : "") },
         el("b", { class: `ps-big b${bucket(perL(main.price, main.size))}`, text: eur(main.price) }), sizeLine);
       const more = [];
-      for (const s of Object.keys(SIZES)) if (s !== main.size && pr[s]) more.push(`${SIZE_LABEL[s].toLowerCase()} ${eur(pr[s].price)}`);
-      for (const s of Object.keys(SIZES)) if (pr.hh?.[s]) more.push(`${tr("happy hour")} ${SIZE_LABEL[s].toLowerCase()} ${eur(pr.hh[s].price)}`);
+      for (const s of sizesOf(pr)) if (s !== main.size) more.push(`${sizeWord(s)} ${eur(pr[s].price)}`);
+      for (const s of sizesOf(pr.hh)) more.push(`${tr("happy hour")} ${sizeWord(s)} ${eur(pr.hh[s].price)}`);
       if (old) more.unshift(`${tr("laatst gemeld in")} ${fmtMonth.format(new Date(main.last))}`);
       if (more.length) extra = el("p", { class: "ps-extra", text: more.join(" · ") });
     }
@@ -416,7 +431,7 @@
         el("button", { class: "ps-alt", type: "button", text: tr("Andere prijs"), onclick: () => {
           hero.hidden = true; acts.hidden = true; if (extra) extra.hidden = true;
           $("#pils-sheet").classList.add("pricing");             // only the form while typing: it fits above the keyboard
-          sub.textContent = `${tr("Nu")} ${eur(main.price)} ${tr("voor een")} ${SIZE_LABEL[main.size].toLowerCase()}`;
+          sub.textContent = `${tr("Nu")} ${eur(main.price)} ${NAMED[main.size] ? tr("voor een") : tr("voor")} ${sizeWord(main.size)}`;
           f.hidden = false; f.querySelector(".pf-price").focus();
           requestAnimationFrame(() => focusMap(p));
         } }));
@@ -433,11 +448,11 @@
         const list = await api(`/pils_recent?place_id=eq.${encodeURIComponent(id)}&order=created_at.desc&limit=8`);
         if (main && sizeLine) {             // brand of the latest report that names one, instead of "25 cl" (user wish Dec 2026)
           const b = list.find((r) => r.brand && r.size === main.size && !r.happy_hour)?.brand;
-          if (b) sizeLine.textContent = `${SIZE_LABEL[main.size].toLowerCase()} · ${b}`;
+          if (b) sizeLine.textContent = `${sizeWord(main.size)} · ${b}`;
         }
         if (list.length) {
           recent.append(el("summary", { text: tr("Laatste meldingen") }), ...list.map((r) => el("p", {
-            text: [eur(r.price), (SIZE_LABEL[r.size] || r.size).toLowerCase(), r.happy_hour ? tr("happy hour") : null, r.brand,
+            text: [eur(r.price), sizeWord(r.size), r.happy_hour ? tr("happy hour") : null, r.brand,
               r.confirm ? tr("bevestigd") : null, ago(r.created_at)].filter(Boolean).join(" · ") })));
           recent.hidden = false;
         }
@@ -511,16 +526,30 @@
     body.focus({ preventScroll: true });
   }
   function form(id, main, preset = null) {          // preset: your own report, when you change it ("Aanpassen")
-    let size = preset ? preset.size : main ? main.size : store.get("pilsSize", "vaasje");
+    let size = preset ? preset.size : main ? main.size : "vaasje";
     let hh = preset ? preset.hh : false;
+    // Vaasje · Pint · Andere maat; the last one turns into a small field ("0,4 l") when tapped
+    let other = !NAMED[size];
+    const pick = () => {
+      seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.size === (other ? "other" : size))));
+      otherBtn.hidden = other; otherField.hidden = !other;
+      check();
+    };
+    const otherIn = el("input", { class: "pf-other-in", type: "text", inputmode: "decimal", maxlength: "5", placeholder: "0,4", autocomplete: "off",
+      enterkeyhint: "next", "aria-label": tr("Maat in liter"), oninput: () => { size = parseSize(otherIn.value); check(); },
+      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); price.focus(); } } });
+    const otherField = el("label", { class: "pf-other", hidden: true }, otherIn, el("span", { text: "l" }));
+    const otherBtn = el("button", { type: "button", role: "radio", "data-size": "other", text: tr("Andere maat"),
+      onclick: () => { other = true; size = parseSize(otherIn.value); pick(); otherIn.focus(); } });
     const seg = el("div", { class: "pf-seg", role: "radiogroup", "aria-label": tr("Maat") },
-      ...Object.keys(SIZES).map((s) => el("button", { type: "button", role: "radio", "data-size": s,
-        "aria-checked": String(s === size), text: SIZE_LABEL[s], title: `${SIZES[s] / 10} cl`,
-        onclick: () => { size = s; store.set("pilsSize", s);
-          seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.size === s))); } })));
+      ...Object.keys(NAMED).map((s) => el("button", { type: "button", role: "radio", "data-size": s, text: sizeName(s), title: `${NAMED[s]} cl`,
+        onclick: () => { other = false; size = s; pick(); } })), otherBtn, otherField);
+    if (other) otherIn.value = sizeName(size).replace(" l", "");
+    seg.hidden = !sizesOn && !other;                       // until the database knows the sizes: vaasje only
+    const check = () => { btn.disabled = valid() === null || !size; msg.textContent = ""; };
     const valid = () => { const v = Number(price.value.replace(/[€\s]/g, "").replace(",", ".")); return v >= 1 && v <= 15 ? v : null; };
     const price = el("input", { class: "pf-price", type: "text", inputmode: "decimal", "aria-label": tr("Prijs in euro"),
-      autocomplete: "off", maxlength: "6", enterkeyhint: "done", oninput: () => { btn.disabled = valid() === null; msg.textContent = ""; } });
+      autocomplete: "off", maxlength: "6", enterkeyhint: "done", oninput: () => check() });
     const hhBtn = el("button", { class: "pf-chip", type: "button", "aria-pressed": "false", text: tr("Happy hour"),
       onclick: () => { hh = !hh; hhBtn.setAttribute("aria-pressed", String(hh)); } });
     if (hh) hhBtn.setAttribute("aria-pressed", "true");
@@ -534,14 +563,16 @@
       btn.disabled = false;
       if (preset.brand) { brand.value = preset.brand; brand.hidden = false; brandBtn.hidden = true; }
     }
+    pick();
     return el("form", { class: "pils-form", onsubmit: (e) => {
       e.preventDefault();
       const v = valid();
+      if (!size) { msg.textContent = tr("Welke maat? Bijvoorbeeld 0,4 l."); otherIn.focus(); return; }
       if (v === null) { msg.textContent = tr(ERR.check); price.focus(); return; }
       submit(id, { size, price: Math.round(v * 100) / 100, happy_hour: hh, brand: brand.value.trim() || null }, btn, msg, preset ? preset.key : null);
     } },
-      el("h3", { text: main || preset ? tr("Wat betaalde je?") : tr("Nog geen prijs. Weet jij wat een vaasje hier kost?") }),
-      el("div", { class: "pf-line" }, el("label", { class: "pf-field" }, el("span", { text: "€" }), price), seg),
+      el("h3", { text: main || preset ? tr("Wat betaalde je?") : tr("Nog geen prijs. Wat kost een biertje hier?") }),
+      seg, el("label", { class: "pf-field" }, el("span", { text: "€" }), price),
       el("div", { class: "pf-chips" }, hhBtn, brandBtn), brand, btn, msg);
   }
   async function submit(id, body, btn, msg, replaceKey = null) {

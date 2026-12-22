@@ -18,7 +18,7 @@ create table if not exists public.places (
 create table if not exists public.reports (
   id          bigint generated always as identity primary key,
   place_id    text not null check (place_id ~ '^(osm-[nwr][0-9]{1,12}|u-[0-9a-f-]{36})$'),
-  size        text not null check (size in ('fluitje', 'vaasje')),   -- no pint: always cheaper per ml, skews the per-litre ranking
+  size        text not null check (size in ('vaasje', 'pint') or (size ~ '^cl([1-9][0-9]|100)$' and size not in ('cl25', 'cl50'))),   -- 'cl40' = 0,4 l
   price       numeric(4,2) not null check (price between 1 and 15),
   happy_hour  boolean not null default false,
   brand       text check (brand is null or char_length(btrim(brand)) between 1 and 30),
@@ -230,3 +230,14 @@ begin
 end $$;
 revoke all on function public.pils_retract(text) from public;
 grant execute on function public.pils_retract(text) to anon, authenticated;
+
+-- ------------------------------------------------------------ maten: vaasje, pint, andere (also in sizes.sql)
+alter table public.reports drop constraint if exists reports_size_check;
+update public.reports set size = 'cl20' where size = 'fluitje';
+alter table public.reports add constraint reports_size_check
+  check (size in ('vaasje', 'pint') or (size ~ '^cl([1-9][0-9]|100)$' and size not in ('cl25', 'cl50')));
+
+-- the app asks this once: only when it exists are Pint and "Andere maat" shown
+create or replace function public.pils_sizes() returns boolean language sql immutable as $$ select true $$;
+revoke all on function public.pils_sizes() from public;
+grant execute on function public.pils_sizes() to anon, authenticated;
