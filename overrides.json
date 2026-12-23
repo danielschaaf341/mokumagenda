@@ -1,6 +1,6 @@
 {
  "_help": "Corrections per event id, applied by run.py after every scrape (see QA.md). Fields: title, subtitle, category, status, kind, price, venue, url, or \"hide\": true. Always add \"why\" (and \"by\": \"qa YYYY-MM-DD\" or \"hand\"). Systematic errors belong in the scraper, not here.",
- "_last_review": "2026-12-22",
+ "_last_review": "2026-12-23",
  "events": {
   "jazzin-9a73f684b603": {
    "category": "music",
@@ -1175,6 +1175,30 @@
    "by": "qa 2026-12-22",
    "was": {
     "category": "other"
+   }
+  },
+  "mezrab-4918": {
+   "category": "talk",
+   "why": "verhalenavond, zelfde reeks als de eerdere Mythos",
+   "by": "qa 2026-12-23",
+   "was": {
+    "category": "music"
+   }
+  },
+  "mozaiek-12207": {
+   "category": "music",
+   "why": "concert van zanger Mehmet Atlı",
+   "by": "qa 2026-12-23",
+   "was": {
+    "category": "theatre"
+   }
+  },
+  "zwijger-8a3586f03e15": {
+   "category": "other",
+   "why": "creatieve workshop",
+   "by": "qa 2026-12-23",
+   "was": {
+    "category": "talk"
    }
   }
  }
