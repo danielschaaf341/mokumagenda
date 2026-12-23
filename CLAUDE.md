@@ -242,8 +242,7 @@ Safari's own button (people read over it). The farewell page opens Safari itself
 ## Visitor counter
 
 GoatCounter (`mokumagenda.goatcounter.com`, the user's account, Dec 2026): `countView()` in app.js sends one image ping per opened tab
-(/lijst, /week, /pils, /feedback) plus event `app` when started from the home screen. Events via `tally()` (also used by pils.js), each once per visit: `bezoeker per dag` (= unique visitors per
-calendar day: `countDay()`, localStorage keeps only the last counted date; user wish 23 Dec 2026), `bezoek` (= the number of visits, ~8 h), `klik: <venue>`, `delen: event/café`,
+(/lijst, /week, /pils, /feedback) plus event `app` when started from the home screen. Events via `tally()` (also used by pils.js), each once per visit: `bezoek` (= the number of visits, ~8 h; the user chose to keep it at 8 h, no per-day counter in the site), `klik: <venue>`, `delen: event/café`,
 `gebruikt: filter wat`, `pils: café geopend / prijs gemeld / prijs bevestigd`. Never what someone typed. Only on mokumagenda.nl, never in automated browsers;
 no cookies, no script of theirs. Unique = recognised for ~8 hours, so not strictly per day.
 Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counted on that device (`nocount`), five more = counted again.
