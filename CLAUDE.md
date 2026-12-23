@@ -143,24 +143,23 @@ normal event on every day they run** (app.js `expandWeekly`, 6 weeks ahead, user
 all food places on each day) – there is no separate "Vaste prik" list any more. Days/time are parsed from the
 subtitle "Elke wo, do 12:00–14:00 · …" – keep that format in scrapers and recurring.json. Don't add a weekly
 item that an aggregator already lists per day (Zaal 100: jazzin has wo/do separately → recurring.json only ma).
-**Layout (user choice Dec 2026, mix of sketches A and C)**: slim header (date + title that names the current
-view/period, a **Filters button** with badge = number of active filters – in every view –, 🔍 opens the search row,
-removable pills for active filters), **bottom tab bar** Lijst · Week · Pils · Feedback (floating pill ≥ 900 px),
-and a **filter sheet** (swipe
-down to close on phones) with Wat, Plekken, Weergave, Taal and a live "Toon N events"
-button. All filter choices are remembered (localStorage). Design: **programma** (default for everyone
+**Layout (Dec 2026)**: slim header (date + title that names the current view, 🔍 opens the search row, a removable pill for an active
+search) and a **bottom tab bar** Lijst · Week · Pils · Feedback (floating pill ≥ 900 px). **Filters (user choice C, 23 Dec 2026)**: only the
+eight categories (`#cats`), two rows of four directly under the day strip (above the week in Week); several can be on, remembered in
+localStorage. They scroll away with the page; the day strip stays. The Filters button, the filter sheet, the venue filter and ★ favourite
+venues were removed (search finds a venue). Taal and Weergave are switches at the bottom of the Feedback menu (`.settings`). Design: **programma** (default for everyone
 since Dec 2026 – earlier choices were reset once via `designV2`) or **beeld** (`?design=`, remembered); compact was removed. Programma = the unslopped variant (made with the unslop
 plugin by @heydamir, CC BY 4.0): warm paper/ink chrome, mono time column, category dot, posters carry the colour; its CSS
 is one block at the end of style.css – Beeld stays untouched. The list starts today (past days of yesterday's data are hidden).
 Per day, timed events come first; date-only events (all_day) follow under a small "Tijd nog onbekend" heading
 (user wish Dec 2026: they cluttered the top of each day). Better still: get the time from the source – many
 venue pages show it (see `_cards.fetch_detail_times`, Lofi via its Weeztix shop JSON).
-**Language switch** (user wish Dec 2026): filter sheet → "Taal · Language" (Nederlands / English, remembered; without a choice the phone's language: nl → Dutch, anything else → English, user wish Dec 2026;
+**Language switch** (user wish Dec 2026): bottom of the Feedback menu (Nederlands / English, remembered; without a choice the phone's language: nl → Dutch, anything else → English, user wish Dec 2026;
 `?lang=en`). The site's own text is written in Dutch and translated by `tr()` via `EN_TEXT` in app.js (also used by
 map.js); static text in index.html is marked `data-t` / `data-t-aria` / `data-t-title` / `data-t-ph`. Switching reloads
 the page (dates via Intl `en-GB`). Event titles/descriptions stay as the venue wrote them; `localText()` only translates
 our own "Elke wo, do …" subtitles and "gratis". New UI text: write it in Dutch and add the English to `EN_TEXT`. Say "deze knop", never "dit knopje" (user wish).
-Filters: categories, venues (+ ★ favourites) and search. The Wanneer (today/weekend/week), Clubavonden (on/only/off) and "€0 gratis" filters were
+Filters: categories and search. The Wanneer (today/weekend/week), Clubavonden (on/only/off) and "€0 gratis" filters were
 removed on 23 Dec 2026 (user wish: hardly used); the day strip jumps to a day, "Club" is a category, `free` stays in the data. `guess_category` only says "club" for real club words (clubnacht, DJ, techno…),
 not for a bare "club" (Club Amsterdam Klezmer, book club).
 
@@ -171,7 +170,7 @@ event/plek; no name, user wish) → "Bedankt!". Code: `bindFeedback()` in app.js
 schema.sql): insert-only, 5/hour per IP hash, 200/day; nobody can read it through the site, the owner reads it in the Table Editor.
 The flag next to a price in the café sheet (`flagBtn` in pils.js, second tap confirms) writes kind 'prijs' to the same table; the price stays until the owner hides the report.
 Every message is mailed to the owner by trigger `feedback_mail` (pg_net → Resend; key and address only in Supabase Vault as `resend_key` / `feedback_mail`; without them no mail).
-Saving events (☆, "Alleen bewaard") was removed on 23 Dec 2026 (user wish); old `?view=bewaard` links open the list. ★ favourite **venues** in the filter sheet stay.
+Saving events (☆, "Alleen bewaard") was removed on 23 Dec 2026 (user wish); old `?view=bewaard` links open the list.
 
 ## Pils (tab 3, replaced the event map Dec 2026)
 
@@ -196,7 +195,7 @@ links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 
   The update workflow pings the API daily so the free project doesn't pause.
 - Visitor text (café names, brands) is only ever set with textContent.
 - Typing on phones (app.js `fixViewport`): while the keyboard is open (`html.kb-open`, `--kb`, `--vvh` from visualViewport)
-  the café/filter sheets sit on top of the keyboard and the focused field scrolls into view; the tab bar hides.
+  the café sheet sits on top of the keyboard and the focused field scrolls into view; the tab bar hides.
   Fields focus inside the tap (iOS only opens the keyboard then); Enter: price/brand → Opslaan, note → name, name → Plaatsen,
   café search → closes the keyboard. While a new price is typed (`.pricing`) notes/recent reports hide so the form fits.
 - After a saved price: `cheers()` – the screen fills with beer (foam, bubbles, "Proost!") and drains away in ~2.6 s
@@ -240,7 +239,7 @@ Safari's own button (people read over it). The farewell page opens Safari itself
 
 GoatCounter (`mokumagenda.goatcounter.com`, the user's account, Dec 2026): `countView()` in app.js sends one image ping per opened tab
 (/lijst, /week, /pils, /feedback) plus event `app` when started from the home screen. Events via `tally()` (also used by pils.js), each once per visit: `bezoek` (= the number of visits), `klik: <venue>`, `delen: event/café`,
-`gebruikt: zoeken / filter wat / filter plekken`, `pils: café geopend / prijs gemeld / prijs bevestigd`. Never what someone typed. Only on mokumagenda.nl, never in automated browsers;
+`gebruikt: zoeken / filter wat`, `pils: café geopend / prijs gemeld / prijs bevestigd`. Never what someone typed. Only on mokumagenda.nl, never in automated browsers;
 no cookies, no script of theirs. Unique = recognised for ~8 hours, so not strictly per day.
 Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counted on that device (`nocount`), five more = counted again.
 

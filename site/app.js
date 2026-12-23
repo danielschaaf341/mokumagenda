@@ -184,8 +184,6 @@ const state = {
   events: [],
   view: URL_VIEWS[urlParams.get("view")] || (store.get("view", "list") === "saved" ? "list" : store.get("view", "list")),
   cats: new Set(store.get("cats", [])),          // empty = all categories
-  hiddenVenues: new Set(store.get("hiddenVenues", [])),
-  favVenues: new Set(store.get("favVenues", [])),
   search: "",
   design: "programma",
   weekOffset: 0,
@@ -215,7 +213,6 @@ function relLabel(k) {
 }
 
 // ---------------------------------------------------------------- filtering
-function isFav(ev) { return state.favVenues.has(ev.venue); }
 
 // Started more than 2 hours ago (and not still running per its end time) → no longer shown.
 const PAST_MS = 2 * 3600e3;
@@ -229,7 +226,6 @@ function isOver(ev) {
 function matches(ev) {
   if (isOver(ev)) return false;
   if (state.cats.size && !state.cats.has(ev.category)) return false;
-  if (state.hiddenVenues.has(ev.venue)) return false;
   if (state.search) {
     const hay = (ev.title + " " + ev.venue + " " + (ev.subtitle || "")).toLowerCase();
     if (!state.search.split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -251,7 +247,7 @@ function eventNode(ev) {
   const a = node.querySelector(".ev-title");
   a.textContent = ev.title;
   a.href = ev.url; a.dataset.toVenue = ev.venue;
-  node.querySelector(".ev-venue").textContent = ev.venue + (state.favVenues.has(ev.venue) ? " ★" : "");
+  node.querySelector(".ev-venue").textContent = ev.venue;
   node.querySelector(".ev-cat").textContent = CATS[ev.category] || ev.category;
   const st = node.querySelector(".ev-status");
   st.textContent = STATUS[ev.status] || "";
@@ -496,7 +492,7 @@ function renderWeek() {
     for (const ev of state.events) {
       if (ev._day !== k || (ev.kind && ev.kind !== "event") || !matches(ev)) continue;
       const a = document.createElement("a");
-      a.className = "wev" + (isFav(ev) ? " fav" : "") + (ev.status === "cancelled" ? " dim" : "");
+      a.className = "wev" + (ev.status === "cancelled" ? " dim" : "");
       a.dataset.cat = ev.category;
       a.href = ev.url; a.target = "_blank"; a.rel = "noopener"; a.dataset.toVenue = ev.venue;
       const b = document.createElement("b"); b.textContent = (ev.all_day ? "–" : fmtTime.format(ev._start)) + (STATUS[ev.status] ? " · " + STATUS[ev.status] : "");
@@ -511,36 +507,6 @@ function renderWeek() {
   $("#summary").textContent = `${count} event${count === 1 ? "" : "s"} ${EN ? "this week" : "deze week"}`;
   const todayCol = grid.querySelector(".today");
   if (todayCol && grid.scrollWidth > grid.clientWidth) grid.scrollLeft = todayCol.offsetLeft - 16;
-}
-
-function renderVenues() {
-  const counts = new Map();
-  for (const ev of state.events) counts.set(ev.venue, (counts.get(ev.venue) || 0) + 1);
-  const names = [...counts.keys()].sort((a, b) => a.localeCompare(b, LOCALE));
-  const ul = $("#venue-list");
-  ul.replaceChildren();
-  for (const name of names) {
-    const li = document.createElement("li");
-    const label = document.createElement("label");
-    const cb = document.createElement("input");
-    cb.type = "checkbox"; cb.checked = !state.hiddenVenues.has(name); cb.dataset.venue = name;
-    const span = document.createElement("span"); span.textContent = name;
-    const c = document.createElement("span"); c.className = "count"; c.textContent = counts.get(name);
-    label.append(cb, span, c);
-    const star = document.createElement("button");
-    star.className = "star"; star.dataset.favVenue = name;
-    const on = state.favVenues.has(name);
-    star.textContent = on ? "★" : "☆";
-    star.setAttribute("aria-pressed", String(on));
-    star.setAttribute("aria-label", EN ? (on ? "Remove " : "Mark ") + name + " as favourite venue" : (on ? "Verwijder " : "Markeer ") + name + " als favoriete locatie");
-    li.append(label, star);
-    ul.append(li);
-  }
-  const hidden = names.filter((n) => state.hiddenVenues.has(n)).length;
-  const btn = $("#venue-btn");
-  btn.textContent = EN ? (hidden ? `${names.length - hidden} of ${names.length} venues ›` : `All ${names.length} venues ›`)
-    : hidden ? `${names.length - hidden} van ${names.length} plekken ›` : `Alle ${names.length} plekken ›`;
-  btn.classList.toggle("active", hidden > 0);
 }
 
 function renderCats() {
@@ -617,74 +583,23 @@ function render() {
 }
 
 // ---------------------------------------------------------------- header title, tab bar, filter badge
-function activeFilterCount() {
-  return state.cats.size + (state.hiddenVenues.size ? 1 : 0);
-}
-function visibleCount() {
-  return state.events.filter((ev) => (!ev.kind || ev.kind === "event") && matches(ev)).length;
-}
 function renderChrome() {
   const h1 = tr(state.view === "feedback" ? "Wat mis je?" : state.view === "map" ? "Pils" : state.view === "week" ? "Week" : "Agenda");
   $("#top-h1").textContent = h1;
   $("#top-sub").textContent = state.view === "map" ? tr("Wat kost een vaasje?") : state.view === "feedback"
     ? "Feedback" : fmtDay.format(keyToDate(todayKey()));
-  const n = activeFilterCount();
-  const badge = $("#filter-badge");
-  badge.hidden = !n; badge.textContent = n;
-  // one quiet line under the title with the active filters, each removable
+  // one quiet line under the title with the active search, removable
   const box = $("#active-filters");
   box.replaceChildren();
   const pill = (label, onClear) => {
     const b = document.createElement("button"); b.className = "af"; b.textContent = label + " ×";
     b.addEventListener("click", () => { onClear(); render(); }); box.append(b);
   };
-  for (const c of state.cats) pill(CATS[c] || c, () => { state.cats.delete(c); store.set("cats", [...state.cats]); renderCats(); });
-  if (state.hiddenVenues.size) pill(tr("Plekken"), () => { state.hiddenVenues.clear(); store.set("hiddenVenues", []); renderVenues(); });
   if (state.search) pill(`“${state.search}”`, () => { state.search = ""; $("#search").value = ""; });
   box.hidden = !box.childElementCount || state.view === "feedback" || state.view === "map";
-  $("#filter-tab").hidden = $("#search-btn").hidden = state.view === "map" || state.view === "feedback";   // agenda filters don't apply there
+  $("#cats").hidden = $("#search-btn").hidden = state.view === "map" || state.view === "feedback";   // agenda filters don't apply there
   $("#pils-plus").hidden = state.view !== "map";
   $("#map-credits").hidden = state.view !== "feedback";   // map attribution lives here, not over the map (agreed with them, Dec 2026)
-  const done = $("#fs-done");
-  if (state.view === "map") done.textContent = tr("Toon op de kaart");
-  else { const c = visibleCount(); done.textContent = `${EN ? "Show" : "Toon"} ${c} event${c === 1 ? "" : "s"}`; }
-}
-
-function openSheet(open) {
-  const sheet = $("#filter-sheet");
-  sheet.style.transform = "";
-  sheet.hidden = !open;
-  $("#sheet-backdrop").hidden = !open;
-  $("#filter-tab").setAttribute("aria-expanded", String(open));
-  document.documentElement.classList.toggle("sheet-open", open);
-  if (open) { sheet.classList.remove("in"); void sheet.offsetWidth; sheet.classList.add("in"); }
-}
-
-// swipe the sheet down to close it (phone): from the grab bar/title, or from the list when scrolled to the top
-function bindSheetSwipe() {
-  const sheet = $("#filter-sheet"), body = sheet.querySelector(".fs-body");
-  let y0 = null, dy = 0, t0 = 0;
-  sheet.addEventListener("touchstart", (e) => {
-    if (body.contains(e.target) && body.scrollTop > 0) { y0 = null; return; }
-    y0 = e.touches[0].clientY; dy = 0; t0 = Date.now();
-    sheet.classList.add("dragging");
-  }, { passive: true });
-  sheet.addEventListener("touchmove", (e) => {
-    if (y0 === null) return;
-    dy = Math.max(0, e.touches[0].clientY - y0);
-    if (dy > 0) { sheet.style.transform = `translateY(${dy}px)`; if (e.cancelable) e.preventDefault(); }
-  }, { passive: false });
-  const end = () => {
-    if (y0 === null) return;
-    sheet.classList.remove("dragging");
-    if (dy > 110 || (dy > 40 && Date.now() - t0 < 250)) {
-      sheet.style.transform = "translateY(110%)";
-      setTimeout(() => openSheet(false), 180);
-    } else sheet.style.transform = "";
-    y0 = null; dy = 0;
-  };
-  sheet.addEventListener("touchend", end);
-  sheet.addEventListener("touchcancel", end);
 }
 
 function syncURL() {
@@ -834,17 +749,7 @@ function bind() {
     if (v === state.view) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     state.view = v; store.set("view", v); render(); window.scrollTo({ top: 0 });
   });
-  $("#filter-tab").addEventListener("click", () => openSheet($("#filter-sheet").hidden));
   $("#pils-plus").addEventListener("click", () => { renderMapView(); mapReady && mapReady.then(() => window.PilsMap.add()); });
-  bindSheetSwipe();
-  $("#sheet-backdrop").addEventListener("click", () => openSheet(false));
-  $("#fs-done").addEventListener("click", () => { openSheet(false); window.scrollTo({ top: 0 }); });
-  $("#fs-reset").addEventListener("click", () => {
-    state.cats.clear(); state.hiddenVenues.clear();
-    store.set("cats", []); store.set("hiddenVenues", []);
-    renderCats(); renderVenues(); render();
-  });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") openSheet(false); });
   $("#search-btn").addEventListener("click", () => {
     const row = $("#search-row"); row.hidden = !row.hidden;
     $("#search-btn").setAttribute("aria-expanded", String(!row.hidden));
@@ -875,37 +780,6 @@ function bind() {
     clearTimeout(t);
     t = setTimeout(() => { state.search = e.target.value.trim().toLowerCase(); if (state.search) tally("gebruikt: zoeken", "Zoeken in de agenda"); render(); }, 150);
   });
-  $("#venue-btn").addEventListener("click", () => {
-    const panel = $("#venue-panel");
-    panel.hidden = !panel.hidden;
-    $("#venue-btn").setAttribute("aria-expanded", String(!panel.hidden));
-  });
-  $("#venue-list").addEventListener("change", (e) => {
-    const name = e.target.dataset.venue;
-    if (!name) return;
-    e.target.checked ? state.hiddenVenues.delete(name) : state.hiddenVenues.add(name);
-    tally("gebruikt: filter plekken", "Filter Plekken");
-    store.set("hiddenVenues", [...state.hiddenVenues]);
-    renderVenues(); render();
-  });
-  $("#venue-list").addEventListener("click", (e) => {
-    const name = e.target.closest("button")?.dataset.favVenue;
-    if (!name) return;
-    state.favVenues.has(name) ? state.favVenues.delete(name) : state.favVenues.add(name);
-    store.set("favVenues", [...state.favVenues]);
-    renderVenues(); render();
-  });
-  document.querySelector(".venue-actions").addEventListener("click", (e) => {
-    const mode = e.target.closest("button")?.dataset.venues;
-    if (!mode) return;
-    const all = [...new Set(state.events.map((ev) => ev.venue))];
-    if (mode === "all") state.hiddenVenues.clear();
-    if (mode === "none") state.hiddenVenues = new Set(all);
-    if (mode === "fav") state.hiddenVenues = new Set(all.filter((v) => !state.favVenues.has(v)));
-    tally("gebruikt: filter plekken", "Filter Plekken");
-    store.set("hiddenVenues", [...state.hiddenVenues]);
-    renderVenues(); render();
-  });
   document.body.addEventListener("click", (e) => {
     const share = e.target.closest(".share[data-url]");
     if (share) { e.preventDefault(); e.stopPropagation(); shareEvent(share); return; }
@@ -916,6 +790,10 @@ function bind() {
   const sr = $("#series");
   sr.open = store.get("seriesOpen", false);
   sr.addEventListener("toggle", () => store.set("seriesOpen", sr.open));
+
+  // the line under the day strip only shows once the page scrolls under it
+  const strip = $("#daystrip"), stuck = () => strip.classList.toggle("stuck", window.scrollY > 8);
+  window.addEventListener("scroll", stuck, { passive: true }); stuck();
 
   // keep sticky day headers just below the sticky filter bar
   const header = document.querySelector(".top");
@@ -1167,7 +1045,6 @@ async function load() {
     return;
   }
   renderCats();
-  renderVenues();
   render();
   setTimeout(() => { if (!homeScreenSheet()) announce(); }, 700);   // never both on one visit
   preloadPils();
@@ -1207,11 +1084,11 @@ load();
   // focusing a field in a sheet: once the keyboard is up, scroll that field into view inside the sheet
   document.addEventListener("focusin", (e) => {
     const t = e.target;
-    if (!t.matches || !t.matches("input:not([type=checkbox]), textarea") || !t.closest(".map-sheet, .filter-sheet")) return;
+    if (!t.matches || !t.matches("input:not([type=checkbox]), textarea") || !t.closest(".map-sheet")) return;
     // scroll only the sheet itself (scrollIntoView would also scroll the page, and on iOS that moves the visible area)
     const reveal = () => {
       set();
-      const box = t.isConnected && t.closest(".map-sheet, .filter-sheet");
+      const box = t.isConnected && t.closest(".map-sheet");
       if (!box || document.activeElement !== t) return;      // the field is gone (next step) or no longer focused
       const r = t.getBoundingClientRect(), b = box.getBoundingClientRect();
       if (r.top < b.top + 8 || r.bottom > b.bottom - 8) box.scrollTo({ top: box.scrollTop + r.top - b.top - Math.max(8, (b.height - r.height) / 2), behavior: "smooth" });

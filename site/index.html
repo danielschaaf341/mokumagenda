@@ -27,10 +27,6 @@
       <small id="top-sub">Mokumagenda</small>
       <h1 id="top-h1">Agenda</h1>
     </div>
-    <button id="filter-tab" class="filter-btn" aria-expanded="false" aria-controls="filter-sheet">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-      <span data-t>Filters</span><b id="filter-badge" class="badge" hidden></b>
-    </button>
     <button id="pils-plus" class="icon-btn pils-plus" hidden>
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       <span data-t>Plek toevoegen</span>
@@ -48,14 +44,21 @@
 
 <main>
   <div id="weekly" hidden></div>
-  <p id="summary" class="summary" aria-live="polite"></p>
+  <p id="summary" class="sr-only" aria-live="polite"></p>
   <nav id="daystrip" class="daystrip" aria-label="Spring naar dag" data-t-aria></nav>
+  <div id="cats" class="cats" role="group" aria-label="Categorie" data-t-aria></div>
   <div id="list"></div>
   <section id="feedback" class="fb" aria-label="Feedback" hidden>
     <div data-step="menu">
       <button type="button" class="fb-row" data-kind="plek"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg><span><b data-t>Ik mis een event of plek</b><small data-t>Een feest, café, theater…</small></span><svg class="fb-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="fb-row" data-kind="functie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span><b data-t>Ik mis een functie</b><small data-t>Iets wat de app nog niet kan</small></span><svg class="fb-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="fb-row" data-kind="algemeen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/></svg><span><b data-t>Algemene feedback</b><small data-t>Al het andere</small></span><svg class="fb-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="settings">
+        <div><span data-t>Taal</span><div class="seg lang-pick" role="radiogroup" aria-label="Taal · Language">
+          <button type="button" role="radio" data-lang="nl" lang="nl">Nederlands</button><button type="button" role="radio" data-lang="en" lang="en">English</button></div></div>
+        <div><span data-t>Weergave</span><div id="design-panel" class="seg" role="radiogroup" aria-label="Weergave" data-t-aria>
+          <button type="button" role="radio" data-design="programma" data-t>Programma</button><button type="button" role="radio" data-design="beeld" data-t>Beeld</button></div></div>
+      </div>
     </div>
     <div data-step="form" hidden>
       <button type="button" class="fb-back" data-go="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t>Terug</span></button>
@@ -117,37 +120,6 @@
   <button data-view="map" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h10l-1 13H7L6 7z"/><path d="M16 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2.4"/><path d="M6.5 7a2.5 2.5 0 0 1 1-4.5 3 3 0 0 1 5 0 2.5 2.5 0 0 1 3 4.5"/></svg><span data-t>Pils</span></button>
   <button data-view="feedback" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/></svg><span>Feedback</span></button>
 </nav>
-
-<div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
-<section id="filter-sheet" class="filter-sheet" hidden aria-label="Filters">
-  <div class="fs-grab" aria-hidden="true"></div>
-  <div class="fs-head"><h2>Filters</h2><button id="fs-reset" class="fs-link" data-t>Wis alles</button></div>
-  <div class="fs-body">
-    <h3 data-t>Wat</h3>
-    <div class="chips wrap" id="cats" aria-label="Categorie" data-t-aria></div>
-    <h3 data-t>Plekken</h3>
-    <button id="venue-btn" class="venue-btn" aria-expanded="false" aria-controls="venue-panel" data-t>Alle plekken</button>
-    <div id="venue-panel" class="venue-panel" hidden>
-      <div class="venue-actions">
-        <button data-venues="all" data-t>Alles</button>
-        <button data-venues="none" data-t>Niets</button>
-        <button data-venues="fav" data-t>Alleen ★</button>
-      </div>
-      <ul id="venue-list"></ul>
-    </div>
-    <h3 data-t>Weergave</h3>
-    <div id="design-panel" class="design-pick" role="radiogroup" aria-label="Weergave" data-t-aria>
-      <button role="radio" data-design="programma" data-t>Programma</button>
-      <button role="radio" data-design="beeld" data-t>Beeld</button>
-    </div>
-    <h3>Taal · Language</h3>
-    <div class="design-pick lang-pick" role="radiogroup" aria-label="Taal · Language">
-      <button role="radio" data-lang="nl" lang="nl">Nederlands</button>
-      <button role="radio" data-lang="en" lang="en">English</button>
-    </div>
-  </div>
-  <button id="fs-done" class="fs-done" data-t>Toon events</button>
-</section>
 
 <footer class="foot">
   <p><a id="ics-link" href="events.ics" data-t>📅 Abonneer in je agenda (iCal)</a></p>
