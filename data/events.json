@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23T16:45:35+01:00",
+ "generated": "2026-12-23T17:01:16+01:00",
  "window_days": 42,
- "count": 1092,
+ "count": 1091,
  "events": [
   {
    "id": "eye-1633828",
@@ -256,18 +256,6 @@
    "added": "2026-12-12"
   },
   {
-   "id": "concertgebouw-bdc9661f2df6",
-   "title": "Zing-Cirkel Concertgebouw",
-   "venue": "Het Concertgebouw",
-   "start": "2026-12-23T14:00:00+01:00",
-   "url": "https://www.concertgebouw.nl/concerten/45913703-zing-cirkel-concertgebouw",
-   "category": "music",
-   "status": "sold_out",
-   "kind": "event",
-   "source": "concertgebouw",
-   "added": "2026-12-03"
-  },
-  {
    "id": "joesgarage-f897b2bf5ef8",
    "title": "Joe's Salon",
    "venue": "Joe's Garage",
@@ -350,20 +338,6 @@
    "free": true,
    "subtitle": "Elke ma, di, wo, do, vr, za 18:00–21:00 · Rhôneweg 6 (Sloterdijk) · ook lunch ma–vr 12:00–14:00",
    "source": "recurring",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "filmhallen-9b24bc9e5e29",
-   "title": "Nineties bij Filmhallen",
-   "venue": "Filmhallen",
-   "start": "2026-12-23T18:30:00+01:00",
-   "url": "https://filmhallen.nl/agenda/",
-   "category": "film",
-   "end": "2026-12-30T21:15:00+01:00",
-   "status": "normal",
-   "kind": "series",
-   "subtitle": "11 films: Apollo 13, Conte d’hiver, Ghost Dog: The Way of the Samurai, Home Alone, Les Amants du Pont-Neuf, Point Break …",
-   "source": "filmhallen",
    "added": "2026-12-02"
   },
   {
@@ -497,7 +471,7 @@
    "start": "2026-12-23T20:15:00+01:00",
    "url": "https://www.dekleinekomedie.nl/agenda/ayoub-lp48",
    "category": "theatre",
-   "status": "sold_out",
+   "status": "normal",
    "image": "https://img.dekleinekomedie.nl/iKpiNfYgyKCF3LNdn1ARhVXuKFsfxXobZJ0jSno2lMk/c:3967:2242:nowe:0:1935/s:690:390:1/format:png/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzI5NF9vcmlnLnBuZw",
    "kind": "event",
    "subtitle": "En verbied vogels om te fluiten",
@@ -527,6 +501,20 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-18"
+  },
+  {
+   "id": "filmhallen-9b24bc9e5e29",
+   "title": "Nineties bij Filmhallen",
+   "venue": "Filmhallen",
+   "start": "2026-12-23T21:20:00+01:00",
+   "url": "https://filmhallen.nl/agenda/",
+   "category": "film",
+   "end": "2026-12-30T21:15:00+01:00",
+   "status": "normal",
+   "kind": "series",
+   "subtitle": "10 films: Apollo 13, Conte d’hiver, Ghost Dog: The Way of the Samurai, Home Alone, Les Amants du Pont-Neuf, Point Break …",
+   "source": "filmhallen",
+   "added": "2026-12-02"
   },
   {
    "id": "maloemelo-3955-1798063200-1798077600",
@@ -1312,7 +1300,7 @@
    "url": "https://www.dekleinekomedie.nl/agenda/dolf-jansen-q8r5",
    "category": "theatre",
    "end": "2026-12-30T20:15:00+01:00",
-   "status": "sold_out",
+   "status": "normal",
    "price": "€ 13,25–€ 31,00",
    "image": "https://img.dekleinekomedie.nl/opUQv0dED5VF5YNwqBXgvClQxg6dMBpfnKEbecGMnLc/c:8256:4665:nowe:0:1667/s:690:390:1/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzI5NV9vcmlnLmpwZw",
    "kind": "series",
@@ -6554,7 +6542,7 @@
    "url": "https://www.dekleinekomedie.nl/agenda/micha-wertheim-f7tn",
    "category": "theatre",
    "end": "2027-01-16T20:15:00+01:00",
-   "status": "sold_out",
+   "status": "normal",
    "image": "https://img.dekleinekomedie.nl/R0p3Cyv0euKXjMQhyasFEno3_gaU2AnmMZfA3zEm7XU/c:2362:1335:nowe:0:1044/s:690:390:1/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNjk5N19vcmlnLmpwZw",
    "kind": "series",
    "subtitle": "Micha Wertheim voor iedereen - reprise",
@@ -14680,6 +14668,20 @@
    "kind": "event",
    "source": "melkweg",
    "added": "2026-12-21"
+  },
+  {
+   "id": "mozaiek-12207",
+   "title": "Een muzikale reis door de Koerdische ziel",
+   "venue": "Podium Mozaïek",
+   "start": "2027-01-31T19:30:00+01:00",
+   "url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/795625828373",
+   "category": "theatre",
+   "end": "2027-01-31T21:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Mehmet Atlı · Theaterzaal",
+   "source": "mozaiek",
+   "added": "2026-12-23"
   },
   {
    "id": "paradiso-2944399",
