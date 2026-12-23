@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23T17:01:16+01:00",
+ "generated": "2026-12-23T17:14:31+01:00",
  "window_days": 42,
- "count": 1091,
+ "count": 1090,
  "events": [
   {
    "id": "eye-1633828",
@@ -285,20 +285,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "carre-run17106",
-   "title": "40e Wereldkerstcircus",
-   "venue": "Carré",
-   "start": "2026-12-23T16:00:00+01:00",
-   "url": "https://carre.nl/voorstelling/wereldkerstcircus-2627",
-   "category": "theatre",
-   "end": "2027-01-03T16:00:00+01:00",
-   "status": "normal",
-   "kind": "series",
-   "subtitle": "circus",
-   "source": "carre",
-   "added": "2026-12-02"
-  },
-  {
    "id": "joesgarage-a2779b4f8c40",
    "title": "Dutch Language Exchange Class",
    "venue": "Joe's Garage",
@@ -423,6 +409,20 @@
    "free": true,
    "source": "jazzin",
    "added": "2026-12-16"
+  },
+  {
+   "id": "carre-run17106",
+   "title": "40e Wereldkerstcircus",
+   "venue": "Carré",
+   "start": "2026-12-23T20:00:00+01:00",
+   "url": "https://carre.nl/voorstelling/wereldkerstcircus-2627",
+   "category": "theatre",
+   "end": "2027-01-03T16:00:00+01:00",
+   "status": "normal",
+   "kind": "series",
+   "subtitle": "circus",
+   "source": "carre",
+   "added": "2026-12-02"
   },
   {
    "id": "jazzin-3d0913d2e4c6",
@@ -6354,20 +6354,6 @@
    "added": "2026-12-21"
   },
   {
-   "id": "richel-13154",
-   "title": "Open BAK",
-   "venue": "Theater De Richel",
-   "start": "2027-01-12T00:00:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/open-bak-26/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "all_day": true,
-   "subtitle": "Cabaret, Kleinkunst, Muziek, Poëzie, Theater",
-   "source": "richel",
-   "added": "2026-12-02"
-  },
-  {
    "id": "ketelhuis-ink-cinebaby-202701121030",
    "title": "INK",
    "venue": "Het Ketelhuis",
@@ -6542,7 +6528,8 @@
    "url": "https://www.dekleinekomedie.nl/agenda/micha-wertheim-f7tn",
    "category": "theatre",
    "end": "2027-01-16T20:15:00+01:00",
-   "status": "normal",
+   "status": "sold_out",
+   "price": "€ 27,00",
    "image": "https://img.dekleinekomedie.nl/R0p3Cyv0euKXjMQhyasFEno3_gaU2AnmMZfA3zEm7XU/c:2362:1335:nowe:0:1044/s:690:390:1/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNjk5N19vcmlnLmpwZw",
    "kind": "series",
    "subtitle": "Micha Wertheim voor iedereen - reprise",
@@ -6562,6 +6549,19 @@
    "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/32/eventpublicationitem/1425436/270112-LR-VK-DARIA-van-den-bercken-Splendor-Amsterdam-a96a.jpg",
    "kind": "event",
    "source": "splendor",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "richel-13154",
+   "title": "Open BAK",
+   "venue": "Theater De Richel",
+   "start": "2027-01-12T20:15:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/open-bak-26/",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Cabaret, Kleinkunst, Muziek, Poëzie, Theater",
+   "source": "richel",
    "added": "2026-12-02"
   },
   {
@@ -9320,6 +9320,20 @@
    "added": "2026-12-15"
   },
   {
+   "id": "richel-13156",
+   "title": "Open BAK",
+   "venue": "Theater De Richel",
+   "start": "2027-01-19T00:00:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/open-bak-27/",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "all_day": true,
+   "subtitle": "Cabaret, Kleinkunst, Muziek, Poëzie, Theater",
+   "source": "richel",
+   "added": "2026-12-09"
+  },
+  {
    "id": "mezrab-4945",
    "title": "Samizdat: Stories from the Underground",
    "venue": "Mezrab",
@@ -9453,31 +9467,6 @@
    "status": "normal",
    "kind": "event",
    "source": "concertgebouw",
-   "added": "2026-12-09"
-  },
-  {
-   "id": "concertgebouw-2ed21b21b084",
-   "title": "Nieuwe Blik Terug: Surinaamse componisten Deel 2 - Baithak Gana Special",
-   "venue": "Het Concertgebouw",
-   "start": "2027-01-19T20:15:00+01:00",
-   "url": "https://www.concertgebouw.nl/concerten/43931235-nieuwe-blik-terug-surinaamse-componisten-deel-2---baithak-gana-special",
-   "category": "music",
-   "status": "normal",
-   "kind": "event",
-   "source": "concertgebouw",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "richel-13156",
-   "title": "Open BAK",
-   "venue": "Theater De Richel",
-   "start": "2027-01-19T20:15:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/open-bak-27/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Cabaret, Kleinkunst, Muziek, Poëzie, Theater",
-   "source": "richel",
    "added": "2026-12-09"
   },
   {
