@@ -249,7 +249,7 @@ function eventNode(ev) {
   time.dateTime = ev.start;
   const a = node.querySelector(".ev-title");
   a.textContent = ev.title;
-  a.href = ev.url;
+  a.href = ev.url; a.dataset.toVenue = ev.venue;
   node.querySelector(".ev-venue").textContent = ev.venue + (state.favVenues.has(ev.venue) ? " ★" : "");
   node.querySelector(".ev-cat").textContent = CATS[ev.category] || ev.category;
   const st = node.querySelector(".ev-status");
@@ -279,8 +279,9 @@ function shareButton(btn, ev) {
 async function shareEvent(btn) {
   const url = btn.dataset.url;
   if (navigator.share) {
-    try { await navigator.share({ url }); } catch (_) { /* cancelled */ }
+    try { await navigator.share({ url }); tally("delen: event", "Event gedeeld"); } catch (_) { /* cancelled */ }
   } else {
+    tally("delen: event", "Event gedeeld");
     window.open("https://wa.me/?text=" + encodeURIComponent(url), "_blank", "noopener");
   }
 }
@@ -288,7 +289,7 @@ async function shareEvent(btn) {
 function seriesCard(ev, text, label) {
   const a = document.createElement("a");
   a.className = "series-card";
-  a.href = ev.url; a.target = "_blank"; a.rel = "noopener";
+  a.href = ev.url; a.target = "_blank"; a.rel = "noopener"; a.dataset.toVenue = ev.venue;
   a.dataset.cat = ev.category;
   if (label) {
     const l = document.createElement("span");
@@ -496,7 +497,7 @@ function renderWeek() {
       const a = document.createElement("a");
       a.className = "wev" + (isFav(ev) ? " fav" : "") + (ev.status === "cancelled" ? " dim" : "");
       a.dataset.cat = ev.category;
-      a.href = ev.url; a.target = "_blank"; a.rel = "noopener";
+      a.href = ev.url; a.target = "_blank"; a.rel = "noopener"; a.dataset.toVenue = ev.venue;
       const b = document.createElement("b"); b.textContent = (ev.all_day ? "–" : fmtTime.format(ev._start)) + (STATUS[ev.status] ? " · " + STATUS[ev.status] : "");
       const ti = document.createElement("div"); ti.textContent = ev.title;
       const v = document.createElement("span"); v.textContent = ev.venue;
@@ -559,19 +560,31 @@ function renderCats() {
 // Visitor counter (user wish Dec 2026): GoatCounter, dashboard mokumagenda.goatcounter.com. No cookies, no stored IP addresses;
 // a visitor is recognised for ~8 hours. One ping per tab that is opened, only on the real site; no script of theirs is loaded.
 const counted = new Set();
-function countView() {
-  if (!/(^|\.)mokumagenda\.nl$/.test(location.hostname) || navigator.webdriver || store.get("nocount", false)) return;
-  const ping = (p, t, event) => {
-    if (counted.has(p)) return;
-    counted.add(p);
-    const q = new URLSearchParams({ p, t, s: screen.width, rnd: Math.random().toString(36).slice(2, 7) });
-    if (event) q.set("e", "true"); else if (counted.size === 1 && document.referrer) q.set("r", document.referrer);
-    new Image().src = "https://mokumagenda.goatcounter.com/count?" + q;
-  };
-  const [path, title] = { list: ["/lijst", "Lijst"], week: ["/week", "Week"], map: ["/pils", "Pils"], feedback: ["/feedback", "Feedback"] }[state.view] || [];
-  if (path) ping(path, title);
-  if (navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) ping("app", "Geopend vanaf het beginscherm", true);
+let countedAt = 0;
+function tally(p, t, event = true) {
+  if (counted.has(p) || !/(^|\.)mokumagenda\.nl$/.test(location.hostname) || navigator.webdriver || store.get("nocount", false)) return;
+  counted.add(p); countedAt = countedAt || Date.now();
+  const q = new URLSearchParams({ p, t, s: screen.width, rnd: Math.random().toString(36).slice(2, 7) });
+  if (event) q.set("e", "true"); else if (counted.size === 1 && document.referrer) q.set("r", document.referrer);
+  new Image().src = "https://mokumagenda.goatcounter.com/count?" + q;
 }
+function countView() {
+  const [path, title] = { list: ["/lijst", "Lijst"], week: ["/week", "Week"], map: ["/pils", "Pils"], feedback: ["/feedback", "Feedback"] }[state.view] || [];
+  if (path) tally(path, title, false);
+  tally("bezoek", "Bezoeken (elk bezoek één keer)");
+  if (navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) tally("app", "Geopend vanaf het beginscherm");
+}
+// what people use (user wish Dec 2026): click-throughs per venue here; sharing, search, filters and Pils call tally() themselves.
+// Each at most once per visit, and never what someone typed.
+document.addEventListener("click", (e) => {
+  const v = e.target.closest && e.target.closest("a[data-to-venue]")?.dataset.toVenue;
+  if (v) tally("klik: " + v, "Doorgeklikt naar een event");
+}, true);
+// an app that stays open in the background for hours and comes back = a new visit
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || !countedAt || Date.now() - countedAt < 8 * 3600e3) return;
+  counted.clear(); countedAt = 0; countView();
+});
 
 // The owner's own phone/laptop (user wish Dec 2026): five taps on "Bijgewerkt …" at the bottom of the list switches counting off or on
 // for this device. Per device instead of per IP address, because a phone's address changes all the time.
@@ -852,13 +865,14 @@ function bind() {
     const c = e.target.closest("button")?.dataset.cat;
     if (!c) return;
     state.cats.has(c) ? state.cats.delete(c) : state.cats.add(c);
+    tally("gebruikt: filter wat", "Filter Wat (soort event)");
     store.set("cats", [...state.cats]);
     renderCats(); render();
   });
   let t;
   $("#search").addEventListener("input", (e) => {
     clearTimeout(t);
-    t = setTimeout(() => { state.search = e.target.value.trim().toLowerCase(); render(); }, 150);
+    t = setTimeout(() => { state.search = e.target.value.trim().toLowerCase(); if (state.search) tally("gebruikt: zoeken", "Zoeken in de agenda"); render(); }, 150);
   });
   $("#venue-btn").addEventListener("click", () => {
     const panel = $("#venue-panel");
@@ -869,6 +883,7 @@ function bind() {
     const name = e.target.dataset.venue;
     if (!name) return;
     e.target.checked ? state.hiddenVenues.delete(name) : state.hiddenVenues.add(name);
+    tally("gebruikt: filter plekken", "Filter Plekken");
     store.set("hiddenVenues", [...state.hiddenVenues]);
     renderVenues(); render();
   });
@@ -886,6 +901,7 @@ function bind() {
     if (mode === "all") state.hiddenVenues.clear();
     if (mode === "none") state.hiddenVenues = new Set(all);
     if (mode === "fav") state.hiddenVenues = new Set(all.filter((v) => !state.favVenues.has(v)));
+    tally("gebruikt: filter plekken", "Filter Plekken");
     store.set("hiddenVenues", [...state.hiddenVenues]);
     renderVenues(); render();
   });

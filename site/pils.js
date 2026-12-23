@@ -332,8 +332,8 @@
   async function shareCafe(p) {
     const url = new URL(location.pathname, location.origin);
     url.searchParams.set("view", "pils"); url.searchParams.set("cafe", p.id);
-    if (navigator.share) { try { await navigator.share({ url: url.href }); } catch { /* cancelled */ } }
-    else window.open("https://wa.me/?text=" + encodeURIComponent(url.href), "_blank", "noopener");
+    if (navigator.share) { try { await navigator.share({ url: url.href }); tally("delen: café", "Café gedeeld"); } catch { /* cancelled */ } }
+    else { tally("delen: café", "Café gedeeld"); window.open("https://wa.me/?text=" + encodeURIComponent(url.href), "_blank", "noopener"); }
   }
   // the selected café stands out on the map: a dark tag with its price (or its name) on top of everything
   function select(p, s) {
@@ -424,6 +424,7 @@
   async function openPlace(id, focusPrice = false) {
     const p = places.get(id);
     if (!p) return;
+    tally("pils: café geopend", "Café bekeken");
     const pr = prices.get(id) || { hh: {} };
     const main = mainPrice(pr);
     select(p, score(id));
@@ -611,6 +612,7 @@
       await post("reports", { place_id: id, ...body, ...(key ? { edit_key: key } : {}) });
       if (key) keepMine([...mine(), { key, kind: "report", place: id, size: body.size, price: body.price,
         hh: !!body.happy_hour, brand: body.brand || null, at: Date.now() }]);
+      tally(body.confirm ? "pils: prijs bevestigd" : "pils: prijs gemeld", body.confirm ? "Klopt nog" : "Bierprijs toegevoegd");
       cheers();
       say(tr(body.confirm ? "Bedankt, bevestigd" : "Bedankt, opgeslagen"));
       await refreshPlace(id).catch(() => {});
