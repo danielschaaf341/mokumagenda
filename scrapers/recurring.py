@@ -13,7 +13,7 @@ from .base import CATEGORIES, WEEKDAYS_NL, Event, local, make_id, parse_hhmm
 
 NAME = "recurring"
 VENUE = "Vaste prik (recurring.json)"
-HOMEPAGE = "https://github.com/danielschaaf341/amsterdam-agenda/blob/main/recurring.json"
+HOMEPAGE = "https://github.com/danielschaaf341/mokumagenda/blob/main/recurring.json"
 FILE = Path(__file__).resolve().parent.parent / "recurring.json"
 
 

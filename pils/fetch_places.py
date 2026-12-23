@@ -26,7 +26,7 @@ out center tags;
 """
 MIRRORS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
            "https://overpass.kumi.systems/api/interpreter"]
-UA = "amsterdam-agenda pils map (one-off seed; github.com/danielschaaf341/amsterdam-agenda)"
+UA = "amsterdam-agenda pils map (one-off seed; github.com/danielschaaf341/mokumagenda)"
 
 
 VENUES = pathlib.Path(__file__).resolve().parent.parent / "venues.json"

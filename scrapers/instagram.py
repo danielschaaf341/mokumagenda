@@ -14,7 +14,7 @@ from .base import CATEGORIES, Event, clean, local, make_id
 
 NAME = "instagram"
 VENUE = "Instagram"
-HOMEPAGE = "https://github.com/danielschaaf341/amsterdam-agenda/blob/main/instagram/events.json"
+HOMEPAGE = "https://github.com/danielschaaf341/mokumagenda/blob/main/instagram/events.json"
 FILE = Path(__file__).resolve().parent.parent / "instagram" / "events.json"
 MAY_BE_EMPTY = True  # weeks without Instagram events are normal
 

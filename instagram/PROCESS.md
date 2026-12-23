@@ -20,7 +20,7 @@ Your job: turn the posts that announce events into entries in `instagram/events.
 
 ## Steps
 
-1. In a fresh cloud session: the repo is `danielschaaf341/amsterdam-agenda` (attach/clone it first).
+1. In a fresh cloud session: the repo is `danielschaaf341/mokumagenda` (attach/clone it first).
    `git fetch origin instagram-inbox main`, work on `main` (pull). Read the inbox with
    `git worktree add <scratch>/inbox origin/instagram-inbox`. Nothing in `pending/` → stop and report "niets nieuws".
    Python deps for step 7: `pip install -r requirements.txt` (Playwright browsers are not needed for `--only instagram`).

@@ -216,8 +216,8 @@ shows it any more.
 ## Own domain (move to mokumagenda.nl, Dec 2026)
 
 Domain at STRATO, DNS points to GitHub Pages (A/AAAA apex, `www` CNAME, a `_github-pages-challenge-…` TXT that must stay).
-Order: custom domain on this repo (old address then redirects) → HTTPS works → rename the repo to `mokumagenda` → new small repo
-`amsterdam-agenda` with `moved/` (English "We've moved" page for old home-screen apps). The app name is now Mokumagenda.
+The repo was renamed `amsterdam-agenda` → `mokumagenda` on 23 Dec 2026. The small repo `danielschaaf341/amsterdam-agenda` serves only
+`moved/` (English "We've moved" page for old home-screen apps) at the old address: never push the agenda there. The app name is Mokumagenda.
 `homeScreenSheet()` in app.js: phones on the new domain, outside the installed app, once get "Zet mokumagenda op je beginscherm"
 (Safari 26+: ≡ in the address bar → Share → View More → Add to Home Screen, per the user's screenshots; older iPhones: Share → Add;
 Android: menu, or an install button where the browser offers one; button names follow the phone's language, not the site's); `?van=oud` always shows it (the old app is only mentioned on the farewell page).
@@ -225,7 +225,7 @@ Android: menu, or an install button where the browser offers one; button names f
 ## App, share link, dedupe, notifications
 
 - **Not indexed** (user wish Dec 2026): `<meta name="robots" content="noindex, nofollow">` in index.html
-  (a robots.txt would not work: Pages serves the site under /amsterdam-agenda/, not the domain root).
+  (instead of a robots.txt).
 - **Installable app (PWA)**: `site/manifest.webmanifest`, `site/icons/`, `site/sw.js` (network-first for
   same-origin files, cached copy offline; map tiles/fonts are not cached by us). Footer shows install tips
   (+ an install button where the browser fires `beforeinstallprompt`). Bump `CACHE` in sw.js only when the
