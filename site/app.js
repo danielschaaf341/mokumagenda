@@ -184,7 +184,7 @@ const state = {
   events: [],
   view: URL_VIEWS[urlParams.get("view")] || (store.get("view", "list") === "saved" ? "list" : store.get("view", "list")),
   cats: new Set(store.get("cats", [])),          // empty = all categories
-  design: "programma",
+  design: "beeld",
   weekOffset: 0,
 };
 
@@ -461,8 +461,8 @@ function renderDayStrip(keys) {
 }
 
 function setDesign(name) {
-  const ok = ["programma", "beeld"];   // programma = default for everyone (user wish Dec 2026); compact was removed
-  state.design = ok.includes(name) ? name : "programma";
+  const ok = ["programma", "beeld"];   // beeld = default again (user wish, 23 Dec 2026); compact was removed
+  state.design = ok.includes(name) ? name : "beeld";
   document.documentElement.dataset.design = state.design;
   document.querySelectorAll("#design-panel button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.design === state.design)));
   store.set("design", state.design);
@@ -783,9 +783,9 @@ function bind() {
     store.set("theme", v); applyTheme(); pickTheme();    // applyTheme: in the head of index.html
   });
   pickTheme();
-  // once for everyone: earlier choices (beeld/compact) are reset to programma; choosing beeld again afterwards sticks
-  if (!store.get("designV2", false)) { store.set("design", "programma"); store.set("designV2", true); }
-  setDesign(new URLSearchParams(location.search).get("design") || store.get("design", "programma"));
+  // once for everyone: earlier choices (beeld/compact) are reset to beeld; choosing programma afterwards sticks
+  if (!store.get("designV3", false)) { store.set("design", "beeld"); store.set("designV3", true); }
+  setDesign(new URLSearchParams(location.search).get("design") || store.get("design", "beeld"));
   bindFeedback();
   $("#cats").addEventListener("click", (e) => {
     const c = e.target.closest("button")?.dataset.cat;

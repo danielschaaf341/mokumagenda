@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="nl" data-design="programma">
+<html lang="nl" data-design="beeld">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mokumagenda</title>
 <meta name="description" content="Alle events van mijn favoriete Amsterdamse podia in één agenda.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f6f4ef">
+<meta name="theme-color" content="#f3efe7">
 <script>
   // light/dark before the first paint: the choice under Feedback, or else the phone's own setting
   function applyTheme() {
     let t; try { t = JSON.parse(localStorage.getItem("agenda.theme")); } catch { /* no storage */ }
     if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     document.documentElement.dataset.theme = t;
-    document.querySelector("meta[name=theme-color]").content = t === "dark" ? "#161513" : "#f7f4ee";
+    document.querySelector("meta[name=theme-color]").content = t === "dark" ? "#151412" : "#f3efe7";
   }
   applyTheme();
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
@@ -59,7 +59,7 @@
         <div><span data-t>Taal</span><div class="seg lang-pick" role="radiogroup" aria-label="Taal · Language">
           <button type="button" role="radio" data-lang="nl" lang="nl">Nederlands</button><button type="button" role="radio" data-lang="en" lang="en">English</button></div></div>
         <div><span data-t>Weergave</span><div id="design-panel" class="seg" role="radiogroup" aria-label="Weergave" data-t-aria>
-          <button type="button" role="radio" data-design="programma" data-t>Programma</button><button type="button" role="radio" data-design="beeld" data-t>Beeld</button></div></div>
+          <button type="button" role="radio" data-design="beeld" data-t>Beeld</button><button type="button" role="radio" data-design="programma" data-t>Programma</button></div></div>
         <div><span data-t>Kleur</span><div id="theme-pick" class="seg" role="radiogroup" aria-label="Kleur" data-t-aria>
           <button type="button" role="radio" data-theme-pick="auto">Auto</button><button type="button" role="radio" data-theme-pick="light" data-t>Licht</button><button type="button" role="radio" data-theme-pick="dark" data-t>Donker</button></div></div>
       </div>

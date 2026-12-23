@@ -149,8 +149,8 @@ localStorage. They slide away behind the day strip while scrolling down and retu
 (`bindCats`, user wish); the day strip always stays. Filtering halfway down keeps the day in view (`keepDay`). The Filters button, the filter sheet, the venue filter and ★ favourite
 venues were removed, and so was the search button (user wish, 23 Dec 2026; cafés in Pils can still be searched). Taal, Weergave and Kleur
 (Auto/Licht/Donker: `applyTheme()` in the head of index.html sets `data-theme` on <html>; dark CSS uses `[data-theme="dark"]`, never the media query)
-are switches at the bottom of the Feedback menu (`.settings`). Design: **programma** (default for everyone
-since Dec 2026 – earlier choices were reset once via `designV2`) or **beeld** (`?design=`, remembered); compact was removed. Programma = the unslopped variant (made with the unslop
+are switches at the bottom of the Feedback menu (`.settings`). Design: **beeld** (default for everyone again since 23 Dec 2026, user wish – earlier choices were reset once via `designV3`; thin 5 px colour
+bar above events without a picture) or **programma** (`?design=`, remembered); compact was removed. Programma = the unslopped variant (made with the unslop
 plugin by @heydamir, CC BY 4.0): warm paper/ink chrome, mono time column, category dot, posters carry the colour; its CSS
 is one block at the end of style.css – Beeld stays untouched. The list starts today (past days of yesterday's data are hidden).
 Per day, timed events come first; date-only events (all_day) follow under a small "Tijd nog onbekend" heading

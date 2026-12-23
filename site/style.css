@@ -191,6 +191,7 @@ html[data-design="beeld"] .daystrip {
   flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 10px; width: 46px; padding: 4px 0;
   display: flex; flex-direction: column; align-items: center; line-height: 1.1;
 }
+html[data-design="beeld"] .daystrip button:first-child { width: 58px; }
 .daystrip small { font-size: .6rem; color: var(--muted); text-transform: uppercase; letter-spacing: -.02em; }
 .daystrip b { font-size: 1rem; }
 
@@ -246,15 +247,15 @@ html[data-design="beeld"] .ev {
 }
 html[data-design="beeld"] .ev-img { display: block; grid-area: img; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--c); }
 html[data-design="beeld"] .ev.no-img::before {
-  content: ""; grid-area: img; display: block; height: 10px; background: var(--c);
+  content: ""; grid-area: img; display: block; height: 5px; background: var(--c);
 }
 html[data-design="beeld"] .ev-time {
   position: absolute; margin: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,.72); color: #fff; font-size: .82rem;
 }
 html[data-design="beeld"] .ev { position: relative; }
-html[data-design="beeld"] .ev.no-img .ev-time { position: static; background: none; color: var(--c); margin: 12px 0 0 14px; padding: 0; grid-area: body; align-self: start; }
+html[data-design="beeld"] .ev.no-img .ev-time { position: static; background: none; color: var(--c); margin: 9px 0 0 14px; padding: 0; grid-area: body; align-self: start; }
 html[data-design="beeld"] .ev-body { grid-area: body; padding: 12px 6px 14px 14px; }
-html[data-design="beeld"] .ev.no-img .ev-body { padding-top: 32px; }
+html[data-design="beeld"] .ev.no-img .ev-body { padding-top: 29px; }
 html[data-design="beeld"] .ev-title { font-size: 1.08rem; font-weight: 700; }
 html[data-design="beeld"] .ev .ev-actions { grid-area: star; align-self: start; margin-top: 8px; }
 html[data-design="beeld"] .series-card, html[data-design="beeld"] .weekly { border-radius: 18px; }
