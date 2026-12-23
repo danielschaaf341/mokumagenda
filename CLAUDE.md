@@ -159,7 +159,7 @@ venue pages show it (see `_cards.fetch_detail_times`, Lofi via its Weeztix shop 
 `?lang=en`). The site's own text is written in Dutch and translated by `tr()` via `EN_TEXT` in app.js (also used by
 map.js); static text in index.html is marked `data-t` / `data-t-aria` / `data-t-title` / `data-t-ph`. Switching reloads
 the page (dates via Intl `en-GB`). Event titles/descriptions stay as the venue wrote them; `localText()` only translates
-our own "Elke wo, do …" subtitles and "gratis". New UI text: write it in Dutch and add the English to `EN_TEXT`.
+our own "Elke wo, do …" subtitles and "gratis". New UI text: write it in Dutch and add the English to `EN_TEXT`. Say "deze knop", never "dit knopje" (user wish).
 Quick periods, categories, venues (+ ★ favourites), search, a **"€0 Gratis" toggle** (combines with
 everything, remembered) and a **club switch** (Aan / Alleen / Uit,
 stored in localStorage). `guess_category` only says "club" for real club words (clubnacht, DJ, techno…),
@@ -220,7 +220,8 @@ The repo was renamed `amsterdam-agenda` → `mokumagenda` on 23 Dec 2026. The sm
 `moved/` (English "We've moved" page for old home-screen apps) at the old address: never push the agenda there. The app name is Mokumagenda.
 `homeScreenSheet()` in app.js: phones on the new domain, outside the installed app, once get "Zet mokumagenda op je beginscherm"
 (Safari 26+: ≡ in the address bar → Share → View More → Add to Home Screen, per the user's screenshots; older iPhones: Share → Add;
-Android: menu, or an install button where the browser offers one; button names follow the phone's language, not the site's); `?van=oud` always shows it (the old app is only mentioned on the farewell page).
+Android: menu, or an install button where the browser offers one; button names follow the phone's language, not the site's). Step 1 is beer yellow with an arrow above
+Safari's own button (people read over it). The farewell page opens Safari itself via `x-safari-https://` (works on the user's iPhone); `?van=oud` always shows it (the old app is only mentioned on the farewell page).
 
 ## App, share link, dedupe, notifications
 
