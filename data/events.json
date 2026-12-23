@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T15:41:43+01:00",
+ "generated": "2026-12-23T15:54:30+01:00",
  "window_days": 42,
  "count": 1091,
  "events": [
@@ -13065,6 +13065,20 @@
    "added": "2026-12-19"
   },
   {
+   "id": "zwijger-navigating-internal-conflicts",
+   "title": "Samen tegen Racisme Academy Session: Navigating Internal Conflicts",
+   "venue": "Pakhuis de Zwijger",
+   "start": "2027-01-29T19:00:00+01:00",
+   "url": "https://dezwijger.nl/programma/navigating-internal-conflicts",
+   "category": "talk",
+   "status": "normal",
+   "image": "https://images.intuitive.nl/unsafe/330x190/smart/https://admin.dezwijger.nl/wp-content/uploads/2026/12/bystanders-1.jpg",
+   "kind": "event",
+   "subtitle": "During this workshop, you will become more aware of behavioural dynamics, conflict styles, defensiveness and do's and don'ts. You will also leave this session with practical tools to help you navigate these conflict dynamics. · Expo",
+   "source": "zwijger",
+   "added": "2026-12-19"
+  },
+  {
    "id": "jazzin-7c01a8eb1bdc",
    "title": "Jeen Rabs",
    "venue": "Pompstation",
@@ -13200,20 +13214,6 @@
    "subtitle": "Join us for Planet Orbit Live where stories, sounds and perspectives from the world of nightlife come together. For each edition, Nedda Sou invites a guest who ",
    "source": "felixmeritis",
    "added": "2026-12-22"
-  },
-  {
-   "id": "zwijger-navigating-internal-conflicts",
-   "title": "Samen tegen Racisme Academy Session: Navigating Internal Conflicts",
-   "venue": "Pakhuis de Zwijger",
-   "start": "2027-01-29T20:00:00+01:00",
-   "url": "https://dezwijger.nl/programma/navigating-internal-conflicts",
-   "category": "talk",
-   "status": "normal",
-   "image": "https://images.intuitive.nl/unsafe/330x190/smart/https://admin.dezwijger.nl/wp-content/uploads/2026/12/bystanders-1.jpg",
-   "kind": "event",
-   "subtitle": "During this workshop, you will become more aware of behavioural dynamics, conflict styles, defensiveness and do's and don'ts. You will also leave this session with practical tools to help you navigate these conflict dynamics. · Expo",
-   "source": "zwijger",
-   "added": "2026-12-19"
   },
   {
    "id": "jazzin-2cc7f1fab1ef",
