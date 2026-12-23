@@ -16,7 +16,9 @@ const LOCALE = EN ? "en-GB" : "nl-NL";
 const EN_TEXT = {
   "Zet mokumagenda op je beginscherm": "Put mokumagenda on your home screen", "Tik op": "Tap", "Kies": "Choose",
   "Zie je die niet? Tik dan eerst op View More.": "Don't see it? Tap View More first.",
-  "In deze app kan dat niet. In Safari zie je hoe het moet.": "This app can't do that. Safari will show you how.",
+  "Hier kan dat niet. In Safari zie je hoe het moet.": "That's not possible here. Safari will show you how.",
+  "Hier kan dat niet. In je browser zie je hoe het moet.": "That's not possible here. Your browser will show you how.",
+  "Open in je browser": "Open in your browser", " in de adresbalk": " in the address bar",
   "Open in Safari": "Open in Safari", "Lukt het niet? Open in Safari": "Not working? Open in Safari",
   "Tik onderin op deze knop": "Tap this button at the bottom", "Tik op het menu": "Tap the menu",
   "Niet nu": "Not now",
@@ -1020,31 +1022,47 @@ function homeScreenSheet() {
   const MORE = svg("M5 9l7 7 7-7");
   // Safari 26+: no share button in the bar any more, but ≡ in the address bar → Share → View More → Add to Home Screen
   // (user's screenshots Dec 2026). The version is in "Version/26.x"; the iOS number in the user agent is frozen.
-  // Other iPhone browsers have the option in their own menu (user wish Dec 2026). DuckDuckGo says "DuckDuckGo/7" or "Ddg/18";
-  // Brave looks like Safari but has navigator.brave. Browsers inside apps (Instagram, Facebook, Google) can't do it → Safari.
-  const ua = navigator.userAgent;
-  const inApp = ios && (!/Safari\//.test(ua) || /GSA\/|Instagram|FBA[NV]|\bLine\//.test(ua));
-  const chrome = ios && /CriOS\//.test(ua);
-  const other = ios && !inApp && (chrome || !!navigator.brave || /DuckDuckGo\/|Ddg\/|FxiOS\/|EdgiOS\/|OPT\/|OPiOS\/|OPX\/|Vivaldi|YaBrowser|Focus\/|Ecosia/.test(ua));
-  const safari26 = ios && !inApp && !other && +(/Version\/(\d+)/.exec(navigator.userAgent)?.[1] || 0) >= 26;
-  const SAFARI = "x-safari-https://mokumagenda.nl/?van=oud";       // opens Safari itself (iOS 17+), with this sheet
+  // Other browsers (user wish Dec 2026; researched per browser in their help pages/source code, see CLAUDE.md).
+  const ua = navigator.userAgent, has = (re) => re.test(ua);
+  // iPhone: no way to add from Brave (they chose not to) or a browser inside an app (Instagram, Facebook, Google app) → Safari
+  const ddg = has(/DuckDuckGo\/|Ddg\//);
+  const noAdd = ios ? !ddg && (!!navigator.brave || !has(/Safari\//) || has(/Brave\/|GSA\/|Instagram|FBA[NV]|\bLine\//))
+    : !ddg && has(/; wv\)|Instagram|FBA[NV]/);
+  const shareInBar = ios && has(/CriOS\/|FxiOS\//);              // Chrome and Firefox: share button in the address bar
+  const other = ios && !noAdd && (shareInBar || ddg || has(/EdgiOS\/|OPT\/|OPiOS\/|OPX\/|Vivaldi|YaBrowser|Focus\/|Ecosia/));
+  const safari26 = ios && !noAdd && !other && +(/Version\/(\d+)/.exec(navigator.userAgent)?.[1] || 0) >= 26;
+  // opens Safari itself (iOS 17+) / the phone's own browser (Android), with this sheet
+  const SAFARI = ios ? "x-safari-https://mokumagenda.nl/?van=oud" : "intent://mokumagenda.nl/?van=oud#Intent;scheme=https;end";
   const PAGE = svg("M4 6.5h16M4 12h16M4 17.5h10");
   const name = (dutch, english) => ` <b>${nl ? dutch : english}</b>`;
   const share = [SHARE, say("Tik op") + name("Deel", "Share")], add = [ADD, say("Kies") + name("Zet op beginscherm", "Add to Home Screen")];
+  const LINES = svg("M4 6.5h16M4 12h16M4 17.5h16");
+  // Android: every browser names it differently
+  function androidSteps() {
+    const tap = (icon, dutch, english) => [icon, say("Tik op") + name(dutch, english)];
+    const pick = (dutch, english) => [ADD, say("Kies") + name(dutch, english)];
+    const dots = [MENU, say("Tik op het menu")], lines = [LINES, say("Tik op het menu")];
+    if (has(/SamsungBrowser\//)) return [lines, tap(ADD, "Pagina toevoegen aan", "Add page to"), pick("Startscherm", "Home screen")];
+    if (has(/EdgA\//)) return [lines, pick("Toevoegen aan telefoon", "Add to phone")];
+    if (has(/OPR\//)) return [dots, tap(ADD, "Toevoegen aan", "Add to"), pick("Startscherm", "Home screen")];
+    if (has(/Firefox\//)) return [dots, tap(MORE, "Meer", "More"), pick("App aan startscherm toevoegen", "Add app to Home screen")];
+    if (ddg) return [dots, pick("Toevoegen aan Home Screen", "Add to Home Screen")];
+    return [dots, tap(ADD, "Installeren en snelkoppeling maken", "Install and create shortcut"), pick("Installeren", "Install")];   // Chrome, Brave
+  }
   // our own fixed text (no visitor text), so innerHTML is fine
   const rows = safari26 ? [[PAGE, `<b>${say("Tik onderin op deze knop")}</b>`, "", "hs-first"], share,
       [MORE, say("Tik op") + " <b>View More</b>", "round"], add]
-    : inApp ? []
-    : other ? [...(chrome ? [] : [[svg("M4 6.5h16M4 12h16M4 17.5h16"), say("Tik op het menu")]]), share,
+    : noAdd ? []
+    : other ? [...(shareInBar ? [] : [[LINES, say("Tik op het menu")]]), shareInBar ? [SHARE, share[1] + say(" in de adresbalk")] : share,
       [ADD, add[1] + `<small>${say("Zie je die niet? Tik dan eerst op View More.")}</small>`]]
     : ios ? [share, add]
-    : [[MENU, say("Tik op het menu")], [ADD, say("Kies") + name("Toevoegen aan startscherm", "Add to Home screen")]];
+    : androidSteps();
   const layer = document.createElement("div");
   layer.className = "homescreen" + (installEvent ? " can-install" : "");
   layer.innerHTML = `<div class="hs-card" role="dialog" aria-modal="true" aria-labelledby="hs-title"><h2 id="hs-title">${say("Zet mokumagenda op je beginscherm")}</h2>
-    ${inApp ? `<p class="hs-text">${say("In deze app kan dat niet. In Safari zie je hoe het moet.")}</p>` : ""}<ol>${rows.map(([i, t, cls, li]) => `<li class="hs-step ${li || ""}"><span class="${cls || ""}">${i}</span><div>${t}</div></li>`).join("")}</ol>
+    ${noAdd ? `<p class="hs-text">${say(ios ? "Hier kan dat niet. In Safari zie je hoe het moet." : "Hier kan dat niet. In je browser zie je hoe het moet.")}</p>` : ""}<ol>${rows.map(([i, t, cls, li]) => `<li class="hs-step ${li || ""}"><span class="${cls || ""}">${i}</span><div>${t}</div></li>`).join("")}</ol>
     <button class="hs-install" type="button">${say("Installeer app")}</button>${
-      inApp ? `<a class="hs-safari hs-main" href="${SAFARI}">${say("Open in Safari")}</a>` : ""}<div class="hs-foot">${
+      noAdd ? `<a class="hs-safari hs-main" href="${SAFARI}">${say(ios ? "Open in Safari" : "Open in je browser")}</a>` : ""}<div class="hs-foot">${
       other ? `<a class="hs-safari" href="${SAFARI}">${say("Lukt het niet? Open in Safari")}</a>` : ""}${
       safari26 ? `<i class="hs-arrow" aria-hidden="true">${svg("M12 3v17M5 13.5l7 7 7-7")}</i>` : ""}<button class="hs-later" type="button">${say("Niet nu")}</button></div></div>`;
   const close = () => { store.set("homescreen", true); layer.classList.remove("in"); setTimeout(() => layer.remove(), 250); };
