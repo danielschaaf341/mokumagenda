@@ -452,8 +452,8 @@ function renderDayStrip(keys) {
     b.addEventListener("click", () => {
       const sec = document.getElementById("d-" + k);
       if (!sec) return;
-      const top = sec.getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight - strip.offsetHeight + 4;
-      hideCats(800, top);                              // no filters over the day we jump to, also when it lies above
+      const top = sec.getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight - strip.offsetHeight - $("#cats").offsetHeight + 4;
+      showCats(800);                                   // the filters stay in view, the day lands right under them (user wish)
       window.scrollTo({ top, behavior: "smooth" });
     });
     strip.append(b);
@@ -521,21 +521,21 @@ function renderCats() {
 }
 
 // The filters slide away behind the day strip while you scroll down and come back after a small scroll up (user wish, 23 Dec 2026)
+// Calm on purpose: 40 px up brings them back, 30 px down hides them, and near the top they always stay (otherwise they leave a hole there).
 let catsHold = 0;
-function hideCats(ms, top) { catsHold = Date.now() + ms; $("#cats").classList.toggle("away", top > 8); }
+function showCats(ms) { catsHold = Date.now() + ms; $("#cats").classList.remove("away"); }
 function bindCats() {
   const box = $("#cats"), strip = $("#daystrip");
-  let turn = Math.max(0, window.scrollY), down = true;               // turn = where the current scroll direction started
+  let turn = Math.max(0, window.scrollY);                             // the furthest point in the current direction
   const onScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const y = Math.min(max, Math.max(0, window.scrollY));             // ignore the bounce at both ends (iPhone)
     strip.classList.toggle("stuck", y > 8);
     if (Date.now() < catsHold) { catsHold = Math.max(catsHold, Date.now() + 200); turn = y; return; }   // our own jump, until it stands still
-    if (y <= 8) { box.classList.remove("away"); turn = y; down = true; return; }
-    if (down ? y >= turn : y <= turn) turn = y;                       // still going the same way
-    else if (Math.abs(y - turn) > 14) { down = !down; turn = y; }
-    else return;
-    box.classList.toggle("away", down);
+    const away = box.classList.contains("away");
+    turn = away ? Math.max(turn, y) : Math.min(turn, y);
+    const flip = away ? y <= box.offsetHeight || turn - y > 40 : y > box.offsetHeight + 8 && y - turn > 30;
+    if (flip) { box.classList.toggle("away", !away); turn = y; }
   };
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   for (const t of ["touchmove", "wheel"]) window.addEventListener(t, () => { catsHold = 0; }, { passive: true });   // the visitor takes over

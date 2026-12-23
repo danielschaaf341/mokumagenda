@@ -146,7 +146,7 @@ item that an aggregator already lists per day (Zaal 100: jazzin has wo/do separa
 **Layout (Dec 2026)**: slim header (date + title that names the current view) and a **bottom tab bar** Lijst · Week · Pils · Feedback (floating pill ≥ 900 px). **Filters (user choice C, 23 Dec 2026)**: only the
 eight categories (`#cats`), two rows of four directly under the day strip (above the week in Week); several can be on, remembered in
 localStorage. They slide away behind the day strip while scrolling down and return after a small scroll up
-(`bindCats`, user wish); the day strip always stays. Filtering halfway down keeps the day in view (`keepDay`). The Filters button, the filter sheet, the venue filter and ★ favourite
+(`bindCats`, user wish), but stay near the top and when a day is tapped; the day strip always stays. Filtering halfway down keeps the day in view (`keepDay`). The Filters button, the filter sheet, the venue filter and ★ favourite
 venues were removed, and so was the search button (user wish, 23 Dec 2026; cafés in Pils can still be searched). Taal, Weergave and Kleur
 (Auto/Licht/Donker: `applyTheme()` in the head of index.html sets `data-theme` on <html>; dark CSS uses `[data-theme="dark"]`, never the media query)
 are switches at the bottom of the Feedback menu (`.settings`). Design: **beeld** (default for everyone again since 23 Dec 2026, user wish – earlier choices were reset once via `designV3`; thin 5 px colour
