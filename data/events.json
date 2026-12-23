@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23T19:56:55+01:00",
+ "generated": "2026-12-23T20:11:05+01:00",
  "window_days": 42,
- "count": 1101,
+ "count": 1100,
  "events": [
   {
    "id": "eye-1633828",
@@ -442,26 +442,11 @@
    "url": "https://ita.nl/nl/voorstellingen/romeo-en-julia",
    "category": "theatre",
    "end": "2026-12-23T22:50:00+01:00",
-   "status": "sold_out",
+   "status": "normal",
    "image": "https://media.ita.nl/media/theater-oostpool-romeo-en-julia-elza-jo-16x9.jpg?guid=ff5ad2b4-a532-407a-af12-c1fed90ccf3a",
    "kind": "event",
    "subtitle": "Theater Oostpool / Char Li Chung · Theater",
    "source": "ita",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "kleinekomedie-3445-202612232015",
-   "title": "Ayoub",
-   "venue": "De Kleine Komedie",
-   "start": "2026-12-23T20:15:00+01:00",
-   "url": "https://www.dekleinekomedie.nl/agenda/ayoub-lp48",
-   "category": "theatre",
-   "status": "sold_out",
-   "price": "€ 10,75–€ 23,00",
-   "image": "https://img.dekleinekomedie.nl/iKpiNfYgyKCF3LNdn1ARhVXuKFsfxXobZJ0jSno2lMk/c:3967:2242:nowe:0:1935/s:690:390:1/format:png/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzI5NF9vcmlnLnBuZw",
-   "kind": "event",
-   "subtitle": "En verbied vogels om te fluiten",
-   "source": "kleinekomedie",
    "added": "2026-12-02"
   },
   {
@@ -9622,20 +9607,6 @@
    "added": "2026-12-09"
   },
   {
-   "id": "richel-15789",
-   "title": "The Comedy Underground",
-   "venue": "Theater De Richel",
-   "start": "2027-01-20T00:00:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/the-comedy-underground-44/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "all_day": true,
-   "subtitle": "Comedy, English",
-   "source": "richel",
-   "added": "2026-12-10"
-  },
-  {
    "id": "concertgebouw-0f4bb64a69b8",
    "title": "Vriendenrepetitie: Het Concertgebouworkest speelt Rachmaninoff",
    "venue": "Het Concertgebouw",
@@ -9948,6 +9919,19 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-18"
+  },
+  {
+   "id": "richel-15789",
+   "title": "The Comedy Underground",
+   "venue": "Theater De Richel",
+   "start": "2027-01-20T21:00:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/the-comedy-underground-44/",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Comedy, English",
+   "source": "richel",
+   "added": "2026-12-10"
   },
   {
    "id": "mediamatic-7643bc659564",
