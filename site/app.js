@@ -1,5 +1,5 @@
 "use strict";
-/* Amsterdam Agenda – plain JS, no build step. Reads data/events.json + data/status.json. */
+/* Mokumagenda – plain JS, no build step. Reads data/events.json + data/status.json. */
 
 const TZ = "Europe/Amsterdam";
 
@@ -13,6 +13,9 @@ const LANG = (() => {
 const EN = LANG === "en";
 const LOCALE = EN ? "en-GB" : "nl-NL";
 const EN_TEXT = {
+  "Zet mokumagenda op je beginscherm": "Put mokumagenda on your home screen", "Tik op <b>Deel</b>": "Tap <b>Share</b>",
+  "Kies <b>Zet op beginscherm</b>": "Choose <b>Add to Home Screen</b>", "Tik op het <b>menu</b>": "Tap the <b>menu</b>",
+  "Kies <b>Toevoegen aan startscherm</b>": "Choose <b>Add to Home screen</b>", "Verwijder de oude <b>Agenda</b>": "Delete the old <b>Agenda</b>", "Niet nu": "Not now",
   // Pils (Dec 2026)
   "Nieuw in de app: een kaart met de prijs van een vaasje in heel Amsterdam. Weet jij er een? Zet hem erop.": "New in the app: a map with the price of a beer all over Amsterdam. Know one? Put it on the map.",
   "Naar de kaart": "Open the map", "Overslaan": "Skip", "Buurtcafé": "Local pub", "Bruin café": "Brown café", "Café op de hoek": "Corner bar", "Terug": "Back", "Volgende": "Next", "Aan de slag": "Let's go",
@@ -938,20 +941,61 @@ function bind() {
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     navigator.serviceWorker.register("sw.js").catch((err) => console.warn("service worker", err));
   }
-  let installEvent = null;
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault(); installEvent = e; $("#install-btn").hidden = false;
+    document.querySelector(".homescreen")?.classList.add("can-install");
   });
-  $("#install-btn").addEventListener("click", async () => {
-    if (!installEvent) return;
-    installEvent.prompt(); await installEvent.userChoice; installEvent = null; $("#install-btn").hidden = true;
-  });
+  $("#install-btn").addEventListener("click", installApp);
   if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("#install-tip").hidden = true;
 
   // subscribe link: webcal:// opens the calendar app on phones
   if (location.protocol === "https:") {
     $("#ics-link").href = "webcal://" + location.host + location.pathname.replace(/[^/]*$/, "") + "events.ics";
   }
+}
+
+// ---------------------------------------------------------------- "put it on your home screen" sheet (move to mokumagenda.nl)
+// Only on the new domain, on phones, not in the installed app; once ("Niet nu" is remembered). People who come from the
+// farewell page on the old address (?van=oud, see moved/) always get it, with the extra line about the old icon.
+let installEvent = null;
+async function installApp() {
+  if (!installEvent) return false;
+  const e = installEvent;
+  installEvent = null; $("#install-btn").hidden = true;
+  e.prompt();
+  return (await e.userChoice).outcome === "accepted";
+}
+function homeScreenSheet() {
+  const fromOld = urlParams.get("van") === "oud";
+  if (fromOld) {
+    const u = new URL(location.href); u.searchParams.delete("van");
+    history.replaceState(history.state, "", u);
+  }
+  const ios = /iPhone|iPod|iPad/.test(navigator.userAgent), android = /Android/.test(navigator.userAgent);
+  if (!/(^|\.)mokumagenda\.nl$/.test(location.hostname) || !(ios || android)) return false;
+  if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) return false;
+  if (!fromOld && store.get("homescreen", false)) return false;
+  const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const SHARE = svg("M12 15V3.5M8 7l4-3.8L16 7M8 10.5H6v10h12v-10h-2");
+  const ADD = svg("M6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 4zM12 8.5v7M8.5 12h7");
+  const MENU = `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></g></svg>`;
+  const OLD = `<img src="icons/icon-192.png" alt="">`;
+  // our own fixed text (no visitor text), so innerHTML is fine
+  const rows = ios ? [[SHARE, "Tik op <b>Deel</b>"], [ADD, "Kies <b>Zet op beginscherm</b>"]]
+    : [[MENU, "Tik op het <b>menu</b>"], [ADD, "Kies <b>Toevoegen aan startscherm</b>"]];
+  const layer = document.createElement("div");
+  layer.className = "homescreen" + (installEvent ? " can-install" : "");
+  layer.innerHTML = `<div class="hs-card" role="dialog" aria-modal="true" aria-labelledby="hs-title"><h2 id="hs-title">${tr("Zet mokumagenda op je beginscherm")}</h2>
+    <ol>${rows.map(([i, t]) => `<li class="hs-step"><span>${i}</span><p>${tr(t)}</p></li>`).join("")}
+    ${fromOld ? `<li class="hs-old"><span>${OLD}</span><p>${tr("Verwijder de oude <b>Agenda</b>")}</p></li>` : ""}</ol>
+    <button class="hs-install" type="button">${tr("Installeer app")}</button><button class="hs-later" type="button">${tr("Niet nu")}</button></div>`;
+  const close = () => { store.set("homescreen", true); layer.classList.remove("in"); setTimeout(() => layer.remove(), 250); };
+  layer.addEventListener("click", (e) => { if (e.target === layer) close(); });
+  layer.querySelector(".hs-later").addEventListener("click", close);
+  layer.querySelector(".hs-install").addEventListener("click", async () => { if (await installApp()) close(); else layer.classList.remove("can-install"); });
+  document.body.append(layer);
+  requestAnimationFrame(() => layer.classList.add("in"));
+  return true;
 }
 
 // ---------------------------------------------------------------- one-time "what's new" tour (Dec 2026: the Pils tab)
@@ -1097,7 +1141,7 @@ async function load() {
   renderCats();
   renderVenues();
   render();
-  setTimeout(announce, 700);
+  setTimeout(() => { if (!homeScreenSheet()) announce(); }, 700);   // never both on one visit
   preloadPils();
 }
 

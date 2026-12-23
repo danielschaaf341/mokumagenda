@@ -213,6 +213,14 @@ links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 
 `venues.json` (venue coordinates) is still kept up to date for the agenda data (`unmapped_venues`), but no view
 shows it any more.
 
+## Own domain (move to mokumagenda.nl, Dec 2026)
+
+Domain at STRATO, DNS points to GitHub Pages (A/AAAA apex, `www` CNAME, a `_github-pages-challenge-…` TXT that must stay).
+Order: custom domain on this repo (old address then redirects) → HTTPS works → rename the repo to `mokumagenda` → new small repo
+`amsterdam-agenda` with `moved/` (English "We've moved" page for old home-screen apps). The app name is now Mokumagenda.
+`homeScreenSheet()` in app.js: phones on the new domain, outside the installed app, once get "Zet mokumagenda op je beginscherm"
+(iPhone and Android steps, or an install button where the browser offers one); `?van=oud` always shows it, plus "Verwijder de oude Agenda".
+
 ## App, share link, dedupe, notifications
 
 - **Not indexed** (user wish Dec 2026): `<meta name="robots" content="noindex, nofollow">` in index.html

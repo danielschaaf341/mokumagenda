@@ -1094,3 +1094,26 @@ html.kb-open .tabbar { visibility: hidden; }
 .pf-other-in { width: 3.2em; border: 0; background: none; padding: 0; outline: none; text-align: right; font: inherit; font-size: 16px; color: inherit; }
 .pf-other-in::placeholder { color: var(--muted); font-weight: 400; opacity: .7; }
 .pm small, .pl-price small, .cr-price small { font: 700 .88em "Instrument Sans", system-ui, sans-serif; margin-left: 4px; letter-spacing: 0; }
+
+/* "Zet mokumagenda op je beginscherm" (Dec 2026, move to the own domain) */
+.homescreen { position: fixed; inset: 0; z-index: 1200; background: rgba(20, 16, 12, .5); display: flex; align-items: flex-end;
+  opacity: 0; transition: opacity .25s; }
+.homescreen.in { opacity: 1; }
+.hs-card { width: 100%; max-width: 480px; margin: 0 auto; background: var(--card); color: var(--text); border-radius: 20px 20px 0 0;
+  padding: 24px 20px calc(12px + env(safe-area-inset-bottom)); transform: translateY(24px); transition: transform .25s ease-out; }
+.homescreen.in .hs-card { transform: none; }
+.hs-card h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.2; text-wrap: balance; }
+.hs-card ol { list-style: none; margin: 0 0 12px; padding: 0; }
+.hs-card li { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+.hs-card li + li { border-top: 1px solid var(--line); }
+.hs-card li span { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); }
+.hs-card li svg { width: 24px; height: 24px; }
+.hs-card li img { width: 40px; height: 40px; border-radius: 10px; filter: grayscale(1); opacity: .6; }
+.hs-card li.hs-old span { border: 0; }
+.hs-card li p { margin: 0; font-size: 17px; }
+.hs-card button { display: block; width: 100%; min-height: 48px; border-radius: 12px; border: 0; font-size: 16px; font-weight: 600; }
+.hs-later { background: none; color: var(--muted); }
+.hs-install { display: none !important; background: var(--text); color: var(--bg); }
+.can-install .hs-install { display: block !important; }
+.can-install .hs-step { display: none; }
+.can-install li.hs-old { border-top: 0; }
