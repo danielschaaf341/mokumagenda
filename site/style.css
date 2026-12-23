@@ -12,16 +12,15 @@
   --theatre: #b5651d; --jazz: #2f6f3e; --food: #8a6d00; --other: #6b6a70;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #16161a; --card: #202026; --text: #ecebf0; --muted: #9b9aa3; --line: #2f2f37;
-    --chip: #2a2a31; --accent: #ff6a50; --accent-text: #16161a;
-    --film: #a08cf0; --music: #ff7a63; --club: #f06ab5; --talk: #5cc2d6;
-    --theatre: #e4a05e; --jazz: #73c48a; --food: #e3c14b; --other: #a3a2ab;
-    color-scheme: dark;
-  }
+:root[data-theme="dark"] {
+  --bg: #16161a; --card: #202026; --text: #ecebf0; --muted: #9b9aa3; --line: #2f2f37;
+  --chip: #2a2a31; --accent: #ff6a50; --accent-text: #16161a;
+  --film: #a08cf0; --music: #ff7a63; --club: #f06ab5; --talk: #5cc2d6;
+  --theatre: #e4a05e; --jazz: #73c48a; --food: #e3c14b; --other: #a3a2ab;
+  color-scheme: dark;
 }
 
+/* dark = data-theme on <html>: set in the head of index.html from the choice under Feedback (Auto follows the phone) */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -56,10 +55,6 @@ h1 { font-size: 1.2rem; margin: 0; letter-spacing: -0.01em; }
 .chips button.on { background: var(--text); color: var(--bg); }
 
 .filter-row { display: flex; gap: 8px; margin-top: 8px; }
-#search {
-  flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--card); color: var(--text);
-  border-radius: 10px; padding: 8px 10px; font-size: 16px; /* 16px avoids iOS zoom */
-}
 
 /* ---------- content ---------- */
 main { padding: 0 16px 24px; max-width: 900px; margin: 0 auto; }
@@ -215,7 +210,7 @@ html[data-design="poster"] h1 { font-family: "Archivo Black", sans-serif; text-t
   h1 { font-size: 1.05rem; line-height: 1.1; }
   .view-toggle button { padding: 5px 10px; }
 }
-html[data-design="poster"] .chips button, html[data-design="poster"] .view-toggle, html[data-design="poster"] .view-toggle button, html[data-design="poster"] #search { border-radius: 0; }
+html[data-design="poster"] .chips button, html[data-design="poster"] .view-toggle, html[data-design="poster"] .view-toggle button { border-radius: 0; }
 html[data-design="poster"] .chips button.on { background: var(--accent); color: #0d0d0d; }
 html[data-design="poster"] .day h2 {
   font-family: "Archivo Black", sans-serif; text-transform: uppercase; font-size: 1.6rem; line-height: 1;
@@ -240,9 +235,7 @@ html[data-design="poster"] .series-card, html[data-design="poster"] .weekly { bo
 html[data-design="beeld"] {
   --bg: #f3efe7; --card: #fffdf8; --line: #e6dfd1;
 }
-@media (prefers-color-scheme: dark) {
-  html[data-design="beeld"]:not([data-theme="light"]) { --bg: #151412; --card: #201e1b; --line: #2f2c27; }
-}
+html[data-design="beeld"][data-theme="dark"] { --bg: #151412; --card: #201e1b; --line: #2f2c27; }
 html[data-design="beeld"] body { font-family: "Space Grotesk", system-ui, sans-serif; }
 html[data-design="beeld"] .day { display: grid; grid-template-columns: 1fr; gap: 12px; }
 html[data-design="beeld"] .day h2 { grid-column: 1 / -1; font-size: 1.15rem; padding: 18px 0 2px; }
@@ -366,17 +359,6 @@ html[data-design="beeld"] .map-sheet { border-radius: 22px 22px 0 0; }
 .icon-btn { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card);
   display: grid; place-items: center; color: var(--text); }
 .icon-btn[aria-expanded="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-.search-row { display: flex; gap: 8px; margin-top: 8px; }
-.search-row[hidden] { display: none; }
-.search-row #search { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--card); color: var(--text);
-  border-radius: 12px; padding: 9px 12px; font-size: 16px; }
-.search-close { border: 0; background: none; color: var(--accent); font-weight: 600; padding: 0 4px; }
-.active-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 8px -16px 0; padding: 0 16px; }
-.active-filters[hidden] { display: none; }
-.active-filters::-webkit-scrollbar { display: none; }
-.af { flex: none; border: 1px solid var(--text); background: var(--card); color: var(--text); border-radius: 999px;
-  padding: 3px 10px; font-size: .8rem; font-weight: 600; }
-
 /* bottom tab bar (floating pill on wide screens) */
 body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; display: grid; grid-template-columns: repeat(4, 1fr);
@@ -414,12 +396,10 @@ html[data-design="programma"] {
   --ease: cubic-bezier(.22, 1, .36, 1);
   --mono: "JetBrains Mono", ui-monospace, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  html[data-design="programma"]:not([data-theme="light"]) {
-    --bg: #161513; --card: #1c1a18; --chip: #262421; --raised: #262421;
-    --text: #efe9de; --text-2: #aaa398; --muted: #8a847a; --line: rgba(239, 233, 222, .08);
-    --accent: #ff8466; --accent-text: #161513; --star: #e3b341;
-  }
+html[data-design="programma"][data-theme="dark"] {
+  --bg: #161513; --card: #1c1a18; --chip: #262421; --raised: #262421;
+  --text: #efe9de; --text-2: #aaa398; --muted: #8a847a; --line: rgba(239, 233, 222, .08);
+  --accent: #ff8466; --accent-text: #161513; --star: #e3b341;
 }
 html[data-design="programma"] body { font-family: "Instrument Sans", system-ui, sans-serif; font-size: 15px; line-height: 1.45; }
 
@@ -431,8 +411,6 @@ html[data-design="programma"] .icon-btn { height: 36px; border-radius: 8px; bord
   font-weight: 500; font-size: 14px; transition: background-color .15s var(--ease), color .15s var(--ease); }
 html[data-design="programma"] .icon-btn { width: 36px; }
 html[data-design="programma"] .icon-btn svg { width: 16px; height: 16px; }
-html[data-design="programma"] .search-row #search { border-radius: 8px; border-color: var(--line); }
-html[data-design="programma"] .af { border-radius: 6px; border-color: var(--line); background: var(--raised); font-weight: 500; }
 
 /* 'Loopt nu' – quiet row, sentence case */
 html[data-design="programma"] .weekly { border-radius: 12px; border-color: var(--line); margin: 16px 0 4px; }
@@ -555,8 +533,8 @@ html[data-design="programma"] .install-tip button { border-radius: 8px; font-wei
    Price colours run cheap → dear in €/l (b0 < 12, b1 < 14, b2 < 16, b3 < 18, b4 ≥ 18).
    ===================================================================== */
 .pils-view { --b0: #2f7d4f; --b1: #6d8f2c; --b2: #b7860b; --b3: #c2622c; --b4: #b8432c; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pils-view {
-  --b0: #4cc38a; --b1: #a3c45a; --b2: #e3b341; --b3: #f08a4b; --b4: #ff7a63; } }
+:root[data-theme="dark"] .pils-view {
+  --b0: #4cc38a; --b1: #a3c45a; --b2: #e3b341; --b3: #f08a4b; --b4: #ff7a63; }
 html[data-view="map"] main { max-width: none; padding-bottom: 0; }
 .pils-view[hidden] { display: none; }
 .pils-view { margin: 0 -16px; }
@@ -648,8 +626,8 @@ html[data-view="map"] #summary, html[data-view="map"] #series, html[data-view="m
 /* Pils – direction A (unslop polish, Dec 2026): light calm base map in every theme, flat price tags whose
    text carries the price colour, a small legend, colour only on the top 3 of the list, a smaller + */
 .pils-view { --b0: #1f7a46; --b1: #5b7d1f; --b2: #9a6b00; --b3: #b4531c; --b4: #b42f22; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pils-view {
-  --b0: #4cc38a; --b1: #a3c45a; --b2: #e3b341; --b3: #f08a4b; --b4: #ff7a63; } }
+:root[data-theme="dark"] .pils-view {
+  --b0: #4cc38a; --b1: #a3c45a; --b2: #e3b341; --b3: #f08a4b; --b4: #ff7a63; }
 .pils-map { background: #f4f4f1; }
 .pils-map.raster .leaflet-tile-pane { filter: saturate(.55) brightness(1.04) contrast(.92); }
 .pils-map .leaflet-container, .pils-map { color-scheme: light; }
@@ -667,7 +645,7 @@ html[data-view="map"] #summary, html[data-view="map"] #series, html[data-view="m
 .pl-price.top { color: #fff; padding: 2px 8px; }
 .pl-price.top.b0 { background: var(--b0); } .pl-price.top.b1 { background: var(--b1); color: #fff; } .pl-price.top.b2 { background: var(--b2); color: #fff; }
 .pl-price.top.b3 { background: var(--b3); } .pl-price.top.b4 { background: var(--b4); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl-price.top { color: #161513; } }
+:root[data-theme="dark"] .pl-price.top { color: #161513; }
 .pils-plus { width: 36px; height: 36px; border-radius: 10px; }
 .pils-plus svg { width: 18px; height: 18px; }
 .ps-row { padding: 8px 12px; }
@@ -763,7 +741,6 @@ html[data-design] .top .pils-plus { width: auto; min-width: 0; padding: 0 14px 0
 /* Pils café sheet v2 (Dec 2026): half height, big price, "Klopt nog" / "Andere prijs", compact form.
    Main buttons in a soft beer yellow instead of black (user choice). */
 .pils-view { --beer: #f6e7c1; --beer-ink: #5c4100; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pils-view { --beer: #4a3a14; --beer-ink: #f6dc9c; } }
 :root[data-theme="dark"] .pils-view { --beer: #4a3a14; --beer-ink: #f6dc9c; }
 .pils-sheet { padding: 6px 18px calc(16px + env(safe-area-inset-bottom)); }
 .ps-head { display: flex; align-items: flex-start; gap: 12px; margin-top: 4px; }
@@ -1030,7 +1007,7 @@ html.kb-open .tabbar { visibility: hidden; }
 .hs-arrow.hs-right { left: auto; right: calc(13.5vw - 20px); margin: 0 -20px 0 0; }
 .hs-foot:has(.hs-right) .hs-later { margin-left: 0; }
 @keyframes hs-bounce { 0%, 100% { transform: translateY(-7px); } 50% { transform: translateY(7px); } }
-@media (prefers-color-scheme: dark) { .hs-arrow { color: #f6e7c1; } }
+:root[data-theme="dark"] .hs-arrow { color: #f6e7c1; }
 @media (prefers-reduced-motion: reduce) { .hs-arrow { animation: none; } }
 .hs-card button { display: block; width: 100%; min-height: 48px; border-radius: 12px; border: 0; font-size: 16px; font-weight: 600; }
 .hs-later { background: none; color: var(--muted); }

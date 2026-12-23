@@ -135,8 +135,8 @@ const EN_TEXT = {
   "Plekken": "Venues",
   "Toon op de kaart": "Show on the map", "Kon de agenda niet laden.": "Couldn't load the agenda.",
   "Kon de kaart niet laden. Probeer het later opnieuw.": "Couldn't load the map. Please try again later.",
-  "uitgeschakeld": "disabled", "nooit": "never", "Filters": "Filters", "Zoeken": "Search",
-  "Zoek artiest, titel, plek…": "Search artist, title, venue…", "Klaar": "Done", "Zoeken sluiten": "Close search",
+  "uitgeschakeld": "disabled", "nooit": "never", "Filters": "Filters", 
+  "Klaar": "Done",
   "Loopt nu": "Running now", "Spring naar dag": "Jump to day", "Vorige week": "Previous week", "Volgende week": "Next week",
   "Vorige dag": "Previous day", "Volgende dag": "Next day", "Kies dag": "Pick a day", "Periode op de kaart": "Period on the map",
   "Dag": "Day", "Toon mijn locatie (wordt niet opgeslagen)": "Show my location (not stored)", "◎ Mijn locatie": "◎ My location",
@@ -145,7 +145,7 @@ const EN_TEXT = {
   "Categorie": "Category", 
   "Alle plekken": "All venues",
   "Niets": "None", "Alleen ★": "Only ★", "Beeld": "Images", "Compact": "Compact", "Programma": "Programme", "Toon events": "Show events",
-  "Taal": "Language", "📅 Abonneer in je agenda (iCal)": "📅 Subscribe in your calendar (iCal)", "Installeer app": "Install app",
+  "Taal": "Language", "Kleur": "Colour", "Licht": "Light", "Donker": "Dark", "📅 Abonneer in je agenda (iCal)": "📅 Subscribe in your calendar (iCal)", "Installeer app": "Install app",
   "dit apparaat telt niet mee": "this device isn't counted", "Bijgewerkt": "Updated", "Events": "Events", "Delen": "Share",
   "Als app op je telefoon:": "As an app on your phone:", "deel-knop": "share button", "Zet op beginscherm": "Add to Home Screen",
   "App installeren": "Install app",
@@ -184,7 +184,6 @@ const state = {
   events: [],
   view: URL_VIEWS[urlParams.get("view")] || (store.get("view", "list") === "saved" ? "list" : store.get("view", "list")),
   cats: new Set(store.get("cats", [])),          // empty = all categories
-  search: "",
   design: "programma",
   weekOffset: 0,
 };
@@ -226,10 +225,6 @@ function isOver(ev) {
 function matches(ev) {
   if (isOver(ev)) return false;
   if (state.cats.size && !state.cats.has(ev.category)) return false;
-  if (state.search) {
-    const hay = (ev.title + " " + ev.venue + " " + (ev.subtitle || "")).toLowerCase();
-    if (!state.search.split(/\s+/).every((w) => hay.includes(w))) return false;
-  }
   return true;
 }
 
@@ -576,7 +571,7 @@ function countView() {
   tally("bezoek", "Bezoeken (elk bezoek één keer)");
   if (navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) tally("app", "Geopend vanaf het beginscherm");
 }
-// what people use (user wish Dec 2026): click-throughs per venue here; sharing, search, filters and Pils call tally() themselves.
+// what people use (user wish Dec 2026): click-throughs per venue here; sharing, filters and Pils call tally() themselves.
 // Each at most once per visit, and never what someone typed.
 document.addEventListener("click", (e) => {
   const v = e.target.closest && e.target.closest("a[data-to-venue]")?.dataset.toVenue;
@@ -623,16 +618,7 @@ function renderChrome() {
   $("#top-h1").textContent = h1;
   $("#top-sub").textContent = state.view === "map" ? tr("Wat kost een vaasje?") : state.view === "feedback"
     ? "Feedback" : fmtDay.format(keyToDate(todayKey()));
-  // one quiet line under the title with the active search, removable
-  const box = $("#active-filters");
-  box.replaceChildren();
-  const pill = (label, onClear) => {
-    const b = document.createElement("button"); b.className = "af"; b.textContent = label + " ×";
-    b.addEventListener("click", () => { onClear(); render(); }); box.append(b);
-  };
-  if (state.search) pill(`“${state.search}”`, () => { state.search = ""; $("#search").value = ""; });
-  box.hidden = !box.childElementCount || state.view === "feedback" || state.view === "map";
-  $("#cats").hidden = $("#search-btn").hidden = state.view === "map" || state.view === "feedback";   // agenda filters don't apply there
+  $("#cats").hidden = state.view === "map" || state.view === "feedback";   // agenda filters don't apply there
   $("#pils-plus").hidden = state.view !== "map";
   $("#map-credits").hidden = state.view !== "feedback";   // map attribution lives here, not over the map (agreed with them, Dec 2026)
 }
@@ -785,19 +771,18 @@ function bind() {
     state.view = v; store.set("view", v); render(); window.scrollTo({ top: 0 });
   });
   $("#pils-plus").addEventListener("click", () => { renderMapView(); mapReady && mapReady.then(() => window.PilsMap.add()); });
-  $("#search-btn").addEventListener("click", () => {
-    const row = $("#search-row"); row.hidden = !row.hidden;
-    $("#search-btn").setAttribute("aria-expanded", String(!row.hidden));
-    if (!row.hidden) $("#search").focus();
-  });
-  $("#search-close").addEventListener("click", () => {
-    $("#search-row").hidden = true; $("#search-btn").setAttribute("aria-expanded", "false"); $("#search").blur();
-  });
   document.querySelector("#design-panel").addEventListener("click", (e) => {
     const d = e.target.closest("button")?.dataset.design;
     if (!d) return;
     setDesign(d); render();
   });
+  const pickTheme = () => document.querySelectorAll("#theme-pick button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.themePick === store.get("theme", "auto"))));
+  $("#theme-pick").addEventListener("click", (e) => {
+    const v = e.target.closest("button")?.dataset.themePick;
+    if (!v) return;
+    store.set("theme", v); applyTheme(); pickTheme();    // applyTheme: in the head of index.html
+  });
+  pickTheme();
   // once for everyone: earlier choices (beeld/compact) are reset to programma; choosing beeld again afterwards sticks
   if (!store.get("designV2", false)) { store.set("design", "programma"); store.set("designV2", true); }
   setDesign(new URLSearchParams(location.search).get("design") || store.get("design", "programma"));
@@ -809,11 +794,6 @@ function bind() {
     tally("gebruikt: filter wat", "Filter Wat (soort event)");
     store.set("cats", [...state.cats]);
     renderCats(); keepDay(render);
-  });
-  let t;
-  $("#search").addEventListener("input", (e) => {
-    clearTimeout(t);
-    t = setTimeout(() => { state.search = e.target.value.trim().toLowerCase(); if (state.search) tally("gebruikt: zoeken", "Zoeken in de agenda"); render(); }, 150);
   });
   document.body.addEventListener("click", (e) => {
     const share = e.target.closest(".share[data-url]");

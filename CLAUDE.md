@@ -143,12 +143,13 @@ normal event on every day they run** (app.js `expandWeekly`, 6 weeks ahead, user
 all food places on each day) – there is no separate "Vaste prik" list any more. Days/time are parsed from the
 subtitle "Elke wo, do 12:00–14:00 · …" – keep that format in scrapers and recurring.json. Don't add a weekly
 item that an aggregator already lists per day (Zaal 100: jazzin has wo/do separately → recurring.json only ma).
-**Layout (Dec 2026)**: slim header (date + title that names the current view, 🔍 opens the search row, a removable pill for an active
-search) and a **bottom tab bar** Lijst · Week · Pils · Feedback (floating pill ≥ 900 px). **Filters (user choice C, 23 Dec 2026)**: only the
+**Layout (Dec 2026)**: slim header (date + title that names the current view) and a **bottom tab bar** Lijst · Week · Pils · Feedback (floating pill ≥ 900 px). **Filters (user choice C, 23 Dec 2026)**: only the
 eight categories (`#cats`), two rows of four directly under the day strip (above the week in Week); several can be on, remembered in
 localStorage. They slide away behind the day strip while scrolling down and return after a small scroll up
 (`bindCats`, user wish); the day strip always stays. Filtering halfway down keeps the day in view (`keepDay`). The Filters button, the filter sheet, the venue filter and ★ favourite
-venues were removed (search finds a venue). Taal and Weergave are switches at the bottom of the Feedback menu (`.settings`). Design: **programma** (default for everyone
+venues were removed, and so was the search button (user wish, 23 Dec 2026; cafés in Pils can still be searched). Taal, Weergave and Kleur
+(Auto/Licht/Donker: `applyTheme()` in the head of index.html sets `data-theme` on <html>; dark CSS uses `[data-theme="dark"]`, never the media query)
+are switches at the bottom of the Feedback menu (`.settings`). Design: **programma** (default for everyone
 since Dec 2026 – earlier choices were reset once via `designV2`) or **beeld** (`?design=`, remembered); compact was removed. Programma = the unslopped variant (made with the unslop
 plugin by @heydamir, CC BY 4.0): warm paper/ink chrome, mono time column, category dot, posters carry the colour; its CSS
 is one block at the end of style.css – Beeld stays untouched. The list starts today (past days of yesterday's data are hidden).
@@ -160,7 +161,7 @@ venue pages show it (see `_cards.fetch_detail_times`, Lofi via its Weeztix shop 
 map.js); static text in index.html is marked `data-t` / `data-t-aria` / `data-t-title` / `data-t-ph`. Switching reloads
 the page (dates via Intl `en-GB`). Event titles/descriptions stay as the venue wrote them; `localText()` only translates
 our own "Elke wo, do …" subtitles and "gratis". New UI text: write it in Dutch and add the English to `EN_TEXT`. Say "deze knop", never "dit knopje" (user wish).
-Filters: categories and search. The Wanneer (today/weekend/week), Clubavonden (on/only/off) and "€0 gratis" filters were
+Filters: categories only. The Wanneer (today/weekend/week), Clubavonden (on/only/off) and "€0 gratis" filters were
 removed on 23 Dec 2026 (user wish: hardly used); the day strip jumps to a day, "Club" is a category, `free` stays in the data. `guess_category` only says "club" for real club words (clubnacht, DJ, techno…),
 not for a bare "club" (Club Amsterdam Klezmer, book club).
 
@@ -178,7 +179,7 @@ Saving events (☆, "Alleen bewaard") was removed on 23 Dec 2026 (user wish); ol
 Crowd-sourced beer prices: "what does a vaasje cost in every café in Amsterdam" (user idea Dec 2026; the event
 map was hardly used – it is kept on branch `bewaard/eventkaart-2026-12` to restore). `?view=pils` (old `?view=kaart`
 links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 1.9.4 + `site/pils/config.js` +
-`site/pils.js` – in the background ~1.5 s after the agenda shows (`preloadPils`, also cafés/prices/map style; skipped with data saver), so the tab opens fast. Agenda filters/search are hidden in this view. Details and setup: `pils/README.md`.
+`site/pils.js` – in the background ~1.5 s after the agenda shows (`preloadPils`, also cafés/prices/map style; skipped with data saver), so the tab opens fast. Agenda filters are hidden in this view. Details and setup: `pils/README.md`.
 - Cafés: `site/pils/places.json` (~770; OSM amenity=bar|pub|biergarten|nightclub + craft=brewery with a name, plus
   the agenda's own venues from venues.json – Pllek, Paradiso, … are often tagged restaurant/theatre in OSM – with
   id "u-"+uuid5; seeded by `pils/fetch_places.py`, OSM addr:* → "addr"; ODbL attribution) + cafés visitors add
@@ -240,7 +241,7 @@ Safari's own button (people read over it). The farewell page opens Safari itself
 
 GoatCounter (`mokumagenda.goatcounter.com`, the user's account, Dec 2026): `countView()` in app.js sends one image ping per opened tab
 (/lijst, /week, /pils, /feedback) plus event `app` when started from the home screen. Events via `tally()` (also used by pils.js), each once per visit: `bezoek` (= the number of visits), `klik: <venue>`, `delen: event/café`,
-`gebruikt: zoeken / filter wat`, `pils: café geopend / prijs gemeld / prijs bevestigd`. Never what someone typed. Only on mokumagenda.nl, never in automated browsers;
+`gebruikt: filter wat`, `pils: café geopend / prijs gemeld / prijs bevestigd`. Never what someone typed. Only on mokumagenda.nl, never in automated browsers;
 no cookies, no script of theirs. Unique = recognised for ~8 hours, so not strictly per day.
 Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counted on that device (`nocount`), five more = counted again.
 
