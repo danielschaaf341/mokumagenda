@@ -125,7 +125,7 @@ const EN_TEXT = {
   "Wat mis je?": "What's missing?", "Ik mis een event of plek": "I'm missing an event or venue", "Een feest, café, theater…": "A party, bar, theatre…",
   "Ik mis een functie": "I'm missing a feature", "Iets wat de app nog niet kan": "Something the app can't do yet", "Algemene feedback": "General feedback", "Al het andere": "Anything else",
   "Welk event of welke plek?": "Which event or venue?", "Wat zou je willen kunnen?": "What would you like to be able to do?", "Wat wil je kwijt?": "What would you like to tell us?",
-  "(mag leeg)": "(optional)", "Versturen": "Send", "Versturen…": "Sending…", "Bedankt!": "Thank you!", "Je bericht is binnen.": "We got your message.", "Nog iets sturen": "Send something else",
+  "(mag leeg)": "(optional)", "Versturen": "Send", "Versturen…": "Sending…", "Bedankt!": "Thank you!", "Je bericht is binnen.": "I got your message.", "Nog iets sturen": "Send something else",
   "Versturen lukte niet. Probeer het nog eens.": "Sending failed. Please try again.", "Je hebt al veel gestuurd. Probeer het later nog eens.": "You've sent a lot already. Please try again later.",
   "Alleen clubs": "Clubs only", "Zonder clubs": "No clubs", "€0 gratis": "€0 free", "Plekken": "Venues",
   "Toon op de kaart": "Show on the map", "Kon de agenda niet laden.": "Couldn't load the agenda.",
