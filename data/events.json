@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23T20:11:05+01:00",
+ "generated": "2026-12-23T20:25:15+01:00",
  "window_days": 42,
- "count": 1100,
+ "count": 1099,
  "events": [
   {
    "id": "eye-1633828",
@@ -267,19 +267,6 @@
    "kind": "event",
    "subtitle": "Dierenband (Lotte Voets, Lotje Lammers, Babette Voets, Kiki Weerts, Olga Middendorp)",
    "source": "amsterdamalternative",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "joesgarage-a2779b4f8c40",
-   "title": "Dutch Language Exchange Class",
-   "venue": "Joe's Garage",
-   "start": "2026-12-23T16:00:00+01:00",
-   "url": "https://radar.squat.net/en/event/amsterdam/joes-garage/2026-12-23/dutch-language-exchange-class",
-   "category": "other",
-   "end": "2026-12-23T18:00:00+01:00",
-   "status": "normal",
-   "kind": "event",
-   "source": "joesgarage",
    "added": "2026-12-02"
   },
   {
