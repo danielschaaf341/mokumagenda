@@ -69,6 +69,7 @@ const EN_TEXT = {
   "1 melding": "1 report",
   "meldingen": "reports",
   "laatst": "last",
+  "Prijs klopt niet": "Wrong price", "Klopt niet?": "Wrong price?", "Bedankt! We kijken ernaar.": "Thanks! We'll check it.", "Doorgegeven": "Reported",
   "Klopt nog": "Still right", "Alle cafés": "All cafés", "Meer notities": "More notes", "Jouw prijs": "Your price", "Mijn locatie": "My location", "Locatie niet gevonden. Zoek de plek op de kaart en tik erop.": "Location not found. Find the spot on the map and tap it.", "Aanpassen": "Change", "Weghalen": "Remove", "Weghalen?": "Remove?", "staat erop": "is on the map", "Prijs aanpassen": "Change price",
   "Je melding is weggehaald.": "Your report has been removed.", "Je notitie is weggehaald.": "Your note has been removed.",
   "Jouw notitie": "Your note", "Pas je melding aan": "Change your report",

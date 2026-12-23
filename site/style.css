@@ -1139,3 +1139,8 @@ html.kb-open .tabbar { visibility: hidden; }
 .fb-done h2 { margin-bottom: 6px; }
 .fb-done p { margin: 0 0 24px; color: var(--muted); }
 .fb-again { min-height: 46px; padding: 0 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font-size: 16px; }
+/* flag next to a price: quiet until tapped */
+.ps-hero .ps-flag { align-self: center; margin-left: auto; }
+.ps-flag:not(.sure) { background: none; color: var(--muted); }
+.ps-flag.on { color: #b8432c; opacity: 1; cursor: default; }
+.ps-flag.on svg { fill: currentColor; }

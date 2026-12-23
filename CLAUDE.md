@@ -170,6 +170,8 @@ not for a bare "club" (Club Amsterdam Klezmer, book club).
 `?view=feedback`, title "Wat mis je?": three buttons (event of plek / functie / algemene feedback) → short form (text; a link only for
 event/plek; no name, user wish) → "Bedankt!". Code: `bindFeedback()` in app.js. Stored in Supabase table `feedback` (`pils/feedback.sql`, also in
 schema.sql): insert-only, 5/hour per IP hash, 200/day; nobody can read it through the site, the owner reads it in the Table Editor.
+The flag next to a price in the café sheet (`flagBtn` in pils.js, second tap confirms) writes kind 'prijs' to the same table; the price stays until the owner hides the report.
+Every message is mailed to the owner by trigger `feedback_mail` (pg_net → Resend; key and address only in Supabase Vault as `resend_key` / `feedback_mail`; without them no mail).
 Starred events: filter sheet → "★ Alleen bewaard" (`savedOnly`, combines with other filters, not remembered); old `?view=bewaard` links open the list with it on.
 
 ## Pils (tab 3, replaced the event map Dec 2026)

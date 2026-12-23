@@ -320,6 +320,7 @@
     share: '<path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/>',
+    flag: '<path d="M6 21V4"/><path d="M6 4.5h11.5l-2.8 4 2.8 4H6"/>',
     trash: '<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>',
   };
   function iconBtn(kind, label, props = {}) {
@@ -381,6 +382,30 @@
     } });
     return b;
   }
+  // the flag next to the price (user idea Dec 2026): "this is wrong". A second tap confirms; it goes to the owner
+  // (table `feedback`, kind 'prijs'), the price itself stays until the owner hides the report.
+  function flagBtn(p, main) {
+    const mark = `${p.id}|${main.size}|${main.price}`;
+    let flagged = [];
+    try { flagged = JSON.parse(localStorage.getItem("agenda.pilsFlags")) || []; } catch { /* private mode */ }
+    const b = iconBtn("flag", tr("Prijs klopt niet"), { onclick: async () => {
+      if (!b.dataset.sure) {
+        b.dataset.sure = "1"; b.classList.add("sure"); b.textContent = tr("Klopt niet?");
+        setTimeout(() => { if (b.isConnected && !b.disabled) b.replaceWith(flagBtn(p, main)); }, 5000);
+        return;
+      }
+      b.disabled = true;
+      try {
+        await post("feedback", { kind: "prijs", body: `${p.name} · ${sizeWord(main.size)} ${eur(main.price)} · ${p.id}` });
+        try { localStorage.setItem("agenda.pilsFlags", JSON.stringify([...flagged, mark].slice(-200))); } catch { /* private mode */ }
+        toast(tr("Bedankt! We kijken ernaar."));
+      } catch (e) { toast(tr(e.message === "rate" ? ERR.rate : "Versturen lukte niet. Probeer het nog eens.")); }
+      b.replaceWith(flagBtn(p, main));
+    } });
+    b.classList.add("ps-flag");
+    if (flagged.includes(mark)) { b.disabled = true; b.classList.add("on"); b.title = tr("Doorgegeven"); b.setAttribute("aria-label", b.title); }
+    return b;
+  }
   async function afterRetract(id, text) {
     await refreshPlace(id).catch(() => {});
     feedAt = 0; drawMarkers(); if (mode === "list") { await loadFeed().catch(() => {}); drawList(); }
@@ -416,7 +441,7 @@
       const old = isOld(main.last);
       sizeLine = el("span", { class: "ps-size", text: sizeWord(main.size) + (NAMED[main.size] ? ` · ${cl(main.size)} cl` : "") });
       hero = el("div", { class: "ps-hero" + (old ? " old" : "") },
-        el("b", { class: `ps-big b${bucket(perL(main.price, main.size))}`, text: eur(main.price) }), sizeLine);
+        el("b", { class: `ps-big b${bucket(perL(main.price, main.size))}`, text: eur(main.price) }), sizeLine, ONLINE ? flagBtn(p, main) : null);
       const more = [];
       for (const s of sizesOf(pr)) if (s !== main.size) more.push(`${sizeWord(s)} ${eur(pr[s].price)}`);
       for (const s of sizesOf(pr.hh)) more.push(`${tr("happy hour")} ${sizeWord(s)} ${eur(pr.hh[s].price)}`);
