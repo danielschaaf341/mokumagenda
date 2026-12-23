@@ -1153,3 +1153,4 @@ html.kb-open .tabbar { visibility: hidden; }
 .ps-flag:not(.sure) { background: none; color: var(--muted); }
 .ps-flag.on { color: #b8432c; opacity: 1; cursor: default; }
 .ps-flag.on svg { fill: currentColor; }
+#updated { touch-action: manipulation; -webkit-user-select: none; user-select: none; padding: 10px 0; }   /* five taps: see showUpdated() */

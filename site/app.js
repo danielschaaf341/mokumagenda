@@ -146,7 +146,7 @@ const EN_TEXT = {
   "Alleen gratis of op donatie": "Only free or donation-based", "€0 Alleen gratis": "€0 Free only", "Alle plekken": "All venues",
   "Niets": "None", "Alleen ★": "Only ★", "Beeld": "Images", "Compact": "Compact", "Programma": "Programme", "Toon events": "Show events",
   "Taal": "Language", "📅 Abonneer in je agenda (iCal)": "📅 Subscribe in your calendar (iCal)", "Installeer app": "Install app",
-  "Bijgewerkt": "Updated", "Events": "Events", "Favoriet": "Save", "Delen": "Share",
+  "dit apparaat telt niet mee": "this device isn't counted", "Bijgewerkt": "Updated", "Events": "Events", "Favoriet": "Save", "Delen": "Share",
   "Als app op je telefoon:": "As an app on your phone:", "deel-knop": "share button", "Zet op beginscherm": "Add to Home Screen",
   "App installeren": "Install app",
   // map
@@ -607,7 +607,7 @@ function renderCats() {
 // a visitor is recognised for ~8 hours. One ping per tab that is opened, only on the real site; no script of theirs is loaded.
 const counted = new Set();
 function countView() {
-  if (!/(^|\.)mokumagenda\.nl$/.test(location.hostname) || navigator.webdriver) return;
+  if (!/(^|\.)mokumagenda\.nl$/.test(location.hostname) || navigator.webdriver || store.get("nocount", false)) return;
   const ping = (p, t, event) => {
     if (counted.has(p)) return;
     counted.add(p);
@@ -618,6 +618,19 @@ function countView() {
   const [path, title] = { list: ["/lijst", "Lijst"], week: ["/week", "Week"], map: ["/pils", "Pils"], feedback: ["/feedback", "Feedback"] }[state.view] || [];
   if (path) ping(path, title);
   if (navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) ping("app", "Geopend vanaf het beginscherm", true);
+}
+
+// The owner's own phone/laptop (user wish Dec 2026): five taps on "Bijgewerkt …" at the bottom of the list switches counting off or on
+// for this device. Per device instead of per IP address, because a phone's address changes all the time.
+function showUpdated(text) {
+  const p = $("#updated"), show = () => { p.textContent = text + (store.get("nocount", false) ? " · " + tr("dit apparaat telt niet mee") : ""); };
+  let taps = 0, timer;
+  p.onclick = () => {
+    clearTimeout(timer); timer = setTimeout(() => { taps = 0; }, 1500);
+    if (++taps < 5) return;
+    taps = 0; store.set("nocount", !store.get("nocount", false)); show();
+  };
+  show();
 }
 
 function render() {
@@ -1227,7 +1240,7 @@ async function load() {
     state.events = loaded.filter((ev) => ev.kind !== "weekly").concat(loaded.filter((ev) => ev.kind === "weekly").flatMap(expandWeekly))
       // per day: timed events first, events without a known time at the end of that day
       .sort((a, b) => a._day.localeCompare(b._day) || (a.all_day ? 1 : 0) - (b.all_day ? 1 : 0) || a._start - b._start);
-    if (data.generated) $("#updated").textContent = tr("Bijgewerkt") + " " + fmtStamp.format(new Date(data.generated));
+    if (data.generated) showUpdated(tr("Bijgewerkt") + " " + fmtStamp.format(new Date(data.generated)));
   } catch (err) {
     $("#list").innerHTML = `<p class="empty">${tr("Kon de agenda niet laden.")}</p>`;
     console.error(err);

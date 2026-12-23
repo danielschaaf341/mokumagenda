@@ -241,6 +241,7 @@ Safari's own button (people read over it). The farewell page opens Safari itself
 GoatCounter (`mokumagenda.goatcounter.com`, the user's account, Dec 2026): `countView()` in app.js sends one image ping per opened tab
 (/lijst, /week, /pils, /feedback) plus event `app` when started from the home screen. Only on mokumagenda.nl, never in automated browsers;
 no cookies, no script of theirs. Unique = recognised for ~8 hours, so not strictly per day.
+Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counted on that device (`nocount`), five more = counted again.
 
 ## App, share link, dedupe, notifications
 
