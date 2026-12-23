@@ -1106,8 +1106,13 @@ html.kb-open .tabbar { visibility: hidden; }
 .hs-card li.hs-first span { background: #f6e7c1; border-color: #f6e7c1; color: #5c4100; }
 .hs-foot { position: relative; }
 .hs-foot:has(.hs-arrow) .hs-later { width: 50%; margin-left: 50%; }
-.hs-arrow { position: absolute; left: calc(26.7vw - 20px); top: 12px; margin-left: -12px; width: 24px; height: 24px; color: var(--text); }
-.hs-arrow svg { display: block; width: 24px; height: 24px; }
+/* points at Safari's own button; bounces so it reads as "down there" (user wish Dec 2026) */
+.hs-arrow { position: absolute; left: calc(26.7vw - 20px); top: 2px; margin-left: -20px; width: 40px; height: 40px; color: #a87400; pointer-events: none;
+  animation: hs-bounce 1.1s ease-in-out infinite; }
+.hs-arrow svg { display: block; width: 40px; height: 40px; }
+@keyframes hs-bounce { 0%, 100% { transform: translateY(-7px); } 50% { transform: translateY(7px); } }
+@media (prefers-color-scheme: dark) { .hs-arrow { color: #f6e7c1; } }
+@media (prefers-reduced-motion: reduce) { .hs-arrow { animation: none; } }
 .hs-card button { display: block; width: 100%; min-height: 48px; border-radius: 12px; border: 0; font-size: 16px; font-weight: 600; }
 .hs-later { background: none; color: var(--muted); }
 .hs-install { display: none !important; background: var(--text); color: var(--bg); }
