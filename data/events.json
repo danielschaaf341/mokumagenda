@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T15:54:30+01:00",
+ "generated": "2026-12-23T16:11:08+01:00",
  "window_days": 42,
  "count": 1091,
  "events": [
@@ -201,12 +201,13 @@
    "id": "richel-15499",
    "title": "VPRO Boeken komt naar Amsterdam!",
    "venue": "Theater De Richel",
-   "start": "2026-12-21T19:00:00+01:00",
+   "start": "2026-12-21T00:00:00+01:00",
    "url": "https://theaterderichel.nl/evenementen/vpro-boeken-komt-naar-amsterdam/",
    "category": "talk",
    "end": "2027-01-11T23:00:00+01:00",
    "status": "normal",
    "kind": "series",
+   "all_day": true,
    "subtitle": "Literatuur",
    "source": "richel",
    "added": "2026-12-02"
@@ -266,21 +267,6 @@
    "kind": "event",
    "source": "concertgebouw",
    "added": "2026-12-03"
-  },
-  {
-   "id": "ita-1059",
-   "title": "Alice in Wonderland (8+)",
-   "venue": "Stadsschouwburg (ITA)",
-   "start": "2026-12-23T14:30:00+01:00",
-   "url": "https://ita.nl/nl/voorstellingen/alice-in-wonderland-8",
-   "category": "theatre",
-   "end": "2026-12-23T15:55:00+01:00",
-   "status": "normal",
-   "image": "https://media.ita.nl/media/toma-alice-winterbeeld-digi-1920-1080.jpg?guid=09cd282d-2d6a-4c7a-94d6-aa430bfc5cac",
-   "kind": "event",
-   "subtitle": "De Toneelmakerij / DOX / Paul Knieriem · Jeugd en familie",
-   "source": "ita",
-   "added": "2026-12-02"
   },
   {
    "id": "joesgarage-f897b2bf5ef8",
@@ -513,7 +499,7 @@
    "url": "https://www.dekleinekomedie.nl/agenda/ayoub-lp48",
    "category": "theatre",
    "status": "sold_out",
-   "price": "€ 12,25–€ 25,00",
+   "price": "€ 13,25–€ 25,00",
    "image": "https://img.dekleinekomedie.nl/iKpiNfYgyKCF3LNdn1ARhVXuKFsfxXobZJ0jSno2lMk/c:3967:2242:nowe:0:1935/s:690:390:1/format:png/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzI5NF9vcmlnLnBuZw",
    "kind": "event",
    "subtitle": "En verbied vogels om te fluiten",
@@ -935,7 +921,7 @@
    "start": "2026-12-25T14:15:00+01:00",
    "url": "https://www.concertgebouw.nl/concerten/45896692-concertgebouworkest-kerstmatinee-met-klaus-makela",
    "category": "music",
-   "status": "sold_out",
+   "status": "normal",
    "kind": "event",
    "source": "concertgebouw",
    "added": "2026-12-02"
@@ -13917,6 +13903,19 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-21"
+  },
+  {
+   "id": "mezrab-5148",
+   "title": "Givēh presents: Kamran & Hooman Theme Party ♫",
+   "venue": "Mezrab",
+   "start": "2027-01-30T20:00:00+01:00",
+   "url": "https://mezrab.nl/events/giveh-kamran-hooman/",
+   "category": "club",
+   "end": "2027-01-31T01:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "mezrab",
+   "added": "2026-12-23"
   },
   {
    "id": "jazzin-8b7020aafb01",
