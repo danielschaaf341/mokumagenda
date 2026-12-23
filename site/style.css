@@ -423,8 +423,6 @@ body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   align-items: center; gap: 2px; font-size: .68rem; font-weight: 600; padding: 4px 0; }
 .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .tabbar button[aria-selected="true"] { color: var(--accent); }
-.tabbar button[data-view="saved"][aria-selected="true"] { color: var(--star); }
-.tabbar button[data-view="saved"][aria-selected="true"] svg { fill: currentColor; }
 .tabbar #filter-tab[aria-expanded="true"] { color: var(--text); }
 .tabbar .badge { position: absolute; top: 0; left: calc(50% + 6px); min-width: 17px; height: 17px; border-radius: 999px;
   background: var(--accent); color: #fff; font-size: .66rem; display: grid; place-items: center; padding: 0 4px; }
@@ -459,7 +457,7 @@ body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 html.sheet-open { overflow: hidden; }
 
 /* views: day strip only in the list; map leaves room for the tab bar */
-html[data-view="week"] #daystrip, html[data-view="saved"] #daystrip { display: none !important; }
+html[data-view="week"] #daystrip, html[data-view="feedback"] #daystrip, html[data-view="feedback"] #summary { display: none !important; }
 .map { height: calc(100dvh - var(--header-h, 70px) - 128px - 68px - env(safe-area-inset-bottom)); }
 @media (max-width: 899px) { .map-sheet { bottom: calc(66px + env(safe-area-inset-bottom)); max-height: 55vh; } }
 
@@ -788,7 +786,7 @@ html[data-view="map"] #summary, html[data-view="map"] #series, html[data-view="m
 .map-credits[hidden] { display: none; }
 .map-credits a { color: inherit; }
 .pils-legend { display: none; }
-html[data-view="map"] .foot { display: none; }   /* Pils: no agenda footer (subscribe / updated / sources), user wish Dec 2026 */
+html[data-view="map"] .foot, html[data-view="feedback"] .foot { display: none; }   /* Pils: no agenda footer (subscribe / updated / sources), user wish Dec 2026 */
 /* price tags a bit bigger and the same size when zoomed out (user wish Dec 2026) */
 .pm { font-size: 14px; padding: 4px 8px; font-weight: 600; }
 .pils-map.far .pm { font-size: 13px; padding: 3px 7px; }
@@ -1115,3 +1113,34 @@ html.kb-open .tabbar { visibility: hidden; }
 .hs-install { display: none !important; background: var(--text); color: var(--bg); }
 .can-install .hs-install { display: block !important; }
 .can-install .hs-step { display: none; }
+
+/* Feedback tab (Dec 2026): three buttons, then a short form */
+.fb { max-width: 560px; margin: 0 auto; padding: 20px 0 8px; }
+.fb [hidden] { display: none; }
+.fb svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fb-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 18px 16px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--card); color: var(--text); text-align: left; font-size: 17px; line-height: 1.3; }
+.fb-row > svg:first-child { color: var(--accent); }
+.fb-row span { flex: 1; }
+.fb-row b { font-weight: 600; }
+.fb-row small { display: block; margin-top: 2px; font-size: 14.5px; color: var(--muted); }
+.fb .fb-ch { width: 18px; color: var(--muted); }
+.fb-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -12px 0 4px -4px; padding: 0 12px 0 0; border: 0; background: none; color: var(--muted); font-size: 15px; }
+.fb .fb-back svg { width: 18px; height: 18px; }
+.fb h2 { margin: 0 0 18px; font-size: 24px; line-height: 1.2; }
+.fb label { display: block; margin: 0 0 6px; font-size: 15px; font-weight: 500; }
+.fb label span { font-weight: 400; color: var(--muted); }
+.fb textarea, .fb input { display: block; width: 100%; margin: 0 0 16px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  color: var(--text); font: inherit; font-size: 16px; line-height: 1.45; resize: vertical; }
+.fb-send { display: block; width: 100%; min-height: 50px; border: 0; border-radius: 12px; background: #f6e7c1; color: #5c4100; font-size: 17px; font-weight: 600; }
+.fb-send:disabled { opacity: .5; }
+.fb-error { margin: 0 0 12px; color: var(--accent); }
+.fb-done { padding: 48px 0 32px; text-align: center; }
+.fb-done h2 { margin-bottom: 6px; }
+.fb-done p { margin: 0 0 24px; color: var(--muted); }
+.fb-again { min-height: 46px; padding: 0 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font-size: 16px; }
+/* flag next to a price: quiet until tapped */
+.ps-hero .ps-flag { align-self: center; margin-left: auto; }
+.ps-flag:not(.sure) { background: none; color: var(--muted); }
+.ps-flag.on { color: #b8432c; opacity: 1; cursor: default; }
+.ps-flag.on svg { fill: currentColor; }
