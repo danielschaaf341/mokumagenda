@@ -249,8 +249,8 @@ Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counte
 
 ## App, share link, dedupe, notifications
 
-- **Not indexed** (user wish Dec 2026): `<meta name="robots" content="noindex, nofollow">` in index.html
-  (instead of a robots.txt).
+- **Findable in Google** (user wish, 23 Dec 2026; was noindex before): title, description, canonical and og: tags in index.html, plus
+  `site/robots.txt` and `site/sitemap.xml` (one URL). The farewell page in `moved/` stays noindex.
 - **Installable app (PWA)**: `site/manifest.webmanifest`, `site/icons/`, `site/sw.js` (network-first for
   same-origin files, cached copy offline; map tiles/fonts are not cached by us). Footer shows install tips
   (+ an install button where the browser fires `beforeinstallprompt`). Bump `CACHE` in sw.js only when the
