@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23T17:26:39+01:00",
+ "generated": "2026-12-23T17:39:55+01:00",
  "window_days": 42,
- "count": 1090,
+ "count": 1092,
  "events": [
   {
    "id": "eye-1633828",
@@ -210,21 +210,6 @@
    "subtitle": "Literatuur",
    "source": "richel",
    "added": "2026-12-02"
-  },
-  {
-   "id": "melkweg-28611",
-   "title": "Techno Tuesday: Dexon",
-   "venue": "Melkweg",
-   "start": "2026-12-22T23:30:00+01:00",
-   "url": "https://www.melkweg.nl/nl/agenda/techno-tuesday-dexon-22-12-2026",
-   "category": "club",
-   "end": "2026-12-23T05:00:00+01:00",
-   "status": "normal",
-   "image": "https://assets.melkweg.nl/eventpages/1e758827-bfab-4c48-9020-f00f806d5347/techno-tuesday-maart-header-(2).jpg",
-   "kind": "event",
-   "subtitle": "Dexon / Alix / JP aka Lonestriker",
-   "source": "melkweg",
-   "added": "2026-12-23"
   },
   {
    "id": "instagram-18129569770682139-2",
@@ -471,7 +456,8 @@
    "start": "2026-12-23T20:15:00+01:00",
    "url": "https://www.dekleinekomedie.nl/agenda/ayoub-lp48",
    "category": "theatre",
-   "status": "normal",
+   "status": "sold_out",
+   "price": "€ 10,75–€ 20,00",
    "image": "https://img.dekleinekomedie.nl/iKpiNfYgyKCF3LNdn1ARhVXuKFsfxXobZJ0jSno2lMk/c:3967:2242:nowe:0:1935/s:690:390:1/format:png/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzI5NF9vcmlnLnBuZw",
    "kind": "event",
    "subtitle": "En verbied vogels om te fluiten",
@@ -6404,6 +6390,7 @@
    "status": "normal",
    "image": "https://assets.melkweg.nl/eventpages/c67f1d3d-ec1b-45b2-b940-f82c020cfe1f/AFTERHOURS_cms.jpg",
    "kind": "event",
+   "subtitle": "support: Wayloz",
    "source": "melkweg",
    "added": "2026-12-02"
   },
@@ -8425,8 +8412,9 @@
    "category": "club",
    "end": "2027-01-17T05:00:00+01:00",
    "status": "normal",
-   "image": "https://assets.melkweg.nl/eventpages/c1734fc7-d1f8-46a8-b1c4-a7ecc9df1e76/270116_CybersexPresents_Banner.jpg",
+   "image": "https://assets.melkweg.nl/eventpages/63625839-9cc4-46b3-a8a2-c5f09c148374/270116_CybersexPresents_Banner.jpg",
    "kind": "event",
+   "subtitle": "Cybersex / Twiena / Melis",
    "source": "melkweg",
    "added": "2026-12-06"
   },
@@ -9320,20 +9308,6 @@
    "added": "2026-12-15"
   },
   {
-   "id": "richel-13156",
-   "title": "Open BAK",
-   "venue": "Theater De Richel",
-   "start": "2027-01-19T00:00:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/open-bak-27/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "all_day": true,
-   "subtitle": "Cabaret, Kleinkunst, Muziek, Poëzie, Theater",
-   "source": "richel",
-   "added": "2026-12-09"
-  },
-  {
    "id": "mezrab-4945",
    "title": "Samizdat: Stories from the Underground",
    "venue": "Mezrab",
@@ -9467,6 +9441,31 @@
    "status": "normal",
    "kind": "event",
    "source": "concertgebouw",
+   "added": "2026-12-09"
+  },
+  {
+   "id": "concertgebouw-2ed21b21b084",
+   "title": "Nieuwe Blik Terug: Surinaamse componisten Deel 2 - Baithak Gana Special",
+   "venue": "Het Concertgebouw",
+   "start": "2027-01-19T20:15:00+01:00",
+   "url": "https://www.concertgebouw.nl/concerten/43931235-nieuwe-blik-terug-surinaamse-componisten-deel-2---baithak-gana-special",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "source": "concertgebouw",
+   "added": "2026-12-23"
+  },
+  {
+   "id": "richel-13156",
+   "title": "Open BAK",
+   "venue": "Theater De Richel",
+   "start": "2027-01-19T20:15:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/open-bak-27/",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Cabaret, Kleinkunst, Muziek, Poëzie, Theater",
+   "source": "richel",
    "added": "2026-12-09"
   },
   {
@@ -10793,6 +10792,21 @@
    "added": "2026-12-12"
   },
   {
+   "id": "melkweg-29035",
+   "title": "Fiesta Macumba",
+   "venue": "Melkweg",
+   "start": "2027-01-22T23:30:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/fiesta-macumba-22-01-2027",
+   "category": "club",
+   "end": "2027-01-23T05:00:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/e1686853-6242-4aad-aa31-19128f18d31f/fiesta-macumba.jpg",
+   "kind": "event",
+   "subtitle": "MAX: Fiesta Macumba Soundsystem, toda la noche! / OZ (Salsa, Bachata & Merengue): DJ's: DJ Ryad + Latin Master / Show: TBA / Workshop & Animation: TBA / 1st Floor: Latin Karaoke / Cocktails by Showbar / Food by TBA",
+   "source": "melkweg",
+   "added": "2026-12-23"
+  },
+  {
    "id": "melkweg-28673",
    "title": "Italorator",
    "venue": "Melkweg",
@@ -11245,7 +11259,7 @@
    "url": "https://www.melkweg.nl/nl/agenda/your-name-2016-23-01-2027",
    "category": "film",
    "end": "2027-01-23T23:15:00+01:00",
-   "status": "normal",
+   "status": "cancelled",
    "image": "https://assets.melkweg.nl/eventpages/2da9425b-e86f-4750-8d57-8c8080ff44e3/Your-Name_st_9_jpg_sd-high-(1).jpg",
    "kind": "event",
    "source": "melkweg",
@@ -13093,6 +13107,21 @@
    "subtitle": "Support: Metteson",
    "source": "melkweg",
    "added": "2026-12-19"
+  },
+  {
+   "id": "melkweg-29047",
+   "title": "SAWA SAWA – The night belongs to all of us",
+   "venue": "Melkweg",
+   "start": "2027-01-29T19:30:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/sawa-sawa-the-night-belongs-to-all-of-us-29-01-2027",
+   "category": "other",
+   "end": "2027-01-29T22:45:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/0a980d75-c6e8-493b-abd7-200c65e4929d/189A9C69-4994-440E-B97F-0BE0A0135283-377-00000001C7C96815.jpg",
+   "kind": "event",
+   "subtitle": "Sawa DJs: Diako, Zol, Mash, Okra & Mo Support DJs: Sam Southern & Jewe",
+   "source": "melkweg",
+   "added": "2026-12-23"
   },
   {
    "id": "paradiso-2926208",
