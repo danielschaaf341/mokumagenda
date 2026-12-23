@@ -122,10 +122,9 @@ const EN_TEXT = {
   "Muziek": "Music", "Theater": "Theatre", "Eten": "Food", "Overig": "Other",
   "Uitverkocht": "Sold out", "Afgelast": "Cancelled", "Verplaatst": "Moved",
   "Vandaag": "Today", "Morgen": "Tomorrow", "vandaag": "today",
-  "Verwijder uit favorieten": "Remove from saved", "Markeer als favoriet": "Save",
   "Tijd onbekend": "Time unknown", "Tijd nog onbekend": "Time not known yet",
   "Geen events gevonden met deze filters.": "No events match these filters.",
-  "Agenda": "What's on", "Dit weekend": "This weekend", "Deze week": "This week", "★ Bewaard": "★ Saved", "Bewaard": "Saved", "★ Alleen bewaard": "★ Only saved",
+  "Agenda": "What's on", "Dit weekend": "This weekend", "Deze week": "This week",
   "Kaart": "Map", "Week": "Week", "Lijst": "List",
   "Wat mis je?": "What's missing?", "Ik mis een event of plek": "I'm missing an event or venue", "Een feest, café, theater…": "A party, bar, theatre…",
   "Ik mis een functie": "I'm missing a feature", "Iets wat de app nog niet kan": "Something the app can't do yet", "Algemene feedback": "General feedback", "Al het andere": "Anything else",
@@ -146,7 +145,7 @@ const EN_TEXT = {
   "Alleen gratis of op donatie": "Only free or donation-based", "€0 Alleen gratis": "€0 Free only", "Alle plekken": "All venues",
   "Niets": "None", "Alleen ★": "Only ★", "Beeld": "Images", "Compact": "Compact", "Programma": "Programme", "Toon events": "Show events",
   "Taal": "Language", "📅 Abonneer in je agenda (iCal)": "📅 Subscribe in your calendar (iCal)", "Installeer app": "Install app",
-  "dit apparaat telt niet mee": "this device isn't counted", "Bijgewerkt": "Updated", "Events": "Events", "Favoriet": "Save", "Delen": "Share",
+  "dit apparaat telt niet mee": "this device isn't counted", "Bijgewerkt": "Updated", "Events": "Events", "Delen": "Share",
   "Als app op je telefoon:": "As an app on your phone:", "deel-knop": "share button", "Zet op beginscherm": "Add to Home Screen",
   "App installeren": "Install app",
   // map
@@ -177,17 +176,15 @@ const store = {
   set(key, value) { try { localStorage.setItem("agenda." + key, JSON.stringify(value)); } catch { /* private mode */ } },
 };
 
-const URL_VIEWS = { lijst: "list", week: "week", pils: "map", kaart: "map", feedback: "feedback", bewaard: "list" };   // "map" = the Pils view (kaart: old links); bewaard: the old Bewaard tab, now the filter "Alleen bewaard"
+const URL_VIEWS = { lijst: "list", week: "week", pils: "map", kaart: "map", feedback: "feedback", bewaard: "list" };   // "map" = the Pils view (kaart: old links); bewaard: the old Bewaard tab, now simply the list
 const urlParams = new URLSearchParams(location.search);
 
 const state = {
   events: [],
   view: URL_VIEWS[urlParams.get("view")] || (store.get("view", "list") === "saved" ? "list" : store.get("view", "list")),
-  savedOnly: urlParams.get("view") === "bewaard",   // filter "Alleen bewaard"; not remembered, so the app never opens on an empty list
   quick: ["all", "today", "weekend", "week"].includes(store.get("quick", "all")) ? store.get("quick", "all") : "all",
   cats: new Set(store.get("cats", [])),          // empty = all categories
   hiddenVenues: new Set(store.get("hiddenVenues", [])),
-  favEvents: new Set(store.get("favEvents", [])),
   favVenues: new Set(store.get("favVenues", [])),
   search: "",
   clubMode: store.get("clubMode", "on"),          // on | only | off
@@ -231,7 +228,7 @@ function relLabel(k) {
 }
 
 // ---------------------------------------------------------------- filtering
-function isFav(ev) { return state.favEvents.has(ev.id) || state.favVenues.has(ev.venue); }
+function isFav(ev) { return state.favVenues.has(ev.venue); }
 
 // Started more than 2 hours ago (and not still running per its end time) → no longer shown.
 const PAST_MS = 2 * 3600e3;
@@ -245,7 +242,6 @@ function isOver(ev) {
 function matches(ev, { ignoreQuick = false } = {}) {
   if (isOver(ev)) return false;
   if (state.freeOnly && !ev.free) return false;
-  if (state.savedOnly && !state.favEvents.has(ev.id)) return false;
   if (state.clubMode === "off" && ev.category === "club") return false;
   if (state.clubMode === "only" && ev.category !== "club") return false;
   if (state.cats.size && !state.cats.has(ev.category)) return false;
@@ -270,14 +266,6 @@ function matches(ev, { ignoreQuick = false } = {}) {
 const $ = (sel) => document.querySelector(sel);
 const tpl = $("#event-tpl");
 
-function starButton(btn, ev) {
-  const on = state.favEvents.has(ev.id);
-  btn.textContent = on ? "★" : "☆";
-  btn.setAttribute("aria-pressed", String(on));
-  btn.setAttribute("aria-label", tr(on ? "Verwijder uit favorieten" : "Markeer als favoriet"));
-  btn.dataset.id = ev.id;
-}
-
 function eventNode(ev) {
   const node = tpl.content.firstElementChild.cloneNode(true);
   node.dataset.cat = ev.category;
@@ -296,7 +284,6 @@ function eventNode(ev) {
   const price = ev.free && !/gratis|free|donat/i.test(ev.price || "") ? (ev.price ? `${ev.price} (gratis/donatie)` : "gratis") : ev.price;
   node.querySelector(".ev-sub").textContent = [ev.subtitle, price].filter(Boolean).map(localText).join(" · ");
   if (ev.status === "cancelled") node.classList.add("dim");
-  starButton(node.querySelector(".star"), ev);
   shareButton(node.querySelector(".share"), ev);
   const img = node.querySelector(".ev-img");
   if (state.design === "beeld" || state.design === "programma") {
@@ -306,7 +293,7 @@ function eventNode(ev) {
   return node;
 }
 
-// Share button under the star: the phone's own share sheet with just the event link;
+// Share button: the phone's own share sheet with just the event link;
 // browsers without one (most desktops) open WhatsApp with the link.
 function shareButton(btn, ev) {
   if (!btn) return;
@@ -339,10 +326,7 @@ function seriesCard(ev, text, label) {
   strong.textContent = ev.title;
   const small = document.createElement("small");
   small.textContent = text;
-  const star = document.createElement("button");
-  star.className = "star";
-  starButton(star, ev);
-  a.append(strong, small, star);
+  a.append(strong, small);
   return a;
 }
 
@@ -394,8 +378,7 @@ function renderWeekly(weekly) {
       const title = document.createElement("span"); title.className = "wk-title"; title.textContent = ev.title;
       const meta = document.createElement("small"); meta.textContent = [ev.venue, rest].filter(Boolean).join(" · ");
       body.append(title, meta);
-      const star = document.createElement("button"); star.className = "star"; starButton(star, ev);
-      row.append(t, body, star);
+      row.append(t, body);
       group.append(row);
     }
     box.append(group);
@@ -488,10 +471,7 @@ function renderList() {
   list.replaceChildren(frag);
   if (list.firstElementChild) list.firstElementChild.after(series);   // "Loopt nu" under the first day (user wish Dec 2026)
   renderDayStrip([...days.keys()]);
-  if (!count) list.innerHTML = state.savedOnly && !state.favEvents.size
-    ? (EN ? '<p class="empty">Nothing saved yet.<br>Tap ☆ on an event to keep it here.</p>'
-          : '<p class="empty">Nog niets bewaard.<br>Tik op ☆ bij een event om het hier te bewaren.</p>')
-    : `<p class="empty">${tr("Geen events gevonden met deze filters.")}</p>`;
+  if (!count) list.innerHTML = `<p class="empty">${tr("Geen events gevonden met deze filters.")}</p>`;
   $("#summary").textContent = `${count} event${count === 1 ? "" : "s"}`;
 }
 
@@ -640,7 +620,6 @@ function render() {
   document.querySelectorAll("#quick button").forEach((b) => b.classList.toggle("on", b.dataset.quick === activeQuick()));
   document.querySelectorAll(".club-mode button[data-club]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.club === state.clubMode)));
   $("#free-btn").setAttribute("aria-pressed", String(state.freeOnly));
-  $("#saved-btn").setAttribute("aria-pressed", String(state.savedOnly));
   $("#list").hidden = state.view !== "list";
   $("#feedback").hidden = state.view !== "feedback";
   $("#week").hidden = state.view !== "week";
@@ -654,9 +633,9 @@ function render() {
 }
 
 // ---------------------------------------------------------------- header title, tab bar, filter badge
-const PERIOD_TITLE = { all: "Agenda", today: "Vandaag", weekend: "Dit weekend", week: "Deze week", fav: "Bewaard" };
+const PERIOD_TITLE = { all: "Agenda", today: "Vandaag", weekend: "Dit weekend", week: "Deze week" };
 function activeFilterCount() {
-  return state.cats.size + (state.clubMode !== "on" ? 1 : 0) + (state.freeOnly ? 1 : 0) + (state.savedOnly ? 1 : 0) + (state.hiddenVenues.size ? 1 : 0);
+  return state.cats.size + (state.clubMode !== "on" ? 1 : 0) + (state.freeOnly ? 1 : 0) + (state.hiddenVenues.size ? 1 : 0);
 }
 function visibleCount() {
   return state.events.filter((ev) => (!ev.kind || ev.kind === "event") && matches(ev)).length;
@@ -680,7 +659,6 @@ function renderChrome() {
   for (const c of state.cats) pill(CATS[c] || c, () => { state.cats.delete(c); store.set("cats", [...state.cats]); renderCats(); });
   if (state.clubMode !== "on") pill(tr(state.clubMode === "only" ? "Alleen clubs" : "Zonder clubs"), () => { state.clubMode = "on"; store.set("clubMode", "on"); });
   if (state.freeOnly) pill(tr("€0 gratis"), () => { state.freeOnly = false; store.set("freeOnly", false); });
-  if (state.savedOnly) pill(tr("★ Bewaard"), () => { state.savedOnly = false; });
   if (state.hiddenVenues.size) pill(tr("Plekken"), () => { state.hiddenVenues.clear(); store.set("hiddenVenues", []); renderVenues(); });
   if (state.search) pill(`“${state.search}”`, () => { state.search = ""; $("#search").value = ""; });
   box.hidden = !box.childElementCount || state.view === "feedback" || state.view === "map";
@@ -846,12 +824,6 @@ function bindFeedback() {
 }
 
 // ---------------------------------------------------------------- events
-function toggleFavEvent(id) {
-  state.favEvents.has(id) ? state.favEvents.delete(id) : state.favEvents.add(id);
-  store.set("favEvents", [...state.favEvents]);
-  render();
-}
-
 // Static text in index.html: elements marked data-t (text), data-t-html, data-t-aria, data-t-title, data-t-ph (placeholder)
 function applyLanguage() {
   document.documentElement.lang = LANG;
@@ -895,7 +867,7 @@ function bind() {
   $("#sheet-backdrop").addEventListener("click", () => openSheet(false));
   $("#fs-done").addEventListener("click", () => { openSheet(false); window.scrollTo({ top: 0 }); });
   $("#fs-reset").addEventListener("click", () => {
-    state.cats.clear(); state.clubMode = "on"; state.freeOnly = false; state.savedOnly = false; state.hiddenVenues.clear();
+    state.cats.clear(); state.clubMode = "on"; state.freeOnly = false; state.hiddenVenues.clear();
     if (state.quick !== "fav") state.quick = "all";
     store.set("quick", "all");
     state.mapRange = "day";
@@ -938,7 +910,6 @@ function bind() {
   $("#free-btn").addEventListener("click", () => {
     state.freeOnly = !state.freeOnly; store.set("freeOnly", state.freeOnly); render();
   });
-  $("#saved-btn").addEventListener("click", () => { state.savedOnly = !state.savedOnly; render(); });
   bindFeedback();
   document.querySelector(".club-mode").addEventListener("click", (e) => {
     const mode = e.target.closest("button")?.dataset.club;
@@ -989,10 +960,6 @@ function bind() {
   document.body.addEventListener("click", (e) => {
     const share = e.target.closest(".share[data-url]");
     if (share) { e.preventDefault(); e.stopPropagation(); shareEvent(share); return; }
-    const star = e.target.closest(".star[data-id]");
-    if (!star) return;
-    e.preventDefault(); e.stopPropagation();
-    toggleFavEvent(star.dataset.id);
   });
   $("#prev-week").addEventListener("click", () => { state.weekOffset = Math.max(0, state.weekOffset - 1); render(); });
   $("#next-week").addEventListener("click", () => { state.weekOffset = Math.min(WEEKS_AHEAD - 1, state.weekOffset + 1); render(); });
