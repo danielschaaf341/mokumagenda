@@ -1002,6 +1002,7 @@ function homeScreenSheet() {
 // Shown once to everyone who opens the app after this update (remembered in localStorage); the Pils tab keeps a small
 // dot until it has been opened once. Four short cards with a small picture each, tap "Volgende" or swipe (user wish
 // Dec 2026: show how it works, but little to read). To announce something new later: change ANNOUNCE and TOUR.
+const ANNOUNCE_ON = false;        // switched off for now (user wish Dec 2026), code kept: true shows it again
 const ANNOUNCE = "pils-tour-2";   // "2": NIEUW card + spotlight on the Pils tab first
 function markPilsSeen() {
   store.set("pilsVisited", true);
@@ -1030,7 +1031,7 @@ const TOUR = [
 function announce() {
   const tab = document.querySelector('.tabbar button[data-view="map"]');
   if (!store.get("pilsVisited", false) && tab) tab.classList.add("is-new");
-  if (store.get("announce", "") === ANNOUNCE) return;
+  if (!ANNOUNCE_ON || store.get("announce", "") === ANNOUNCE) return;
   const box = document.createElement("div");
   box.className = "announce intro";
   box.setAttribute("role", "dialog");
