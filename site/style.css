@@ -1108,8 +1108,6 @@ html.kb-open .tabbar { visibility: hidden; }
 .hs-card li + li { border-top: 1px solid var(--line); }
 .hs-card li span { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); }
 .hs-card li svg { width: 24px; height: 24px; }
-.hs-card li img { width: 40px; height: 40px; border-radius: 10px; filter: grayscale(1); opacity: .6; }
-.hs-card li.hs-old span { border: 0; }
 .hs-card li > div { flex: 1; font-size: 17px; }
 .hs-card li span.round { border-radius: 50%; }
 .hs-bar { display: flex; align-items: center; gap: 10px; height: 46px; margin-top: 8px; padding: 0 14px 0 4px; border-radius: 23px;
@@ -1122,4 +1120,3 @@ html.kb-open .tabbar { visibility: hidden; }
 .hs-install { display: none !important; background: var(--text); color: var(--bg); }
 .can-install .hs-install { display: block !important; }
 .can-install .hs-step { display: none; }
-.can-install li.hs-old { border-top: 0; }

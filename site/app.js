@@ -15,7 +15,7 @@ const LOCALE = EN ? "en-GB" : "nl-NL";
 const EN_TEXT = {
   "Zet mokumagenda op je beginscherm": "Put mokumagenda on your home screen", "Tik op": "Tap", "Kies": "Choose",
   "Tik onderin op dit knopje": "Tap this button at the bottom", "Tik op het pijltje": "Tap the arrow", "Tik op het menu": "Tap the menu",
-  "Verwijder de oude <b>Agenda</b>": "Delete the old <b>Agenda</b>", "Niet nu": "Not now",
+  "Niet nu": "Not now",
   // Pils (Dec 2026)
   "Nieuw in de app: een kaart met de prijs van een vaasje in heel Amsterdam. Weet jij er een? Zet hem erop.": "New in the app: a map with the price of a beer all over Amsterdam. Know one? Put it on the map.",
   "Naar de kaart": "Open the map", "Overslaan": "Skip", "Buurtcafé": "Local pub", "Bruin café": "Brown café", "Café op de hoek": "Corner bar", "Terug": "Back", "Volgende": "Next", "Aan de slag": "Let's go",
@@ -956,7 +956,7 @@ function bind() {
 
 // ---------------------------------------------------------------- "put it on your home screen" sheet (move to mokumagenda.nl)
 // Only on the new domain, on phones, not in the installed app; once ("Niet nu" is remembered). People who come from the
-// farewell page on the old address (?van=oud, see moved/) always get it, with the extra line about the old icon.
+// farewell page on the old address (?van=oud, see moved/) always get it.
 let installEvent = null;
 async function installApp() {
   if (!installEvent) return false;
@@ -979,7 +979,6 @@ function homeScreenSheet() {
   const SHARE = svg("M12 15V3.5M8 7l4-3.8L16 7M8 10.5H6v10h12v-10h-2");
   const ADD = svg("M6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 4zM12 8.5v7M8.5 12h7");
   const MENU = `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></g></svg>`;
-  const OLD = `<img src="icons/icon-192.png" alt="">`;
   const MORE = svg("M5 9l7 7 7-7");
   // Safari 26+: no share button in the bar any more, but ≡ in the address bar → Share → View More → Add to Home Screen
   // (user's screenshots Dec 2026). The version is in "Version/26.x"; the iOS number in the user agent is frozen.
@@ -996,8 +995,7 @@ function homeScreenSheet() {
   const layer = document.createElement("div");
   layer.className = "homescreen" + (installEvent ? " can-install" : "");
   layer.innerHTML = `<div class="hs-card" role="dialog" aria-modal="true" aria-labelledby="hs-title"><h2 id="hs-title">${tr("Zet mokumagenda op je beginscherm")}</h2>
-    <ol>${rows.map(([i, t, cls]) => `<li class="hs-step">${i ? `<span class="${cls || ""}">${i}</span>` : ""}<div>${t}</div></li>`).join("")}
-    ${fromOld ? `<li class="hs-old"><span>${OLD}</span><div>${tr("Verwijder de oude <b>Agenda</b>")}</div></li>` : ""}</ol>
+    <ol>${rows.map(([i, t, cls]) => `<li class="hs-step">${i ? `<span class="${cls || ""}">${i}</span>` : ""}<div>${t}</div></li>`).join("")}</ol>
     <button class="hs-install" type="button">${tr("Installeer app")}</button><button class="hs-later" type="button">${tr("Niet nu")}</button></div>`;
   const close = () => { store.set("homescreen", true); layer.classList.remove("in"); setTimeout(() => layer.remove(), 250); };
   layer.addEventListener("click", (e) => { if (e.target === layer) close(); });

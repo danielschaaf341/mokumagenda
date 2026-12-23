@@ -220,7 +220,7 @@ Order: custom domain on this repo (old address then redirects) → HTTPS works �
 `amsterdam-agenda` with `moved/` (English "We've moved" page for old home-screen apps). The app name is now Mokumagenda.
 `homeScreenSheet()` in app.js: phones on the new domain, outside the installed app, once get "Zet mokumagenda op je beginscherm"
 (Safari 26+: ≡ in the address bar → Share → View More → Add to Home Screen, per the user's screenshots; older iPhones: Share → Add;
-Android: menu, or an install button where the browser offers one; button names follow the phone's language, not the site's); `?van=oud` always shows it, plus "Verwijder de oude Agenda".
+Android: menu, or an install button where the browser offers one; button names follow the phone's language, not the site's); `?van=oud` always shows it (the old app is only mentioned on the farewell page).
 
 ## App, share link, dedupe, notifications
 
