@@ -226,7 +226,8 @@ shows it any more.
 ## Own domain (move to mokumagenda.nl, Dec 2026)
 
 Domain at STRATO, DNS points to GitHub Pages (A/AAAA apex, `www` CNAME, a `_github-pages-challenge-…` TXT that must stay).
-The repo was renamed `amsterdam-agenda` → `mokumagenda` on 23 Dec 2026. The small repo `danielschaaf341/amsterdam-agenda` serves only
+The repo was renamed `amsterdam-agenda` → `mokumagenda` on 23 Dec 2026. A cloud session may still start with `origin` on the old name:
+check `git remote -v` before pulling or pushing, it must be `danielschaaf341/mokumagenda` (`git remote set-url origin …`). The small repo `danielschaaf341/amsterdam-agenda` serves only
 `moved/` (English "We've moved" page for old home-screen apps) at the old address: never push the agenda there. The app name is Mokumagenda.
 `homeScreenSheet()` in app.js: phones on the new domain, outside the installed app, once get "Zet mokumagenda op je beginscherm"
 (Safari 27: ≡ in the address bar → Share → View More → Add to Home Screen, per the user's screenshots; Safari 26: ••• right of the bar, then the same;
@@ -241,7 +242,8 @@ Safari's own button (people read over it). The farewell page opens Safari itself
 ## Visitor counter
 
 GoatCounter (`mokumagenda.goatcounter.com`, the user's account, Dec 2026): `countView()` in app.js sends one image ping per opened tab
-(/lijst, /week, /pils, /feedback) plus event `app` when started from the home screen. Events via `tally()` (also used by pils.js), each once per visit: `bezoek` (= the number of visits), `klik: <venue>`, `delen: event/café`,
+(/lijst, /week, /pils, /feedback) plus event `app` when started from the home screen. Events via `tally()` (also used by pils.js), each once per visit: `bezoeker per dag` (= unique visitors per
+calendar day: `countDay()`, localStorage keeps only the last counted date; user wish 23 Dec 2026), `bezoek` (= the number of visits, ~8 h), `klik: <venue>`, `delen: event/café`,
 `gebruikt: filter wat`, `pils: café geopend / prijs gemeld / prijs bevestigd`. Never what someone typed. Only on mokumagenda.nl, never in automated browsers;
 no cookies, no script of theirs. Unique = recognised for ~8 hours, so not strictly per day.
 Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counted on that device (`nocount`), five more = counted again.

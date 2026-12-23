@@ -569,7 +569,17 @@ function countView() {
   const [path, title] = { list: ["/lijst", "Lijst"], week: ["/week", "Week"], map: ["/pils", "Pils"], feedback: ["/feedback", "Feedback"] }[state.view] || [];
   if (path) tally(path, title, false);
   tally("bezoek", "Bezoeken (elk bezoek één keer)");
+  countDay();
   if (navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) tally("app", "Geopend vanaf het beginscherm");
+}
+// Unique visitors per calendar day (user wish, 23 Dec 2026): GoatCounter itself forgets a visitor after ~8 hours, so this browser
+// remembers only the date it was last counted. No id, nothing that says who it was.
+function countDay() {
+  const day = todayKey(), name = "bezoeker per dag";
+  if (store.get("countedDay", "") === day) return;
+  store.set("countedDay", day);
+  counted.delete(name);
+  tally(name, "Unieke bezoekers per dag");
 }
 // what people use (user wish Dec 2026): click-throughs per venue here; sharing, filters and Pils call tally() themselves.
 // Each at most once per visit, and never what someone typed.
@@ -579,7 +589,9 @@ document.addEventListener("click", (e) => {
 }, true);
 // an app that stays open in the background for hours and comes back = a new visit
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState !== "visible" || !countedAt || Date.now() - countedAt < 8 * 3600e3) return;
+  if (document.visibilityState !== "visible" || !countedAt) return;
+  countDay();                                          // left open overnight: a new day
+  if (Date.now() - countedAt < 8 * 3600e3) return;
   counted.clear(); countedAt = 0; countView();
 });
 
