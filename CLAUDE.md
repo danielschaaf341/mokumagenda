@@ -2,9 +2,9 @@
 
 Personal site that collects events from favourite Amsterdam venues into one calendar.
 Python scrapers → `data/events.json` (+ `status.json`, `events.ics`) → static Dutch site in `site/`
-→ GitHub Pages, refreshed **every 3 days** by `.github/workflows/update.yml` (~06:00 Europe/Amsterdam on day 1, 4, 7 … 31
-of the month, or when the data is 4+ days old; user wish Dec 2026). The site hides past days by the visitor's own clock.
-The scheduled Claude task (Melkweg snapshot, Instagram, QA) runs on the same days at 04:41.
+→ GitHub Pages, refreshed **every day** by `.github/workflows/update.yml` (~06:00 Europe/Amsterdam; the guard skips a
+scheduled run when there is data from today already; user wish 23 Dec 2026, was every 3 days). The site hides past days by the visitor's own clock.
+The scheduled Claude task (Melkweg snapshot, Instagram, QA) runs every 3 days (day 1, 4, 7 … of the month) at 04:41, to save the user's Claude credit.
 
 ## Layout
 
@@ -288,7 +288,7 @@ Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counte
 - jazzin's De Richel data was wrong (invented café nights, duplicate titles) → `richel.py` (WP REST
   `evenementen` + detail pages for time/price); De Richel is in `jazzin.OWN_SCRAPER_VENUES`.
 - Melkweg serves GitHub Actions an empty 200 page → `melkweg.URLS` tries /en/ and no-www too, then falls back
-  to `snapshots/melkweg.json` (≤ 7 days old, so one missed task run is no problem), which the Claude task (every 3 days, same days as the update) writes with
+  to `snapshots/melkweg.json` (≤ 7 days old, so one missed task run is no problem), which the Claude task (every 3 days) writes with
   `python -m scrapers.melkweg --snapshot` (Melkweg doesn't block the cloud session).
 - Workflow guard: GitHub starts cron jobs hours late; scheduled runs proceed unless data/events.json was
   already generated today (Amsterdam). Quote step names that contain a colon (YAML!).

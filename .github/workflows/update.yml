@@ -2,10 +2,9 @@ name: Update agenda
 
 on:
   schedule:
-    # Every 3 days ~06:00 Europe/Amsterdam (user wish Dec 2026): on day 1, 4, 7 … 31 of the month – the same days as
-    # the scheduled Claude task (Melkweg snapshot + QA, 04:41) so its snapshot is fresh. The crons still fire daily
-    # (04:00 UTC in summer, 05:00 in winter, 07:00 UTC fallback); the guard step decides.
-    # The site itself hides past days by the visitor's clock, so the 6 weeks of data stay correct in between.
+    # Every day ~06:00 Europe/Amsterdam (user wish, 23 Dec 2026; was every 3 days). Three crons (04:00 UTC in summer,
+    # 05:00 in winter, 07:00 UTC fallback); the guard step lets only the first one of the day through.
+    # The scheduled Claude task (Melkweg snapshot + Instagram + QA, 04:41) stays at every 3 days.
     - cron: "0 4 * * *"
     - cron: "0 5 * * *"
     - cron: "0 7 * * *"
@@ -33,22 +32,19 @@ jobs:
       url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       # Scheduled runs: GitHub often starts cron jobs hours late (Nov 30: 00:11, 14:55, 16:23 UTC), so
-      # instead of "only at 06:00" the guard asks: is today an update day (1, 4, 7 …) without fresh data yet?
-      # Fallback: data 4+ days old (e.g. a missed day) always refreshes.
+      # instead of "only at 06:00" the guard asks: is there no data from today yet?
       - uses: actions/checkout@v4
 
-      - name: "Guard (scheduled runs: once every 3 days)"
+      - name: "Guard (scheduled runs: once a day)"
         id: guard
         run: |
           today=$(TZ=Europe/Amsterdam date +%Y-%m-%d)
           generated=$(python3 -c "import json;print(json.load(open('data/events.json'))['generated'][:10])" 2>/dev/null || echo none)
           age=$(python3 -c "import datetime as d,sys;print((d.date.fromisoformat('$today')-d.date.fromisoformat('$generated')).days)" 2>/dev/null || echo 99)
           echo "today=$today data generated=$generated age=${age}d event=${{ github.event_name }}"
-          dom=$(TZ=Europe/Amsterdam date +%-d)
           due=false
-          if [ $(( (dom - 1) % 3 )) -eq 0 ] && [ "$age" -ge 1 ]; then due=true; fi
-          if [ "$age" -ge 4 ]; then due=true; fi
-          echo "day of month=$dom due=$due"
+          if [ "$age" -ge 1 ]; then due=true; fi
+          echo "due=$due"
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$due" = "false" ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
