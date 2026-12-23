@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T17:53:10+01:00",
+ "generated": "2026-12-23T18:06:18+01:00",
  "window_days": 42,
  "count": 1091,
  "events": [
@@ -1300,7 +1300,7 @@
    "url": "https://www.dekleinekomedie.nl/agenda/dolf-jansen-q8r5",
    "category": "theatre",
    "end": "2026-12-30T20:15:00+01:00",
-   "status": "normal",
+   "status": "sold_out",
    "price": "€ 13,25–€ 31,00",
    "image": "https://img.dekleinekomedie.nl/opUQv0dED5VF5YNwqBXgvClQxg6dMBpfnKEbecGMnLc/c:8256:4665:nowe:0:1667/s:690:390:1/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzI5NV9vcmlnLmpwZw",
    "kind": "series",
