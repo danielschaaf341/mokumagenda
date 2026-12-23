@@ -236,6 +236,12 @@ Edge "Add to phone", Samsung "Add page to" → "Home screen", Opera "Add to" →
 Step 1 has a beer-yellow button icon and a thin arrow above
 Safari's own button (people read over it). The farewell page opens Safari itself via `x-safari-https://` (works on the user's iPhone); `?van=oud` always shows it (the old app is only mentioned on the farewell page).
 
+## Visitor counter
+
+GoatCounter (`mokumagenda.goatcounter.com`, the user's account, Dec 2026): `countView()` in app.js sends one image ping per opened tab
+(/lijst, /week, /pils, /feedback) plus event `app` when started from the home screen. Only on mokumagenda.nl, never in automated browsers;
+no cookies, no script of theirs. Unique = recognised for ~8 hours, so not strictly per day.
+
 ## App, share link, dedupe, notifications
 
 - **Not indexed** (user wish Dec 2026): `<meta name="robots" content="noindex, nofollow">` in index.html

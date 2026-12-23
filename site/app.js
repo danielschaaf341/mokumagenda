@@ -603,7 +603,25 @@ function renderCats() {
   }
 }
 
+// Visitor counter (user wish Dec 2026): GoatCounter, dashboard mokumagenda.goatcounter.com. No cookies, no stored IP addresses;
+// a visitor is recognised for ~8 hours. One ping per tab that is opened, only on the real site; no script of theirs is loaded.
+const counted = new Set();
+function countView() {
+  if (!/(^|\.)mokumagenda\.nl$/.test(location.hostname) || navigator.webdriver) return;
+  const ping = (p, t, event) => {
+    if (counted.has(p)) return;
+    counted.add(p);
+    const q = new URLSearchParams({ p, t, s: screen.width, rnd: Math.random().toString(36).slice(2, 7) });
+    if (event) q.set("e", "true"); else if (counted.size === 1 && document.referrer) q.set("r", document.referrer);
+    new Image().src = "https://mokumagenda.goatcounter.com/count?" + q;
+  };
+  const [path, title] = { list: ["/lijst", "Lijst"], week: ["/week", "Week"], map: ["/pils", "Pils"], feedback: ["/feedback", "Feedback"] }[state.view] || [];
+  if (path) ping(path, title);
+  if (navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) ping("app", "Geopend vanaf het beginscherm", true);
+}
+
 function render() {
+  countView();
   document.querySelectorAll(".tabbar button[data-view]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === state.view)));
   document.documentElement.dataset.view = state.view;
   document.querySelectorAll("#quick button").forEach((b) => b.classList.toggle("on", b.dataset.quick === activeQuick()));
