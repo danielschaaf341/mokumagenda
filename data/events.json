@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T16:11:08+01:00",
+ "generated": "2026-12-23T16:24:40+01:00",
  "window_days": 42,
  "count": 1091,
  "events": [
@@ -211,21 +211,6 @@
    "subtitle": "Literatuur",
    "source": "richel",
    "added": "2026-12-02"
-  },
-  {
-   "id": "melkweg-28611",
-   "title": "Techno Tuesday: Dexon",
-   "venue": "Melkweg",
-   "start": "2026-12-22T23:30:00+01:00",
-   "url": "https://www.melkweg.nl/nl/agenda/techno-tuesday-dexon-22-12-2026",
-   "category": "club",
-   "end": "2026-12-23T05:00:00+01:00",
-   "status": "normal",
-   "image": "https://assets.melkweg.nl/eventpages/1e758827-bfab-4c48-9020-f00f806d5347/techno-tuesday-maart-header-(2).jpg",
-   "kind": "event",
-   "subtitle": "Dexon / Alix / JP aka Lonestriker",
-   "source": "melkweg",
-   "added": "2026-12-23"
   },
   {
    "id": "instagram-18129569770682139-2",
@@ -499,7 +484,6 @@
    "url": "https://www.dekleinekomedie.nl/agenda/ayoub-lp48",
    "category": "theatre",
    "status": "sold_out",
-   "price": "€ 13,25–€ 25,00",
    "image": "https://img.dekleinekomedie.nl/iKpiNfYgyKCF3LNdn1ARhVXuKFsfxXobZJ0jSno2lMk/c:3967:2242:nowe:0:1935/s:690:390:1/format:png/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzI5NF9vcmlnLnBuZw",
    "kind": "event",
    "subtitle": "En verbied vogels om te fluiten",
@@ -4326,7 +4310,7 @@
    "start": "2027-01-05T20:30:00+01:00",
    "url": "https://www.frascatitheater.nl/nl/agenda/silence-of-the-dogs-12fx",
    "category": "theatre",
-   "status": "normal",
+   "status": "sold_out",
    "price": "€ 14,00–€ 20,00",
    "image": "https://img.frascatitheater.nl/P9LNCcMwYqWHtTVvrebVSBM4WVHd7G1ONWcKwmdY24k/c:3500:1978:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cuZnJhc2NhdGl0aGVhdGVyLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcyNTQ4MV9vcmlnLmpwZw",
    "kind": "event",
@@ -5203,7 +5187,7 @@
    "start": "2027-01-08T20:30:00+01:00",
    "url": "https://www.paradiso.nl/programma/van-dik-hout/2793300",
    "category": "music",
-   "status": "normal",
+   "status": "sold_out",
    "image": "https://assets.paradiso.nl/images/transforms/event/_100x100_crop_center-center_none/VanDikHout_2025_kleur-kopie-1766574337.jpg",
    "kind": "event",
    "subtitle": "Nieuwjaarsshow van nederpopband",
@@ -6418,6 +6402,7 @@
    "status": "normal",
    "image": "https://assets.melkweg.nl/eventpages/c67f1d3d-ec1b-45b2-b940-f82c020cfe1f/AFTERHOURS_cms.jpg",
    "kind": "event",
+   "subtitle": "support: Wayloz",
    "source": "melkweg",
    "added": "2026-12-02"
   },
@@ -8438,8 +8423,9 @@
    "category": "club",
    "end": "2027-01-17T05:00:00+01:00",
    "status": "normal",
-   "image": "https://assets.melkweg.nl/eventpages/c1734fc7-d1f8-46a8-b1c4-a7ecc9df1e76/270116_CybersexPresents_Banner.jpg",
+   "image": "https://assets.melkweg.nl/eventpages/63625839-9cc4-46b3-a8a2-c5f09c148374/270116_CybersexPresents_Banner.jpg",
    "kind": "event",
+   "subtitle": "Cybersex / Twiena / Melis",
    "source": "melkweg",
    "added": "2026-12-06"
   },
@@ -10817,6 +10803,21 @@
    "added": "2026-12-12"
   },
   {
+   "id": "melkweg-29035",
+   "title": "Fiesta Macumba",
+   "venue": "Melkweg",
+   "start": "2027-01-22T23:30:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/fiesta-macumba-22-01-2027",
+   "category": "club",
+   "end": "2027-01-23T05:00:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/e1686853-6242-4aad-aa31-19128f18d31f/fiesta-macumba.jpg",
+   "kind": "event",
+   "subtitle": "MAX: Fiesta Macumba Soundsystem, toda la noche! / OZ (Salsa, Bachata & Merengue): DJ's: DJ Ryad + Latin Master / Show: TBA / Workshop & Animation: TBA / 1st Floor: Latin Karaoke / Cocktails by Showbar / Food by TBA",
+   "source": "melkweg",
+   "added": "2026-12-23"
+  },
+  {
    "id": "melkweg-28673",
    "title": "Italorator",
    "venue": "Melkweg",
@@ -11269,7 +11270,7 @@
    "url": "https://www.melkweg.nl/nl/agenda/your-name-2016-23-01-2027",
    "category": "film",
    "end": "2027-01-23T23:15:00+01:00",
-   "status": "normal",
+   "status": "cancelled",
    "image": "https://assets.melkweg.nl/eventpages/2da9425b-e86f-4750-8d57-8c8080ff44e3/Your-Name_st_9_jpg_sd-high-(1).jpg",
    "kind": "event",
    "source": "melkweg",
@@ -13117,6 +13118,21 @@
    "subtitle": "Support: Metteson",
    "source": "melkweg",
    "added": "2026-12-19"
+  },
+  {
+   "id": "melkweg-29047",
+   "title": "SAWA SAWA – The night belongs to all of us",
+   "venue": "Melkweg",
+   "start": "2027-01-29T19:30:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/sawa-sawa-the-night-belongs-to-all-of-us-29-01-2027",
+   "category": "other",
+   "end": "2027-01-29T22:45:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/0a980d75-c6e8-493b-abd7-200c65e4929d/189A9C69-4994-440E-B97F-0BE0A0135283-377-00000001C7C96815.jpg",
+   "kind": "event",
+   "subtitle": "Sawa DJs: Diako, Zol, Mash, Okra & Mo Support DJs: Sam Southern & Jewe",
+   "source": "melkweg",
+   "added": "2026-12-23"
   },
   {
    "id": "paradiso-2926208",
