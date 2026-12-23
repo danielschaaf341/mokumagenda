@@ -452,7 +452,7 @@ function renderDayStrip(keys) {
     b.addEventListener("click", () => {
       const sec = document.getElementById("d-" + k);
       if (!sec) return;
-      const top = sec.getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight - 52;
+      const top = sec.getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight - strip.offsetHeight + 4;
       hideCats(800, top);                              // no filters over the day we jump to, also when it lies above
       window.scrollTo({ top, behavior: "smooth" });
     });
@@ -539,7 +539,7 @@ function bindCats() {
   };
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   for (const t of ["touchmove", "wheel"]) window.addEventListener(t, () => { catsHold = 0; }, { passive: true });   // the visitor takes over
-  const size = () => document.documentElement.style.setProperty("--strip-h", strip.offsetHeight + "px");
+  const size = () => document.documentElement.style.setProperty("--strip-h", strip.getBoundingClientRect().height + "px");
   if ("ResizeObserver" in window) new ResizeObserver(size).observe(strip); else size();
 }
 // Filtering halfway down the list: stay on the day you were looking at (or the next one that still has events)
@@ -810,7 +810,7 @@ function bind() {
 
   // keep sticky day headers just below the sticky filter bar
   const header = document.querySelector(".top");
-  const setH = () => document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  const setH = () => document.documentElement.style.setProperty("--header-h", header.getBoundingClientRect().height + "px");
   if ("ResizeObserver" in window) new ResizeObserver(setH).observe(header); else setH();
 
   // installable app: offline cache + install button where the browser offers one (Android/Chrome)
