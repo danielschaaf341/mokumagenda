@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T19:43:51+01:00",
+ "generated": "2026-12-23T19:56:55+01:00",
  "window_days": 42,
  "count": 1101,
  "events": [
@@ -457,7 +457,7 @@
    "url": "https://www.dekleinekomedie.nl/agenda/ayoub-lp48",
    "category": "theatre",
    "status": "sold_out",
-   "price": "€ 10,75–€ 25,00",
+   "price": "€ 10,75–€ 23,00",
    "image": "https://img.dekleinekomedie.nl/iKpiNfYgyKCF3LNdn1ARhVXuKFsfxXobZJ0jSno2lMk/c:3967:2242:nowe:0:1935/s:690:390:1/format:png/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzI5NF9vcmlnLnBuZw",
    "kind": "event",
    "subtitle": "En verbied vogels om te fluiten",
@@ -12018,20 +12018,6 @@
    "kind": "event",
    "free": true,
    "source": "jazzin",
-   "added": "2026-12-23"
-  },
-  {
-   "id": "zwijger-crises-als-motor-van-ongelijkheid",
-   "title": "Economie van morgen x Oxfam Novib: Crises als motor van ongelijkheid",
-   "venue": "Pakhuis de Zwijger",
-   "start": "2027-01-25T20:00:00+01:00",
-   "url": "https://dezwijger.nl/programma/crises-als-motor-van-ongelijkheid",
-   "category": "talk",
-   "status": "normal",
-   "image": "https://images.intuitive.nl/unsafe/330x190/smart/https://admin.dezwijger.nl/wp-content/uploads/2025/01/Davos_1920x108051.jpg-Oxfam-Novib--e1737464572112.jpg",
-   "kind": "event",
-   "subtitle": "Een avond over de gevolgen van stijgende kosten voor Nederlandse huishoudens. Wie betaalt de prijs van crisis, en wie profiteert ervan? · Studio PDZ",
-   "source": "zwijger",
    "added": "2026-12-23"
   },
   {
