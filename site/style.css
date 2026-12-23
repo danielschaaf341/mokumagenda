@@ -1101,6 +1101,8 @@ html.kb-open .tabbar { visibility: hidden; }
 .hs-arrow { position: absolute; left: calc(26.7vw - 20px); top: 2px; margin-left: -20px; width: 40px; height: 40px; color: #a87400; pointer-events: none;
   animation: hs-bounce 1.1s ease-in-out infinite; }
 .hs-arrow svg { display: block; width: 40px; height: 40px; }
+.hs-arrow.hs-right { left: auto; right: calc(13.5vw - 20px); margin: 0 -20px 0 0; }
+.hs-foot:has(.hs-right) .hs-later { margin-left: 0; }
 @keyframes hs-bounce { 0%, 100% { transform: translateY(-7px); } 50% { transform: translateY(7px); } }
 @media (prefers-color-scheme: dark) { .hs-arrow { color: #f6e7c1; } }
 @media (prefers-reduced-motion: reduce) { .hs-arrow { animation: none; } }

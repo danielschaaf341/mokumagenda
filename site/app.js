@@ -20,7 +20,8 @@ const EN_TEXT = {
   "Hier kan dat niet. In je browser zie je hoe het moet.": "That's not possible here. Your browser will show you how.",
   "Open in je browser": "Open in your browser", " in de adresbalk": " in the address bar",
   "Open in Safari": "Open in Safari", "Lukt het niet? Open in Safari": "Not working? Open in Safari",
-  "Tik onderin op deze knop": "Tap this button at the bottom", "Tik op het menu": "Tap the menu",
+  "Tik onderin op deze knop": "Tap this button at the bottom", "Tik rechtsonder op deze knop": "Tap this button at the bottom right",
+  "Zie je die niet? Tik dan eerst onderin op mokumagenda.nl.": "Don't see it? Tap mokumagenda.nl at the bottom first.", "Tik op het menu": "Tap the menu",
   "Niet nu": "Not now",
   // Pils (Dec 2026)
   "Nieuw in de app: een kaart met de prijs van een vaasje in heel Amsterdam. Weet jij er een? Zet hem erop.": "New in the app: a map with the price of a beer all over Amsterdam. Know one? Put it on the map.",
@@ -976,12 +977,14 @@ function homeScreenSheet() {
     : !ddg && has(/; wv\)|Instagram|FBA[NV]/);
   const shareInBar = ios && has(/CriOS\/|FxiOS\//);              // Chrome and Firefox: share button in the address bar
   const other = ios && !noAdd && (shareInBar || ddg || has(/EdgiOS\/|OPT\/|OPiOS\/|OPX\/|Vivaldi|YaBrowser|Focus\/|Ecosia/));
-  const safari26 = ios && !noAdd && !other && +(/Version\/(\d+)/.exec(navigator.userAgent)?.[1] || 0) >= 26;
+  const safariV = ios && !noAdd && !other ? +(/Version\/(\d+)/.exec(navigator.userAgent)?.[1] || 0) : 0;
+  const safari26 = safariV >= 26, safari27 = safariV >= 27;
   // opens Safari itself (iOS 17+) / the phone's own browser (Android), with this sheet
   const SAFARI = ios ? "x-safari-https://mokumagenda.nl/?van=oud" : "intent://mokumagenda.nl/?van=oud#Intent;scheme=https;end";
   const PAGE = svg("M4 6.5h16M4 12h16M4 17.5h10");
   const name = (dutch, english) => ` <b>${nl ? dutch : english}</b>`;
   const share = [SHARE, say("Tik op") + name("Deel", "Share")], add = [ADD, say("Kies") + name("Zet op beginscherm", "Add to Home Screen")];
+  const DOTS = `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></g></svg>`;
   const LINES = svg("M4 6.5h16M4 12h16M4 17.5h16");
   // Android: every browser names it differently
   function androidSteps() {
@@ -996,7 +999,9 @@ function homeScreenSheet() {
     return [dots, tap(ADD, "Installeren en snelkoppeling maken", "Install and create shortcut"), pick("Installeren", "Install")];   // Chrome, Brave
   }
   // our own fixed text (no visitor text), so innerHTML is fine
-  const rows = safari26 ? [[PAGE, `<b>${say("Tik onderin op deze knop")}</b>`, "", "hs-first"], share,
+  // iOS 27: ≡ in the address bar; iOS 26: a separate ••• right of it. Safari shrinks the bar while you scroll: tap it first.
+  const first = `<b>${say(safari27 ? "Tik onderin op deze knop" : "Tik rechtsonder op deze knop")}</b><small>${say("Zie je die niet? Tik dan eerst onderin op mokumagenda.nl.")}</small>`;
+  const rows = safari26 ? [[safari27 ? PAGE : DOTS, first, "", "hs-first"], share,
       [MORE, say("Tik op") + " <b>View More</b>", "round"], add]
     : noAdd ? []
     : other ? [...(shareInBar ? [] : [[LINES, say("Tik op het menu")]]), shareInBar ? [SHARE, share[1] + say(" in de adresbalk")] : share,
@@ -1010,7 +1015,7 @@ function homeScreenSheet() {
     <button class="hs-install" type="button">${say("Installeer app")}</button>${
       noAdd ? `<a class="hs-safari hs-main" href="${SAFARI}">${say(ios ? "Open in Safari" : "Open in je browser")}</a>` : ""}<div class="hs-foot">${
       other ? `<a class="hs-safari" href="${SAFARI}">${say("Lukt het niet? Open in Safari")}</a>` : ""}${
-      safari26 ? `<i class="hs-arrow" aria-hidden="true">${svg("M12 3v17M5 13.5l7 7 7-7")}</i>` : ""}<button class="hs-later" type="button">${say("Niet nu")}</button></div></div>`;
+      safari26 ? `<i class="hs-arrow${safari27 ? "" : " hs-right"}" aria-hidden="true">${svg("M12 3v17M5 13.5l7 7 7-7")}</i>` : ""}<button class="hs-later" type="button">${say("Niet nu")}</button></div></div>`;
   const close = () => { store.set("homescreen", true); layer.classList.remove("in"); setTimeout(() => layer.remove(), 250); };
   layer.addEventListener("click", (e) => { if (e.target === layer) close(); });
   layer.querySelector(".hs-later").addEventListener("click", close);
