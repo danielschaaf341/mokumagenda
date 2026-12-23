@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T16:35:32+01:00",
+ "generated": "2026-12-23T16:45:35+01:00",
  "window_days": 42,
  "count": 1092,
  "events": [
@@ -201,16 +201,30 @@
    "id": "richel-15499",
    "title": "VPRO Boeken komt naar Amsterdam!",
    "venue": "Theater De Richel",
-   "start": "2026-12-21T00:00:00+01:00",
+   "start": "2026-12-21T19:00:00+01:00",
    "url": "https://theaterderichel.nl/evenementen/vpro-boeken-komt-naar-amsterdam/",
    "category": "talk",
    "end": "2027-01-11T23:00:00+01:00",
    "status": "normal",
    "kind": "series",
-   "all_day": true,
    "subtitle": "Literatuur",
    "source": "richel",
    "added": "2026-12-02"
+  },
+  {
+   "id": "melkweg-28611",
+   "title": "Techno Tuesday: Dexon",
+   "venue": "Melkweg",
+   "start": "2026-12-22T23:30:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/techno-tuesday-dexon-22-12-2026",
+   "category": "club",
+   "end": "2026-12-23T05:00:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/1e758827-bfab-4c48-9020-f00f806d5347/techno-tuesday-maart-header-(2).jpg",
+   "kind": "event",
+   "subtitle": "Dexon / Alix / JP aka Lonestriker",
+   "source": "melkweg",
+   "added": "2026-12-23"
   },
   {
    "id": "instagram-18129569770682139-2",
@@ -6352,6 +6366,20 @@
    "added": "2026-12-21"
   },
   {
+   "id": "richel-13154",
+   "title": "Open BAK",
+   "venue": "Theater De Richel",
+   "start": "2027-01-12T00:00:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/open-bak-26/",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "all_day": true,
+   "subtitle": "Cabaret, Kleinkunst, Muziek, Poëzie, Theater",
+   "source": "richel",
+   "added": "2026-12-02"
+  },
+  {
    "id": "ketelhuis-ink-cinebaby-202701121030",
    "title": "INK",
    "venue": "Het Ketelhuis",
@@ -6402,7 +6430,6 @@
    "status": "normal",
    "image": "https://assets.melkweg.nl/eventpages/c67f1d3d-ec1b-45b2-b940-f82c020cfe1f/AFTERHOURS_cms.jpg",
    "kind": "event",
-   "subtitle": "support: Wayloz",
    "source": "melkweg",
    "added": "2026-12-02"
   },
@@ -6547,19 +6574,6 @@
    "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/32/eventpublicationitem/1425436/270112-LR-VK-DARIA-van-den-bercken-Splendor-Amsterdam-a96a.jpg",
    "kind": "event",
    "source": "splendor",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "richel-13154",
-   "title": "Open BAK",
-   "venue": "Theater De Richel",
-   "start": "2027-01-12T20:15:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/open-bak-26/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Cabaret, Kleinkunst, Muziek, Poëzie, Theater",
-   "source": "richel",
    "added": "2026-12-02"
   },
   {
@@ -8423,9 +8437,8 @@
    "category": "club",
    "end": "2027-01-17T05:00:00+01:00",
    "status": "normal",
-   "image": "https://assets.melkweg.nl/eventpages/63625839-9cc4-46b3-a8a2-c5f09c148374/270116_CybersexPresents_Banner.jpg",
+   "image": "https://assets.melkweg.nl/eventpages/c1734fc7-d1f8-46a8-b1c4-a7ecc9df1e76/270116_CybersexPresents_Banner.jpg",
    "kind": "event",
-   "subtitle": "Cybersex / Twiena / Melis",
    "source": "melkweg",
    "added": "2026-12-06"
   },
@@ -10803,21 +10816,6 @@
    "added": "2026-12-12"
   },
   {
-   "id": "melkweg-29035",
-   "title": "Fiesta Macumba",
-   "venue": "Melkweg",
-   "start": "2027-01-22T23:30:00+01:00",
-   "url": "https://www.melkweg.nl/nl/agenda/fiesta-macumba-22-01-2027",
-   "category": "club",
-   "end": "2027-01-23T05:00:00+01:00",
-   "status": "normal",
-   "image": "https://assets.melkweg.nl/eventpages/e1686853-6242-4aad-aa31-19128f18d31f/fiesta-macumba.jpg",
-   "kind": "event",
-   "subtitle": "MAX: Fiesta Macumba Soundsystem, toda la noche! / OZ (Salsa, Bachata & Merengue): DJ's: DJ Ryad + Latin Master / Show: TBA / Workshop & Animation: TBA / 1st Floor: Latin Karaoke / Cocktails by Showbar / Food by TBA",
-   "source": "melkweg",
-   "added": "2026-12-23"
-  },
-  {
    "id": "melkweg-28673",
    "title": "Italorator",
    "venue": "Melkweg",
@@ -11270,7 +11268,7 @@
    "url": "https://www.melkweg.nl/nl/agenda/your-name-2016-23-01-2027",
    "category": "film",
    "end": "2027-01-23T23:15:00+01:00",
-   "status": "cancelled",
+   "status": "normal",
    "image": "https://assets.melkweg.nl/eventpages/2da9425b-e86f-4750-8d57-8c8080ff44e3/Your-Name_st_9_jpg_sd-high-(1).jpg",
    "kind": "event",
    "source": "melkweg",
@@ -13118,21 +13116,6 @@
    "subtitle": "Support: Metteson",
    "source": "melkweg",
    "added": "2026-12-19"
-  },
-  {
-   "id": "melkweg-29047",
-   "title": "SAWA SAWA – The night belongs to all of us",
-   "venue": "Melkweg",
-   "start": "2027-01-29T19:30:00+01:00",
-   "url": "https://www.melkweg.nl/nl/agenda/sawa-sawa-the-night-belongs-to-all-of-us-29-01-2027",
-   "category": "other",
-   "end": "2027-01-29T22:45:00+01:00",
-   "status": "normal",
-   "image": "https://assets.melkweg.nl/eventpages/0a980d75-c6e8-493b-abd7-200c65e4929d/189A9C69-4994-440E-B97F-0BE0A0135283-377-00000001C7C96815.jpg",
-   "kind": "event",
-   "subtitle": "Sawa DJs: Diako, Zol, Mash, Okra & Mo Support DJs: Sam Southern & Jewe",
-   "source": "melkweg",
-   "added": "2026-12-23"
   },
   {
    "id": "paradiso-2926208",
