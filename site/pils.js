@@ -721,14 +721,23 @@
   }
 
   // ------------------------------------------------------------ toolbar
+  // the magnifier next to Kaart/Top turns the whole row into a search field; Klaar clears it again (user choice, 23 Dec 2026)
+  function findOpen(on) {
+    const bar = document.querySelector(".pils-bar"), f = $("#pils-search");
+    if (bar.classList.contains("finding") === on) return;
+    bar.classList.toggle("finding", on);
+    if (on) { f.focus({ preventScroll: true }); return; }          // inside the tap: iOS only opens the keyboard then
+    f.blur(); f.value = "";
+    if (query) { query = ""; drawMarkers(); }
+  }
   function setMode(m) {
     mode = m; store.set("pilsMode3", m);
     document.querySelectorAll("#pils-mode button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.mode === m)));
     $("#pils-map").hidden = m !== "map";
     $("#pils-list").hidden = m !== "list";
-    $("#pils-search").hidden = m !== "map";
+    $("#pils-find").hidden = m !== "map";
+    if (m !== "map") findOpen(false);
     $("#pils-all-wrap").hidden = m !== "map";                  // the top list has no search bar (user wish Dec 2026)
-    if (m === "list" && query) { query = ""; $("#pils-search").value = ""; drawMarkers(); }
     if (m === "map" && map) requestAnimationFrame(() => map.invalidateSize());
     if (m === "list") { drawList(); loadFeed().then(() => mode === "list" && !query && drawList()); }
   }
@@ -758,6 +767,9 @@
     const all = $("#pils-all");
     all.checked = showAll;
     all.addEventListener("change", () => { showAll = all.checked; store.set("pilsAll", showAll); drawMarkers(); });
+    $("#pils-find").addEventListener("click", () => { closeSheet(); findOpen(true); });
+    $("#pils-find-done").addEventListener("click", () => findOpen(false));
+    $("#pils-search").addEventListener("blur", (e) => setTimeout(() => { if (!e.target.value.trim() && document.activeElement !== e.target) findOpen(false); }, 200));
     // Enter in the café search: close the keyboard so the map with the hits is visible
     $("#pils-search").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
     $("#pils-search").addEventListener("input", (e) => {
@@ -768,7 +780,7 @@
         if (hits.length && hits.length < 40) map.fitBounds(hits.map((p) => [p.lat, p.lng]), { padding: [40, 40], maxZoom: 16 });
       }
     });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSheet(); setAddMode(false); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSheet(); setAddMode(false); findOpen(false); } });
   }
 
   async function render() {

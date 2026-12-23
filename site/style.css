@@ -549,11 +549,16 @@ html[data-view="map"] main { max-width: none; padding-bottom: 0; }
 .pils-btn[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .pils-btn[aria-busy="true"] { opacity: .6; }
 .pils-btn[hidden] { display: none; }
-.pils-search { display: block; width: calc(100% - 32px); margin: 0 16px 8px; border: 1px solid var(--line); background: var(--card);
-  color: var(--text); border-radius: 10px; padding: 9px 12px; font-size: 16px; }
+.pils-search { display: none; flex: 1; min-width: 0; height: 36px; margin: 0; border: 1px solid var(--line); background: var(--card);
+  color: var(--text); border-radius: 10px; padding: 0 12px; font-size: 16px; }
+.pils-find { flex: none; width: 36px; height: 36px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); }
+.pils-find[hidden] { display: none; }
+.pils-find-done { display: none; flex: none; border: 0; background: none; color: var(--accent); font-weight: 600; font-size: 15px; height: 36px; padding: 0 4px; }
+.pils-bar.finding > * { display: none; }
+.pils-bar.finding > .pils-search, .pils-bar.finding > .pils-find-done { display: block; }
 .pils-note { margin: 0 16px 8px; padding: 8px 12px; border-radius: 10px; background: var(--chip); font-size: .88rem; }
 .pils-note[hidden] { display: none; }
-.pils-map { height: calc(100dvh - var(--header-h, 70px) - 112px - 68px - env(safe-area-inset-bottom)); min-height: 360px; }
+.pils-map { height: calc(100dvh - var(--header-h, 70px) - 50px - 68px - env(safe-area-inset-bottom)); min-height: 360px; }
 .pils-map[hidden], .pils-list[hidden] { display: none; }
 
 /* price labels on the map */
@@ -613,7 +618,7 @@ html[data-view="map"] main { max-width: none; padding-bottom: 0; }
 .pf-msg { margin: 0; font-size: .88rem; min-height: 1.2em; }
 .ps-recent { margin-top: 16px; }
 .ps-recent p { margin: 6px 0 0; font-size: .85rem; color: var(--muted); }
-@media (min-width: 900px) { .pils-sheet { top: calc(var(--header-h, 70px) + 120px); } }
+@media (min-width: 900px) { .pils-sheet { top: calc(var(--header-h, 70px) + 74px); } }
 .icon-btn[hidden] { display: none; }
 html[data-view="map"] #summary, html[data-view="map"] #series, html[data-view="map"] #daystrip { display: none !important; }
 .pils-bar { flex-wrap: wrap; overflow: visible; padding-top: 12px; }
@@ -622,7 +627,6 @@ html[data-view="map"] #summary, html[data-view="map"] #series, html[data-view="m
 .pils-plus { background: var(--text); color: var(--bg); border-color: var(--text); }
 .pa-results { margin: 8px 0; }
 .pa-new { width: 100%; margin-top: 8px; padding: 10px; }
-.pils-search { margin-top: 0; }
 
 /* Pils – direction A (unslop polish, Dec 2026): light calm base map in every theme, flat price tags whose
    text carries the price colour, a small legend, colour only on the top 3 of the list, a smaller + */
@@ -692,7 +696,6 @@ html[data-view="map"] .foot, html[data-view="feedback"] .foot { display: none; }
 .pm.pm-hit i { width: 8px; height: 8px; border-radius: 50%; background: #1f1b16; }
 .cafe-row.no-price { grid-template-columns: 1fr; }
 /* Top: a plain ranked list (no chalkboard) – big mono rank, colour only on the podium prices */
-.pils-search[hidden] { display: none; }
 .pl-title { font-size: 1.25rem; margin-top: 12px; }
 .pl-top .pl-row { grid-template-columns: 40px 1fr auto; }
 .pl-top .pl-rank, .pl-row.podium .pl-rank { font: 600 1.4rem/1 "JetBrains Mono", ui-monospace, monospace; color: var(--muted); }

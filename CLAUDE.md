@@ -216,7 +216,8 @@ links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 
   Pils tab until it has been opened.
   Pils opens on the map (user wish Dec 2026); the second segment "Top" is a plain ranked list "Goedkoop bier vind je
   hier" (ten cheapest with address, colour only on the podium prices; the chalkboard was dropped), "Net gemeld"
-  (latest reports), then the rest. The search bar only shows on the map. No attribution over the map: it sits at the bottom of the Feedback view
+  (latest reports), then the rest. Search (user choice B, 23 Dec 2026): a magnifier next to Kaart/Top, map only; a tap turns the whole row into the field
+  (`findOpen` in pils.js), "Klaar" clears it and brings the row back; an empty field closes by itself. No attribution over the map: it sits at the bottom of the Feedback view
   (`#map-credits`, agreed with them by the user), and the agenda footer is hidden in the Pils view.
 
 `venues.json` (venue coordinates) is still kept up to date for the agenda data (`unmapped_venues`), but no view
