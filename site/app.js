@@ -14,7 +14,7 @@ const EN = LANG === "en";
 const LOCALE = EN ? "en-GB" : "nl-NL";
 const EN_TEXT = {
   "Zet mokumagenda op je beginscherm": "Put mokumagenda on your home screen", "Tik op": "Tap", "Kies": "Choose",
-  "Tik onderin op deze knop": "Tap this button at the bottom", "Tik op het pijltje": "Tap the arrow", "Tik op het menu": "Tap the menu",
+  "Tik onderin op deze knop": "Tap this button at the bottom", "Tik op het menu": "Tap the menu",
   "Niet nu": "Not now",
   // Pils (Dec 2026)
   "Nieuw in de app: een kaart met de prijs van een vaasje in heel Amsterdam. Weet jij er een? Zet hem erop.": "New in the app: a map with the price of a beer all over Amsterdam. Know one? Put it on the map.",
@@ -959,7 +959,7 @@ function homeScreenSheet() {
   const share = [SHARE, tr("Tik op") + name("Deel", "Share")], add = [ADD, tr("Kies") + name("Zet op beginscherm", "Add to Home Screen")];
   // our own fixed text (no visitor text), so innerHTML is fine
   const rows = safari26 ? [[PAGE, `<b>${tr("Tik onderin op deze knop")}</b>`, "", "hs-first"], share,
-      [MORE, nl ? tr("Tik op het pijltje") : tr("Tik op") + name("", "View More"), "round"], add]
+      [MORE, tr("Tik op") + " <b>View More</b>", "round"], add]
     : ios ? [share, add]
     : [[MENU, tr("Tik op het menu")], [ADD, tr("Kies") + name("Toevoegen aan startscherm", "Add to Home screen")]];
   const layer = document.createElement("div");
