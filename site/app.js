@@ -124,14 +124,14 @@ const EN_TEXT = {
   "Vandaag": "Today", "Morgen": "Tomorrow", "vandaag": "today",
   "Tijd onbekend": "Time unknown", "Tijd nog onbekend": "Time not known yet",
   "Geen events gevonden met deze filters.": "No events match these filters.",
-  "Agenda": "What's on", "Dit weekend": "This weekend", "Deze week": "This week",
+  "Agenda": "What's on",
   "Kaart": "Map", "Week": "Week", "Lijst": "List",
   "Wat mis je?": "What's missing?", "Ik mis een event of plek": "I'm missing an event or venue", "Een feest, café, theater…": "A party, bar, theatre…",
   "Ik mis een functie": "I'm missing a feature", "Iets wat de app nog niet kan": "Something the app can't do yet", "Algemene feedback": "General feedback", "Al het andere": "Anything else",
   "Welk event of welke plek?": "Which event or venue?", "Wat zou je willen kunnen?": "What would you like to be able to do?", "Wat wil je kwijt?": "What would you like to tell us?",
   "(mag leeg)": "(optional)", "Versturen": "Send", "Versturen…": "Sending…", "Bedankt!": "Thank you!", "Je bericht is binnen.": "I got your message.", "Nog iets sturen": "Send something else",
   "Versturen lukte niet. Probeer het nog eens.": "Sending failed. Please try again.", "Je hebt al veel gestuurd. Probeer het later nog eens.": "You've sent a lot already. Please try again later.",
-  "Alleen clubs": "Clubs only", "Zonder clubs": "No clubs", "€0 gratis": "€0 free", "Plekken": "Venues",
+  "Plekken": "Venues",
   "Toon op de kaart": "Show on the map", "Kon de agenda niet laden.": "Couldn't load the agenda.",
   "Kon de kaart niet laden. Probeer het later opnieuw.": "Couldn't load the map. Please try again later.",
   "uitgeschakeld": "disabled", "nooit": "never", "Filters": "Filters", "Zoeken": "Search",
@@ -140,9 +140,9 @@ const EN_TEXT = {
   "Vorige dag": "Previous day", "Volgende dag": "Next day", "Kies dag": "Pick a day", "Periode op de kaart": "Period on the map",
   "Dag": "Day", "Toon mijn locatie (wordt niet opgeslagen)": "Show my location (not stored)", "◎ Mijn locatie": "◎ My location",
   "⤢ Pas kaart aan": "⤢ Fit map", "Kaart laden…": "Loading map…", "Sluiten": "Close", "Alle events hier →": "All events here →",
-  "Weergave": "View", "Wis alles": "Clear all", "Wanneer": "When", "Periode": "Period", "Alles": "All", "Wat": "What",
-  "Categorie": "Category", "Clubavonden": "Club nights", "Aan": "On", "Alleen": "Only", "Uit": "Off", "Prijs": "Price",
-  "Alleen gratis of op donatie": "Only free or donation-based", "€0 Alleen gratis": "€0 Free only", "Alle plekken": "All venues",
+  "Weergave": "View", "Wis alles": "Clear all", "Alles": "All", "Wat": "What",
+  "Categorie": "Category", 
+  "Alle plekken": "All venues",
   "Niets": "None", "Alleen ★": "Only ★", "Beeld": "Images", "Compact": "Compact", "Programma": "Programme", "Toon events": "Show events",
   "Taal": "Language", "📅 Abonneer in je agenda (iCal)": "📅 Subscribe in your calendar (iCal)", "Installeer app": "Install app",
   "dit apparaat telt niet mee": "this device isn't counted", "Bijgewerkt": "Updated", "Events": "Events", "Delen": "Share",
@@ -182,17 +182,12 @@ const urlParams = new URLSearchParams(location.search);
 const state = {
   events: [],
   view: URL_VIEWS[urlParams.get("view")] || (store.get("view", "list") === "saved" ? "list" : store.get("view", "list")),
-  quick: ["all", "today", "weekend", "week"].includes(store.get("quick", "all")) ? store.get("quick", "all") : "all",
   cats: new Set(store.get("cats", [])),          // empty = all categories
   hiddenVenues: new Set(store.get("hiddenVenues", [])),
   favVenues: new Set(store.get("favVenues", [])),
   search: "",
-  clubMode: store.get("clubMode", "on"),          // on | only | off
-  freeOnly: store.get("freeOnly", false),
   design: "programma",
   weekOffset: 0,
-  mapDay: /^\d{4}-\d{2}-\d{2}$/.test(urlParams.get("dag") || "") ? urlParams.get("dag") : null,  // null = today
-  mapRange: "day",                                  // day | weekend | week
 };
 
 // ---------------------------------------------------------------- date helpers (all in Amsterdam time)
@@ -210,15 +205,6 @@ const weekday = (k) => (keyToDate(k).getUTCDay() + 6) % 7;     // 0 = maandag
 const mondayOf = (k) => addDays(k, -weekday(k));
 
 function todayKey() { return dayKey(new Date()); }
-
-function quickRange(quick) {
-  const t = todayKey();
-  const wd = weekday(t);
-  if (quick === "today") return [t, t];
-  if (quick === "weekend") return wd >= 4 ? [t, addDays(t, 6 - wd)] : [addDays(t, 4 - wd), addDays(t, 6 - wd)];
-  if (quick === "week") return wd === 6 ? [t, addDays(t, 7)] : [t, addDays(t, 6 - wd)];
-  return null;
-}
 
 function relLabel(k) {
   const t = todayKey();
@@ -239,25 +225,13 @@ function isOver(ev) {
   return !(ev.end && new Date(ev.end) > now);
 }
 
-function matches(ev, { ignoreQuick = false } = {}) {
+function matches(ev) {
   if (isOver(ev)) return false;
-  if (state.freeOnly && !ev.free) return false;
-  if (state.clubMode === "off" && ev.category === "club") return false;
-  if (state.clubMode === "only" && ev.category !== "club") return false;
   if (state.cats.size && !state.cats.has(ev.category)) return false;
   if (state.hiddenVenues.has(ev.venue)) return false;
   if (state.search) {
     const hay = (ev.title + " " + ev.venue + " " + (ev.subtitle || "")).toLowerCase();
     if (!state.search.split(/\s+/).every((w) => hay.includes(w))) return false;
-  }
-  if (!ignoreQuick) {
-    if (state.quick === "fav" && !isFav(ev)) return false;
-    const range = quickRange(state.quick);
-    if (range) {
-      // only themed periods span days; a club night ending at 04:00 belongs to its start day
-      const first = ev._day, last = ev.kind === "series" ? (ev._endDay || ev._day) : ev._day;
-      if (last < range[0] || first > range[1]) return false;
-    }
   }
   return true;
 }
@@ -332,8 +306,7 @@ function seriesCard(ev, text, label) {
 
 function renderSeries() {
   const t = todayKey();
-  const ignoreQuick = state.quick !== "fav";
-  const running = state.events.filter((e) => e.kind === "series" && matches(e, { ignoreQuick })
+  const running = state.events.filter((e) => e.kind === "series" && matches(e)
     && e._day <= addDays(t, 14) && (e._endDay || e._day) >= t);
   const box = $("#series-list");
   box.replaceChildren();
@@ -519,7 +492,7 @@ function renderWeek() {
     h.textContent = fmtShort.format(keyToDate(k));
     col.append(h);
     for (const ev of state.events) {
-      if (ev._day !== k || (ev.kind && ev.kind !== "event") || !matches(ev, { ignoreQuick: state.quick !== "fav" })) continue;
+      if (ev._day !== k || (ev.kind && ev.kind !== "event") || !matches(ev)) continue;
       const a = document.createElement("a");
       a.className = "wev" + (isFav(ev) ? " fav" : "") + (ev.status === "cancelled" ? " dim" : "");
       a.dataset.cat = ev.category;
@@ -617,9 +590,6 @@ function render() {
   countView();
   document.querySelectorAll(".tabbar button[data-view]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === state.view)));
   document.documentElement.dataset.view = state.view;
-  document.querySelectorAll("#quick button").forEach((b) => b.classList.toggle("on", b.dataset.quick === activeQuick()));
-  document.querySelectorAll(".club-mode button[data-club]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.club === state.clubMode)));
-  $("#free-btn").setAttribute("aria-pressed", String(state.freeOnly));
   $("#list").hidden = state.view !== "list";
   $("#feedback").hidden = state.view !== "feedback";
   $("#week").hidden = state.view !== "week";
@@ -633,16 +603,14 @@ function render() {
 }
 
 // ---------------------------------------------------------------- header title, tab bar, filter badge
-const PERIOD_TITLE = { all: "Agenda", today: "Vandaag", weekend: "Dit weekend", week: "Deze week" };
 function activeFilterCount() {
-  return state.cats.size + (state.clubMode !== "on" ? 1 : 0) + (state.freeOnly ? 1 : 0) + (state.hiddenVenues.size ? 1 : 0);
+  return state.cats.size + (state.hiddenVenues.size ? 1 : 0);
 }
 function visibleCount() {
   return state.events.filter((ev) => (!ev.kind || ev.kind === "event") && matches(ev)).length;
 }
 function renderChrome() {
-  const h1 = tr(state.view === "feedback" ? "Wat mis je?" : state.view === "map" ? "Pils" : state.view === "week" ? "Week"
-    : PERIOD_TITLE[state.quick] || "Agenda");
+  const h1 = tr(state.view === "feedback" ? "Wat mis je?" : state.view === "map" ? "Pils" : state.view === "week" ? "Week" : "Agenda");
   $("#top-h1").textContent = h1;
   $("#top-sub").textContent = state.view === "map" ? tr("Wat kost een vaasje?") : state.view === "feedback"
     ? "Feedback" : fmtDay.format(keyToDate(todayKey()));
@@ -657,8 +625,6 @@ function renderChrome() {
     b.addEventListener("click", () => { onClear(); render(); }); box.append(b);
   };
   for (const c of state.cats) pill(CATS[c] || c, () => { state.cats.delete(c); store.set("cats", [...state.cats]); renderCats(); });
-  if (state.clubMode !== "on") pill(tr(state.clubMode === "only" ? "Alleen clubs" : "Zonder clubs"), () => { state.clubMode = "on"; store.set("clubMode", "on"); });
-  if (state.freeOnly) pill(tr("€0 gratis"), () => { state.freeOnly = false; store.set("freeOnly", false); });
   if (state.hiddenVenues.size) pill(tr("Plekken"), () => { state.hiddenVenues.clear(); store.set("hiddenVenues", []); renderVenues(); });
   if (state.search) pill(`“${state.search}”`, () => { state.search = ""; $("#search").value = ""; });
   box.hidden = !box.childElementCount || state.view === "feedback" || state.view === "map";
@@ -707,19 +673,12 @@ function bindSheetSwipe() {
   sheet.addEventListener("touchcancel", end);
 }
 
-// which period chip is lit: on the map the chips drive the map's day/range
-function activeQuick() {
-  if (state.view !== "map" || state.quick === "fav") return state.quick;
-  if (state.mapRange !== "day") return state.mapRange;
-  return (state.mapDay || todayKey()) === todayKey() ? "today" : "all";
-}
-
 function syncURL() {
   const p = new URLSearchParams(location.search);
   const name = Object.keys(URL_VIEWS).find((k) => URL_VIEWS[k] === state.view);
   if (state.view === "list") p.delete("view"); else p.set("view", name);
   p.delete("lang");                                     // the choice is remembered; keep URLs clean
-  if (state.view === "map" && state.mapRange === "day" && state.mapDay) p.set("dag", state.mapDay); else p.delete("dag");
+  p.delete("dag");                                      // old event-map links
   const qs = p.toString();
   try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash); } catch { /* file:// */ }
 }
@@ -867,11 +826,8 @@ function bind() {
   $("#sheet-backdrop").addEventListener("click", () => openSheet(false));
   $("#fs-done").addEventListener("click", () => { openSheet(false); window.scrollTo({ top: 0 }); });
   $("#fs-reset").addEventListener("click", () => {
-    state.cats.clear(); state.clubMode = "on"; state.freeOnly = false; state.hiddenVenues.clear();
-    if (state.quick !== "fav") state.quick = "all";
-    store.set("quick", "all");
-    state.mapRange = "day";
-    store.set("cats", []); store.set("clubMode", "on"); store.set("freeOnly", false); store.set("hiddenVenues", []);
+    state.cats.clear(); state.hiddenVenues.clear();
+    store.set("cats", []); store.set("hiddenVenues", []);
     renderCats(); renderVenues(); render();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") openSheet(false); });
@@ -883,22 +839,6 @@ function bind() {
   $("#search-close").addEventListener("click", () => {
     $("#search-row").hidden = true; $("#search-btn").setAttribute("aria-expanded", "false"); $("#search").blur();
   });
-  $("#quick").addEventListener("click", (e) => {
-    const q = e.target.closest("button")?.dataset.quick;
-    if (!q) return;
-    if (state.view === "map" && q !== "fav") {
-      if (state.quick === "fav") state.quick = "all";
-      if (q === "today") { state.mapRange = "day"; state.mapDay = null; }
-      else if (q === "all") state.mapRange = "day";
-      else state.mapRange = state.mapRange === q ? "day" : q;
-      render();
-      return;
-    }
-    state.quick = state.quick === q ? "all" : q;
-    store.set("quick", state.quick);
-    if (state.view === "week") state.weekOffset = 0;
-    render();
-  });
   document.querySelector("#design-panel").addEventListener("click", (e) => {
     const d = e.target.closest("button")?.dataset.design;
     if (!d) return;
@@ -907,15 +847,7 @@ function bind() {
   // once for everyone: earlier choices (beeld/compact) are reset to programma; choosing beeld again afterwards sticks
   if (!store.get("designV2", false)) { store.set("design", "programma"); store.set("designV2", true); }
   setDesign(new URLSearchParams(location.search).get("design") || store.get("design", "programma"));
-  $("#free-btn").addEventListener("click", () => {
-    state.freeOnly = !state.freeOnly; store.set("freeOnly", state.freeOnly); render();
-  });
   bindFeedback();
-  document.querySelector(".club-mode").addEventListener("click", (e) => {
-    const mode = e.target.closest("button")?.dataset.club;
-    if (!mode) return;
-    state.clubMode = mode; store.set("clubMode", mode); render();
-  });
   $("#cats").addEventListener("click", (e) => {
     const c = e.target.closest("button")?.dataset.cat;
     if (!c) return;

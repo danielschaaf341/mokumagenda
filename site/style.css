@@ -57,13 +57,6 @@ h1 { font-size: 1.2rem; margin: 0; letter-spacing: -0.01em; }
 #cats button .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
 #cats button.on { background: var(--card); color: var(--text); border-color: currentColor; }
 
-.club-mode { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: .85rem; color: var(--muted); }
-.club-mode span { margin-right: 4px; }
-.club-mode button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 12px; font-size: .85rem; }
-.club-mode button[aria-checked="true"] { background: var(--club); border-color: var(--club); color: #fff; font-weight: 600; }
-.club-mode { flex-wrap: wrap; }
-.free-btn { margin-left: auto; }
-.club-mode .free-btn[aria-pressed="true"] { background: #2f7d32; border-color: #2f7d32; color: #fff; font-weight: 600; }
 .filter-row { display: flex; gap: 8px; margin-top: 8px; }
 #search {
   flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--card); color: var(--text);
@@ -249,7 +242,7 @@ html[data-design="poster"] h1 { font-family: "Archivo Black", sans-serif; text-t
   .view-toggle button { padding: 5px 10px; }
 }
 html[data-design="poster"] .chips button, html[data-design="poster"] .view-toggle,
-html[data-design="poster"] .view-toggle button, html[data-design="poster"] .club-mode button,
+html[data-design="poster"] .view-toggle button,
 html[data-design="poster"] #search, html[data-design="poster"] .venue-btn { border-radius: 0; }
 html[data-design="poster"] .chips button.on { background: var(--accent); color: #0d0d0d; }
 html[data-design="poster"] .day h2 {
@@ -444,8 +437,6 @@ body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 .fs-body { overflow: auto; padding-bottom: 8px; }
 .fs-body h3 { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 16px 0 7px; }
 .filter-sheet .chips.wrap { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
-.filter-sheet .club-mode { margin: 0; }
-.filter-sheet .free-btn { margin-left: 0; }
 .filter-sheet .design-pick { margin: 0; padding: 0; flex-wrap: wrap; }
 .filter-sheet .venue-btn { width: 100%; text-align: left; }
 .fs-done { margin-top: 10px; border: 0; border-radius: 12px; background: var(--text); color: var(--bg); padding: 13px; font-weight: 700; font-size: 1rem; }
@@ -600,13 +591,11 @@ html[data-design="programma"] .fs-head h2 { font-weight: 500; font-size: 18px; }
 html[data-design="programma"] .fs-body h3 { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500;
   color: var(--text-2); margin: 24px 0 8px; }
 html[data-design="programma"] .chips button, html[data-design="programma"] .design-pick button,
-html[data-design="programma"] .club-mode button, html[data-design="programma"] .venue-btn {
+html[data-design="programma"] .venue-btn {
   border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-size: 14px; padding: 6px 12px; }
-html[data-design="programma"] .chips button.on, html[data-design="programma"] .design-pick button[aria-checked="true"],
-html[data-design="programma"] .club-mode button[aria-checked="true"] {
+html[data-design="programma"] .chips button.on, html[data-design="programma"] .design-pick button[aria-checked="true"] {
   background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 500; }
 html[data-design="programma"] #cats button.on { background: var(--raised); color: var(--text); border-color: var(--text); }
-html[data-design="programma"] .club-mode .free-btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 500; }
 html[data-design="programma"] .fs-done { border-radius: 10px; font-weight: 500; font-size: 15px; padding: 12px; }
 
 /* tab bar */

@@ -70,7 +70,7 @@ workflow runs `playwright install --with-deps chromium`. `_nuxt.py` needs `node`
 | `image` | str \| None | absolute URL |
 | `kind` | `event \| series \| weekly` | **series** = themed period/run spanning `start..end` ("Loopt nu" banner, all-day in ics); **weekly** = fixed recurring item, `subtitle` says when ("Vaste prik" row, not in ics) |
 | `all_day` | bool | only the date is known (start is 00:00); site shows "–" |
-| `free` | bool | free or donation-based entry; set centrally in run.py by `base.is_free()` (price "gratis"/€0/free/donation, or "gratis", "vrije toegang", "op donatie", "pay what you can" in title/subtitle). Site: "€0 Gratis" toggle |
+| `free` | bool | free or donation-based entry; set centrally in run.py by `base.is_free()` (price "gratis"/€0/free/donation, or "gratis", "vrije toegang", "op donatie", "pay what you can" in title/subtitle). Site: only shown as "gratis" next to the event |
 | `subtitle` | str \| None | company / support act / series name / hall |
 | `source` | str | set by run.py = module NAME |
 
@@ -147,8 +147,8 @@ item that an aggregator already lists per day (Zaal 100: jazzin has wo/do separa
 view/period, a **Filters button** with badge = number of active filters – in every view –, 🔍 opens the search row,
 removable pills for active filters), **bottom tab bar** Lijst · Week · Pils · Feedback (floating pill ≥ 900 px),
 and a **filter sheet** (swipe
-down to close on phones) with Wanneer, Wat, Clubavonden, Prijs, Plekken, Weergave and a live "Toon N events"
-button. All filter choices incl. Wanneer are remembered (localStorage). Design: **programma** (default for everyone
+down to close on phones) with Wat, Plekken, Weergave, Taal and a live "Toon N events"
+button. All filter choices are remembered (localStorage). Design: **programma** (default for everyone
 since Dec 2026 – earlier choices were reset once via `designV2`) or **beeld** (`?design=`, remembered); compact was removed. Programma = the unslopped variant (made with the unslop
 plugin by @heydamir, CC BY 4.0): warm paper/ink chrome, mono time column, category dot, posters carry the colour; its CSS
 is one block at the end of style.css – Beeld stays untouched. The list starts today (past days of yesterday's data are hidden).
@@ -160,9 +160,8 @@ venue pages show it (see `_cards.fetch_detail_times`, Lofi via its Weeztix shop 
 map.js); static text in index.html is marked `data-t` / `data-t-aria` / `data-t-title` / `data-t-ph`. Switching reloads
 the page (dates via Intl `en-GB`). Event titles/descriptions stay as the venue wrote them; `localText()` only translates
 our own "Elke wo, do …" subtitles and "gratis". New UI text: write it in Dutch and add the English to `EN_TEXT`. Say "deze knop", never "dit knopje" (user wish).
-Quick periods, categories, venues (+ ★ favourites), search, a **"€0 Gratis" toggle** (combines with
-everything, remembered) and a **club switch** (Aan / Alleen / Uit,
-stored in localStorage). `guess_category` only says "club" for real club words (clubnacht, DJ, techno…),
+Filters: categories, venues (+ ★ favourites) and search. The Wanneer (today/weekend/week), Clubavonden (on/only/off) and "€0 gratis" filters were
+removed on 23 Dec 2026 (user wish: hardly used); the day strip jumps to a day, "Club" is a category, `free` stays in the data. `guess_category` only says "club" for real club words (clubnacht, DJ, techno…),
 not for a bare "club" (Club Amsterdam Klezmer, book club).
 
 ## Feedback tab (tab 4, replaced Bewaard Dec 2026)
