@@ -1071,9 +1071,14 @@ html.kb-open .tabbar { visibility: hidden; }
 #updated { touch-action: manipulation; -webkit-user-select: none; user-select: none; padding: 10px 0; }   /* five taps: see showUpdated() */
 
 /* Categories under the day strip (user choice C, 23 Dec 2026): all eight in view, no filter sheet any more.
-   They scroll away with the page (user wish); only the day strip stays. */
+   They slide away behind the day strip while scrolling down and return after a small scroll up (app.js bindCats, user wish). */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 -16px; padding: 6px 16px 12px; border-bottom: 1px solid var(--line); }
+.cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 -16px; padding: 6px 16px 12px; border-bottom: 1px solid var(--line);
+  position: sticky; top: calc(var(--header-h, 68px) + var(--strip-h, 56px) - 1px); z-index: 2; background: var(--bg); transition: transform .2s ease, visibility .2s; }
+.cats.away { transform: translateY(-105%); visibility: hidden; }
+html[data-view="week"] .cats { top: var(--header-h, 68px); }
+.daystrip.stuck:has(+ .cats:not(.away)) { border-bottom-color: transparent !important; }
+@media (prefers-reduced-motion: reduce) { .cats { transition: none; } }
 .cats[hidden] { display: none; }
 .cats button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 2px; border: 1px solid var(--line);
   border-radius: 8px; background: var(--card); color: var(--text); font-size: 13.5px; white-space: nowrap; }

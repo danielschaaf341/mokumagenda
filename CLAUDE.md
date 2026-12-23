@@ -146,7 +146,8 @@ item that an aggregator already lists per day (Zaal 100: jazzin has wo/do separa
 **Layout (Dec 2026)**: slim header (date + title that names the current view, 🔍 opens the search row, a removable pill for an active
 search) and a **bottom tab bar** Lijst · Week · Pils · Feedback (floating pill ≥ 900 px). **Filters (user choice C, 23 Dec 2026)**: only the
 eight categories (`#cats`), two rows of four directly under the day strip (above the week in Week); several can be on, remembered in
-localStorage. They scroll away with the page; the day strip stays. The Filters button, the filter sheet, the venue filter and ★ favourite
+localStorage. They slide away behind the day strip while scrolling down and return after a small scroll up
+(`bindCats`, user wish); the day strip always stays. Filtering halfway down keeps the day in view (`keepDay`). The Filters button, the filter sheet, the venue filter and ★ favourite
 venues were removed (search finds a venue). Taal and Weergave are switches at the bottom of the Feedback menu (`.settings`). Design: **programma** (default for everyone
 since Dec 2026 – earlier choices were reset once via `designV2`) or **beeld** (`?design=`, remembered); compact was removed. Programma = the unslopped variant (made with the unslop
 plugin by @heydamir, CC BY 4.0): warm paper/ink chrome, mono time column, category dot, posters carry the colour; its CSS
