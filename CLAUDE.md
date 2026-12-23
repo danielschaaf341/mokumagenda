@@ -145,8 +145,8 @@ subtitle "Elke wo, do 12:00–14:00 · …" – keep that format in scrapers and
 item that an aggregator already lists per day (Zaal 100: jazzin has wo/do separately → recurring.json only ma).
 **Layout (user choice Dec 2026, mix of sketches A and C)**: slim header (date + title that names the current
 view/period, a **Filters button** with badge = number of active filters – in every view –, 🔍 opens the search row,
-removable pills for active filters), **bottom tab bar** Lijst · Week · Pils · Bewaard (own view `?view=bewaard`:
-only starred events from today on, filters don't apply; floating pill ≥ 900 px), and a **filter sheet** (swipe
+removable pills for active filters), **bottom tab bar** Lijst · Week · Pils · Feedback (floating pill ≥ 900 px),
+and a **filter sheet** (swipe
 down to close on phones) with Wanneer, Wat, Clubavonden, Prijs, Plekken, Weergave and a live "Toon N events"
 button. All filter choices incl. Wanneer are remembered (localStorage). Design: **programma** (default for everyone
 since Dec 2026 – earlier choices were reset once via `designV2`) or **beeld** (`?design=`, remembered); compact was removed. Programma = the unslopped variant (made with the unslop
@@ -155,7 +155,7 @@ is one block at the end of style.css – Beeld stays untouched. The list starts 
 Per day, timed events come first; date-only events (all_day) follow under a small "Tijd nog onbekend" heading
 (user wish Dec 2026: they cluttered the top of each day). Better still: get the time from the source – many
 venue pages show it (see `_cards.fetch_detail_times`, Lofi via its Weeztix shop JSON).
-**Language switch** (user wish Dec 2026): filter sheet → "Taal · Language" (Nederlands / English, remembered,
+**Language switch** (user wish Dec 2026): filter sheet → "Taal · Language" (Nederlands / English, remembered; without a choice the phone's language: nl → Dutch, anything else → English, user wish Dec 2026;
 `?lang=en`). The site's own text is written in Dutch and translated by `tr()` via `EN_TEXT` in app.js (also used by
 map.js); static text in index.html is marked `data-t` / `data-t-aria` / `data-t-title` / `data-t-ph`. Switching reloads
 the page (dates via Intl `en-GB`). Event titles/descriptions stay as the venue wrote them; `localText()` only translates
@@ -164,6 +164,13 @@ Quick periods, categories, venues (+ ★ favourites), search, a **"€0 Gratis" 
 everything, remembered) and a **club switch** (Aan / Alleen / Uit,
 stored in localStorage). `guess_category` only says "club" for real club words (clubnacht, DJ, techno…),
 not for a bare "club" (Club Amsterdam Klezmer, book club).
+
+## Feedback tab (tab 4, replaced Bewaard Dec 2026)
+
+`?view=feedback`, title "Wat mis je?": three buttons (event of plek / functie / algemene feedback) → short form (text; a link only for
+event/plek; no name, user wish) → "Bedankt!". Code: `bindFeedback()` in app.js. Stored in Supabase table `feedback` (`pils/feedback.sql`, also in
+schema.sql): insert-only, 5/hour per IP hash, 200/day; nobody can read it through the site, the owner reads it in the Table Editor.
+Starred events: filter sheet → "★ Alleen bewaard" (`savedOnly`, combines with other filters, not remembered); old `?view=bewaard` links open the list with it on.
 
 ## Pils (tab 3, replaced the event map Dec 2026)
 
@@ -207,7 +214,7 @@ links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 
   Pils tab until it has been opened.
   Pils opens on the map (user wish Dec 2026); the second segment "Top" is a plain ranked list "Goedkoop bier vind je
   hier" (ten cheapest with address, colour only on the podium prices; the chalkboard was dropped), "Net gemeld"
-  (latest reports), then the rest. The search bar only shows on the map. No attribution over the map: it sits at the bottom of the Bewaard view
+  (latest reports), then the rest. The search bar only shows on the map. No attribution over the map: it sits at the bottom of the Feedback view
   (`#map-credits`, agreed with them by the user), and the agenda footer is hidden in the Pils view.
 
 `venues.json` (venue coordinates) is still kept up to date for the agenda data (`unmapped_venues`), but no view

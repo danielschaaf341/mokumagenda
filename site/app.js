@@ -3,12 +3,13 @@
 
 const TZ = "Europe/Amsterdam";
 
-// ---------------------------------------------------------------- language (Dutch default, English switch in the filter sheet)
+// ---------------------------------------------------------------- language (follows the phone: Dutch, else English; switch in the filter sheet)
 // The site's own text is written in Dutch; t() looks up the English version. Event titles/descriptions stay as the venue wrote them.
 const LANG = (() => {
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "en" || q === "nl") { try { localStorage.setItem("agenda.lang", JSON.stringify(q)); } catch { /* private mode */ } return q; }
-  try { return JSON.parse(localStorage.getItem("agenda.lang")) === "en" ? "en" : "nl"; } catch { return "nl"; }
+  try { const saved = JSON.parse(localStorage.getItem("agenda.lang")); if (saved === "en" || saved === "nl") return saved; } catch { /* private mode */ }
+  return /^nl/i.test(navigator.language || "nl") ? "nl" : "en";   // no choice made yet: the phone's language (user wish Dec 2026)
 })();
 const EN = LANG === "en";
 const LOCALE = EN ? "en-GB" : "nl-NL";
@@ -118,9 +119,13 @@ const EN_TEXT = {
   "Verwijder uit favorieten": "Remove from saved", "Markeer als favoriet": "Save",
   "Tijd onbekend": "Time unknown", "Tijd nog onbekend": "Time not known yet",
   "Geen events gevonden met deze filters.": "No events match these filters.",
-  "Agenda": "What's on", "Dit weekend": "This weekend", "Deze week": "This week", "Bewaard": "Saved",
+  "Agenda": "What's on", "Dit weekend": "This weekend", "Deze week": "This week", "★ Bewaard": "★ Saved", "Bewaard": "Saved", "★ Alleen bewaard": "★ Only saved",
   "Kaart": "Map", "Week": "Week", "Lijst": "List",
-  "Je bewaarde events": "Your saved events", "Nog niets bewaard": "Nothing saved yet",
+  "Wat mis je?": "What's missing?", "Ik mis een event of plek": "I'm missing an event or venue", "Een feest, café, theater…": "A party, bar, theatre…",
+  "Ik mis een functie": "I'm missing a feature", "Iets wat de app nog niet kan": "Something the app can't do yet", "Algemene feedback": "General feedback", "Al het andere": "Anything else",
+  "Welk event of welke plek?": "Which event or venue?", "Wat zou je willen kunnen?": "What would you like to be able to do?", "Wat wil je kwijt?": "What would you like to tell us?",
+  "(mag leeg)": "(optional)", "Versturen": "Send", "Versturen…": "Sending…", "Bedankt!": "Thank you!", "Je bericht is binnen.": "We got your message.", "Nog iets sturen": "Send something else",
+  "Versturen lukte niet. Probeer het nog eens.": "Sending failed. Please try again.", "Je hebt al veel gestuurd. Probeer het later nog eens.": "You've sent a lot already. Please try again later.",
   "Alleen clubs": "Clubs only", "Zonder clubs": "No clubs", "€0 gratis": "€0 free", "Plekken": "Venues",
   "Toon op de kaart": "Show on the map", "Kon de agenda niet laden.": "Couldn't load the agenda.",
   "Kon de kaart niet laden. Probeer het later opnieuw.": "Couldn't load the map. Please try again later.",
@@ -166,12 +171,13 @@ const store = {
   set(key, value) { try { localStorage.setItem("agenda." + key, JSON.stringify(value)); } catch { /* private mode */ } },
 };
 
-const URL_VIEWS = { lijst: "list", week: "week", pils: "map", kaart: "map", bewaard: "saved" };   // "map" = the Pils view (kaart: old links)
+const URL_VIEWS = { lijst: "list", week: "week", pils: "map", kaart: "map", feedback: "feedback", bewaard: "list" };   // "map" = the Pils view (kaart: old links); bewaard: the old Bewaard tab, now the filter "Alleen bewaard"
 const urlParams = new URLSearchParams(location.search);
 
 const state = {
   events: [],
-  view: URL_VIEWS[urlParams.get("view")] || store.get("view", "list"),
+  view: URL_VIEWS[urlParams.get("view")] || (store.get("view", "list") === "saved" ? "list" : store.get("view", "list")),
+  savedOnly: urlParams.get("view") === "bewaard",   // filter "Alleen bewaard"; not remembered, so the app never opens on an empty list
   quick: ["all", "today", "weekend", "week"].includes(store.get("quick", "all")) ? store.get("quick", "all") : "all",
   cats: new Set(store.get("cats", [])),          // empty = all categories
   hiddenVenues: new Set(store.get("hiddenVenues", [])),
@@ -233,6 +239,7 @@ function isOver(ev) {
 function matches(ev, { ignoreQuick = false } = {}) {
   if (isOver(ev)) return false;
   if (state.freeOnly && !ev.free) return false;
+  if (state.savedOnly && !state.favEvents.has(ev.id)) return false;
   if (state.clubMode === "off" && ev.category === "club") return false;
   if (state.clubMode === "only" && ev.category !== "club") return false;
   if (state.cats.size && !state.cats.has(ev.category)) return false;
@@ -438,9 +445,8 @@ function renderList() {
   const series = $("#series");
   $("#week").after(series);   // its own place (Week view / empty list); out of #list before that is emptied
   const days = new Map();
-  const saved = state.view === "saved";
   for (const ev of state.events) {
-    if (saved ? !state.favEvents.has(ev.id) || isOver(ev) : (ev.kind !== "event" && ev.kind !== undefined || !matches(ev))) continue;
+    if ((ev.kind !== "event" && ev.kind !== undefined) || !matches(ev)) continue;
     if ((ev.kind === "series" ? (ev._endDay || ev._day) : ev._day) < todayKey()) continue;   // the list starts today
     if (!days.has(ev._day)) days.set(ev._day, []);
     days.get(ev._day).push(ev);
@@ -474,9 +480,9 @@ function renderList() {
     count += evs.length;
   }
   list.replaceChildren(frag);
-  if (!saved && list.firstElementChild) list.firstElementChild.after(series);   // "Loopt nu" under the first day (user wish Dec 2026)
+  if (list.firstElementChild) list.firstElementChild.after(series);   // "Loopt nu" under the first day (user wish Dec 2026)
   renderDayStrip([...days.keys()]);
-  if (!count) list.innerHTML = saved
+  if (!count) list.innerHTML = state.savedOnly && !state.favEvents.size
     ? (EN ? '<p class="empty">Nothing saved yet.<br>Tap ☆ on an event to keep it here.</p>'
           : '<p class="empty">Nog niets bewaard.<br>Tik op ☆ bij een event om het hier te bewaren.</p>')
     : `<p class="empty">${tr("Geen events gevonden met deze filters.")}</p>`;
@@ -597,13 +603,15 @@ function render() {
   document.querySelectorAll("#quick button").forEach((b) => b.classList.toggle("on", b.dataset.quick === activeQuick()));
   document.querySelectorAll(".club-mode button[data-club]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.club === state.clubMode)));
   $("#free-btn").setAttribute("aria-pressed", String(state.freeOnly));
-  $("#list").hidden = state.view !== "list" && state.view !== "saved";
+  $("#saved-btn").setAttribute("aria-pressed", String(state.savedOnly));
+  $("#list").hidden = state.view !== "list";
+  $("#feedback").hidden = state.view !== "feedback";
   $("#week").hidden = state.view !== "week";
   $("#map-view").hidden = state.view !== "map";
   syncURL();
   renderChrome();
   if (state.view === "map") { markPilsSeen(); renderMapView(); return; }
-  if (state.view === "saved") { $("#series").hidden = true; $("#weekly").hidden = true; renderList(); return; }
+  if (state.view === "feedback") { $("#series").hidden = true; $("#weekly").hidden = true; return; }
   renderSeries();
   if (state.view === "list") renderList(); else { $("#week").after($("#series")); renderWeek(); }
 }
@@ -611,17 +619,17 @@ function render() {
 // ---------------------------------------------------------------- header title, tab bar, filter badge
 const PERIOD_TITLE = { all: "Agenda", today: "Vandaag", weekend: "Dit weekend", week: "Deze week", fav: "Bewaard" };
 function activeFilterCount() {
-  return state.cats.size + (state.clubMode !== "on" ? 1 : 0) + (state.freeOnly ? 1 : 0) + (state.hiddenVenues.size ? 1 : 0);
+  return state.cats.size + (state.clubMode !== "on" ? 1 : 0) + (state.freeOnly ? 1 : 0) + (state.savedOnly ? 1 : 0) + (state.hiddenVenues.size ? 1 : 0);
 }
 function visibleCount() {
   return state.events.filter((ev) => (!ev.kind || ev.kind === "event") && matches(ev)).length;
 }
 function renderChrome() {
-  const h1 = tr(state.view === "saved" ? "Bewaard" : state.view === "map" ? "Pils" : state.view === "week" ? "Week"
+  const h1 = tr(state.view === "feedback" ? "Wat mis je?" : state.view === "map" ? "Pils" : state.view === "week" ? "Week"
     : PERIOD_TITLE[state.quick] || "Agenda");
   $("#top-h1").textContent = h1;
-  $("#top-sub").textContent = state.view === "map" ? tr("Wat kost een vaasje?") : state.view === "saved"
-    ? tr(state.favEvents.size ? "Je bewaarde events" : "Nog niets bewaard") : fmtDay.format(keyToDate(todayKey()));
+  $("#top-sub").textContent = state.view === "map" ? tr("Wat kost een vaasje?") : state.view === "feedback"
+    ? "Feedback" : fmtDay.format(keyToDate(todayKey()));
   const n = activeFilterCount();
   const badge = $("#filter-badge");
   badge.hidden = !n; badge.textContent = n;
@@ -635,12 +643,13 @@ function renderChrome() {
   for (const c of state.cats) pill(CATS[c] || c, () => { state.cats.delete(c); store.set("cats", [...state.cats]); renderCats(); });
   if (state.clubMode !== "on") pill(tr(state.clubMode === "only" ? "Alleen clubs" : "Zonder clubs"), () => { state.clubMode = "on"; store.set("clubMode", "on"); });
   if (state.freeOnly) pill(tr("€0 gratis"), () => { state.freeOnly = false; store.set("freeOnly", false); });
+  if (state.savedOnly) pill(tr("★ Bewaard"), () => { state.savedOnly = false; });
   if (state.hiddenVenues.size) pill(tr("Plekken"), () => { state.hiddenVenues.clear(); store.set("hiddenVenues", []); renderVenues(); });
   if (state.search) pill(`“${state.search}”`, () => { state.search = ""; $("#search").value = ""; });
-  box.hidden = !box.childElementCount || state.view === "saved" || state.view === "map";
-  $("#filter-tab").hidden = $("#search-btn").hidden = state.view === "map";   // agenda filters don't apply to Pils
+  box.hidden = !box.childElementCount || state.view === "feedback" || state.view === "map";
+  $("#filter-tab").hidden = $("#search-btn").hidden = state.view === "map" || state.view === "feedback";   // agenda filters don't apply there
   $("#pils-plus").hidden = state.view !== "map";
-  $("#map-credits").hidden = state.view !== "saved";   // map attribution lives here, not over the map (agreed with them, Dec 2026)
+  $("#map-credits").hidden = state.view !== "feedback";   // map attribution lives here, not over the map (agreed with them, Dec 2026)
   const done = $("#fs-done");
   if (state.view === "map") done.textContent = tr("Toon op de kaart");
   else { const c = visibleCount(); done.textContent = `${EN ? "Show" : "Toon"} ${c} event${c === 1 ? "" : "s"}`; }
@@ -748,6 +757,57 @@ function preloadPils() {
   setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 3000 }) : go()), 1500);
 }
 
+// ---------------------------------------------------------------- feedback tab (Dec 2026, replaced the Bewaard tab)
+// Three buttons → a short form → Supabase table `feedback` (pils/feedback.sql): the site can only add rows, only the owner reads them.
+const FEEDBACK = {
+  plek: ["Ik mis een event of plek", "Welk event of welke plek?"],
+  functie: ["Ik mis een functie", "Wat zou je willen kunnen?"],
+  algemeen: ["Algemene feedback", "Wat wil je kwijt?"],
+};
+function bindFeedback() {
+  const box = $("#feedback"), form = $("#fb-form"), body = $("#fb-body"), link = $("#fb-link"), send = $("#fb-send"), err = $("#fb-error");
+  let kind = null;
+  const step = (name) => {                             // menu | form | done
+    for (const el of box.children) el.hidden = el.dataset.step !== name;
+    window.scrollTo(0, 0);
+  };
+  const check = () => { send.disabled = body.value.trim().length < 2; };
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.kind) {
+      kind = b.dataset.kind;
+      $("#fb-title").textContent = tr(FEEDBACK[kind][0]);
+      $("#fb-label").textContent = tr(FEEDBACK[kind][1]);
+      $("#fb-link-row").hidden = kind !== "plek";
+      err.hidden = true; check(); step("form");
+      body.focus({ preventScroll: true });             // inside the tap: iOS only opens the keyboard then
+    } else if (b.dataset.go) step(b.dataset.go);
+  });
+  body.addEventListener("input", check);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (send.disabled) return;
+    send.disabled = true; send.textContent = tr("Versturen…"); err.hidden = true;
+    try {
+      if (!window.PILS_CONFIG) await loadAsset(["js", "pils/config.js", null]);
+      const { api, key } = window.PILS_CONFIG;
+      const res = await fetch(api.replace(/\/$/, "") + "/feedback", {
+        method: "POST",
+        headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ kind, body: body.value.trim(), link: (kind === "plek" && link.value.trim()) || null }),
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || res.status);
+      form.reset(); document.activeElement?.blur(); step("done");
+    } catch (ex) {                                     // the text stays in the form
+      console.warn("feedback", ex);
+      err.textContent = tr(ex.message === "rate_limit" ? "Je hebt al veel gestuurd. Probeer het later nog eens." : "Versturen lukte niet. Probeer het nog eens.");
+      err.hidden = false;
+    }
+    send.textContent = tr("Versturen"); check();
+  });
+}
+
 // ---------------------------------------------------------------- events
 function toggleFavEvent(id) {
   state.favEvents.has(id) ? state.favEvents.delete(id) : state.favEvents.add(id);
@@ -798,7 +858,7 @@ function bind() {
   $("#sheet-backdrop").addEventListener("click", () => openSheet(false));
   $("#fs-done").addEventListener("click", () => { openSheet(false); window.scrollTo({ top: 0 }); });
   $("#fs-reset").addEventListener("click", () => {
-    state.cats.clear(); state.clubMode = "on"; state.freeOnly = false; state.hiddenVenues.clear();
+    state.cats.clear(); state.clubMode = "on"; state.freeOnly = false; state.savedOnly = false; state.hiddenVenues.clear();
     if (state.quick !== "fav") state.quick = "all";
     store.set("quick", "all");
     state.mapRange = "day";
@@ -841,6 +901,8 @@ function bind() {
   $("#free-btn").addEventListener("click", () => {
     state.freeOnly = !state.freeOnly; store.set("freeOnly", state.freeOnly); render();
   });
+  $("#saved-btn").addEventListener("click", () => { state.savedOnly = !state.savedOnly; render(); });
+  bindFeedback();
   document.querySelector(".club-mode").addEventListener("click", (e) => {
     const mode = e.target.closest("button")?.dataset.club;
     if (!mode) return;

@@ -183,7 +183,7 @@
   function initMap() {
     const box = $("#pils-map");
     box.replaceChildren();
-    // attribution is shown at the bottom of the Bewaard view instead of over the map (agreed with them, Dec 2026)
+    // attribution is shown at the bottom of the Feedback view instead of over the map (agreed with them, Dec 2026)
     map = L.map(box, { zoomControl: false, attributionControl: false, tap: true,
       maxBounds: BOUNDS, maxBoundsViscosity: 1, minZoom: 11 }).setView(CENTER, 14);
     const where = L.control({ position: "bottomright" });

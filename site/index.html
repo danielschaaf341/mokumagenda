@@ -51,6 +51,30 @@
   <p id="summary" class="summary" aria-live="polite"></p>
   <nav id="daystrip" class="daystrip" aria-label="Spring naar dag" data-t-aria></nav>
   <div id="list"></div>
+  <section id="feedback" class="fb" aria-label="Feedback" hidden>
+    <div data-step="menu">
+      <button type="button" class="fb-row" data-kind="plek"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg><span><b data-t>Ik mis een event of plek</b><small data-t>Een feest, café, theater…</small></span><svg class="fb-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="fb-row" data-kind="functie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span><b data-t>Ik mis een functie</b><small data-t>Iets wat de app nog niet kan</small></span><svg class="fb-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="fb-row" data-kind="algemeen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/></svg><span><b data-t>Algemene feedback</b><small data-t>Al het andere</small></span><svg class="fb-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div data-step="form" hidden>
+      <button type="button" class="fb-back" data-go="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t>Terug</span></button>
+      <h2 id="fb-title"></h2>
+      <form id="fb-form" autocomplete="off">
+        <label id="fb-label" for="fb-body"></label>
+        <textarea id="fb-body" rows="4" maxlength="1000" required></textarea>
+        <div id="fb-link-row"><label for="fb-link">Link <span data-t>(mag leeg)</span></label>
+          <input id="fb-link" type="text" inputmode="url" maxlength="300" placeholder="https://" autocapitalize="off" spellcheck="false" enterkeyhint="send"></div>
+        <p id="fb-error" class="fb-error" role="alert" hidden></p>
+        <button id="fb-send" class="fb-send" type="submit" disabled data-t>Versturen</button>
+      </form>
+    </div>
+    <div data-step="done" class="fb-done" hidden>
+      <h2 data-t>Bedankt!</h2>
+      <p data-t>Je bericht is binnen.</p>
+      <button type="button" class="fb-again" data-go="menu" data-t>Nog iets sturen</button>
+    </div>
+  </section>
   <p id="map-credits" class="map-credits" hidden>
     <span data-t>Kaart van de Pils-tab:</span> <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>,
     <a href="https://openmaptiles.org" target="_blank" rel="noopener">OpenMapTiles</a>,
@@ -91,7 +115,7 @@
   <button data-view="list" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span data-t>Lijst</span></button>
   <button data-view="week" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Week</span></button>
   <button data-view="map" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h10l-1 13H7L6 7z"/><path d="M16 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2.4"/><path d="M6.5 7a2.5 2.5 0 0 1 1-4.5 3 3 0 0 1 5 0 2.5 2.5 0 0 1 3 4.5"/></svg><span data-t>Pils</span></button>
-  <button data-view="saved" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.6 9.6l5.8-.8z"/></svg><span data-t>Bewaard</span></button>
+  <button data-view="feedback" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/></svg><span>Feedback</span></button>
 </nav>
 
 <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
@@ -116,6 +140,8 @@
     </div>
     <h3 data-t>Prijs</h3>
     <div class="club-mode"><button id="free-btn" class="free-btn" aria-pressed="false" title="Alleen gratis of op donatie" data-t-title data-t>€0 Alleen gratis</button></div>
+    <h3 data-t>Bewaard</h3>
+    <div class="club-mode"><button id="saved-btn" class="free-btn" aria-pressed="false" data-t>★ Alleen bewaard</button></div>
     <h3 data-t>Plekken</h3>
     <button id="venue-btn" class="venue-btn" aria-expanded="false" aria-controls="venue-panel" data-t>Alle plekken</button>
     <div id="venue-panel" class="venue-panel" hidden>
