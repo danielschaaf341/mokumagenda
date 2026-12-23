@@ -101,7 +101,7 @@ Validation (`Event.validate`) runs in run.py; invalid events are dropped with a 
   a handful per site). Instagram: official Graph API only (token in GitHub secrets IG_TOKEN/IG_USER_ID,
   permissions incl. instagram_manage_insights – without it business_discovery gives '(#10)').
 - One scraper failing must never break the run – just raise; run.py logs it into status.json and keeps
-  that source's events from the previous run (footer shows "(oud)"). Empty responses are retried twice (10 s, 30 s); the workflow rebases + retries its data push so the fallback data is never lost.
+  that source's events from the previous run (seen only in status.json; the site shows no list of sources, user wish Dec 2026). Empty responses are retried twice (10 s, 30 s); the workflow rebases + retries its data push so the fallback data is never lost.
 
 ## How to add a venue ("add venue X")
 
@@ -112,7 +112,7 @@ Validation (`Event.validate`) runs in run.py; invalid events are dropped with a 
    ```python
    NAME = "venuename"          # id prefix + status key
    VENUE = "Display Name"      # default venue name
-   HOMEPAGE = "https://…"      # shown in the footer
+   HOMEPAGE = "https://…"      # goes into status.json
    # ENABLED = False; DISABLED_REASON = "…"   (optional)
 
    def fetch(client, today: date):        # network only; return str | list | dict (JSON-able)
@@ -220,7 +220,7 @@ The repo was renamed `amsterdam-agenda` → `mokumagenda` on 23 Dec 2026. The sm
 `moved/` (English "We've moved" page for old home-screen apps) at the old address: never push the agenda there. The app name is Mokumagenda.
 `homeScreenSheet()` in app.js: phones on the new domain, outside the installed app, once get "Zet mokumagenda op je beginscherm"
 (Safari 26+: ≡ in the address bar → Share → View More → Add to Home Screen, per the user's screenshots; older iPhones: Share → Add;
-Android: menu, or an install button where the browser offers one; button names follow the phone's language, not the site's). Step 1 is beer yellow with an arrow above
+Android: menu, or an install button where the browser offers one; button names follow the phone's language, not the site's). Step 1 has a beer-yellow button icon and a thin arrow above
 Safari's own button (people read over it). The farewell page opens Safari itself via `x-safari-https://` (works on the user's iPhone); `?van=oud` always shows it (the old app is only mentioned on the farewell page).
 
 ## App, share link, dedupe, notifications

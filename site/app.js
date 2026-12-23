@@ -1,5 +1,5 @@
 "use strict";
-/* Mokumagenda – plain JS, no build step. Reads data/events.json + data/status.json. */
+/* Mokumagenda – plain JS, no build step. Reads data/events.json. */
 
 const TZ = "Europe/Amsterdam";
 
@@ -135,7 +135,7 @@ const EN_TEXT = {
   "Alleen gratis of op donatie": "Only free or donation-based", "€0 Alleen gratis": "€0 Free only", "Alle plekken": "All venues",
   "Niets": "None", "Alleen ★": "Only ★", "Beeld": "Images", "Compact": "Compact", "Programma": "Programme", "Toon events": "Show events",
   "Taal": "Language", "📅 Abonneer in je agenda (iCal)": "📅 Subscribe in your calendar (iCal)", "Installeer app": "Install app",
-  "Bronnen": "Sources", "Locatie": "Venue", "Bijgewerkt": "Updated", "Events": "Events", "Favoriet": "Save", "Delen": "Share",
+  "Bijgewerkt": "Updated", "Events": "Events", "Favoriet": "Save", "Delen": "Share",
   "Als app op je telefoon:": "As an app on your phone:", "deel-knop": "share button", "Zet op beginscherm": "Add to Home Screen",
   "App installeren": "Install app",
   // map
@@ -748,36 +748,6 @@ function preloadPils() {
   setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 3000 }) : go()), 1500);
 }
 
-function renderStatus(status, generated) {
-  const tbody = $("#status-table tbody");
-  tbody.replaceChildren();
-  const entries = Object.values(status.venues || {}).sort((a, b) => a.name.localeCompare(b.name, LOCALE));
-  const failed = entries.filter((v) => v.error);
-  const disabled = entries.filter((v) => v.disabled);
-  for (const v of entries) {
-    const row = document.createElement("tr");
-    if (v.error) { row.className = "fail"; row.title = v.error; }
-    const name = document.createElement("td");
-    const a = document.createElement("a"); a.href = v.url; a.textContent = v.name; a.target = "_blank"; a.rel = "noopener";
-    a.style.color = "inherit"; a.style.fontWeight = "400";
-    name.append(a);
-    const upd = document.createElement("td");
-    if (v.disabled) {
-      upd.textContent = tr("uitgeschakeld") + (v.reason ? ` (${v.reason})` : "");
-    } else {
-      upd.textContent = (v.error ? (EN ? "⚠ failed · last ok " : "⚠ mislukt · laatst ok ") : "") + (v.last_success ? fmtStamp.format(new Date(v.last_success)) : tr("nooit"));
-    }
-    const n = document.createElement("td");
-    n.textContent = v.disabled ? "–" : v.error ? (v.stale ? `${v.events} (${EN ? "old" : "oud"})` : "–") : v.events;
-    row.append(name, upd, n);
-    tbody.append(row);
-  }
-  const when = generated ? tr("Bijgewerkt") + " " + fmtStamp.format(new Date(generated)) : "";
-  const active = entries.length - disabled.length;
-  $("#status-summary").textContent = `${when} · ${active - failed.length}/${active} ${EN ? "sources ok" : "bronnen ok"}` +
-    (failed.length ? ` · ⚠ ${EN ? "failed" : "mislukt"}: ${failed.map((f) => f.name).join(", ")}` : "");
-}
-
 // ---------------------------------------------------------------- events
 function toggleFavEvent(id) {
   state.favEvents.has(id) ? state.favEvents.delete(id) : state.favEvents.add(id);
@@ -1131,7 +1101,7 @@ function startTour() {
 async function load() {
   bind();
   try {
-    const [evRes, stRes] = await Promise.all([fetch("data/events.json", { cache: "no-cache" }), fetch("data/status.json", { cache: "no-cache" })]);
+    const evRes = await fetch("data/events.json", { cache: "no-cache" });
     const data = await evRes.json();
     const loaded = data.events.map((ev) => {
       const s = new Date(ev.start);
@@ -1142,7 +1112,7 @@ async function load() {
     state.events = loaded.filter((ev) => ev.kind !== "weekly").concat(loaded.filter((ev) => ev.kind === "weekly").flatMap(expandWeekly))
       // per day: timed events first, events without a known time at the end of that day
       .sort((a, b) => a._day.localeCompare(b._day) || (a.all_day ? 1 : 0) - (b.all_day ? 1 : 0) || a._start - b._start);
-    if (stRes.ok) renderStatus(await stRes.json(), data.generated);
+    if (data.generated) $("#updated").textContent = tr("Bijgewerkt") + " " + fmtStamp.format(new Date(data.generated));
   } catch (err) {
     $("#list").innerHTML = `<p class="empty">${tr("Kon de agenda niet laden.")}</p>`;
     console.error(err);

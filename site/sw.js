@@ -3,7 +3,7 @@
    other hosts (map tiles, fonts, Leaflet) are left to the browser. */
 const CACHE = "agenda-v2";                 // v2: map.js → pils.js (Dec 2026)
 const SHELL = ["./", "index.html", "style.css", "app.js", "pils.js", "pils/config.js", "pils/places.json", "manifest.webmanifest",
-  "icons/icon-192.png", "data/events.json", "data/status.json", "data/venues.json"];
+  "icons/icon-192.png", "data/events.json", "data/venues.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
