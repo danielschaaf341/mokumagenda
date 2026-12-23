@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23T19:30:59+01:00",
+ "generated": "2026-12-23T19:43:51+01:00",
  "window_days": 42,
- "count": 1093,
+ "count": 1101,
  "events": [
   {
    "id": "eye-1633828",
@@ -210,21 +210,6 @@
    "subtitle": "Literatuur",
    "source": "richel",
    "added": "2026-12-02"
-  },
-  {
-   "id": "melkweg-28611",
-   "title": "Techno Tuesday: Dexon",
-   "venue": "Melkweg",
-   "start": "2026-12-22T23:30:00+01:00",
-   "url": "https://www.melkweg.nl/nl/agenda/techno-tuesday-dexon-22-12-2026",
-   "category": "club",
-   "end": "2026-12-23T05:00:00+01:00",
-   "status": "normal",
-   "image": "https://assets.melkweg.nl/eventpages/1e758827-bfab-4c48-9020-f00f806d5347/techno-tuesday-maart-header-(2).jpg",
-   "kind": "event",
-   "subtitle": "Dexon / Alix / JP aka Lonestriker",
-   "source": "melkweg",
-   "added": "2026-12-23"
   },
   {
    "id": "instagram-18129569770682139-2",
@@ -762,6 +747,19 @@
    "added": "2026-12-12"
   },
   {
+   "id": "instagram-18187019395465054",
+   "title": "Xmas Night Karaoke",
+   "venue": "Café 40",
+   "start": "2026-12-24T20:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhP_7nWCGU2/",
+   "category": "other",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Gehost door Mila",
+   "source": "instagram",
+   "added": "2026-12-23"
+  },
+  {
    "id": "kleinekomedie-3549-202612242000",
    "title": "KIEM",
    "venue": "De Kleine Komedie",
@@ -857,6 +855,20 @@
    "kind": "event",
    "source": "splendor",
    "added": "2026-12-02"
+  },
+  {
+   "id": "instagram-18068753789794887",
+   "title": "The Holdovers",
+   "venue": "FC Hyena",
+   "start": "2026-12-24T21:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhQf_eTjRTZ/",
+   "category": "film",
+   "status": "normal",
+   "price": "€ 5",
+   "kind": "event",
+   "subtitle": "In het restaurant · inclusief popcorn, diner vanaf 18:00",
+   "source": "instagram",
+   "added": "2026-12-23"
   },
   {
    "id": "maloemelo-3894-1798149600-1798165800",
@@ -1025,6 +1037,32 @@
    "added": "2026-12-06"
   },
   {
+   "id": "instagram-18187019395465054-2",
+   "title": "Foute Kerst Karaoke",
+   "venue": "Café 40",
+   "start": "2026-12-25T21:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhP_7nWCGU2/",
+   "category": "other",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Melle van Baardwijk · DJ 30 Seconds",
+   "source": "instagram",
+   "added": "2026-12-23"
+  },
+  {
+   "id": "instagram-17966396498999516",
+   "title": "Ink (voorpremière)",
+   "venue": "Cinecenter",
+   "start": "2026-12-25T21:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhN9uLzCPKu/",
+   "category": "film",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Danny Boyle · Engels gesproken, Nederlands ondertiteld",
+   "source": "instagram",
+   "added": "2026-12-23"
+  },
+  {
    "id": "garagenoord-70e86a96-6923-40f7-b840-9d4c9af14f8f",
    "title": "Yalda w/ Jooon",
    "venue": "Garage Noord",
@@ -1080,20 +1118,6 @@
    "subtitle": "late night · om 00:00 (na middernacht)",
    "source": "instagram",
    "added": "2026-12-10"
-  },
-  {
-   "id": "instagram-shelter-kerst-20261226",
-   "title": "Kerst bij Shelter",
-   "venue": "Shelter",
-   "start": "2026-12-26T00:00:00+01:00",
-   "url": "https://www.instagram.com/p/Dg-Rd0MAxY2/",
-   "category": "club",
-   "status": "normal",
-   "kind": "event",
-   "all_day": true,
-   "subtitle": "holiday clubnacht",
-   "source": "instagram",
-   "added": "2026-12-16"
   },
   {
    "id": "instagram-18126305096291105",
@@ -1310,6 +1334,19 @@
    "added": "2026-12-02"
   },
   {
+   "id": "instagram-18187019395465054-3",
+   "title": "GGL Xmas Edition",
+   "venue": "Café 40",
+   "start": "2026-12-26T21:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhP_7nWCGU2/",
+   "category": "club",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Monkey Magic, Sana¥aous, 286",
+   "source": "instagram",
+   "added": "2026-12-23"
+  },
+  {
    "id": "comedycafe-10003406-1798318800-1798326000",
    "title": "BETWIXMAS COMEDY WEEK: Masters of Comedy",
    "venue": "Comedy Café",
@@ -1321,6 +1358,20 @@
    "kind": "event",
    "source": "comedycafe",
    "added": "2026-12-02"
+  },
+  {
+   "id": "instagram-18068753789794887-2",
+   "title": "The Holdovers",
+   "venue": "FC Hyena",
+   "start": "2026-12-26T21:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhQf_eTjRTZ/",
+   "category": "film",
+   "status": "normal",
+   "price": "€ 5",
+   "kind": "event",
+   "subtitle": "In het restaurant · inclusief popcorn, diner vanaf 18:00",
+   "source": "instagram",
+   "added": "2026-12-23"
   },
   {
    "id": "akhnaton-6c014106e0b3",
@@ -1402,6 +1453,20 @@
    "kind": "event",
    "source": "radion",
    "added": "2026-12-02"
+  },
+  {
+   "id": "instagram-shelter-kerst-20261226",
+   "title": "Curators Cut by Midas Field",
+   "venue": "Shelter",
+   "start": "2026-12-26T23:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhP2xkmAMD-/",
+   "category": "club",
+   "end": "2026-12-27T06:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Emmz, D Stone, Running Hot, Phoona, DOA",
+   "source": "instagram",
+   "added": "2026-12-16"
   },
   {
    "id": "garagenoord-6472dc93-fc42-439c-b654-7c015b4911ee",
@@ -2760,6 +2825,19 @@
    "kind": "event",
    "source": "rialto",
    "added": "2026-12-18"
+  },
+  {
+   "id": "instagram-17966396498999516-2",
+   "title": "Ink (voorpremière)",
+   "venue": "Cinecenter",
+   "start": "2026-12-30T21:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhN9uLzCPKu/",
+   "category": "film",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Danny Boyle · Engels gesproken, Nederlands ondertiteld",
+   "source": "instagram",
+   "added": "2026-12-23"
   },
   {
    "id": "comedycafe-10003618-1798664400-1798671600",
@@ -6405,6 +6483,7 @@
    "status": "normal",
    "image": "https://assets.melkweg.nl/eventpages/c67f1d3d-ec1b-45b2-b940-f82c020cfe1f/AFTERHOURS_cms.jpg",
    "kind": "event",
+   "subtitle": "support: Wayloz",
    "source": "melkweg",
    "added": "2026-12-02"
   },
@@ -8426,8 +8505,9 @@
    "category": "club",
    "end": "2027-01-17T05:00:00+01:00",
    "status": "normal",
-   "image": "https://assets.melkweg.nl/eventpages/c1734fc7-d1f8-46a8-b1c4-a7ecc9df1e76/270116_CybersexPresents_Banner.jpg",
+   "image": "https://assets.melkweg.nl/eventpages/63625839-9cc4-46b3-a8a2-c5f09c148374/270116_CybersexPresents_Banner.jpg",
    "kind": "event",
+   "subtitle": "Cybersex / Twiena / Melis",
    "source": "melkweg",
    "added": "2026-12-06"
   },
@@ -9542,6 +9622,20 @@
    "added": "2026-12-09"
   },
   {
+   "id": "richel-15789",
+   "title": "The Comedy Underground",
+   "venue": "Theater De Richel",
+   "start": "2027-01-20T00:00:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/the-comedy-underground-44/",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "all_day": true,
+   "subtitle": "Comedy, English",
+   "source": "richel",
+   "added": "2026-12-10"
+  },
+  {
    "id": "concertgebouw-0f4bb64a69b8",
    "title": "Vriendenrepetitie: Het Concertgebouworkest speelt Rachmaninoff",
    "venue": "Het Concertgebouw",
@@ -9854,19 +9948,6 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-18"
-  },
-  {
-   "id": "richel-15789",
-   "title": "The Comedy Underground",
-   "venue": "Theater De Richel",
-   "start": "2027-01-20T21:00:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/the-comedy-underground-44/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Comedy, English",
-   "source": "richel",
-   "added": "2026-12-10"
   },
   {
    "id": "mediamatic-7643bc659564",
@@ -10819,6 +10900,21 @@
    "added": "2026-12-12"
   },
   {
+   "id": "melkweg-29035",
+   "title": "Fiesta Macumba",
+   "venue": "Melkweg",
+   "start": "2027-01-22T23:30:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/fiesta-macumba-22-01-2027",
+   "category": "club",
+   "end": "2027-01-23T05:00:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/e1686853-6242-4aad-aa31-19128f18d31f/fiesta-macumba.jpg",
+   "kind": "event",
+   "subtitle": "MAX: Fiesta Macumba Soundsystem, toda la noche! / OZ (Salsa, Bachata & Merengue): DJ's: DJ Ryad + Latin Master / Show: TBA / Workshop & Animation: TBA / 1st Floor: Latin Karaoke / Cocktails by Showbar / Food by TBA",
+   "source": "melkweg",
+   "added": "2026-12-23"
+  },
+  {
    "id": "melkweg-28673",
    "title": "Italorator",
    "venue": "Melkweg",
@@ -10845,6 +10941,19 @@
    "subtitle": "Clubnacht met deephouse en melodische techno",
    "source": "paradiso",
    "added": "2026-12-12"
+  },
+  {
+   "id": "instagram-18033730196864234",
+   "title": "Daan Donk (all night long)",
+   "venue": "Doka",
+   "start": "2027-01-23T00:00:00+01:00",
+   "url": "https://www.instagram.com/p/DhSTY8DDQkX/",
+   "category": "club",
+   "status": "normal",
+   "kind": "event",
+   "all_day": true,
+   "source": "instagram",
+   "added": "2026-12-23"
   },
   {
    "id": "concertgebouw-9d24e2ff5e6f",
@@ -11271,7 +11380,7 @@
    "url": "https://www.melkweg.nl/nl/agenda/your-name-2016-23-01-2027",
    "category": "film",
    "end": "2027-01-23T23:15:00+01:00",
-   "status": "normal",
+   "status": "cancelled",
    "image": "https://assets.melkweg.nl/eventpages/2da9425b-e86f-4750-8d57-8c8080ff44e3/Your-Name_st_9_jpg_sd-high-(1).jpg",
    "kind": "event",
    "source": "melkweg",
@@ -12407,6 +12516,20 @@
    "added": "2026-12-17"
   },
   {
+   "id": "zwijger-crises-als-motor-van-ongelijkheid",
+   "title": "Economie van morgen x Oxfam Novib: Crises als motor van ongelijkheid",
+   "venue": "Pakhuis de Zwijger",
+   "start": "2027-01-27T20:00:00+01:00",
+   "url": "https://dezwijger.nl/programma/crises-als-motor-van-ongelijkheid",
+   "category": "talk",
+   "status": "normal",
+   "image": "https://images.intuitive.nl/unsafe/330x190/smart/https://admin.dezwijger.nl/wp-content/uploads/2025/01/Davos_1920x108051.jpg-Oxfam-Novib--e1737464572112.jpg",
+   "kind": "event",
+   "subtitle": "Een avond over de gevolgen van stijgende kosten voor Nederlandse huishoudens. Wie betaalt de prijs van crisis, en wie profiteert ervan? · Studio PDZ",
+   "source": "zwijger",
+   "added": "2026-12-23"
+  },
+  {
    "id": "zwijger-talk-the-talk-walk-the-walk",
    "title": "Special: Talk the Talk, Walk the Walk",
    "venue": "Pakhuis de Zwijger",
@@ -12734,19 +12857,6 @@
    "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/32/eventpublicationitem/1425439/270128-michiel-weidner-meeuwke-58d2.jpg",
    "kind": "event",
    "source": "splendor",
-   "added": "2026-12-18"
-  },
-  {
-   "id": "jazzin-407b08808521",
-   "title": "Finale Keep an Eye The Records",
-   "venue": "TivoliVredenburg",
-   "start": "2027-01-28T20:00:00+01:00",
-   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/1/28/jazz-finale-keep-an-eye-the-records/",
-   "category": "jazz",
-   "status": "normal",
-   "price": "€10k",
-   "kind": "event",
-   "source": "jazzin",
    "added": "2026-12-18"
   },
   {
@@ -13133,6 +13243,21 @@
    "subtitle": "Support: Metteson",
    "source": "melkweg",
    "added": "2026-12-19"
+  },
+  {
+   "id": "melkweg-29047",
+   "title": "SAWA SAWA – The night belongs to all of us",
+   "venue": "Melkweg",
+   "start": "2027-01-29T19:30:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/sawa-sawa-the-night-belongs-to-all-of-us-29-01-2027",
+   "category": "other",
+   "end": "2027-01-29T22:45:00+01:00",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/0a980d75-c6e8-493b-abd7-200c65e4929d/189A9C69-4994-440E-B97F-0BE0A0135283-377-00000001C7C96815.jpg",
+   "kind": "event",
+   "subtitle": "Sawa DJs: Diako, Zol, Mash, Okra & Mo Support DJs: Sam Southern & Jewe",
+   "source": "melkweg",
+   "added": "2026-12-23"
   },
   {
    "id": "paradiso-2926208",
@@ -13621,7 +13746,7 @@
    "venue": "Pakhuis de Zwijger",
    "start": "2027-01-30T14:00:00+01:00",
    "url": "https://dezwijger.nl/programma/workshop-au-ketting-maken-met-kunstenaar-margery-kainama",
-   "category": "talk",
+   "category": "other",
    "status": "normal",
    "image": "https://images.intuitive.nl/unsafe/330x190/smart/https://admin.dezwijger.nl/wp-content/uploads/2026/11/48916-e1795694418936.jpg",
    "kind": "event",
@@ -14704,7 +14829,7 @@
    "venue": "Podium Mozaïek",
    "start": "2027-01-31T19:30:00+01:00",
    "url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/795625828373",
-   "category": "theatre",
+   "category": "music",
    "end": "2027-01-31T21:00:00+01:00",
    "status": "normal",
    "kind": "event",
@@ -14941,7 +15066,7 @@
    "venue": "Mezrab",
    "start": "2027-02-02T19:00:00+01:00",
    "url": "https://mezrab.nl/events/mythos-ancient-tales-from-all-around-the-world-2027-02-02/",
-   "category": "music",
+   "category": "talk",
    "end": "2027-02-02T21:30:00+01:00",
    "status": "normal",
    "kind": "event",
