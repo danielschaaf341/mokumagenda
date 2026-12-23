@@ -229,7 +229,8 @@ The repo was renamed `amsterdam-agenda` → `mokumagenda` on 23 Dec 2026. The sm
 `moved/` (English "We've moved" page for old home-screen apps) at the old address: never push the agenda there. The app name is Mokumagenda.
 `homeScreenSheet()` in app.js: phones on the new domain, outside the installed app, once get "Zet mokumagenda op je beginscherm"
 (Safari 26+: ≡ in the address bar → Share → View More → Add to Home Screen, per the user's screenshots; older iPhones: Share → Add;
-Android: menu, or an install button where the browser offers one; the whole sheet follows the phone's language, not the site's). Step 1 has a beer-yellow button icon and a thin arrow above
+Android: menu, or an install button where the browser offers one; the whole sheet follows the phone's language, not the site's). Other iPhone browsers (DuckDuckGo, Chrome, Firefox, Edge, Brave) get their own steps (menu → Share → Add) plus an "Open in Safari" link; browsers inside apps (Instagram…) only get that link.
+Step 1 has a beer-yellow button icon and a thin arrow above
 Safari's own button (people read over it). The farewell page opens Safari itself via `x-safari-https://` (works on the user's iPhone); `?van=oud` always shows it (the old app is only mentioned on the farewell page).
 
 ## App, share link, dedupe, notifications

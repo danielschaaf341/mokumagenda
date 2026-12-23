@@ -15,6 +15,9 @@ const EN = LANG === "en";
 const LOCALE = EN ? "en-GB" : "nl-NL";
 const EN_TEXT = {
   "Zet mokumagenda op je beginscherm": "Put mokumagenda on your home screen", "Tik op": "Tap", "Kies": "Choose",
+  "Zie je die niet? Tik dan eerst op View More.": "Don't see it? Tap View More first.",
+  "In deze app kan dat niet. In Safari zie je hoe het moet.": "This app can't do that. Safari will show you how.",
+  "Open in Safari": "Open in Safari", "Lukt het niet? Open in Safari": "Not working? Open in Safari",
   "Tik onderin op deze knop": "Tap this button at the bottom", "Tik op het menu": "Tap the menu",
   "Niet nu": "Not now",
   // Pils (Dec 2026)
@@ -1017,20 +1020,32 @@ function homeScreenSheet() {
   const MORE = svg("M5 9l7 7 7-7");
   // Safari 26+: no share button in the bar any more, but ≡ in the address bar → Share → View More → Add to Home Screen
   // (user's screenshots Dec 2026). The version is in "Version/26.x"; the iOS number in the user agent is frozen.
-  const safari26 = ios && +(/Version\/(\d+)/.exec(navigator.userAgent)?.[1] || 0) >= 26;
+  // Other iPhone browsers have the option in their own menu (user wish Dec 2026). DuckDuckGo says "DuckDuckGo/7" or "Ddg/18";
+  // Brave looks like Safari but has navigator.brave. Browsers inside apps (Instagram, Facebook, Google) can't do it → Safari.
+  const ua = navigator.userAgent;
+  const inApp = ios && (!/Safari\//.test(ua) || /GSA\/|Instagram|FBA[NV]|\bLine\//.test(ua));
+  const chrome = ios && /CriOS\//.test(ua);
+  const other = ios && !inApp && (chrome || !!navigator.brave || /DuckDuckGo\/|Ddg\/|FxiOS\/|EdgiOS\/|OPT\/|OPiOS\/|OPX\/|Vivaldi|YaBrowser|Focus\/|Ecosia/.test(ua));
+  const safari26 = ios && !inApp && !other && +(/Version\/(\d+)/.exec(navigator.userAgent)?.[1] || 0) >= 26;
+  const SAFARI = "x-safari-https://mokumagenda.nl/?van=oud";       // opens Safari itself (iOS 17+), with this sheet
   const PAGE = svg("M4 6.5h16M4 12h16M4 17.5h10");
   const name = (dutch, english) => ` <b>${nl ? dutch : english}</b>`;
   const share = [SHARE, say("Tik op") + name("Deel", "Share")], add = [ADD, say("Kies") + name("Zet op beginscherm", "Add to Home Screen")];
   // our own fixed text (no visitor text), so innerHTML is fine
   const rows = safari26 ? [[PAGE, `<b>${say("Tik onderin op deze knop")}</b>`, "", "hs-first"], share,
       [MORE, say("Tik op") + " <b>View More</b>", "round"], add]
+    : inApp ? []
+    : other ? [...(chrome ? [] : [[svg("M4 6.5h16M4 12h16M4 17.5h16"), say("Tik op het menu")]]), share,
+      [ADD, add[1] + `<small>${say("Zie je die niet? Tik dan eerst op View More.")}</small>`]]
     : ios ? [share, add]
     : [[MENU, say("Tik op het menu")], [ADD, say("Kies") + name("Toevoegen aan startscherm", "Add to Home screen")]];
   const layer = document.createElement("div");
   layer.className = "homescreen" + (installEvent ? " can-install" : "");
   layer.innerHTML = `<div class="hs-card" role="dialog" aria-modal="true" aria-labelledby="hs-title"><h2 id="hs-title">${say("Zet mokumagenda op je beginscherm")}</h2>
-    <ol>${rows.map(([i, t, cls, li]) => `<li class="hs-step ${li || ""}"><span class="${cls || ""}">${i}</span><div>${t}</div></li>`).join("")}</ol>
-    <button class="hs-install" type="button">${say("Installeer app")}</button><div class="hs-foot">${
+    ${inApp ? `<p class="hs-text">${say("In deze app kan dat niet. In Safari zie je hoe het moet.")}</p>` : ""}<ol>${rows.map(([i, t, cls, li]) => `<li class="hs-step ${li || ""}"><span class="${cls || ""}">${i}</span><div>${t}</div></li>`).join("")}</ol>
+    <button class="hs-install" type="button">${say("Installeer app")}</button>${
+      inApp ? `<a class="hs-safari hs-main" href="${SAFARI}">${say("Open in Safari")}</a>` : ""}<div class="hs-foot">${
+      other ? `<a class="hs-safari" href="${SAFARI}">${say("Lukt het niet? Open in Safari")}</a>` : ""}${
       safari26 ? `<i class="hs-arrow" aria-hidden="true">${svg("M12 3v17M5 13.5l7 7 7-7")}</i>` : ""}<button class="hs-later" type="button">${say("Niet nu")}</button></div></div>`;
   const close = () => { store.set("homescreen", true); layer.classList.remove("in"); setTimeout(() => layer.remove(), 250); };
   layer.addEventListener("click", (e) => { if (e.target === layer) close(); });
