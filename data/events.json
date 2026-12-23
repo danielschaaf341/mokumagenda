@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-23T18:44:04+01:00",
+ "generated": "2026-12-23T19:30:59+01:00",
  "window_days": 42,
- "count": 1091,
+ "count": 1093,
  "events": [
   {
    "id": "eye-1633828",
@@ -9747,6 +9747,20 @@
    "added": "2026-12-16"
   },
   {
+   "id": "zwijger-nieuwe-energie",
+   "title": "VPRO Meet Up: Nieuwe Energie",
+   "venue": "Pakhuis de Zwijger",
+   "start": "2027-01-20T20:00:00+01:00",
+   "url": "https://dezwijger.nl/programma/nieuwe-energie",
+   "category": "talk",
+   "status": "normal",
+   "image": "https://images.intuitive.nl/unsafe/330x190/smart/https://admin.dezwijger.nl/wp-content/uploads/2026/12/VPRO_Nieuwe-energie_2027_Windmolenpark-in-aanbouw-c-VPRO-_-Kadir-van-Lohuizen-scaled.jpeg",
+   "kind": "event",
+   "subtitle": "Fotograaf en filmmaker Kadir van Lohuizen gaat op tour langs verschillende podia met zijn serie Nieuwe Energie. · Grote Zaal PDZ",
+   "source": "zwijger",
+   "added": "2026-12-23"
+  },
+  {
    "id": "splendor-111736948",
    "title": "Snarenspel",
    "venue": "Splendor",
@@ -11895,6 +11909,20 @@
    "kind": "event",
    "free": true,
    "source": "jazzin",
+   "added": "2026-12-23"
+  },
+  {
+   "id": "zwijger-crises-als-motor-van-ongelijkheid",
+   "title": "Economie van morgen x Oxfam Novib: Crises als motor van ongelijkheid",
+   "venue": "Pakhuis de Zwijger",
+   "start": "2027-01-25T20:00:00+01:00",
+   "url": "https://dezwijger.nl/programma/crises-als-motor-van-ongelijkheid",
+   "category": "talk",
+   "status": "normal",
+   "image": "https://images.intuitive.nl/unsafe/330x190/smart/https://admin.dezwijger.nl/wp-content/uploads/2025/01/Davos_1920x108051.jpg-Oxfam-Novib--e1737464572112.jpg",
+   "kind": "event",
+   "subtitle": "Een avond over de gevolgen van stijgende kosten voor Nederlandse huishoudens. Wie betaalt de prijs van crisis, en wie profiteert ervan? · Studio PDZ",
+   "source": "zwijger",
    "added": "2026-12-23"
   },
   {
