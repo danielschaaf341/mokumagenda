@@ -14,7 +14,7 @@ scrapers/            one module per venue (+ shared helpers starting with "_")
   http.py            polite Client: UA, 1.5 s delay per host, 6 h disk cache, Playwright render()
   _koepel.py         shared: The Movies + Filmhallen (/fk-feed/agenda JSON)
   _peppered.py       shared: Bellevue, Kleine Komedie, Frascati (Playwright, BunnyCDN JS check)
-  _weticket.py       shared: WeTicket storefront RSS feeds (Skatecafé, Garage Noord, Ingang, Bitterzoet)
+  _weticket.py       shared: WeTicket storefront RSS feeds (Skatecafé, Garage Noord, Ingang, Bitterzoet, Radio Radio, Torpedo Theater)
   _radar.py          shared: one Radar group per venue (Vrankrijk, Joe's Garage, Molli Chaoot, MKZ)
   _stager.py         shared: Stager shop JSON-LD (Nachbar, Radion, Splendor, Cinetol) – check a venue's ticket
                      links for '<org>.stager.co/shop/<shop>' first: full agenda with exact times
@@ -290,6 +290,9 @@ Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counte
 - Melkweg serves GitHub Actions an empty 200 page → `melkweg.URLS` tries /en/ and no-www too, then falls back
   to `snapshots/melkweg.json` (≤ 7 days old, so one missed task run is no problem), which the Claude task (every 3 days) writes with
   `python -m scrapers.melkweg --snapshot` (Melkweg doesn't block the cloud session).
+- Club Annie (Melkweg's club across the street) is only recognisable by "locations" on the event page: the snapshot looks that up once
+  per new event (≤ 45 days ahead) and `fetch()` reuses it. An Annie night announced since the last snapshot shows as Melkweg until then.
+- Meervaart's JSON-LD says EventCancelled for sold-out shows → `meervaart.py` uses the visible label.
 - Workflow guard: GitHub starts cron jobs hours late; scheduled runs proceed unless data/events.json was
   already generated today (Amsterdam). Quote step names that contain a colon (YAML!).
 - Lofi's JSON-LD has dates only; times come from its Weeztix shop: `weeztix.shop/<code>` 302 →

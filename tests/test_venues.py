@@ -1,4 +1,6 @@
 """Venue-specific checks against the saved fixtures (recorded 2026-11-23)."""
+import re
+
 import pytest
 from datetime import date, datetime
 
@@ -549,3 +551,86 @@ def test_hartwigproxy():
     assert tv.kind == "series" and tv.end.date() == date(2026, 12, 24)
     wrap = [e for e in ev if e.title == "Giftwrap & Glühwein"]
     assert len(wrap) == 3 and all(e.start.hour == 13 and e.price == "gratis" for e in wrap)
+
+
+# ---------------------------------------------------------------- added 23 Dec 2026 (fixtures recorded that day)
+
+DEC23 = date(2026, 12, 23)
+
+
+def test_radioradio():
+    from scrapers import radioradio
+    ev = radioradio.parse(load_fixture("radioradio"), DEC23)
+    e = by_title(ev, "Angel D'lite")
+    assert e.start == datetime(2027, 1, 8, 23, 0, tzinfo=TZ) and e.end == datetime(2027, 1, 9, 5, 0, tzinfo=TZ)
+    assert all(e.category == "club" and e.venue == "Radio Radio" for e in ev)
+
+
+def test_torpedotheater_titles_without_dates():
+    from scrapers import torpedotheater
+    ev = torpedotheater.parse(load_fixture("torpedotheater"), DEC23)
+    lectures = [e for e in ev if e.title == "Theatercollege: Echte vrienden blijven vrienden?"]
+    assert [e.status for e in sorted(lectures, key=lambda e: e.start)] == ["normal", "sold_out"]
+    assert lectures[0].category == "talk"
+    zolen = [e for e in ev if e.title == "Hete Zolen"]  # '… - zaterdag 13 februari (15.00 uur)'
+    assert datetime(2027, 2, 13, 15, 0, tzinfo=TZ) in {e.start for e in zolen}
+    assert not any(re.search(r"dag \d", e.title) or "UITVERKOCHT" in e.title for e in ev)
+
+
+def test_operaballet():
+    from scrapers import operaballet
+    ev = operaballet.parse(load_fixture("operaballet"), DEC23)
+    c = by_title(ev, "Cinderella")
+    assert c.kind == "series" and c.end.date() == date(2027, 1, 2)
+    h = by_title(ev, "Der fliegende Holländer")
+    assert h.kind == "event" and h.start == datetime(2026, 12, 25, 14, 0, tzinfo=TZ) and h.category == "theatre"
+    assert h.subtitle == "Opera · Grote Zaal"
+    assert not any("Ballet Vibes" in e.title for e in ev), "tour ('Diverse locaties') is skipped"
+
+
+def test_meervaart_sold_out_is_not_cancelled():
+    """Their JSON-LD says EventCancelled for sold-out shows; the visible label is right."""
+    from scrapers import meervaart
+    ev = meervaart.parse(load_fixture("meervaart"), DEC23)
+    nut = by_title(ev, "De Notenkraker")
+    assert nut.status == "sold_out" and nut.start == datetime(2026, 12, 30, 19, 30, tzinfo=TZ)
+    assert not any(e.status == "cancelled" for e in ev)
+    neil = by_title(ev, "Neil Young")
+    assert neil.category == "music" and neil.price == "€ 10" and neil.status == "normal"
+
+
+def test_volkshotel_doka_and_hotel_fixtures():
+    from scrapers import volkshotel
+    ev = volkshotel.parse(load_fixture("volkshotel"), DEC23)
+    d = by_title(ev, "DTM Funk")
+    assert d.venue == "Doka" and d.category == "club" and d.price == "€ 14"
+    assert d.start == datetime(2027, 1, 8, 23, 59, tzinfo=TZ) and d.end == datetime(2027, 1, 9, 6, 0, tzinfo=TZ)
+    w = by_title(ev, "Ebelicious")
+    assert w.venue == "Volkshotel" and w.price == "gratis"
+    assert not any(e.title in ("Yoga", "Massage", "Kapper") for e in ev)
+
+
+def test_melkweg_annie(tmp_path, monkeypatch):
+    """The agenda doesn't name the hall; the snapshot looks it up once per event and fetch() reuses it."""
+    import json as _json
+
+    def item(i, name):
+        return {"id": i, "attributes": {"name": name, "startDate": "2027-01-09T22:00:00Z", "profile": "Clubnacht",
+                                        "url": f"/nl/agenda/{i}"}}
+
+    class Site:
+        calls = []
+
+        def get_text(self, url):
+            self.calls.append(url)
+            if url == melkweg.HOMEPAGE:
+                return melkweg._wrap([item(1, "Homohop"), item(2, "Cheeky")])
+            return '{"locations":["ANN / Annie"]}' if url.endswith("/1") else r'{\"locations\":[\"OZ\"]}'
+
+    monkeypatch.setattr(melkweg, "SNAPSHOT", tmp_path / "s" / "melkweg.json")
+    site = Site()
+    assert melkweg.snapshot(site, DEC23) == 2 and len(site.calls) == 3
+    melkweg.snapshot(site, DEC23)
+    assert len(site.calls) == 4, "known halls are not requested again"
+    ev = melkweg.parse(melkweg.fetch(site, DEC23), DEC23)
+    assert {e.title: e.venue for e in ev} == {"Homohop": "Club Annie", "Cheeky": "Melkweg"}

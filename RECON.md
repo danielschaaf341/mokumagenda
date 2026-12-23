@@ -100,6 +100,13 @@ Recon date: 2026-11-23. Build status updated after phase 2–4 (see "Status" col
 | Bandsintown | – | Cloudflare captcha (403) | ⛔ |
 | Songkick (venue pages) | – | readable, robots.txt allows /venues; concerts only; for Bitterzoet +1 event vs Paradiso → not used | ⏸ |
 | Stager shops of Bitterzoet, Kriterion, Doka, De Duivel, Toomler, … | – | shop slug unknown (`/shop/<name>` and `/shop/default` empty) | ⛔ |
+| Radio Radio *(added 23 Dec 2026)* | `radioradio` | WeTicket RSS (radioradio.weticket.io), everything → club | ✅ |
+| Torpedo Theater *(added 23 Dec 2026)* | `torpedotheater` | WeTicket RSS (torpedotheater.weticket.io); dates and UITVERKOCHT cut from titles | ✅ |
+| Nationale Opera & Ballet *(added 23 Dec 2026)* | `operaballet` | HTML `/programma/kalender?month=YYYY-MM`; runs → series, tours skipped | ✅ 2–3 req/run |
+| Volkshotel + Doka *(added 23 Dec 2026)* | `volkshotel` | HTML cards on /agenda/; weekday-only hotel items skipped | ✅ 1 req/run |
+| Meervaart *(added 23 Dec 2026)* | `meervaart` | `/agenda?month=YYYY-MM` + JSON-LD on ~40 production pages; its "EventCancelled" means sold out → visible label used | ✅ |
+| Club Annie (Melkweg, since Oct 2026) | `melkweg` | in Melkweg's agenda; hall only on event pages → looked up by the snapshot | ✅ |
+| Checked 23 Dec 2026, not built | – | possible: De Uitkijk (specials), Documentaire Paviljoen, CC Amstel, AFAS Live, DeLaMar, Conservatorium. Too few events: NDSM (WeTicket), Tobacco Theater, Oude Kerk, Athenaeum/Scheltema, Vondelbunker (Radar). OBA, Foam: bot check (429). Basement (Leidseplein): no agenda site found. Murmur, Cruise Inn, Toomler, Saarein: unreachable from here | ⏸ |
 | Instagram accounts (`instagram/accounts.json`) | `instagram` | official Graph API Business Discovery (user's token, GitHub secrets IG_TOKEN/IG_USER_ID) → inbox branch → weekly Claude task reads posters → `instagram/events.json` | ⏳ waiting for token |
 
 ---

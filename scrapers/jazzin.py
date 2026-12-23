@@ -24,7 +24,7 @@ OWN_SCRAPER_VENUES = {"melkweg", "occii", "de nieuwe anita", "paradiso", "tolhui
                       "theater de richel", "theatercafé de richel", "de richel", "bimhuis",
                       "maloe melo", "comedy café", "comedy cafe", "het concertgebouw", "concertgebouw",
                       "waterhole", "bourbon street", "marktkantine", "q-factory", "cinetol",
-                      "de roode bioscoop", "roode bioscoop"}
+                      "de roode bioscoop", "roode bioscoop", "meervaart", "torpedo theater", "radio radio"}
 # spelling variants seen in the feed
 VENUE_ALIASES = {"theatercafé de richel": "Theater De Richel", "theater de richel": "Theater De Richel",
                  "cafe rivièra": "Café Rivièra", "café rivièra": "Café Rivièra"}

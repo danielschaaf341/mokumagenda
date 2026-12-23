@@ -413,6 +413,30 @@
    "address": "Dijksgracht 6, 1018 BS, Amsterdam",
    "source": "osm:adres"
   },
+  "Radio Radio": {
+   "lat": 52.38607,
+   "lng": 4.874054,
+   "address": "Pazzanistraat 3, 1014 DB, Amsterdam",
+   "source": "osm:adres"
+  },
+  "Meervaart": {
+   "lat": 52.358948,
+   "lng": 4.807396,
+   "address": "Meer en Vaart 300, 1068 LE, Amsterdam",
+   "source": "osm:adres"
+  },
+  "Club Annie": {
+   "lat": 52.364812,
+   "lng": 4.881832,
+   "address": "Lijnbaansgracht 238, 1017 PH, Amsterdam",
+   "source": "osm:adres"
+  },
+  "Nationale Opera & Ballet": {
+   "lat": 52.367555,
+   "lng": 4.901289,
+   "address": "Waterlooplein, Amsterdam",
+   "source": "osm:adres"
+  },
   "Melkweg": {
    "lat": 52.365009,
    "lng": 4.88161,
