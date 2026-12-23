@@ -13,9 +13,9 @@ const LANG = (() => {
 const EN = LANG === "en";
 const LOCALE = EN ? "en-GB" : "nl-NL";
 const EN_TEXT = {
-  "Zet mokumagenda op je beginscherm": "Put mokumagenda on your home screen", "Tik op <b>Deel</b>": "Tap <b>Share</b>",
-  "Kies <b>Zet op beginscherm</b>": "Choose <b>Add to Home Screen</b>", "Tik op het <b>menu</b>": "Tap the <b>menu</b>",
-  "Kies <b>Toevoegen aan startscherm</b>": "Choose <b>Add to Home screen</b>", "Verwijder de oude <b>Agenda</b>": "Delete the old <b>Agenda</b>", "Niet nu": "Not now",
+  "Zet mokumagenda op je beginscherm": "Put mokumagenda on your home screen", "Tik op": "Tap", "Kies": "Choose",
+  "Tik onderin op dit knopje": "Tap this button at the bottom", "Tik op het pijltje": "Tap the arrow", "Tik op het menu": "Tap the menu",
+  "Verwijder de oude <b>Agenda</b>": "Delete the old <b>Agenda</b>", "Niet nu": "Not now",
   // Pils (Dec 2026)
   "Nieuw in de app: een kaart met de prijs van een vaasje in heel Amsterdam. Weet jij er een? Zet hem erop.": "New in the app: a map with the price of a beer all over Amsterdam. Know one? Put it on the map.",
   "Naar de kaart": "Open the map", "Overslaan": "Skip", "Buurtcafé": "Local pub", "Bruin café": "Brown café", "Café op de hoek": "Corner bar", "Terug": "Back", "Volgende": "Next", "Aan de slag": "Let's go",
@@ -980,14 +980,24 @@ function homeScreenSheet() {
   const ADD = svg("M6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 4zM12 8.5v7M8.5 12h7");
   const MENU = `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></g></svg>`;
   const OLD = `<img src="icons/icon-192.png" alt="">`;
+  const MORE = svg("M5 9l7 7 7-7");
+  // Safari 26+: no share button in the bar any more, but ≡ in the address bar → Share → View More → Add to Home Screen
+  // (user's screenshots Dec 2026). The version is in "Version/26.x"; the iOS number in the user agent is frozen.
+  const safari26 = ios && +(/Version\/(\d+)/.exec(navigator.userAgent)?.[1] || 0) >= 26;
+  const BAR = `<div class="hs-bar" aria-hidden="true"><i>${svg("M4 6.5h16M4 12h16M4 17.5h10")}</i><em>mokumagenda.nl</em>${svg("M18.5 9A7 7 0 1 0 19 13.5M19 4.5V9h-4.5")}</div>`;
+  // the names of the buttons follow the phone's language, not the site's: that is what people see on their screen
+  const nl = /^nl/i.test(navigator.language), name = (dutch, english) => ` <b>${nl ? dutch : english}</b>`;
+  const share = [SHARE, tr("Tik op") + name("Deel", "Share")], add = [ADD, tr("Kies") + name("Zet op beginscherm", "Add to Home Screen")];
   // our own fixed text (no visitor text), so innerHTML is fine
-  const rows = ios ? [[SHARE, "Tik op <b>Deel</b>"], [ADD, "Kies <b>Zet op beginscherm</b>"]]
-    : [[MENU, "Tik op het <b>menu</b>"], [ADD, "Kies <b>Toevoegen aan startscherm</b>"]];
+  const rows = safari26 ? [[null, tr("Tik onderin op dit knopje") + BAR], share,
+      [MORE, nl ? tr("Tik op het pijltje") : tr("Tik op") + name("", "View More"), "round"], add]
+    : ios ? [share, add]
+    : [[MENU, tr("Tik op het menu")], [ADD, tr("Kies") + name("Toevoegen aan startscherm", "Add to Home screen")]];
   const layer = document.createElement("div");
   layer.className = "homescreen" + (installEvent ? " can-install" : "");
   layer.innerHTML = `<div class="hs-card" role="dialog" aria-modal="true" aria-labelledby="hs-title"><h2 id="hs-title">${tr("Zet mokumagenda op je beginscherm")}</h2>
-    <ol>${rows.map(([i, t]) => `<li class="hs-step"><span>${i}</span><p>${tr(t)}</p></li>`).join("")}
-    ${fromOld ? `<li class="hs-old"><span>${OLD}</span><p>${tr("Verwijder de oude <b>Agenda</b>")}</p></li>` : ""}</ol>
+    <ol>${rows.map(([i, t, cls]) => `<li class="hs-step">${i ? `<span class="${cls || ""}">${i}</span>` : ""}<div>${t}</div></li>`).join("")}
+    ${fromOld ? `<li class="hs-old"><span>${OLD}</span><div>${tr("Verwijder de oude <b>Agenda</b>")}</div></li>` : ""}</ol>
     <button class="hs-install" type="button">${tr("Installeer app")}</button><button class="hs-later" type="button">${tr("Niet nu")}</button></div>`;
   const close = () => { store.set("homescreen", true); layer.classList.remove("in"); setTimeout(() => layer.remove(), 250); };
   layer.addEventListener("click", (e) => { if (e.target === layer) close(); });
