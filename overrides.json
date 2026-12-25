@@ -1,6 +1,6 @@
 {
  "_help": "Corrections per event id, applied by run.py after every scrape (see QA.md). Fields: title, subtitle, category, status, kind, price, venue, url, or \"hide\": true. Always add \"why\" (and \"by\": \"qa YYYY-MM-DD\" or \"hand\"). Systematic errors belong in the scraper, not here.",
- "_last_review": "2026-12-23",
+ "_last_review": "2026-12-25",
  "events": {
   "jazzin-9a73f684b603": {
    "category": "music",
@@ -1199,6 +1199,19 @@
    "by": "qa 2026-12-23",
    "was": {
     "category": "talk"
+   }
+  },
+  "frascati-run3122": {
+   "hide": true,
+   "why": "tourlocatie in Utrecht, niet in Amsterdam",
+   "by": "qa 2026-12-25"
+  },
+  "tolhuistuin-26ddea56cec9": {
+   "category": "talk",
+   "why": "filosofieavond met spreker",
+   "by": "qa 2026-12-25",
+   "was": {
+    "category": "other"
    }
   }
  }

@@ -132,32 +132,6 @@
    "added": "2026-12-03"
   },
   {
-   "id": "18084523676378456-2026-12-16",
-   "venue": "Plantage Dok",
-   "title": "Taste Before You Waste: diner van geredde groente",
-   "subtitle": "vegan diner van geredde voedseloverschotten · pay what you can",
-   "start": "2026-12-16T19:00",
-   "end": "2026-12-16T21:00",
-   "category": "food",
-   "price": "pay what you can",
-   "status": "normal",
-   "url": "https://www.instagram.com/p/DgYRkB7tl1o/",
-   "added": "2026-12-03"
-  },
-  {
-   "id": "18084523676378456-2026-12-17",
-   "venue": "Dynamo Dapperhuis",
-   "title": "Taste Before You Waste: kerstdiner",
-   "subtitle": "geroosterde groenten, lasagne, limoncello-tiramisu · aanmelden 020 46 20 360",
-   "start": "2026-12-17T17:00",
-   "end": null,
-   "category": "food",
-   "price": "op donatie (€ 5–15)",
-   "status": "normal",
-   "url": "https://www.instagram.com/p/Dg-TEfiNvJq/",
-   "added": "2026-12-03"
-  },
-  {
    "id": "17918868534507656",
    "venue": "Cinecenter",
    "title": "You Can See Everything (extra preview)",
@@ -304,7 +278,7 @@
    "id": "18087956198370821-2026-12-27",
    "venue": "Kriterion",
    "title": "Vergeten Nederlandse Cinema: De Verloedering van de Swieps",
-   "subtitle": "Ramses Shaffy · 35mm",
+   "subtitle": "Ramses Shaffy · 35mm · Met Ramses Shaffy-karaoke in de foyer",
    "start": "2026-12-27",
    "end": null,
    "category": "film",
@@ -637,6 +611,71 @@
    "status": "normal",
    "url": "https://www.instagram.com/p/DhSTY8DDQkX/",
    "added": "2026-12-23"
+  },
+  {
+   "id": "17942603895127043-2027-01-22",
+   "venue": "Doka",
+   "title": "Retromigration + Aurelius",
+   "subtitle": null,
+   "start": "2027-01-22",
+   "end": null,
+   "category": "club",
+   "price": null,
+   "status": "normal",
+   "url": "https://www.instagram.com/reel/DhSknqbtC1F/",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "17942603895127043-2027-01-29",
+   "venue": "Doka",
+   "title": "Lefto Early Bird + Mmmowgliii",
+   "subtitle": null,
+   "start": "2027-01-29",
+   "end": null,
+   "category": "club",
+   "price": null,
+   "status": "normal",
+   "url": "https://www.instagram.com/reel/DhSknqbtC1F/",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "17942603895127043-2027-01-30",
+   "venue": "Doka",
+   "title": "The Trip London (all night long)",
+   "subtitle": null,
+   "start": "2027-01-30",
+   "end": null,
+   "category": "club",
+   "price": null,
+   "status": "sold_out",
+   "url": "https://www.instagram.com/reel/DhSknqbtC1F/",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "18116771978578572",
+   "venue": "FC Hyena",
+   "title": "Double Bill: An American Werewolf in London + Werwulf (voorpremière)",
+   "subtitle": "Met Bloody Mary en snack in de pauze · € 11,50 met Cineville",
+   "start": "2027-01-03T13:30",
+   "end": "2027-01-03T17:45",
+   "category": "film",
+   "price": "€ 31,50",
+   "status": "normal",
+   "url": "https://www.instagram.com/p/DhSsOjgDSkf/",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "18245450794321085",
+   "venue": "Cinecenter",
+   "title": "Vergeet ons niet. Terug naar de Molukken (voorpremière)",
+   "subtitle": "Documentaire · voorpremières vanaf 3 januari",
+   "start": "2027-01-03",
+   "end": null,
+   "category": "film",
+   "price": null,
+   "status": "normal",
+   "url": "https://www.instagram.com/p/DhTb58jDYE9/",
+   "added": "2026-12-25"
   }
  ]
 }
