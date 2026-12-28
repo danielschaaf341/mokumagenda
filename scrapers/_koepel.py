@@ -26,7 +26,8 @@ EVENT_SHOW_TAGS = {"preview", "live", "encore", "q&a", "sneak", "premiere", "pre
 # generic tags that are neither an event nor a themed programme
 IGNORE_TAGS = {"première", "premiere", "+extra", "extra", "verwacht", "laatste kans", "kids", "documentaire", "kunst en cultuur", "klassieker",
                "no subs", "no subtitles", "en subs", "ov", "met pauze", "nl subs", "3d"}
-TITLE_SPECIAL = re.compile(r"\b(marathon|double ?bill|sneak|q ?& ?a|quiz|sing[- ]?along|live score|"
+# "Family Quiz" is the English title of the film Camembert, not a quiz night
+TITLE_SPECIAL = re.compile(r"\b(marathon|double ?bill|sneak|q ?& ?a|(?<!family )quiz|sing[- ]?along|live score|"
                            r"voorpremi[eè]re|preview|special|all[- ]?nighter|filmquiz)\b", re.I)
 THEATRE_TAGS = {"royal ballet and opera", "national theatre live", "met opera", "live", "encore"}
 

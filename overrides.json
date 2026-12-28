@@ -1,6 +1,6 @@
 {
  "_help": "Corrections per event id, applied by run.py after every scrape (see QA.md). Fields: title, subtitle, category, status, kind, price, venue, url, or \"hide\": true. Always add \"why\" (and \"by\": \"qa YYYY-MM-DD\" or \"hand\"). Systematic errors belong in the scraper, not here.",
- "_last_review": "2026-12-25",
+ "_last_review": "2026-12-28",
  "events": {
   "jazzin-9a73f684b603": {
    "category": "music",
@@ -1212,6 +1212,43 @@
    "by": "qa 2026-12-25",
    "was": {
     "category": "other"
+   }
+  },
+  "bourbonstreet-3414194ab955": {
+   "hide": true,
+   "why": "geen event: de bar is die dag dicht",
+   "by": "qa 2026-12-28"
+  },
+  "nieuweanita-9650": {
+   "category": "music",
+   "why": "concert (Cramps-tribuut), geen film",
+   "by": "qa 2026-12-28",
+   "was": {
+    "category": "other"
+   }
+  },
+  "ot301-23859": {
+   "category": "theatre",
+   "why": "toneelstuk van John Patrick Shanley",
+   "by": "qa 2026-12-28",
+   "was": {
+    "category": "film"
+   }
+  },
+  "richel-13288": {
+   "category": "music",
+   "why": "muziekduo (Spaanse salon)",
+   "by": "qa 2026-12-28",
+   "was": {
+    "category": "other"
+   }
+  },
+  "paradiso-2956399": {
+   "category": "other",
+   "why": "dansworkshops, geen concert",
+   "by": "qa 2026-12-28",
+   "was": {
+    "category": "music"
    }
   }
  }

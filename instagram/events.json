@@ -15,32 +15,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "18156682786539298",
-   "venue": "LAB111",
-   "title": "10 jaar LAB111: Alone in the Dark Together",
-   "subtitle": "Doppelgang, Bunkerface, Josie Pop, Allicht (live), Zoë Blue (live), David/s Oasis & meer · karaoke",
-   "start": "2026-12-18",
-   "end": null,
-   "category": "club",
-   "price": null,
-   "status": "normal",
-   "url": "https://www.instagram.com/p/DgNiopeiuqS/",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "ycse-voorpremiere-2026-12-20",
-   "venue": "Studio/K",
-   "title": "Voorpremière: You Can See Everything",
-   "subtitle": "documentaire (Nathan Fielder, Lance Oppenheim)",
-   "start": "2026-12-20",
-   "end": null,
-   "category": "film",
-   "price": null,
-   "status": "normal",
-   "url": "https://www.instagram.com/p/DfzoLEcDF6Z/",
-   "added": "2026-12-02"
-  },
-  {
    "id": "18084717062341836",
    "venue": "Lofi",
    "title": "Cooking with Palms Trax",
@@ -54,19 +28,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "18129569770682139",
-   "venue": "Boom Chicago",
-   "title": "Improv Spectacular",
-   "subtitle": "holiday special · 5, 12, 15, 17 & 19 dec, 20:00",
-   "start": "2026-12-05",
-   "end": "2026-12-19",
-   "category": "theatre",
-   "price": null,
-   "status": "normal",
-   "url": "https://www.instagram.com/p/DgZ9_fzDAiK/",
-   "added": "2026-12-03"
-  },
-  {
    "id": "18129569770682139-2",
    "venue": "Boom Chicago",
    "title": "The Comedy Embassy",
@@ -77,19 +38,6 @@
    "price": null,
    "status": "normal",
    "url": "https://www.instagram.com/p/DgZ9_fzDAiK/",
-   "added": "2026-12-03"
-  },
-  {
-   "id": "18142655059720682",
-   "venue": "De Sering",
-   "title": "De Sering & TestTafel Holiday Party",
-   "subtitle": "dag- en avondprogramma voor alle leeftijden · pubquiz 20:00–21:00 · RSVP via link in bio · dj's 's avonds: Nene Moné, Mumu, Not Yet, Jurek The Scout, Pedro da Mata",
-   "start": "2026-12-19T14:00",
-   "end": "2026-12-20T03:00",
-   "category": "other",
-   "price": "gratis",
-   "status": "normal",
-   "url": "https://www.instagram.com/reel/DgNTBerAKAY/",
    "added": "2026-12-03"
   },
   {
@@ -184,19 +132,6 @@
    "added": "2026-12-04"
   },
   {
-   "id": "18178925623458193",
-   "venue": "De Sering",
-   "title": "Pubquiz (Holiday Party)",
-   "subtitle": "met quizmaster Maddy · teams welkom, geen aanmelding nodig",
-   "start": "2026-12-19T20:00",
-   "end": "2026-12-19T21:00",
-   "category": "other",
-   "price": "gratis",
-   "status": "normal",
-   "url": "https://www.instagram.com/p/Dgfb6SMK-Qc/",
-   "added": "2026-12-04"
-  },
-  {
    "id": "18416980828091029",
    "venue": "Lofi",
    "title": "Contrarium presents BSS, Benny Rodrigues, HAAi b2b Young Marco, MAKAM",
@@ -220,45 +155,6 @@
    "price": null,
    "status": "normal",
    "url": "https://www.instagram.com/p/DgffbFcIxcz/",
-   "added": "2026-12-04"
-  },
-  {
-   "id": "18096886025171092-2026-12-18",
-   "venue": "Doka",
-   "title": "Eileen + Stella Zekri",
-   "subtitle": "Eileen residency",
-   "start": "2026-12-18",
-   "end": null,
-   "category": "club",
-   "price": null,
-   "status": "normal",
-   "url": "https://www.instagram.com/reel/Df4UxeNNBRc/",
-   "added": "2026-12-04"
-  },
-  {
-   "id": "18096886025171092-2026-12-19",
-   "venue": "Doka",
-   "title": "Actress + Orpheu The Wizard",
-   "subtitle": "Doka-debuut Actress · electro, art rock, house, techno",
-   "start": "2026-12-19",
-   "end": null,
-   "category": "club",
-   "price": null,
-   "status": "normal",
-   "url": "https://www.instagram.com/reel/Df4UxeNNBRc/",
-   "added": "2026-12-04"
-  },
-  {
-   "id": "18096886025171092-2026-12-20",
-   "venue": "Doka",
-   "title": "Ciranda w/ Mr Mendel",
-   "subtitle": "Danilo Plessow (MCDE)",
-   "start": "2026-12-20",
-   "end": null,
-   "category": "club",
-   "price": null,
-   "status": "normal",
-   "url": "https://www.instagram.com/reel/Df4UxeNNBRc/",
    "added": "2026-12-04"
   },
   {
@@ -319,19 +215,6 @@
    "status": "normal",
    "added": "2026-12-10",
    "subtitle": "late night · om 00:00 (na middernacht)",
-   "id": "18143255752711029-2026-12-19",
-   "venue": "Kriterion",
-   "title": "After Midnight: The Machine Girl",
-   "start": "2026-12-19",
-   "category": "film",
-   "url": "https://www.instagram.com/p/DgsQjyKhZGV/"
-  },
-  {
-   "end": null,
-   "price": null,
-   "status": "normal",
-   "added": "2026-12-10",
-   "subtitle": "late night · om 00:00 (na middernacht)",
    "id": "18143255752711029-2026-12-26",
    "venue": "Kriterion",
    "title": "After Midnight: The Machine Girl",
@@ -351,19 +234,6 @@
    "start": "2027-01-02",
    "category": "film",
    "url": "https://www.instagram.com/p/DgsQjyKhZGV/"
-  },
-  {
-   "end": null,
-   "price": null,
-   "status": "normal",
-   "added": "2026-12-10",
-   "subtitle": "visiting comedian",
-   "id": "17919075039560822",
-   "venue": "Boom Chicago",
-   "title": "Josh Thomas (extra show)",
-   "start": "2026-12-19T17:30",
-   "category": "theatre",
-   "url": "https://www.instagram.com/p/DguaodcOW8I/"
   },
   {
    "end": null,
@@ -416,19 +286,6 @@
    "status": "normal",
    "url": "https://www.instagram.com/p/Dg19LgJtlXP/",
    "added": "2026-12-13"
-  },
-  {
-   "id": "boomchicago-politically-incorrect-20261220",
-   "venue": "Boom Chicago",
-   "title": "Politically Incorrect met Pep & Greg",
-   "subtitle": "politieke comedy, pubquiz en terugblik op Amerika in 2026",
-   "start": "2026-12-20",
-   "end": null,
-   "category": "theatre",
-   "price": null,
-   "status": "normal",
-   "url": "https://www.instagram.com/p/Dg-g5hxjMMc/",
-   "added": "2026-12-16"
   },
   {
    "id": "shelter-kerst-20261225",
@@ -676,6 +533,32 @@
    "status": "normal",
    "url": "https://www.instagram.com/p/DhTb58jDYE9/",
    "added": "2026-12-25"
+  },
+  {
+   "id": "18362232688265112",
+   "venue": "De Nieuwe Anita",
+   "title": "Is This It? De Popquiz",
+   "subtitle": "Met DJ's Mr & Mevr Koot · ook in het Engels",
+   "start": "2027-01-03T15:00",
+   "end": null,
+   "category": "other",
+   "price": "€ 6",
+   "status": "normal",
+   "url": "https://www.instagram.com/p/DhaUG6xuz5d/",
+   "added": "2026-12-28"
+  },
+  {
+   "id": "18362232688265112-2",
+   "venue": "De Nieuwe Anita",
+   "title": "Is This It? De Popquiz",
+   "subtitle": "Met DJ's Mr & Mevr Koot · ook in het Engels",
+   "start": "2027-01-03T19:00",
+   "end": null,
+   "category": "other",
+   "price": "€ 6",
+   "status": "normal",
+   "url": "https://www.instagram.com/p/DhaUG6xuz5d/",
+   "added": "2026-12-28"
   }
  ]
 }
