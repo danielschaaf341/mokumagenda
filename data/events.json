@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-01T04:43:23+01:00",
+ "generated": "2027-01-01T14:14:36+01:00",
  "window_days": 42,
- "count": 1320,
+ "count": 1416,
  "events": [
   {
    "id": "eye-1633828",
@@ -59,6 +59,36 @@
    "kind": "series",
    "source": "w139",
    "added": "2026-12-02"
+  },
+  {
+   "id": "uitkijk-156f3e2d2979",
+   "title": "A Heart In Winter",
+   "venue": "De Uitkijk",
+   "start": "2026-12-01T00:00:00+01:00",
+   "url": "https://uitkijk.nl/specials",
+   "category": "film",
+   "end": "2027-01-31T00:00:00+01:00",
+   "status": "normal",
+   "kind": "series",
+   "all_day": true,
+   "subtitle": "Filmreeks",
+   "source": "uitkijk",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "uitkijk-95c23f747d14",
+   "title": "Winter Light - Ingmar Bergman",
+   "venue": "De Uitkijk",
+   "start": "2026-12-01T00:00:00+01:00",
+   "url": "https://uitkijk.nl/specials",
+   "category": "film",
+   "end": "2027-01-31T00:00:00+01:00",
+   "status": "normal",
+   "kind": "series",
+   "all_day": true,
+   "subtitle": "Filmreeks",
+   "source": "uitkijk",
+   "added": "2027-01-01"
   },
   {
    "id": "framerframed-df3438894c43",
@@ -136,19 +166,6 @@
    "added": "2026-12-31"
   },
   {
-   "id": "lofi-0d872a1dc8d2",
-   "title": "Palet × Lofi • New Year’s Eve",
-   "venue": "Lofi",
-   "start": "2026-12-31T21:00:00+01:00",
-   "url": "https://weeztix.shop/8qdcmxz9",
-   "category": "club",
-   "end": "2027-01-01T06:00:00+01:00",
-   "status": "sold_out",
-   "kind": "event",
-   "source": "lofi",
-   "added": "2026-12-02"
-  },
-  {
    "id": "tolhuistuin-a14714fb8e76",
    "title": "Het Goede Voornemen",
    "venue": "Tolhuistuin",
@@ -179,20 +196,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "radioradio-f2fa1283-3440-40d9-b35e-52968a4216af",
-   "title": "NYE: Dam Swindle • Cinnaman & Monty DJ • Kléo & Diggy Doug • Retromigration",
-   "venue": "Radio Radio",
-   "start": "2026-12-31T22:00:00+01:00",
-   "url": "https://radioradio.weticket.io/nye-at-radioradio",
-   "category": "club",
-   "end": "2027-01-01T06:00:00+01:00",
-   "status": "normal",
-   "image": "https://weticket.ams3.digitaloceanspaces.com/event/nye-at-radioradio__by_radioradio__cover_photo-01a21ca5-620a-7cd0-89f3-8437c05bc62f.jpg",
-   "kind": "event",
-   "source": "radioradio",
-   "added": "2026-12-23"
-  },
-  {
    "id": "instagram-18100898762112654",
    "title": "New Year's Eve",
    "venue": "Shelter",
@@ -207,19 +210,19 @@
    "added": "2026-12-02"
   },
   {
-   "id": "nachbar-111698197",
-   "title": "NYE w/ Vuur + Carlos Valdez",
-   "venue": "Nachbar",
-   "start": "2026-12-31T23:59:00+01:00",
-   "url": "https://nachbar.stager.co/shop/nachbar/events/111698197",
-   "category": "club",
-   "end": "2027-01-01T05:00:00+01:00",
+   "id": "uitkijk-reeks-Women-Made-202701",
+   "title": "Women-Made",
+   "venue": "De Uitkijk",
+   "start": "2027-01-01T00:00:00+01:00",
+   "url": "https://uitkijk.nl/specials",
+   "category": "film",
+   "end": "2027-01-31T00:00:00+01:00",
    "status": "normal",
-   "price": "€ 24,75–€ 28,75",
-   "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/2701/ticketShopLogo/blue-1d99.png",
-   "kind": "event",
-   "source": "nachbar",
-   "added": "2026-12-02"
+   "kind": "series",
+   "all_day": true,
+   "subtitle": "Filmreeks",
+   "source": "uitkijk",
+   "added": "2027-01-01"
   },
   {
    "id": "instagram-18113834117337658",
@@ -263,34 +266,6 @@
    "added": "2026-12-21"
   },
   {
-   "id": "garagenoord-70b83455-2c73-4669-95f3-5f80a12d3efa",
-   "title": "GN NYE",
-   "venue": "Garage Noord",
-   "start": "2027-01-01T02:00:00+01:00",
-   "url": "https://garagenoord.weticket.io/gn-nye",
-   "category": "club",
-   "end": "2027-01-01T12:00:00+01:00",
-   "status": "normal",
-   "image": "https://weticket.ams3.digitaloceanspaces.com/event/gn-nye__by_garagenoord__cover_photo-01a27930-26b0-7287-baa1-16b662562e39.jpg",
-   "kind": "event",
-   "source": "garagenoord",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "bret-e_vzgsq",
-   "title": "PALET NEW YEARS MORNING",
-   "venue": "BRET",
-   "start": "2027-01-01T04:00:00+01:00",
-   "url": "https://www.bret.bar/ticketshop",
-   "category": "club",
-   "end": "2027-01-01T11:00:00+01:00",
-   "status": "normal",
-   "image": "https://img.celebratix.io/files/01a241a0-5fb9-7000-a48d-c871840eeee8",
-   "kind": "event",
-   "source": "bret",
-   "added": "2026-12-21"
-  },
-  {
    "id": "skatecafe-eb72cc21-3823-4b0f-bb78-44db2b98a876",
    "title": "Skatecafe ...IsBurning - New Year's Marathon",
    "venue": "Skatecafé",
@@ -302,20 +277,6 @@
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/skatecafe-isburning-new-year-s-marathon__by_skatecafe__cover_photo-01a18c84-dd5e-7002-addc-be48f621baa7.jpg",
    "kind": "event",
    "source": "skatecafe",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "carre-run17106",
-   "title": "40e Wereldkerstcircus",
-   "venue": "Carré",
-   "start": "2027-01-01T13:00:00+01:00",
-   "url": "https://carre.nl/voorstelling/wereldkerstcircus-2627",
-   "category": "theatre",
-   "end": "2027-01-03T16:00:00+01:00",
-   "status": "normal",
-   "kind": "series",
-   "subtitle": "circus",
-   "source": "carre",
    "added": "2026-12-02"
   },
   {
@@ -422,6 +383,20 @@
    "status": "normal",
    "kind": "event",
    "source": "concertgebouw",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "carre-run17106",
+   "title": "40e Wereldkerstcircus",
+   "venue": "Carré",
+   "start": "2027-01-01T17:00:00+01:00",
+   "url": "https://carre.nl/voorstelling/wereldkerstcircus-2627",
+   "category": "theatre",
+   "end": "2027-01-03T16:00:00+01:00",
+   "status": "normal",
+   "kind": "series",
+   "subtitle": "circus",
+   "source": "carre",
    "added": "2026-12-02"
   },
   {
@@ -675,6 +650,21 @@
    "added": "2026-12-29"
   },
   {
+   "id": "documentairepaviljoen-b11de4d6-7437-4757-94b7-1167d8c60738",
+   "title": "Everybody to Kenmure Street",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-02T14:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/b362ccfe-2d1f-443b-a9c4-c36f167230a6/everybody-to-kenmure-street/",
+   "category": "film",
+   "end": "2027-01-02T15:44:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/95a69e09-9668-4228-97e7-c48d224bd60b/860.jpeg",
+   "kind": "event",
+   "subtitle": "Felipe Bustos Sierra",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "joesgarage-08eb991495e5",
    "title": "Give away shop 💥 new year special discount 💥",
    "venue": "Joe's Garage",
@@ -715,6 +705,21 @@
    "added": "2026-12-02"
   },
   {
+   "id": "delamar-de-kleine-prins-202701021430",
+   "title": "De Kleine Prins",
+   "venue": "DeLaMar",
+   "start": "2027-01-02T14:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/de-kleine-prins/2027-01-02-1430/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/hlqgccvf/de-kleine-prins-fotografie-wim-lanser-1.jpg",
+   "kind": "event",
+   "subtitle": "René van Kooten / Alex van Bergen e.a.",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "westergas-025e1dd129ac",
    "title": "Samar en de bange koning (8+)",
    "venue": "Westergas",
@@ -726,6 +731,21 @@
    "subtitle": "theater de Krakeling",
    "source": "westergas",
    "added": "2026-12-02"
+  },
+  {
+   "id": "delamar-run-cabaret-202701",
+   "title": "Cabaret",
+   "venue": "DeLaMar",
+   "start": "2027-01-02T15:00:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/cabaret/",
+   "category": "theatre",
+   "end": "2027-01-17T14:00:00+01:00",
+   "status": "normal",
+   "image": "https://delamar.nl/media/4xbfntk2/cabaret-fotografie-set-vexy-13.png",
+   "kind": "series",
+   "subtitle": "Exclusief in DeLaMar",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "mozaiek-12194",
@@ -812,6 +832,21 @@
    "added": "2026-12-02"
   },
   {
+   "id": "documentairepaviljoen-5dee77b5-22b1-4929-81b0-66ef687ec5bd",
+   "title": "Sherman’s March",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-02T16:15:00+01:00",
+   "url": "https://www.idfa.nl/cinema/538f076c-6a86-455e-abe0-319587d3e281/sherman-s-march/",
+   "category": "film",
+   "end": "2027-01-02T18:59:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/94775397-c84e-4b19-81a5-640504cc6118/860.jpeg",
+   "kind": "event",
+   "subtitle": "Ross McElwee",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "pllek-78382877f62b",
    "title": "Dine & DJ | DJ Marcelo Umaña",
    "venue": "Pllek",
@@ -889,6 +924,21 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-06"
+  },
+  {
+   "id": "documentairepaviljoen-cd0c803e-05e6-417b-9f1d-e4c0c41b2a06",
+   "title": "I Want Her Dead",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-02T19:30:00+01:00",
+   "url": "https://www.idfa.nl/cinema/e84ef8b9-039f-44a1-b5f4-bfac5639ce83/i-want-her-dead/",
+   "category": "film",
+   "end": "2027-01-02T21:02:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/6e083064-92ae-402f-a7de-d88272f64b5e/860.jpeg",
+   "kind": "event",
+   "subtitle": "Gianluca Matarrese",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
   },
   {
    "id": "jazzin-dde8757eebe6",
@@ -1151,6 +1201,21 @@
    "added": "2026-12-02"
   },
   {
+   "id": "documentairepaviljoen-5a768fb1-8eb5-4718-948c-a1836ad083c0",
+   "title": "Tristan Forever",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-03T11:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/83eca450-c7f8-40e7-b633-70c00e9e4ea4/tristan-forever/",
+   "category": "film",
+   "end": "2027-01-03T12:36:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/ec31cd27-8d2c-4bde-a96d-a7ca80ac7e7d/860.jpeg",
+   "kind": "event",
+   "subtitle": "Tobias Nölle",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "jazzin-e3a550c79937",
    "title": "Kick-Off Weekly Classes Jan-March",
    "venue": "Kompaszaal",
@@ -1234,6 +1299,21 @@
    "added": "2026-12-25"
   },
   {
+   "id": "documentairepaviljoen-c6d570b1-d7cb-458a-85cf-7c4127bbbfe9",
+   "title": "The Year of the Ghost",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-03T13:30:00+01:00",
+   "url": "https://www.idfa.nl/cinema/19bf0abf-6827-4f7c-b74e-0985d3e89860/the-year-of-the-ghost/",
+   "category": "film",
+   "end": "2027-01-03T15:11:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/6b3a383b-f8de-4d90-9d41-a93a32665de9/860.jpeg",
+   "kind": "event",
+   "subtitle": "Louis HotHotHot",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "muziekgebouw-15715-202701031330",
    "title": "FEST (6+)",
    "venue": "Muziekgebouw aan 't IJ",
@@ -1273,6 +1353,21 @@
    "subtitle": "Het kleine theater · Theaterzaal",
    "source": "mozaiek",
    "added": "2026-12-02"
+  },
+  {
+   "id": "delamar-de-kleine-prins-202701031430",
+   "title": "De Kleine Prins",
+   "venue": "DeLaMar",
+   "start": "2027-01-03T14:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/de-kleine-prins/2027-01-03-1430/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/hlqgccvf/de-kleine-prins-fotografie-wim-lanser-1.jpg",
+   "kind": "event",
+   "subtitle": "René van Kooten / Alex van Bergen e.a.",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "westergas-63c07f6f7db7",
@@ -1327,6 +1422,21 @@
    "subtitle": "Documentaire · voorpremières vanaf 3 januari",
    "source": "instagram",
    "added": "2026-12-25"
+  },
+  {
+   "id": "documentairepaviljoen-3cf2d153-47de-4aaa-9d2f-0a0a859bf93c",
+   "title": "I Want Her Dead",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-03T16:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/e84ef8b9-039f-44a1-b5f4-bfac5639ce83/i-want-her-dead/",
+   "category": "film",
+   "end": "2027-01-03T17:32:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/6e083064-92ae-402f-a7de-d88272f64b5e/860.jpeg",
+   "kind": "event",
+   "subtitle": "Gianluca Matarrese",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
   },
   {
    "id": "bellevue-5986-202701031600",
@@ -1494,6 +1604,19 @@
    "kind": "event",
    "source": "rialto",
    "added": "2026-12-22"
+  },
+  {
+   "id": "uitkijk-3-women-1977-202701032100",
+   "title": "3 Women (1977)",
+   "venue": "De Uitkijk",
+   "start": "2027-01-03T21:00:00+01:00",
+   "url": "https://uitkijk.nl/film/3-women-1977",
+   "category": "film",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Zondagklassieker",
+   "source": "uitkijk",
+   "added": "2027-01-01"
   },
   {
    "id": "bourbonstreet-b22c85fb049a",
@@ -1971,6 +2094,21 @@
    "added": "2026-12-02"
   },
   {
+   "id": "documentairepaviljoen-1bac333a-7c42-4885-aaaf-114e3de8561f",
+   "title": "Four Journeys",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-06T17:15:00+01:00",
+   "url": "https://www.idfa.nl/cinema/3c5342ac-2cc1-4042-89da-70fd623859f4/four-journeys/",
+   "category": "film",
+   "end": "2027-01-06T19:13:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/f756e578-bff9-49ad-ac73-0a9df9905d7b/860.jpeg",
+   "kind": "event",
+   "subtitle": "Louis HotHotHot",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "ketelhuis-806bb9d0f10c",
    "title": "Rose",
    "venue": "Het Ketelhuis",
@@ -2096,6 +2234,21 @@
    "added": "2026-12-02"
   },
   {
+   "id": "documentairepaviljoen-c0b2c7f5-b088-431f-addb-554d987d02d3",
+   "title": "Do You Love Me",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-06T20:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/e81606f3-3fe0-463a-b458-dad1f5412fc8/do-you-love-me/",
+   "category": "film",
+   "end": "2027-01-06T21:22:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/db8c28ee-2a82-4a7e-952f-7f28626c2e20/860.jpeg",
+   "kind": "event",
+   "subtitle": "Lana Daher",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "muziekgebouw-15955-202701062000",
    "title": "Opening installatie [aiskju:b]",
    "venue": "Muziekgebouw aan 't IJ",
@@ -2163,6 +2316,21 @@
    "added": "2026-12-02"
   },
   {
+   "id": "delamar-lisa-loeb-202701062030",
+   "title": "Lisa Loeb",
+   "venue": "DeLaMar",
+   "start": "2027-01-06T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/lisa-loeb/2027-01-06-2030/",
+   "category": "talk",
+   "status": "sold_out",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/sdmnpkqm/lisa-loeb-fotografie-keke-keukelaar.jpg",
+   "kind": "event",
+   "subtitle": "Cabaretcollege: Fopfeminisme",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "frascati-3236-202701062030",
    "title": "Silence of the Dogs",
    "venue": "Frascati",
@@ -2191,6 +2359,19 @@
    "subtitle": "Blond & Cynisch · met Kees Boot",
    "source": "bellevue",
    "added": "2026-12-02"
+  },
+  {
+   "id": "uitkijk-the-decameron-1971-202701062100",
+   "title": "The Decameron (1971)",
+   "venue": "De Uitkijk",
+   "start": "2027-01-06T21:00:00+01:00",
+   "url": "https://uitkijk.nl/film/the-decameron-1971",
+   "category": "film",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Pier Paolo Pasolini: Vijf filmcolleges door Dr. Linde Luijnenburg",
+   "source": "uitkijk",
+   "added": "2027-01-01"
   },
   {
    "id": "jazzin-458c462e3fd0",
@@ -2478,6 +2659,20 @@
    "added": "2026-12-02"
   },
   {
+   "id": "ccamstel-de-surpriseshow-202701072030",
+   "title": "De Surpriseshow",
+   "venue": "CC Amstel",
+   "start": "2027-01-07T20:30:00+01:00",
+   "url": "https://ccamstel.nl/programma/de-surpriseshow/",
+   "category": "theatre",
+   "status": "normal",
+   "image": "https://get.sitecache.nl/ccamstel/1797938565/assets/public/images/performances/image/741_slide.jpg",
+   "kind": "event",
+   "subtitle": "Via Rudolphi Producties | TOBAL | Nazanin Taheri",
+   "source": "ccamstel",
+   "added": "2027-01-01"
+  },
+  {
    "id": "jazzin-54f0221c9011",
    "title": "Krak!",
    "venue": "Café Quelle",
@@ -2518,6 +2713,21 @@
    "kind": "event",
    "source": "comedycafe",
    "added": "2026-12-11"
+  },
+  {
+   "id": "delamar-lisa-loeb-202701072030",
+   "title": "Lisa Loeb",
+   "venue": "DeLaMar",
+   "start": "2027-01-07T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/lisa-loeb/2027-01-07-2030/",
+   "category": "talk",
+   "status": "sold_out",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/sdmnpkqm/lisa-loeb-fotografie-keke-keukelaar.jpg",
+   "kind": "event",
+   "subtitle": "Cabaretcollege: Fopfeminisme",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "frascati-3236-202701072030",
@@ -2605,6 +2815,21 @@
    "free": true,
    "source": "vrankrijk",
    "added": "2026-12-28"
+  },
+  {
+   "id": "documentairepaviljoen-d59418c2-7497-4a9c-80fc-211eb90ac216",
+   "title": "Tristan Forever",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-08T17:15:00+01:00",
+   "url": "https://www.idfa.nl/cinema/83eca450-c7f8-40e7-b633-70c00e9e4ea4/tristan-forever/",
+   "category": "film",
+   "end": "2027-01-08T18:51:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/ec31cd27-8d2c-4bde-a96d-a7ca80ac7e7d/860.jpeg",
+   "kind": "event",
+   "subtitle": "Tobias Nölle",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
   },
   {
    "id": "jazzin-d4e99cceab37",
@@ -2761,6 +2986,20 @@
    "added": "2026-12-02"
   },
   {
+   "id": "documentairepaviljoen-7f474024-90be-4846-982e-9f4c3b54fef4",
+   "title": "Pavilion Shorts January 2027",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-08T20:00:00+01:00",
+   "url": "https://www.idfa.nl/composition/aea6f726-ac85-437e-8298-979251e9e563/pavilion-shorts-january-2027/",
+   "category": "film",
+   "end": "2027-01-08T21:19:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/66530a08-7963-45b9-9ac1-db9741d22c19/860.jpeg",
+   "kind": "event",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "muziekgebouw-15924-202701082000",
    "title": "Robert Henke presents FIRST LIGHT",
    "venue": "Muziekgebouw aan 't IJ",
@@ -2853,6 +3092,21 @@
    "free": true,
    "source": "jazzin",
    "added": "2026-12-06"
+  },
+  {
+   "id": "delamar-anuar-202701082030",
+   "title": "Anuar",
+   "venue": "DeLaMar",
+   "start": "2027-01-08T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/anuar/2027-01-08-2030/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/w0rhwmnz/anuar-fotografie-juri-hiensch-1.jpg",
+   "kind": "event",
+   "subtitle": "Ongeduldig Geduldig",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "frascati-3132-202701082030",
@@ -3084,6 +3338,19 @@
    "added": "2026-12-18"
   },
   {
+   "id": "conservatorium-2027-1-9-klassiek-concert-trio-edlina",
+   "title": "Concert Trio Edlina",
+   "venue": "Conservatorium van Amsterdam",
+   "start": "2027-01-09T12:30:00+01:00",
+   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/1/9/klassiek-concert-trio-edlina/",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Klassiek · Sweelinckzaal",
+   "source": "conservatorium",
+   "added": "2027-01-01"
+  },
+  {
    "id": "joesgarage-eee66c717979",
    "title": "Give away shop",
    "venue": "Joe's Garage",
@@ -3112,6 +3379,19 @@
    "subtitle": "Coen Verbraak in gesprek met Sylvana Simons: live radioprogramma over persoonlijke verhalen en thema's die menig mens bezighoudt. · IJzaal",
    "source": "tolhuistuin",
    "added": "2026-12-02"
+  },
+  {
+   "id": "conservatorium-ba036ad7f398",
+   "title": "Concert Jong Talent",
+   "venue": "Conservatorium van Amsterdam",
+   "start": "2027-01-09T16:00:00+01:00",
+   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/1/9/klassiek-concert-jong-talent-2-1/",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Klassiek · Sweelinckzaal",
+   "source": "conservatorium",
+   "added": "2027-01-01"
   },
   {
    "id": "jazzin-7b78c04b09c4",
@@ -3471,6 +3751,21 @@
    "added": "2026-12-02"
   },
   {
+   "id": "delamar-we-zijn-toch-familie-202701092030",
+   "title": "We zijn toch familie",
+   "venue": "DeLaMar",
+   "start": "2027-01-09T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/we-zijn-toch-familie/2027-01-09-2030/",
+   "category": "theatre",
+   "status": "sold_out",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/encnah0f/we-zijn-toch-familie-fotografie-annemieke-van-der-togt-1.jpg",
+   "kind": "event",
+   "subtitle": "Paul de Leeuw, Annick Boer e.a.",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "frascati-3132-202701092030",
    "title": "The Bench (by accident)",
    "venue": "Frascati",
@@ -3680,6 +3975,21 @@
    "added": "2026-12-02"
   },
   {
+   "id": "documentairepaviljoen-60b6a793-e90a-4f99-a56a-d7c57ea015fd",
+   "title": "Everybody to Kenmure Street",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-10T11:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/b362ccfe-2d1f-443b-a9c4-c36f167230a6/everybody-to-kenmure-street/",
+   "category": "film",
+   "end": "2027-01-10T12:45:04+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/95a69e09-9668-4228-97e7-c48d224bd60b/860.jpeg",
+   "kind": "event",
+   "subtitle": "Felipe Bustos Sierra",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "paradiso-2954260",
    "title": "Backstage & Blik Vooruit",
    "venue": "Paradiso",
@@ -3763,6 +4073,21 @@
    "added": "2026-12-25"
   },
   {
+   "id": "documentairepaviljoen-de537fc1-72a2-4e2f-b32e-69a8ed1cc0ba",
+   "title": "The Year of the Ghost",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-10T13:15:00+01:00",
+   "url": "https://www.idfa.nl/cinema/19bf0abf-6827-4f7c-b74e-0985d3e89860/the-year-of-the-ghost/",
+   "category": "film",
+   "end": "2027-01-10T14:56:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/6b3a383b-f8de-4d90-9d41-a93a32665de9/860.jpeg",
+   "kind": "event",
+   "subtitle": "Louis HotHotHot",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "nieuweanita-9807",
    "title": "Indie Game Developers",
    "venue": "De Nieuwe Anita",
@@ -3819,6 +4144,21 @@
    "subtitle": "Een theatraal familieconcert voor iedereen van 6 tot 106 jaar. · Familieconcerten",
    "source": "bimhuis",
    "added": "2026-12-02"
+  },
+  {
+   "id": "delamar-we-zijn-toch-familie-202701101430",
+   "title": "We zijn toch familie",
+   "venue": "DeLaMar",
+   "start": "2027-01-10T14:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/we-zijn-toch-familie/2027-01-10-1430/",
+   "category": "theatre",
+   "status": "sold_out",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/encnah0f/we-zijn-toch-familie-fotografie-annemieke-van-der-togt-1.jpg",
+   "kind": "event",
+   "subtitle": "Paul de Leeuw, Annick Boer e.a.",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "westergas-308b37c05cdf",
@@ -3880,7 +4220,8 @@
    "url": "https://meervaart.nl/agenda/licht",
    "category": "theatre",
    "end": "2027-01-10T15:45:00+01:00",
-   "status": "sold_out",
+   "status": "normal",
+   "price": "€ 10",
    "image": "https://media.meervaart.nl/019e3b01-76d9-7fb8-8c93-c62f164484ff/dadodans-licht?crop=1440%2C1080%2C240%2C0&scale=1440&optimizer=image",
    "kind": "event",
    "subtitle": "DadoDans I Gaia Gonnelli",
@@ -3914,6 +4255,21 @@
    "kind": "event",
    "source": "w139",
    "added": "2026-12-02"
+  },
+  {
+   "id": "documentairepaviljoen-e977fb90-f5dd-479a-8d47-d794d259dd7f",
+   "title": "Sherman’s March",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-10T15:30:00+01:00",
+   "url": "https://www.idfa.nl/cinema/538f076c-6a86-455e-abe0-319587d3e281/sherman-s-march/",
+   "category": "film",
+   "end": "2027-01-10T18:14:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/94775397-c84e-4b19-81a5-640504cc6118/860.jpeg",
+   "kind": "event",
+   "subtitle": "Ross McElwee",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
   },
   {
    "id": "jazzin-6e3e52cd0ebd",
@@ -4119,6 +4475,19 @@
    "added": "2026-12-07"
   },
   {
+   "id": "uitkijk-3-women-1977-202701102100",
+   "title": "3 Women (1977)",
+   "venue": "De Uitkijk",
+   "start": "2027-01-10T21:00:00+01:00",
+   "url": "https://uitkijk.nl/film/3-women-1977",
+   "category": "film",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Zondagklassieker",
+   "source": "uitkijk",
+   "added": "2027-01-01"
+  },
+  {
    "id": "boomchicago-httpsboomchicagonlshowsbluebird20270111",
    "title": "Bluebird Improv",
    "venue": "Boom Chicago",
@@ -4145,6 +4514,19 @@
    "subtitle": "Elke ma 10:00",
    "source": "mkz",
    "added": "2026-12-15"
+  },
+  {
+   "id": "conservatorium-eea9a8af517a",
+   "title": "Voorspeelmiddag cello",
+   "venue": "Conservatorium van Amsterdam",
+   "start": "2027-01-11T18:00:00+01:00",
+   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/1/11/klassiek-voorspeelavond-cello-2-1-1/",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Klassiek · Bernard Haitinkzaal",
+   "source": "conservatorium",
+   "added": "2027-01-01"
   },
   {
    "id": "zwijger-working-on-it-3",
@@ -4267,6 +4649,21 @@
    "added": "2026-12-02"
   },
   {
+   "id": "delamar-a9df0af468da",
+   "title": "Ruben Terlou & Jelle Brandt Corstius",
+   "venue": "DeLaMar",
+   "start": "2027-01-11T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/ruben-terlou-jelle-brandt-corstius/2027-01-11-2030/",
+   "category": "theatre",
+   "status": "sold_out",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/0ufhao45/ruben-terlou-en-jelle-brandt-corstius-c-martin-dijkstra1.jpg",
+   "kind": "event",
+   "subtitle": "Op reis door een nieuwe wereld",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "melkweg-28936",
    "title": "Cheeky Monday: GRIDLOK!",
    "venue": "Melkweg",
@@ -4321,6 +4718,19 @@
    "subtitle": "Filmvertoning, Q&A & DJ Mark Reeder",
    "source": "paradiso",
    "added": "2026-12-22"
+  },
+  {
+   "id": "conservatorium-6007490e66ba",
+   "title": "Voorspeelavond viool",
+   "venue": "Conservatorium van Amsterdam",
+   "start": "2027-01-12T18:30:00+01:00",
+   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/1/12/klassiek-voorspeelavond-viool-1-1/",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Klassiek · Sweelinckzaal",
+   "source": "conservatorium",
+   "added": "2027-01-01"
   },
   {
    "id": "melkweg-27603",
@@ -4537,6 +4947,21 @@
    "added": "2026-12-02"
   },
   {
+   "id": "delamar-minder-telefoon-meer-leven-202701122030",
+   "title": "Minder telefoon, meer leven",
+   "venue": "DeLaMar",
+   "start": "2027-01-12T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/minder-telefoon-meer-leven/2027-01-12-2030/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/kjibcamp/minder-telefoon-meer-leven-1.png",
+   "kind": "event",
+   "subtitle": "Hoe je afkickt van je smartphone",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "frascati-3269-202701122030",
    "title": "Frankenstein",
    "venue": "Frascati",
@@ -4705,6 +5130,21 @@
    "added": "2026-12-30"
   },
   {
+   "id": "documentairepaviljoen-4448eed9-fa79-4d27-b265-9c242bcef1cb",
+   "title": "Time and Water",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-13T17:30:00+01:00",
+   "url": "https://www.idfa.nl/cinema/822fc5d9-5a1b-4c48-854c-2599651e75bc/time-and-water/",
+   "category": "film",
+   "end": "2027-01-13T19:08:56+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/4a110bbe-c6c0-43de-b764-e424f97fefd0/860.jpeg",
+   "kind": "event",
+   "subtitle": "Sara Dosa",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "mezrab-4834",
    "title": "Open Stage Storytelling Night",
    "venue": "Mezrab",
@@ -4814,6 +5254,21 @@
    "added": "2026-12-03"
   },
   {
+   "id": "documentairepaviljoen-7e1134c8-beaf-4f8d-99d2-fc3da04a713b",
+   "title": "Do You Love Me",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-13T20:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/e81606f3-3fe0-463a-b458-dad1f5412fc8/do-you-love-me/",
+   "category": "film",
+   "end": "2027-01-13T21:22:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/db8c28ee-2a82-4a7e-952f-7f28626c2e20/860.jpeg",
+   "kind": "event",
+   "subtitle": "Lana Daher",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "ita-1137",
    "title": "Wuthering Heights",
    "venue": "Stadsschouwburg (ITA)",
@@ -4871,6 +5326,18 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-15"
+  },
+  {
+   "id": "uitkijk-408bdef2b74d",
+   "title": "Cinema Mythologica: Ex Machina (2014)",
+   "venue": "De Uitkijk",
+   "start": "2027-01-13T20:30:00+01:00",
+   "url": "https://uitkijk.nl/film/cinema-mythologica-ex-machina-2014",
+   "category": "film",
+   "status": "normal",
+   "kind": "event",
+   "source": "uitkijk",
+   "added": "2027-01-01"
   },
   {
    "id": "frascati-3269-202701132030",
@@ -5461,6 +5928,21 @@
    "added": "2026-12-28"
   },
   {
+   "id": "documentairepaviljoen-08621f08-d4fe-4bf6-8f95-e31d8ac4eef3",
+   "title": "Sherman’s March",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-15T16:30:00+01:00",
+   "url": "https://www.idfa.nl/cinema/538f076c-6a86-455e-abe0-319587d3e281/sherman-s-march/",
+   "category": "film",
+   "end": "2027-01-15T19:14:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/94775397-c84e-4b19-81a5-640504cc6118/860.jpeg",
+   "kind": "event",
+   "subtitle": "Ross McElwee",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "melkweg-28822",
    "title": "Opening: Class of Fidelio",
    "venue": "Melkweg",
@@ -5694,6 +6176,21 @@
    "added": "2026-12-05"
   },
   {
+   "id": "documentairepaviljoen-76872abd-0573-420a-898c-ffeaf6465457",
+   "title": "The Tuba Thieves",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-15T20:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/91ff94b1-885a-4426-bf38-0e544fb88dd9/the-tuba-thieves/",
+   "category": "film",
+   "end": "2027-01-15T21:37:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/681af3ab-0854-4916-8770-e990d31f1a21/860.jpeg",
+   "kind": "event",
+   "subtitle": "Alison O'Daniel",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "meervaart-na-ruinas-202701152000",
    "title": "Na Ruinas",
    "venue": "Meervaart",
@@ -5873,6 +6370,21 @@
    "subtitle": "Dertienkoppig orkest van dwarse gitarist brengt absurdistisch muzikaal manifest tegen vervreemding. · New Dutch Jazz, BIG",
    "source": "bimhuis",
    "added": "2026-12-05"
+  },
+  {
+   "id": "delamar-huub-stapel-202701152030",
+   "title": "Huub Stapel",
+   "venue": "DeLaMar",
+   "start": "2027-01-15T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/huub-stapel/2027-01-15-2030/",
+   "category": "theatre",
+   "status": "sold_out",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/ew2p4duo/huub-stapel-fotografie-bram-willems-7.jpg",
+   "kind": "event",
+   "subtitle": "Mannen komen van Mars, vrouwen van Venus: Het onvermijdelijke vervolg",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "cavia-speaking-parts-202701152030",
@@ -6159,6 +6671,21 @@
    "added": "2026-12-12"
   },
   {
+   "id": "delamar-de-musical-zonder-billen-202701161330",
+   "title": "De musical zonder billen",
+   "venue": "DeLaMar",
+   "start": "2027-01-16T13:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/de-musical-zonder-billen/2027-01-16-1330/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/mufc3ffn/de-musical-zonder-billen-jaski-groenteman-charlotte-bruijn-2.jpg",
+   "kind": "event",
+   "subtitle": "Jaski & Groenteman",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "amsterdamalternative-23843",
    "title": "Centre of Attention: MOVE programme",
    "venue": "Buurtwerkplaats Noorderhof",
@@ -6172,6 +6699,19 @@
    "subtitle": "Tea-serving performance piece by Asuka Kondo & a site specific tour by Nina Blume",
    "source": "amsterdamalternative",
    "added": "2026-12-18"
+  },
+  {
+   "id": "conservatorium-bb5f7230132b",
+   "title": "Maria João Pires Academy",
+   "venue": "Conservatorium van Amsterdam",
+   "start": "2027-01-16T14:00:00+01:00",
+   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/1/16/klassiek-maria-joao-pires-academy/",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Klassiek · Bernard Haitinkzaal",
+   "source": "conservatorium",
+   "added": "2027-01-01"
   },
   {
    "id": "brakkegrond-1018",
@@ -6255,6 +6795,21 @@
    "kind": "event",
    "source": "mediamatic",
    "added": "2026-12-15"
+  },
+  {
+   "id": "delamar-de-musical-zonder-billen-202701161530",
+   "title": "De musical zonder billen",
+   "venue": "DeLaMar",
+   "start": "2027-01-16T15:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/de-musical-zonder-billen/2027-01-16-1530/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/mufc3ffn/de-musical-zonder-billen-jaski-groenteman-charlotte-bruijn-2.jpg",
+   "kind": "event",
+   "subtitle": "Jaski & Groenteman",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "jazzin-46118aef6a44",
@@ -7004,6 +7559,21 @@
    "added": "2026-12-07"
   },
   {
+   "id": "documentairepaviljoen-9c476757-584d-4844-af03-1a8572f451ba",
+   "title": "The Tuba Thieves",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-17T11:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/91ff94b1-885a-4426-bf38-0e544fb88dd9/the-tuba-thieves/",
+   "category": "film",
+   "end": "2027-01-17T12:37:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/681af3ab-0854-4916-8770-e990d31f1a21/860.jpeg",
+   "kind": "event",
+   "subtitle": "Alison O'Daniel",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "muziekgebouw-15587-202701171100",
    "title": "Huygens’ hartstocht",
    "venue": "Muziekgebouw aan 't IJ",
@@ -7113,6 +7683,21 @@
    "subtitle": "Hard Techno",
    "source": "thuishaven",
    "added": "2026-12-12"
+  },
+  {
+   "id": "documentairepaviljoen-886e7d7f-04a5-4561-9dfe-fac2fe3fe75a",
+   "title": "Everybody to Kenmure Street",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-17T13:30:00+01:00",
+   "url": "https://www.idfa.nl/cinema/b362ccfe-2d1f-443b-a9c4-c36f167230a6/everybody-to-kenmure-street/",
+   "category": "film",
+   "end": "2027-01-17T15:15:04+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/95a69e09-9668-4228-97e7-c48d224bd60b/860.jpeg",
+   "kind": "event",
+   "subtitle": "Felipe Bustos Sierra",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
   },
   {
    "id": "ita-2129",
@@ -7332,6 +7917,20 @@
    "kind": "event",
    "source": "debalie",
    "added": "2026-12-07"
+  },
+  {
+   "id": "documentairepaviljoen-6f387b38-2119-45e1-b288-d496288bc317",
+   "title": "Sensory Friendly Screening: The Year of the Ghost",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-17T16:00:00+01:00",
+   "url": "https://www.idfa.nl/composition/a04b2aa4-d39b-4f96-835e-8875ec647175/sensory-friendly-screening-the-year-of-the-ghost/",
+   "category": "film",
+   "end": "2027-01-17T17:38:04+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/6b3a383b-f8de-4d90-9d41-a93a32665de9/860.jpeg",
+   "kind": "event",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
   },
   {
    "id": "amsterdamalternative-23786",
@@ -7602,6 +8201,19 @@
    "subtitle": "Singer-songwriter mixt pop, rock en grunge",
    "source": "paradiso",
    "added": "2026-12-07"
+  },
+  {
+   "id": "uitkijk-3-women-1977-202701172100",
+   "title": "3 Women (1977)",
+   "venue": "De Uitkijk",
+   "start": "2027-01-17T21:00:00+01:00",
+   "url": "https://uitkijk.nl/film/3-women-1977",
+   "category": "film",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Zondagklassieker",
+   "source": "uitkijk",
+   "added": "2027-01-01"
   },
   {
    "id": "concertgebouw-ecc6dd886e5a",
@@ -8230,6 +8842,21 @@
    "added": "2026-12-10"
   },
   {
+   "id": "documentairepaviljoen-9454b6bd-5943-44a7-9aa9-7d86ea8cd584",
+   "title": "Tristan Forever",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-20T17:30:00+01:00",
+   "url": "https://www.idfa.nl/cinema/83eca450-c7f8-40e7-b633-70c00e9e4ea4/tristan-forever/",
+   "category": "film",
+   "end": "2027-01-20T19:06:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/ec31cd27-8d2c-4bde-a96d-a7ca80ac7e7d/860.jpeg",
+   "kind": "event",
+   "subtitle": "Tobias Nölle",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "nieuweanita-9812",
    "title": "Temps Perdu #3",
    "venue": "De Nieuwe Anita",
@@ -8284,6 +8911,20 @@
    "added": "2026-12-10"
   },
   {
+   "id": "ccamstel-refugio-202701201930",
+   "title": "REFUGIO",
+   "venue": "CC Amstel",
+   "start": "2027-01-20T19:30:00+01:00",
+   "url": "https://ccamstel.nl/programma/refugio/",
+   "category": "theatre",
+   "status": "normal",
+   "image": "https://get.sitecache.nl/ccamstel/1797938565/assets/public/images/performances/image/785_slide.jpg",
+   "kind": "event",
+   "subtitle": "Kira Anzizu / Stut Theater",
+   "source": "ccamstel",
+   "added": "2027-01-01"
+  },
+  {
    "id": "richel-15416",
    "title": "Stadsdichtersgala: De Finale",
    "venue": "Theater De Richel",
@@ -8309,6 +8950,21 @@
    "subtitle": "Wetenschapslezing met goede cocktails en livemuziek",
    "source": "paradiso",
    "added": "2026-12-10"
+  },
+  {
+   "id": "documentairepaviljoen-c4661e33-6b4d-4247-a643-ad4e1c38a008",
+   "title": "The Tuba Thieves",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-20T19:45:00+01:00",
+   "url": "https://www.idfa.nl/cinema/91ff94b1-885a-4426-bf38-0e544fb88dd9/the-tuba-thieves/",
+   "category": "film",
+   "end": "2027-01-20T21:22:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/681af3ab-0854-4916-8770-e990d31f1a21/860.jpeg",
+   "kind": "event",
+   "subtitle": "Alison O'Daniel",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
   },
   {
    "id": "bijlmerparktheater-1670-202701202000",
@@ -8338,6 +8994,21 @@
    "subtitle": "Techdenkers",
    "source": "debalie",
    "added": "2026-12-10"
+  },
+  {
+   "id": "delamar-run-vlieg-met-me-mee-202702",
+   "title": "Vlieg Met Me Mee",
+   "venue": "DeLaMar",
+   "start": "2027-01-20T20:00:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/vlieg-met-me-mee/",
+   "category": "theatre",
+   "end": "2027-02-07T15:00:00+01:00",
+   "status": "normal",
+   "image": "https://delamar.nl/media/u1zaqjia/vlieg-met-me-mee-fotografie-danny-kaan-5.jpg",
+   "kind": "series",
+   "subtitle": "Een nieuwe musical met alle hits van Paul de Leeuw",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "meervaart-lebensraum-jakop-ahlbom-202701202000",
@@ -8571,6 +9242,20 @@
    "subtitle": "Irina Österberg, Tashi Iwaoka, Emily Welther · 4bid Gallery",
    "source": "ot301",
    "added": "2026-12-22"
+  },
+  {
+   "id": "ccamstel-refugio-202701211930",
+   "title": "REFUGIO",
+   "venue": "CC Amstel",
+   "start": "2027-01-21T19:30:00+01:00",
+   "url": "https://ccamstel.nl/programma/refugio/",
+   "category": "theatre",
+   "status": "normal",
+   "image": "https://get.sitecache.nl/ccamstel/1797938565/assets/public/images/performances/image/785_slide.jpg",
+   "kind": "event",
+   "subtitle": "Kira Anzizu / Stut Theater",
+   "source": "ccamstel",
+   "added": "2027-01-01"
   },
   {
    "id": "debalie-123965",
@@ -9005,19 +9690,6 @@
    "added": "2026-12-29"
   },
   {
-   "id": "instagram-17942603895127043-2027-01-22",
-   "title": "Retromigration + Aurelius",
-   "venue": "Doka",
-   "start": "2027-01-22T00:00:00+01:00",
-   "url": "https://www.instagram.com/reel/DhSknqbtC1F/",
-   "category": "club",
-   "status": "normal",
-   "kind": "event",
-   "all_day": true,
-   "source": "instagram",
-   "added": "2026-12-25"
-  },
-  {
    "id": "instagram-17940269613141594-2",
    "title": "Kriterion Unreleased: The Southern Chronicles",
    "venue": "Kriterion",
@@ -9139,6 +9811,21 @@
    "subtitle": "Kleinkunst, Muziek, Theater",
    "source": "richel",
    "added": "2026-12-12"
+  },
+  {
+   "id": "documentairepaviljoen-11f2dd09-b473-4581-9bcd-ca7b6d45bfdc",
+   "title": "Do You Love Me",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-22T18:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/e81606f3-3fe0-463a-b458-dad1f5412fc8/do-you-love-me/",
+   "category": "film",
+   "end": "2027-01-22T19:22:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/db8c28ee-2a82-4a7e-952f-7f28626c2e20/860.jpeg",
+   "kind": "event",
+   "subtitle": "Lana Daher",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
   },
   {
    "id": "w139-44055-1800640800-1800651600",
@@ -9387,6 +10074,21 @@
    "added": "2026-12-12"
   },
   {
+   "id": "documentairepaviljoen-9c7101ea-a953-4d77-a589-192e6deca548",
+   "title": "To Hold a Mountain",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-22T20:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/d80a35c9-ab26-4b31-84e6-280deccdcb42/to-hold-a-mountain/",
+   "category": "film",
+   "end": "2027-01-22T21:51:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/36694fea-ff49-4796-8b2c-711843567303/860.jpeg",
+   "kind": "event",
+   "subtitle": "Biljana Tutorov, Petar Glomazić",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "jazzin-d97a72a29a9b",
    "title": "Concert | The Strange Life of Peggy Lee",
    "venue": "Sociëteit Ramses Shaffy Huis",
@@ -9533,6 +10235,19 @@
    "kind": "event",
    "source": "orgelpark",
    "added": "2026-12-12"
+  },
+  {
+   "id": "ccamstel-dress-up-speak-up-202701222030",
+   "title": "Dress Up, Speak Up!",
+   "venue": "CC Amstel",
+   "start": "2027-01-22T20:30:00+01:00",
+   "url": "https://ccamstel.nl/programma/dress-up-speak-up/",
+   "category": "theatre",
+   "status": "normal",
+   "image": "https://get.sitecache.nl/ccamstel/1797938565/assets/public/images/performances/image/763_slide.jpg",
+   "kind": "event",
+   "source": "ccamstel",
+   "added": "2027-01-01"
   },
   {
    "id": "frascati-3296-202701222030",
@@ -9761,6 +10476,21 @@
    "added": "2026-12-12"
   },
   {
+   "id": "volkshotel-8cadd016daf8",
+   "title": "Doka Studio w/ Retromigration | Aurelius",
+   "venue": "Doka",
+   "start": "2027-01-22T23:59:00+01:00",
+   "url": "https://www.volkshotel.nl/agenda/doka/doka-studio-w-retromigration-aurelius/",
+   "category": "club",
+   "end": "2027-01-23T06:00:00+01:00",
+   "status": "normal",
+   "price": "€ 9",
+   "image": "https://www.volkshotel.nl/content/uploads/2025/12/Patroon-0e-4-e1766403526908-300x225.png",
+   "kind": "event",
+   "source": "volkshotel",
+   "added": "2027-01-01"
+  },
+  {
    "id": "nachbar-111708836",
    "title": "Fabe ALL NIGHT LONG",
    "venue": "Nachbar",
@@ -9898,6 +10628,19 @@
    "subtitle": "In gesprek met Coen Verbraak: live radioprogramma over persoonlijke verhalen en thema's die menig mens bezighoudt. · IJzaal",
    "source": "tolhuistuin",
    "added": "2026-12-13"
+  },
+  {
+   "id": "conservatorium-20c2ed1245df",
+   "title": "Concert Jong Talent",
+   "venue": "Conservatorium van Amsterdam",
+   "start": "2027-01-23T16:00:00+01:00",
+   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/1/23/klassiek-concert-jong-talent-1-2/",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Klassiek · Sweelinckzaal",
+   "source": "conservatorium",
+   "added": "2027-01-01"
   },
   {
    "id": "jazzin-de2c2621e4d8",
@@ -10087,8 +10830,7 @@
    "url": "https://meervaart.nl/agenda/wishful-singing",
    "category": "music",
    "end": "2027-01-23T22:00:00+01:00",
-   "status": "normal",
-   "price": "€ 47,50",
+   "status": "sold_out",
    "image": "https://media.meervaart.nl/0196d301-e185-7696-b8a8-93029925ac98/2025-01-27-wishful-singing-juri-hiensch-5428-liggend-v2?crop=3412%2C2559%2C213%2C0&scale=1920&optimizer=image",
    "kind": "event",
    "subtitle": "Wishful Singing",
@@ -10275,6 +11017,35 @@
    "added": "2026-12-13"
   },
   {
+   "id": "ccamstel-55b49388476e",
+   "title": "Future Voices: Fluid Figures & Isle of Eros",
+   "venue": "CC Amstel",
+   "start": "2027-01-23T20:30:00+01:00",
+   "url": "https://ccamstel.nl/programma/future-voices-fluid-figures-isle-of-eros/",
+   "category": "theatre",
+   "status": "normal",
+   "image": "https://get.sitecache.nl/ccamstel/1797938565/assets/public/images/performances/image/743_slide.jpg",
+   "kind": "event",
+   "subtitle": "Nicole Beutler Productions",
+   "source": "ccamstel",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "delamar-rob-kemps-202701232030",
+   "title": "Rob Kemps",
+   "venue": "DeLaMar",
+   "start": "2027-01-23T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/rob-kemps/2027-01-23-2030/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/n05or5zy/rob-kemps-laat-me-niet-alleen-fotografie-floris-van-bergen-1.jpg",
+   "kind": "event",
+   "subtitle": "Laat me niet alleen",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "cavia-beachcomber-202701232030",
    "title": "GRFFNL presents: Beachcomber",
    "venue": "Filmhuis Cavia",
@@ -10386,6 +11157,21 @@
    "kind": "event",
    "source": "raum",
    "added": "2026-12-21"
+  },
+  {
+   "id": "volkshotel-doka-studio-w-daan-donk-20270123",
+   "title": "Doka Studio w/ Daan Donk",
+   "venue": "Doka",
+   "start": "2027-01-23T23:00:00+01:00",
+   "url": "https://www.volkshotel.nl/agenda/doka/doka-studio-w-daan-donk/",
+   "category": "club",
+   "end": "2027-01-24T05:00:00+01:00",
+   "status": "normal",
+   "price": "€ 9",
+   "image": "https://www.volkshotel.nl/content/uploads/2026/01/Patroon-0e-10-300x225.png",
+   "kind": "event",
+   "source": "volkshotel",
+   "added": "2027-01-01"
   },
   {
    "id": "garagenoord-3dec7aeb-faa1-49ad-a651-7bf04878aab0",
@@ -10540,6 +11326,20 @@
    "added": "2026-12-16"
   },
   {
+   "id": "documentairepaviljoen-0f061f55-c45e-4306-b603-09e1c7b5fec4",
+   "title": "Best of IDFA on Tour 2027",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-24T11:00:00+01:00",
+   "url": "https://www.idfa.nl/composition/e575247c-ca95-4c2e-9cc2-ae91609a1243/best-of-idfa-on-tour-2027/",
+   "category": "film",
+   "end": "2027-01-24T17:58:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/61eb193b-3290-4167-881f-eeb4d9cdae70/860.jpeg",
+   "kind": "event",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "amsterdamalternative-23767",
    "title": "From Classical to Pop music – Solo harpconcert door Dafne Paris",
    "venue": "Teatro Munganga",
@@ -10662,6 +11462,21 @@
    "added": "2026-12-14"
   },
   {
+   "id": "delamar-rob-kemps-202701241430",
+   "title": "Rob Kemps",
+   "venue": "DeLaMar",
+   "start": "2027-01-24T14:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/rob-kemps/2027-01-24-1430/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/n05or5zy/rob-kemps-laat-me-niet-alleen-fotografie-floris-van-bergen-1.jpg",
+   "kind": "event",
+   "subtitle": "Laat me niet alleen",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "bijlmerparktheater-1741-202701241500",
    "title": "KAMELEON",
    "venue": "Bijlmer Parktheater",
@@ -10771,6 +11586,22 @@
    "subtitle": "Tiago Santos, Mariano González and Nelson Latif",
    "source": "amsterdamalternative",
    "added": "2026-12-14"
+  },
+  {
+   "id": "volkshotel-short-movie-sunday-2027-20270124",
+   "title": "Short Movie Sunday | 2027",
+   "venue": "Volkshotel",
+   "start": "2027-01-24T16:00:00+01:00",
+   "url": "https://www.volkshotel.nl/agenda/volkshotel/short-movie-sunday-2027/",
+   "category": "film",
+   "end": "2027-01-24T21:00:00+01:00",
+   "status": "normal",
+   "price": "€ 13.50",
+   "image": "https://www.volkshotel.nl/content/uploads/2025/10/VH_SMS_2025_socials_hero-300x225.jpg",
+   "kind": "event",
+   "subtitle": "Volkshotel",
+   "source": "volkshotel",
+   "added": "2027-01-01"
   },
   {
    "id": "jazzin-98bf07f2fc47",
@@ -10978,6 +11809,19 @@
    "added": "2026-12-23"
   },
   {
+   "id": "uitkijk-3-women-1977-202701242100",
+   "title": "3 Women (1977)",
+   "venue": "De Uitkijk",
+   "start": "2027-01-24T21:00:00+01:00",
+   "url": "https://uitkijk.nl/film/3-women-1977",
+   "category": "film",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Zondagklassieker",
+   "source": "uitkijk",
+   "added": "2027-01-01"
+  },
+  {
    "id": "qfactory-6564315f-34be-449c-890a-6906f36d5653",
    "title": "CLUB Q : TECHNO EDITION",
    "venue": "Q-Factory",
@@ -11021,6 +11865,19 @@
    "subtitle": "Palestijns eten, producten en persoonlijke verhalen",
    "source": "instagram",
    "added": "2026-12-31"
+  },
+  {
+   "id": "conservatorium-e9753a402f59",
+   "title": "Voorspeelavond fluit",
+   "venue": "Conservatorium van Amsterdam",
+   "start": "2027-01-25T19:00:00+01:00",
+   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/1/25/klassiek-voorspeelavond-fluit-1/",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Klassiek · Bernard Haitinkzaal",
+   "source": "conservatorium",
+   "added": "2027-01-01"
   },
   {
    "id": "mezrab-5075",
@@ -11458,6 +12315,21 @@
    "added": "2026-12-27"
   },
   {
+   "id": "documentairepaviljoen-a5e055f4-0e08-4ca5-a306-7c6630e8d89b",
+   "title": "To Hold a Mountain",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-27T16:45:00+01:00",
+   "url": "https://www.idfa.nl/cinema/d80a35c9-ab26-4b31-84e6-280deccdcb42/to-hold-a-mountain/",
+   "category": "film",
+   "end": "2027-01-27T18:36:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/36694fea-ff49-4796-8b2c-711843567303/860.jpeg",
+   "kind": "event",
+   "subtitle": "Biljana Tutorov, Petar Glomazić",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "rialto-3658",
    "title": "Elsinore (Voorpremière)",
    "venue": "Rialto De Pijp",
@@ -11669,6 +12541,19 @@
    "added": "2026-12-17"
   },
   {
+   "id": "documentairepaviljoen-5303b466-9292-4b69-9c92-c125abdcb160",
+   "title": "TalentScope",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-27T20:00:00+01:00",
+   "url": "https://www.idfa.nl/composition/d6775c2d-29b6-4b29-9d65-037638bfeec3/talentscope/",
+   "category": "film",
+   "end": "2027-01-27T22:02:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "zwijger-crises-als-motor-van-ongelijkheid",
    "title": "Economie van morgen x Oxfam Novib: Crises als motor van ongelijkheid",
    "venue": "Pakhuis de Zwijger",
@@ -11717,7 +12602,6 @@
    "url": "https://www.dekleinekomedie.nl/agenda/paskal-jakobsen-c2sl",
    "category": "theatre",
    "status": "sold_out",
-   "price": "€ 25,00",
    "image": "https://img.dekleinekomedie.nl/PPaHD0JWMNLwGalcF8gi3fJqEi_xUMnHTL_lkAOHDqE/c:3000:1695:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzg0M19vcmlnLmpwZw",
    "kind": "event",
    "source": "kleinekomedie",
@@ -11788,6 +12672,21 @@
    "subtitle": "Cabaret, Kleinkunst",
    "source": "richel",
    "added": "2026-12-17"
+  },
+  {
+   "id": "delamar-de-verbouwing-202701272030",
+   "title": "De Verbouwing",
+   "venue": "DeLaMar",
+   "start": "2027-01-27T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/de-verbouwing/2027-01-27-2030/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/qvido5bl/de-verbouwing-fotografie-bram-willems-1.jpg",
+   "kind": "event",
+   "subtitle": "Naar het boek van Saskia Noort",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "bellevue-5926-202701272030",
@@ -12137,6 +13036,20 @@
    "added": "2026-12-18"
   },
   {
+   "id": "ccamstel-ab8ef62bf32d",
+   "title": "This is not a Circus: Oblivious",
+   "venue": "CC Amstel",
+   "start": "2027-01-28T20:30:00+01:00",
+   "url": "https://ccamstel.nl/programma/this-is-not-a-circus-oblivous/",
+   "category": "theatre",
+   "status": "normal",
+   "image": "https://get.sitecache.nl/ccamstel/1797938565/assets/public/images/performances/image/764_slide.jpg",
+   "kind": "event",
+   "subtitle": "House of Circus + TENT",
+   "source": "ccamstel",
+   "added": "2027-01-01"
+  },
+  {
    "id": "jazzin-2294de400fe5",
    "title": "Jazz Jam Session",
    "venue": "Café de Pianist",
@@ -12149,6 +13062,21 @@
    "free": true,
    "source": "jazzin",
    "added": "2026-12-18"
+  },
+  {
+   "id": "delamar-de-verbouwing-202701282030",
+   "title": "De Verbouwing",
+   "venue": "DeLaMar",
+   "start": "2027-01-28T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/de-verbouwing/2027-01-28-2030/",
+   "category": "theatre",
+   "status": "sold_out",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/qvido5bl/de-verbouwing-fotografie-bram-willems-1.jpg",
+   "kind": "event",
+   "subtitle": "Naar het boek van Saskia Noort",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "mezrab-5147",
@@ -12252,6 +13180,21 @@
    "added": "2026-12-30"
   },
   {
+   "id": "cafevoorwaarts-165-1801180800-1801353599",
+   "title": "Frederique Matti & Robin Kapitein Expositie",
+   "venue": "Café Voorwaarts",
+   "start": "2027-01-29T00:00:00+01:00",
+   "url": "https://cafevoorwaarts.nl/index.php/event/frederique-matti-robin-kapitein-expositie-bij-voorwaarts/",
+   "category": "other",
+   "end": "2027-01-30T23:59:00+01:00",
+   "status": "normal",
+   "kind": "series",
+   "all_day": true,
+   "subtitle": "Expositie",
+   "source": "cafevoorwaarts",
+   "added": "2027-01-01"
+  },
+  {
    "id": "instagram-17942603895127043-2027-01-29",
    "title": "Lefto Early Bird + Mmmowgliii",
    "venue": "Doka",
@@ -12335,6 +13278,36 @@
    "subtitle": "Charlotte Waardenburg",
    "source": "meervaart",
    "added": "2026-12-23"
+  },
+  {
+   "id": "delamar-4f7a4360c007",
+   "title": "Café DeLaMar met Cornald Maas",
+   "venue": "DeLaMar",
+   "start": "2027-01-29T16:00:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/cafe-delamar-met-cornald-maas/2027-01-29-1600/",
+   "category": "talk",
+   "status": "normal",
+   "price": "vanaf € 7,50",
+   "image": "https://delamar.nl/media/cv4epkbn/café-delamar-met-cornald-maas-fotografie-roel-van-hees2-2.jpg",
+   "kind": "event",
+   "subtitle": "Een nieuwe culturele talkshow",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "documentairepaviljoen-71102cc2-65eb-4968-9dba-8c1e399b136e",
+   "title": "Rehearsals for a Revolution",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-29T17:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/2d752b56-549d-48ae-a0ff-b0bf42c3aa25/rehearsals-for-a-revolution/",
+   "category": "film",
+   "end": "2027-01-29T18:43:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/0a5e4fd5-b370-49b0-a7cb-a951ec3de95a/860.jpeg",
+   "kind": "event",
+   "subtitle": "Pegah Ahangarani",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
   },
   {
    "id": "muziekgebouw-15922-202701291700",
@@ -12540,6 +13513,33 @@
    "added": "2026-12-19"
   },
   {
+   "id": "conservatorium-b0bb45d17516",
+   "title": "Voorspeelavond piano",
+   "venue": "Conservatorium van Amsterdam",
+   "start": "2027-01-29T19:30:00+01:00",
+   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/1/29/klassiek-voorspeelavond-piano-7-1-1-1/",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Klassiek · Bernard Haitinkzaal",
+   "source": "conservatorium",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "documentairepaviljoen-308245a9-be10-4103-807b-7452e9f0ef59",
+   "title": "We + A Conversation with Orwa Nyrabia | Valiz & ECF",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-29T19:30:00+01:00",
+   "url": "https://www.idfa.nl/composition/1ef1dee2-90ff-44e2-b84c-e8f58b139bf7/we-a-conversation-with-orwa-nyrabia-valiz-ecf/",
+   "category": "talk",
+   "end": "2027-01-29T21:58:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/d49e6921-e922-4c74-b085-3fb6ec9d8ba1/860.jpeg",
+   "kind": "event",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "meervaart-guru-children-of-zeus-202701291930",
    "title": "GURU | Children of Zeus from Venus to Mars",
    "venue": "Meervaart",
@@ -12638,6 +13638,20 @@
    "subtitle": "TRC Promotion · Met live muziek onder muzikale leiding van Glenn Weisz",
    "source": "bijlmerparktheater",
    "added": "2026-12-19"
+  },
+  {
+   "id": "ccamstel-f3caf68e2bae",
+   "title": "Als ik niet kijk, heb ik het niet gezien",
+   "venue": "CC Amstel",
+   "start": "2027-01-29T20:00:00+01:00",
+   "url": "https://ccamstel.nl/programma/als-ik-niet-kijk-heb-ik-het-niet-gezien/",
+   "category": "theatre",
+   "status": "normal",
+   "image": "https://get.sitecache.nl/ccamstel/1797938565/assets/public/images/performances/image/797_slide.jpg",
+   "kind": "event",
+   "subtitle": "Stichting Stadstoneel",
+   "source": "ccamstel",
+   "added": "2027-01-01"
   },
   {
    "id": "carre-36254",
@@ -12819,6 +13833,21 @@
    "subtitle": "Voorstelling | 8+",
    "source": "brakkegrond",
    "added": "2026-12-19"
+  },
+  {
+   "id": "delamar-maartje-en-kine-202701292030",
+   "title": "Maartje en Kine",
+   "venue": "DeLaMar",
+   "start": "2027-01-29T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/maartje-en-kine/2027-01-29-2030/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/ngpe1o23/maartje-en-kine-de-bingo-show_fotografie-jaap-reedijk-1.jpg",
+   "kind": "event",
+   "subtitle": "De Bingo Show",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "concertgebouw-a1856cc95fef",
@@ -13188,6 +14217,21 @@
    "added": "2026-12-21"
   },
   {
+   "id": "delamar-juf-braaksel-de-musical-202701301330",
+   "title": "Juf Braaksel de Musical",
+   "venue": "DeLaMar",
+   "start": "2027-01-30T13:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/juf-braaksel-de-musical/2027-01-30-1330/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/55boq05b/juf-braaksel-de-musical-fotografie-nick-franken-1.jpg",
+   "kind": "event",
+   "subtitle": "Een swingend en spannend avontuur voor het hele gezin",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "concertgebouw-d11c00185d13",
    "title": "KleuterSinfonietta: StuiterStokken (4 en 5 jaar)",
    "venue": "Het Concertgebouw",
@@ -13270,6 +14314,21 @@
    "subtitle": "Jam.Shenanigans",
    "source": "meervaart",
    "added": "2026-12-23"
+  },
+  {
+   "id": "delamar-juf-braaksel-de-musical-202701301600",
+   "title": "Juf Braaksel de Musical",
+   "venue": "DeLaMar",
+   "start": "2027-01-30T16:00:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/juf-braaksel-de-musical/2027-01-30-1600/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/55boq05b/juf-braaksel-de-musical-fotografie-nick-franken-1.jpg",
+   "kind": "event",
+   "subtitle": "Een swingend en spannend avontuur voor het hele gezin",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "meervaart-bareroots-202701301600",
@@ -13736,6 +14795,20 @@
    "added": "2026-12-21"
   },
   {
+   "id": "ccamstel-girls-won-t-be-girls-202701302030",
+   "title": "Girls Won’t Be Girls",
+   "venue": "CC Amstel",
+   "start": "2027-01-30T20:30:00+01:00",
+   "url": "https://ccamstel.nl/programma/girls-won-t-be-girls/",
+   "category": "theatre",
+   "status": "normal",
+   "image": "https://get.sitecache.nl/ccamstel/1797938565/assets/public/images/performances/image/744_slide.jpg",
+   "kind": "event",
+   "subtitle": "Boys Won’t Be Boys / Rikkert van Huisstede",
+   "source": "ccamstel",
+   "added": "2027-01-01"
+  },
+  {
    "id": "bellevue-5927-202701302030",
    "title": "Please don't make love to me, I'm exhausted",
    "venue": "Theater Bellevue",
@@ -14022,6 +15095,21 @@
    "added": "2026-12-21"
   },
   {
+   "id": "documentairepaviljoen-97062af7-c804-40c0-aa46-a0ed09331bd6",
+   "title": "To Hold a Mountain",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-31T11:00:00+01:00",
+   "url": "https://www.idfa.nl/cinema/d80a35c9-ab26-4b31-84e6-280deccdcb42/to-hold-a-mountain/",
+   "category": "film",
+   "end": "2027-01-31T12:51:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/36694fea-ff49-4796-8b2c-711843567303/860.jpeg",
+   "kind": "event",
+   "subtitle": "Biljana Tutorov, Petar Glomazić",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "orgelpark-9411d3be6393",
    "title": "Henk Badings Festival - Concert 1",
    "venue": "Orgelpark",
@@ -14121,6 +15209,21 @@
    "added": "2026-12-21"
   },
   {
+   "id": "documentairepaviljoen-a2f87a11-c0c8-4f3e-945d-89188dd94fbe",
+   "title": "Tristan Forever",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-31T13:30:00+01:00",
+   "url": "https://www.idfa.nl/cinema/83eca450-c7f8-40e7-b633-70c00e9e4ea4/tristan-forever/",
+   "category": "film",
+   "end": "2027-01-31T15:06:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/ec31cd27-8d2c-4bde-a96d-a7ca80ac7e7d/860.jpeg",
+   "kind": "event",
+   "subtitle": "Tobias Nölle",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
+  },
+  {
    "id": "debalie-124315",
    "title": "‘Je mag ook niks meer schrijven’",
    "venue": "De Balie",
@@ -14184,6 +15287,21 @@
    "kind": "event",
    "source": "concertgebouw",
    "added": "2026-12-21"
+  },
+  {
+   "id": "delamar-igone-de-jongh-202701311430",
+   "title": "Igone de Jongh",
+   "venue": "DeLaMar",
+   "start": "2027-01-31T14:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/igone-de-jongh/2027-01-31-1430/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/afejpgz1/masterclass-igone-de-jongh-fotografie-peter-van-heun.jpg",
+   "kind": "event",
+   "subtitle": "Masterclass",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "meervaart-de-grote-gameshow-202701311430",
@@ -14341,6 +15459,21 @@
    "kind": "event",
    "source": "perdu",
    "added": "2026-12-21"
+  },
+  {
+   "id": "documentairepaviljoen-68e53e06-0444-4ac6-864b-bcadaa5bcfeb",
+   "title": "Rehearsals for a Revolution",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-01-31T15:45:00+01:00",
+   "url": "https://www.idfa.nl/cinema/2d752b56-549d-48ae-a0ff-b0bf42c3aa25/rehearsals-for-a-revolution/",
+   "category": "film",
+   "end": "2027-01-31T17:28:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/0a5e4fd5-b370-49b0-a7cb-a951ec3de95a/860.jpeg",
+   "kind": "event",
+   "subtitle": "Pegah Ahangarani",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
   },
   {
    "id": "meervaart-de-grote-gameshow-202701311545",
@@ -14658,6 +15791,19 @@
    "added": "2026-12-21"
   },
   {
+   "id": "uitkijk-3-women-1977-202701312100",
+   "title": "3 Women (1977)",
+   "venue": "De Uitkijk",
+   "start": "2027-01-31T21:00:00+01:00",
+   "url": "https://uitkijk.nl/film/3-women-1977",
+   "category": "film",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Zondagklassieker",
+   "source": "uitkijk",
+   "added": "2027-01-01"
+  },
+  {
    "id": "debalie-124045",
    "title": "CinéDialoog: Rehearsals for a Revolution",
    "venue": "De Balie",
@@ -14769,6 +15915,19 @@
    "subtitle": "De stem van 'Da Doo Ron Ron' en 'Then He Kissed Me'",
    "source": "paradiso",
    "added": "2026-12-22"
+  },
+  {
+   "id": "conservatorium-da469f4c44bb",
+   "title": "Voorspeelavond viool",
+   "venue": "Conservatorium van Amsterdam",
+   "start": "2027-02-02T18:30:00+01:00",
+   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/2/2/klassiek-voorspeelavond-viool-1-1-1/",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Klassiek · Sweelinckzaal",
+   "source": "conservatorium",
+   "added": "2027-01-01"
   },
   {
    "id": "melkweg-28227",
@@ -15261,6 +16420,21 @@
    "added": "2026-12-24"
   },
   {
+   "id": "delamar-rene-van-meurs-202702032030",
+   "title": "René van Meurs",
+   "venue": "DeLaMar",
+   "start": "2027-02-03T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/rene-van-meurs/2027-02-03-2030/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/s0yalul5/rene-van-meurs-fotografie-annemieke-van-der-togt-1.jpg",
+   "kind": "event",
+   "subtitle": "Noodzakelijk kwaad",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "frascati-run3152",
    "title": "Millennial II Browser History X",
    "venue": "Frascati",
@@ -15304,6 +16478,19 @@
    "kind": "event",
    "source": "splendor",
    "added": "2026-12-27"
+  },
+  {
+   "id": "uitkijk-bb857fdd826b",
+   "title": "Salò, or the 120 Days of Sodom (1975)",
+   "venue": "De Uitkijk",
+   "start": "2027-02-03T21:00:00+01:00",
+   "url": "https://uitkijk.nl/film/salo-or-the-120-days-of-sodom-1975",
+   "category": "film",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Pier Paolo Pasolini: Vijf filmcolleges door Dr. Linde Luijnenburg",
+   "source": "uitkijk",
+   "added": "2027-01-01"
   },
   {
    "id": "richel-15797",
@@ -15482,6 +16669,18 @@
    "added": "2026-12-25"
   },
   {
+   "id": "jazzin-44121accc3ce",
+   "title": "De Règâhs",
+   "venue": "Theater de Griffioen",
+   "start": "2027-02-04T20:00:00+01:00",
+   "url": "https://griffioen.vu.nl/voorstellingen/groeten-uit-den-haag-de-regahs/04-02-2027-20-00",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
+   "added": "2027-01-01"
+  },
+  {
    "id": "kleinekomedie-3461-202702042015",
    "title": "Wina Ricardo",
    "venue": "De Kleine Komedie",
@@ -15579,6 +16778,21 @@
    "added": "2026-12-25"
   },
   {
+   "id": "delamar-rene-van-meurs-202702042030",
+   "title": "René van Meurs",
+   "venue": "DeLaMar",
+   "start": "2027-02-04T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/rene-van-meurs/2027-02-04-2030/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/s0yalul5/rene-van-meurs-fotografie-annemieke-van-der-togt-1.jpg",
+   "kind": "event",
+   "subtitle": "Noodzakelijk kwaad",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "mezrab-5139",
    "title": "Basma Jabr Quartet ft Mahan Mirarab ★ Lumi album release ★ Arabic Jazz ★ Magic Carpet Sessions ♫",
    "venue": "Mezrab",
@@ -15647,6 +16861,21 @@
    "subtitle": "Jazz, Muziek · Café",
    "source": "richel",
    "added": "2026-12-30"
+  },
+  {
+   "id": "cafevoorwaarts-167-1801785600-1801958399",
+   "title": "Frederique Matti & Robin Kapitein Expositie",
+   "venue": "Café Voorwaarts",
+   "start": "2027-02-05T00:00:00+01:00",
+   "url": "https://cafevoorwaarts.nl/index.php/event/frederique-matti-robin-kapitein-expositie-bij-voorwaarts-2/",
+   "category": "other",
+   "end": "2027-02-06T23:59:00+01:00",
+   "status": "normal",
+   "kind": "series",
+   "all_day": true,
+   "subtitle": "Expositie",
+   "source": "cafevoorwaarts",
+   "added": "2027-01-01"
   },
   {
    "id": "brakkegrond-957",
@@ -16123,6 +17352,21 @@
    "added": "2026-12-26"
   },
   {
+   "id": "delamar-rene-van-meurs-202702052030",
+   "title": "René van Meurs",
+   "venue": "DeLaMar",
+   "start": "2027-02-05T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/rene-van-meurs/2027-02-05-2030/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/s0yalul5/rene-van-meurs-fotografie-annemieke-van-der-togt-1.jpg",
+   "kind": "event",
+   "subtitle": "Noodzakelijk kwaad",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "muziekgebouw-15882-202702052030",
    "title": "Valentina Magaletti & upsammy",
    "venue": "Muziekgebouw aan 't IJ",
@@ -16280,6 +17524,19 @@
    "added": "2026-12-30"
   },
   {
+   "id": "conservatorium-2027-2-6-jong-talent-open-dag-1",
+   "title": "Open Dag",
+   "venue": "Conservatorium van Amsterdam",
+   "start": "2027-02-06T11:00:00+01:00",
+   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/2/6/jong-talent-open-dag-1/",
+   "category": "other",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Jong Talent",
+   "source": "conservatorium",
+   "added": "2027-01-01"
+  },
+  {
    "id": "jazzin-c7b6381eb29c",
    "title": "Jong Talent | Open Dag",
    "venue": "CvA",
@@ -16305,6 +17562,20 @@
    "subtitle": "Rirkrit Tiravanija · Food",
    "source": "hartwigproxy",
    "added": "2026-12-27"
+  },
+  {
+   "id": "documentairepaviljoen-e7adfe8c-e543-4620-9850-87499e61e854",
+   "title": "Best of IDFA on Tour 2027",
+   "venue": "Het Documentaire Paviljoen",
+   "start": "2027-02-06T11:00:00+01:00",
+   "url": "https://www.idfa.nl/composition/e575247c-ca95-4c2e-9cc2-ae91609a1243/best-of-idfa-on-tour-2027/",
+   "category": "film",
+   "end": "2027-02-06T17:58:00+01:00",
+   "status": "normal",
+   "image": "https://my.idfa.nl/image-transforms/61eb193b-3290-4167-881f-eeb4d9cdae70/860.jpeg",
+   "kind": "event",
+   "source": "documentairepaviljoen",
+   "added": "2027-01-01"
   },
   {
    "id": "paradiso-2956399",
@@ -16460,6 +17731,19 @@
    "subtitle": "ITA · Perspectief",
    "source": "ita",
    "added": "2026-12-27"
+  },
+  {
+   "id": "conservatorium-b8aa8a0b614f",
+   "title": "Concert Jong Talent",
+   "venue": "Conservatorium van Amsterdam",
+   "start": "2027-02-06T16:00:00+01:00",
+   "url": "https://www.conservatoriumvanamsterdam.nl/agenda/2027/2/6/klassiek-concert-jong-talent-2-1-1/",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Klassiek · Bernard Haitinkzaal",
+   "source": "conservatorium",
+   "added": "2027-01-01"
   },
   {
    "id": "orgelpark-73af7ec39333",
@@ -16737,6 +18021,35 @@
    "subtitle": "J-pop en cloudrap van rapper uit de DMV",
    "source": "paradiso",
    "added": "2026-12-27"
+  },
+  {
+   "id": "ccamstel-bakeneko-202702062030",
+   "title": "Bakeneko",
+   "venue": "CC Amstel",
+   "start": "2027-02-06T20:30:00+01:00",
+   "url": "https://ccamstel.nl/programma/bakeneko/",
+   "category": "theatre",
+   "status": "normal",
+   "image": "https://get.sitecache.nl/ccamstel/1797938565/assets/public/images/performances/image/777_slide.jpg",
+   "kind": "event",
+   "subtitle": "Charlotte Goesaert",
+   "source": "ccamstel",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "delamar-rene-van-meurs-202702062030",
+   "title": "René van Meurs",
+   "venue": "DeLaMar",
+   "start": "2027-02-06T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/rene-van-meurs/2027-02-06-2030/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/s0yalul5/rene-van-meurs-fotografie-annemieke-van-der-togt-1.jpg",
+   "kind": "event",
+   "subtitle": "Noodzakelijk kwaad",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "mozaiek-12204",
@@ -17538,6 +18851,21 @@
    "added": "2026-12-30"
   },
   {
+   "id": "delamar-napleiten-live-202702092000",
+   "title": "Napleiten Live",
+   "venue": "DeLaMar",
+   "start": "2027-02-09T20:00:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/napleiten-live/2027-02-09-2000/",
+   "category": "talk",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/lhkhnvxf/napleiten-live-1.jpg",
+   "kind": "event",
+   "subtitle": "Wouter Laumans en Christian Flokstra",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "frascati-3318-202702092000",
    "title": "a study of the invisible gun",
    "venue": "Frascati",
@@ -17777,6 +19105,21 @@
    "added": "2027-01-01"
   },
   {
+   "id": "delamar-napleiten-live-202702102000",
+   "title": "Napleiten Live",
+   "venue": "DeLaMar",
+   "start": "2027-02-10T20:00:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/napleiten-live/2027-02-10-2000/",
+   "category": "talk",
+   "status": "sold_out",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/lhkhnvxf/napleiten-live-1.jpg",
+   "kind": "event",
+   "subtitle": "Wouter Laumans en Christian Flokstra",
+   "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
    "id": "frascati-3318-202702102000",
    "title": "a study of the invisible gun",
    "venue": "Frascati",
@@ -17874,6 +19217,21 @@
    "subtitle": "Fluitpionier en koravirtuoos verbinden Chicago en Bamako met achtkoppige band.",
    "source": "bimhuis",
    "added": "2026-12-31"
+  },
+  {
+   "id": "delamar-iris-rulkens-202702102030",
+   "title": "Iris Rulkens",
+   "venue": "DeLaMar",
+   "start": "2027-02-10T20:30:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/iris-rulkens/2027-02-10-2030/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/gecj2itp/iris-rulkens_van-harte-fotografie-delia-louise-fotografie.jpg",
+   "kind": "event",
+   "subtitle": "Van harte!",
+   "source": "delamar",
+   "added": "2027-01-01"
   },
   {
    "id": "frascati-3297-202702102030",
@@ -17976,6 +19334,20 @@
    "added": "2027-01-01"
   },
   {
+   "id": "ccamstel-outcast-in-ccamstel-202702111930",
+   "title": "Outcast",
+   "venue": "CC Amstel",
+   "start": "2027-02-11T19:30:00+01:00",
+   "url": "https://ccamstel.nl/programma/outcast-in-ccamstel/",
+   "category": "theatre",
+   "status": "normal",
+   "image": "https://get.sitecache.nl/ccamstel/1797938565/assets/public/images/performances/image/800_slide.jpg",
+   "kind": "event",
+   "subtitle": "Poldertheater",
+   "source": "ccamstel",
+   "added": "2027-01-01"
+  },
+  {
    "id": "cinetol-111732660",
    "title": "Sterre + Ze zei",
    "venue": "Cinetol",
@@ -18058,6 +19430,21 @@
    "kind": "event",
    "subtitle": "Full Moon Ritual",
    "source": "carre",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "delamar-fred-van-leer-202702112000",
+   "title": "Fred van Leer",
+   "venue": "DeLaMar",
+   "start": "2027-02-11T20:00:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/fred-van-leer/2027-02-11-2000/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/1swmpngd/fred-van-leer-ik-weet-het-even-niet-c-daeloshots.jpg",
+   "kind": "event",
+   "subtitle": "Ik weet het eigenlijk niet",
+   "source": "delamar",
    "added": "2027-01-01"
   },
   {
