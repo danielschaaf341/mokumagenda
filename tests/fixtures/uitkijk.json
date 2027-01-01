@@ -1,0 +1,157 @@
+{
+ "specials": [
+  {
+   "caption": "Januari",
+   "title": "Women-Made",
+   "films": [
+    {
+     "url": "/film/the-girls-1968",
+     "title": "The Girls (1968)"
+    },
+    {
+     "url": "/film/freak-orlando-1981",
+     "title": "Freak Orlando (1981)"
+    },
+    {
+     "url": "/film/india-song-1975",
+     "title": "India Song (1975)"
+    },
+    {
+     "url": "/film/variety-1983",
+     "title": "Variety (1983)"
+    },
+    {
+     "url": "/film/jeanne-dielman-23-quai-du-commerce-1080-bruxelles-1976",
+     "title": "Jeanne Dielman, 23, quai du Commerce, 1080 Bruxelles (1976)"
+    },
+    {
+     "url": "/film/in-bloom-2013",
+     "title": "In Bloom (2013)"
+    },
+    {
+     "url": "/film/corpo-celeste-2011",
+     "title": "Corpo Celeste (2011)"
+    },
+    {
+     "url": "/film/the-day-i-became-a-woman-2000",
+     "title": "The Day I Became A Woman (2000)"
+    }
+   ]
+  },
+  {
+   "caption": "December - januari",
+   "title": "Winter Light - Ingmar Bergman",
+   "films": [
+    {
+     "url": "/film/summer-with-monika-1953",
+     "title": "Summer with Monika (1953)"
+    },
+    {
+     "url": "/film/wild-strawberries-1957",
+     "title": "Wild Strawberries (1957)"
+    },
+    {
+     "url": "/film/persona-1966",
+     "title": "Persona (1966)"
+    },
+    {
+     "url": "/film/scenes-from-a-marriage-1974",
+     "title": "Scenes from a Marriage (1974)"
+    },
+    {
+     "url": "/film/fanny-and-alexander-1982",
+     "title": "Fanny and Alexander (1982)"
+    },
+    {
+     "url": "/film/the-seventh-seal-1957",
+     "title": "The Seventh Seal (1957)"
+    }
+   ]
+  },
+  {
+   "caption": "DECEMBER - JANUARI",
+   "title": "A Heart In Winter",
+   "films": [
+    {
+     "url": "/film/a-heart-in-winter-1992",
+     "title": "A Heart in Winter (1992)"
+    },
+    {
+     "url": "/film/toute-une-nuit-1982",
+     "title": "Toute une nuit (1982)"
+    },
+    {
+     "url": "/film/sex-lies-and-videotape-1989",
+     "title": "Sex, Lies, and Videotape (1989)"
+    },
+    {
+     "url": "/film/broken-flowers-2005",
+     "title": "Broken Flowers (2005)"
+    },
+    {
+     "url": "/film/ali-fear-eats-the-soul-1974",
+     "title": "Ali: Fear Eats the Soul (1974)"
+    },
+    {
+     "url": "/film/like-someone-in-love-2012",
+     "title": "Like Someone in Love (2012)"
+    },
+    {
+     "url": "/film/gertrud-1964",
+     "title": "Gertrud (1964)"
+    }
+   ]
+  },
+  {
+   "caption": "oktober - maart",
+   "title": "PIER PAOLO PASOLINI: Vijf filmcolleges door Dr. Linde Luijnenburg",
+   "films": [
+    {
+     "url": "/film/notes-towards-an-african-orestes-1970",
+     "title": "Notes Towards an African Orestes (1970)",
+     "shows": [
+      "03-03-27-21:00"
+     ]
+    },
+    {
+     "url": "/film/the-decameron-1971",
+     "title": "The Decameron (1971)",
+     "shows": [
+      "06-01-27-21:00"
+     ]
+    },
+    {
+     "url": "/film/salo-or-the-120-days-of-sodom-1975",
+     "title": "Salò, or the 120 Days of Sodom (1975)",
+     "shows": [
+      "03-02-27-21:00"
+     ]
+    }
+   ]
+  },
+  {
+   "caption": "Elke zondag in januari om 21.00u",
+   "title": "Zondagklassieker januari",
+   "films": [
+    {
+     "url": "/film/3-women-1977",
+     "title": "3 Women (1977)"
+    }
+   ]
+  }
+ ],
+ "evenings": [
+  {
+   "title": "Cinema Mythologica",
+   "times": [
+    "2027-01-13T20:30:00"
+   ],
+   "films": [
+    {
+     "url": "/film/cinema-mythologica-ex-machina-2014",
+     "title": "Cinema Mythologica: Ex Machina (2014)"
+    }
+   ]
+  }
+ ]
+}

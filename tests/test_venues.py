@@ -634,3 +634,68 @@ def test_melkweg_annie(tmp_path, monkeypatch):
     assert len(site.calls) == 4, "known halls are not requested again"
     ev = melkweg.parse(melkweg.fetch(site, DEC23), DEC23)
     assert {e.title: e.venue for e in ev} == {"Homohop": "Club Annie", "Cheeky": "Melkweg"}
+
+
+# ---------------------------------------------------------------- added 1 Jan 2027 (fixtures recorded that day)
+
+JAN1 = date(2027, 1, 1)
+
+
+def test_uitkijk_specials_only():
+    from scrapers import uitkijk
+    ev = uitkijk.parse(load_fixture("uitkijk"), JAN1)
+    w = by_title(ev, "Winter Light")  # 'December - januari'
+    assert w.kind == "series" and (w.start.date(), w.end.date()) == (date(2026, 12, 1), date(2027, 1, 31))
+    sundays = [e.start for e in ev if e.subtitle == "Zondagklassieker"]
+    assert len(sundays) == 5 and all(s.weekday() == 6 and s.hour == 21 for s in sundays)
+    d = by_title(ev, "The Decameron")  # film lecture, date from the film page
+    assert d.start == datetime(2027, 1, 6, 21, 0, tzinfo=TZ) and d.subtitle.startswith("Pier Paolo Pasolini:")
+    assert by_title(ev, "Ex Machina").start == datetime(2027, 1, 13, 20, 30, tzinfo=TZ)
+    assert by_title(ev, "Salò"), "double-encoded titles are repaired"
+    assert not any("Minotaur" in e.title for e in ev), "regular screening"
+
+
+def test_uitkijk_month_caption():
+    from scrapers.uitkijk import _span
+    assert _span("oktober - maart", JAN1) == (date(2026, 10, 1), date(2027, 3, 31))
+    assert _span("November", JAN1) is None  # last year's series still on the page
+
+
+def test_ccamstel():
+    from scrapers import ccamstel
+    ev = ccamstel.parse(load_fixture("ccamstel"), JAN1)
+    assert {e.start for e in ev if e.title == "REFUGIO"} == {datetime(2027, 1, 20, 19, 30, tzinfo=TZ),
+                                                             datetime(2027, 1, 21, 19, 30, tzinfo=TZ)}
+    b = by_title(ev, "Bakeneko")
+    assert b.subtitle == "Charlotte Goesaert" and b.category == "theatre" and b.url.startswith("https://ccamstel.nl/")
+    assert not any("rofessionals" in e.title for e in ev)
+
+
+def test_conservatorium_own_halls_only():
+    from scrapers import conservatorium
+    ev = conservatorium.parse(load_fixture("conservatorium"), JAN1)
+    t = by_title(ev, "Trio Edlina")
+    assert t.start == datetime(2027, 1, 9, 12, 30, tzinfo=TZ) and t.subtitle == "Klassiek · Sweelinckzaal"
+    assert not any("Il Mondo" in e.title or "Play of the Night" in e.title for e in ev)
+
+
+def test_delamar():
+    from scrapers import delamar
+    ev = delamar.parse(load_fixture("delamar"), JAN1)
+    c = [e for e in ev if e.title == "Cabaret"]
+    assert len(c) == 1 and c[0].kind == "series" and c[0].end.date() == date(2027, 1, 17)
+    a = by_title(ev, "Anuar")
+    assert a.start == datetime(2027, 1, 8, 20, 30, tzinfo=TZ) and a.price == "vanaf € 19,50" and a.category == "theatre"
+    v = sorted((e for e in ev if e.title == "De Verbouwing"), key=lambda e: e.start)
+    assert [e.status for e in v[:2]] == ["normal", "sold_out"] and v[0].kind == "event"  # comes back in May
+    assert by_title(ev, "Pink Floyd Project").category == "music"
+
+
+def test_documentairepaviljoen():
+    from scrapers import documentairepaviljoen as pav
+    ev = pav.parse(load_fixture("documentairepaviljoen"), JAN1)
+    k = by_title(ev, "Everybody to Kenmure Street")
+    assert k.start == datetime(2027, 1, 2, 14, 0, tzinfo=TZ) and k.subtitle == "Felipe Bustos Sierra"
+    assert k.category == "film" and "/cinema/" in k.url
+    assert by_title(ev, "Conversation with Orwa").category == "talk"
+    assert "/composition/" in by_title(ev, "Pavilion Shorts").url

@@ -106,7 +106,12 @@ Recon date: 2026-11-23. Build status updated after phase 2–4 (see "Status" col
 | Volkshotel + Doka *(added 23 Dec 2026)* | `volkshotel` | HTML cards on /agenda/; weekday-only hotel items skipped | ✅ 1 req/run |
 | Meervaart *(added 23 Dec 2026)* | `meervaart` | `/agenda?month=YYYY-MM` + JSON-LD on ~40 production pages; its "EventCancelled" means sold out → visible label used | ✅ |
 | Club Annie (Melkweg, since Oct 2026) | `melkweg` | in Melkweg's agenda; hall only on event pages → looked up by the snapshot | ✅ |
-| Checked 23 Dec 2026, not built | – | possible: De Uitkijk (specials), Documentaire Paviljoen, CC Amstel, AFAS Live, DeLaMar, Conservatorium. Too few events: NDSM (WeTicket), Tobacco Theater, Oude Kerk, Athenaeum/Scheltema, Vondelbunker (Radar). OBA, Foam: bot check (429). Basement (Leidseplein): no agenda site found. Murmur, Cruise Inn, Toomler, Saarein: unreachable from here | ⏸ |
+| De Uitkijk *(added 1 Jan 2027)* | `uitkijk` | HTML /specials (series by month caption, Zondagklassieker per Sunday, film lectures with dates from the film pages) + /evenementen; no regular screenings | ✅ ~5 req/run |
+| Het Documentaire Paviljoen *(added 1 Jan 2027)* | `documentairepaviljoen` | public GraphQL of IDFA's own agenda page (my.idfa.nl, no key); every screening counts | ✅ 1 req/run |
+| CC Amstel *(added 1 Jan 2027)* | `ccamstel` | HTML cards on /programma/ with all dates and times | ✅ 1 req/run |
+| DeLaMar *(added 1 Jan 2027)* | `delamar` | JSON of its own agenda page (/Entity/GetProductions, productions with all performances); runs → series | ✅ 1 req/run |
+| Conservatorium van Amsterdam *(added 1 Jan 2027)* | `conservatorium` | HTML cards on /agenda/; only concerts in its own building | ✅ 1 req/run |
+| Checked 23 Dec 2026, not built | – | AFAS Live: declined by the user (1 Jan 2027). Too few events: NDSM (WeTicket), Tobacco Theater, Oude Kerk, Athenaeum/Scheltema, Vondelbunker (Radar). OBA, Foam: bot check (429). Basement (Leidseplein): no agenda site found. Murmur, Cruise Inn, Toomler, Saarein: unreachable from here | ⏸ |
 | Instagram accounts (`instagram/accounts.json`) | `instagram` | official Graph API Business Discovery (user's token, GitHub secrets IG_TOKEN/IG_USER_ID) → inbox branch → weekly Claude task reads posters → `instagram/events.json` | ⏳ waiting for token |
 
 ---

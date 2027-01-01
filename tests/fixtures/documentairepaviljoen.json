@@ -1,0 +1,467 @@
+[
+ {
+  "id": "b11de4d6-7437-4757-94b7-1167d8c60738",
+  "title": "Everybody to Kenmure Street",
+  "start": "2027-01-02T13:00:00.000Z",
+  "end": "2027-01-02T14:44:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "b362ccfe-2d1f-443b-a9c4-c36f167230a6",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/95a69e09-9668-4228-97e7-c48d224bd60b/860.jpeg",
+  "directors": [
+   "Felipe Bustos Sierra"
+  ]
+ },
+ {
+  "id": "5dee77b5-22b1-4929-81b0-66ef687ec5bd",
+  "title": "Sherman’s March",
+  "start": "2027-01-02T15:15:00.000Z",
+  "end": "2027-01-02T17:59:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "538f076c-6a86-455e-abe0-319587d3e281",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/94775397-c84e-4b19-81a5-640504cc6118/860.jpeg",
+  "directors": [
+   "Ross McElwee"
+  ]
+ },
+ {
+  "id": "cd0c803e-05e6-417b-9f1d-e4c0c41b2a06",
+  "title": "I Want Her Dead",
+  "start": "2027-01-02T18:30:00.000Z",
+  "end": "2027-01-02T20:02:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "e84ef8b9-039f-44a1-b5f4-bfac5639ce83",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/6e083064-92ae-402f-a7de-d88272f64b5e/860.jpeg",
+  "directors": [
+   "Gianluca Matarrese"
+  ]
+ },
+ {
+  "id": "5a768fb1-8eb5-4718-948c-a1836ad083c0",
+  "title": "Tristan Forever",
+  "start": "2027-01-03T10:00:00.000Z",
+  "end": "2027-01-03T11:36:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "83eca450-c7f8-40e7-b633-70c00e9e4ea4",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/ec31cd27-8d2c-4bde-a96d-a7ca80ac7e7d/860.jpeg",
+  "directors": [
+   "Tobias Nölle"
+  ]
+ },
+ {
+  "id": "c6d570b1-d7cb-458a-85cf-7c4127bbbfe9",
+  "title": "The Year of the Ghost",
+  "start": "2027-01-03T12:30:00.000Z",
+  "end": "2027-01-03T14:11:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "19bf0abf-6827-4f7c-b74e-0985d3e89860",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/6b3a383b-f8de-4d90-9d41-a93a32665de9/860.jpeg",
+  "directors": [
+   "Louis HotHotHot"
+  ]
+ },
+ {
+  "id": "3cf2d153-47de-4aaa-9d2f-0a0a859bf93c",
+  "title": "I Want Her Dead",
+  "start": "2027-01-03T15:00:00.000Z",
+  "end": "2027-01-03T16:32:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "e84ef8b9-039f-44a1-b5f4-bfac5639ce83",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/6e083064-92ae-402f-a7de-d88272f64b5e/860.jpeg",
+  "directors": [
+   "Gianluca Matarrese"
+  ]
+ },
+ {
+  "id": "1bac333a-7c42-4885-aaaf-114e3de8561f",
+  "title": "Four Journeys",
+  "start": "2027-01-06T16:15:00.000Z",
+  "end": "2027-01-06T18:13:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "3c5342ac-2cc1-4042-89da-70fd623859f4",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/f756e578-bff9-49ad-ac73-0a9df9905d7b/860.jpeg",
+  "directors": [
+   "Louis HotHotHot"
+  ]
+ },
+ {
+  "id": "c0b2c7f5-b088-431f-addb-554d987d02d3",
+  "title": "Do You Love Me",
+  "start": "2027-01-06T19:00:00.000Z",
+  "end": "2027-01-06T20:22:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "e81606f3-3fe0-463a-b458-dad1f5412fc8",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/db8c28ee-2a82-4a7e-952f-7f28626c2e20/860.jpeg",
+  "directors": [
+   "Lana Daher"
+  ]
+ },
+ {
+  "id": "d59418c2-7497-4a9c-80fc-211eb90ac216",
+  "title": "Tristan Forever",
+  "start": "2027-01-08T16:15:00.000Z",
+  "end": "2027-01-08T17:51:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "83eca450-c7f8-40e7-b633-70c00e9e4ea4",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/ec31cd27-8d2c-4bde-a96d-a7ca80ac7e7d/860.jpeg",
+  "directors": [
+   "Tobias Nölle"
+  ]
+ },
+ {
+  "id": "7f474024-90be-4846-982e-9f4c3b54fef4",
+  "title": "Pavilion Shorts January 2027",
+  "start": "2027-01-08T19:00:00.000Z",
+  "end": "2027-01-08T20:19:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "9e430343-f9cd-42c1-9267-c4e3f9fbce9f",
+  "composition": "aea6f726-ac85-437e-8298-979251e9e563",
+  "image": "https://my.idfa.nl/image-transforms/66530a08-7963-45b9-9ac1-db9741d22c19/860.jpeg",
+  "directors": [
+   "Lynne Sachs"
+  ]
+ },
+ {
+  "id": "60b6a793-e90a-4f99-a56a-d7c57ea015fd",
+  "title": "Everybody to Kenmure Street",
+  "start": "2027-01-10T10:00:00.000Z",
+  "end": "2027-01-10T11:45:04.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "b362ccfe-2d1f-443b-a9c4-c36f167230a6",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/95a69e09-9668-4228-97e7-c48d224bd60b/860.jpeg",
+  "directors": [
+   "Felipe Bustos Sierra"
+  ]
+ },
+ {
+  "id": "de537fc1-72a2-4e2f-b32e-69a8ed1cc0ba",
+  "title": "The Year of the Ghost",
+  "start": "2027-01-10T12:15:00.000Z",
+  "end": "2027-01-10T13:56:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "19bf0abf-6827-4f7c-b74e-0985d3e89860",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/6b3a383b-f8de-4d90-9d41-a93a32665de9/860.jpeg",
+  "directors": [
+   "Louis HotHotHot"
+  ]
+ },
+ {
+  "id": "e977fb90-f5dd-479a-8d47-d794d259dd7f",
+  "title": "Sherman’s March",
+  "start": "2027-01-10T14:30:00.000Z",
+  "end": "2027-01-10T17:14:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "538f076c-6a86-455e-abe0-319587d3e281",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/94775397-c84e-4b19-81a5-640504cc6118/860.jpeg",
+  "directors": [
+   "Ross McElwee"
+  ]
+ },
+ {
+  "id": "4448eed9-fa79-4d27-b265-9c242bcef1cb",
+  "title": "Time and Water",
+  "start": "2027-01-13T16:30:00.000Z",
+  "end": "2027-01-13T18:08:56.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "822fc5d9-5a1b-4c48-854c-2599651e75bc",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/4a110bbe-c6c0-43de-b764-e424f97fefd0/860.jpeg",
+  "directors": [
+   "Sara Dosa"
+  ]
+ },
+ {
+  "id": "7e1134c8-beaf-4f8d-99d2-fc3da04a713b",
+  "title": "Do You Love Me",
+  "start": "2027-01-13T19:00:00.000Z",
+  "end": "2027-01-13T20:22:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "e81606f3-3fe0-463a-b458-dad1f5412fc8",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/db8c28ee-2a82-4a7e-952f-7f28626c2e20/860.jpeg",
+  "directors": [
+   "Lana Daher"
+  ]
+ },
+ {
+  "id": "08621f08-d4fe-4bf6-8f95-e31d8ac4eef3",
+  "title": "Sherman’s March",
+  "start": "2027-01-15T15:30:00.000Z",
+  "end": "2027-01-15T18:14:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "538f076c-6a86-455e-abe0-319587d3e281",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/94775397-c84e-4b19-81a5-640504cc6118/860.jpeg",
+  "directors": [
+   "Ross McElwee"
+  ]
+ },
+ {
+  "id": "76872abd-0573-420a-898c-ffeaf6465457",
+  "title": "The Tuba Thieves",
+  "start": "2027-01-15T19:00:00.000Z",
+  "end": "2027-01-15T20:37:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "91ff94b1-885a-4426-bf38-0e544fb88dd9",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/681af3ab-0854-4916-8770-e990d31f1a21/860.jpeg",
+  "directors": [
+   "Alison O'Daniel"
+  ]
+ },
+ {
+  "id": "9c476757-584d-4844-af03-1a8572f451ba",
+  "title": "The Tuba Thieves",
+  "start": "2027-01-17T10:00:00.000Z",
+  "end": "2027-01-17T11:37:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "91ff94b1-885a-4426-bf38-0e544fb88dd9",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/681af3ab-0854-4916-8770-e990d31f1a21/860.jpeg",
+  "directors": [
+   "Alison O'Daniel"
+  ]
+ },
+ {
+  "id": "886e7d7f-04a5-4561-9dfe-fac2fe3fe75a",
+  "title": "Everybody to Kenmure Street",
+  "start": "2027-01-17T12:30:00.000Z",
+  "end": "2027-01-17T14:15:04.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "b362ccfe-2d1f-443b-a9c4-c36f167230a6",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/95a69e09-9668-4228-97e7-c48d224bd60b/860.jpeg",
+  "directors": [
+   "Felipe Bustos Sierra"
+  ]
+ },
+ {
+  "id": "6f387b38-2119-45e1-b288-d496288bc317",
+  "title": "Sensory Friendly Screening: The Year of the Ghost",
+  "start": "2027-01-17T15:00:00.000Z",
+  "end": "2027-01-17T16:38:04.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "19bf0abf-6827-4f7c-b74e-0985d3e89860",
+  "composition": "a04b2aa4-d39b-4f96-835e-8875ec647175",
+  "image": "https://my.idfa.nl/image-transforms/6b3a383b-f8de-4d90-9d41-a93a32665de9/860.jpeg",
+  "directors": [
+   "Louis HotHotHot"
+  ]
+ },
+ {
+  "id": "9454b6bd-5943-44a7-9aa9-7d86ea8cd584",
+  "title": "Tristan Forever",
+  "start": "2027-01-20T16:30:00.000Z",
+  "end": "2027-01-20T18:06:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "83eca450-c7f8-40e7-b633-70c00e9e4ea4",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/ec31cd27-8d2c-4bde-a96d-a7ca80ac7e7d/860.jpeg",
+  "directors": [
+   "Tobias Nölle"
+  ]
+ },
+ {
+  "id": "c4661e33-6b4d-4247-a643-ad4e1c38a008",
+  "title": "The Tuba Thieves",
+  "start": "2027-01-20T18:45:00.000Z",
+  "end": "2027-01-20T20:22:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "91ff94b1-885a-4426-bf38-0e544fb88dd9",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/681af3ab-0854-4916-8770-e990d31f1a21/860.jpeg",
+  "directors": [
+   "Alison O'Daniel"
+  ]
+ },
+ {
+  "id": "11f2dd09-b473-4581-9bcd-ca7b6d45bfdc",
+  "title": "Do You Love Me",
+  "start": "2027-01-22T17:00:00.000Z",
+  "end": "2027-01-22T18:22:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "e81606f3-3fe0-463a-b458-dad1f5412fc8",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/db8c28ee-2a82-4a7e-952f-7f28626c2e20/860.jpeg",
+  "directors": [
+   "Lana Daher"
+  ]
+ },
+ {
+  "id": "9c7101ea-a953-4d77-a589-192e6deca548",
+  "title": "To Hold a Mountain",
+  "start": "2027-01-22T19:00:00.000Z",
+  "end": "2027-01-22T20:51:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "d80a35c9-ab26-4b31-84e6-280deccdcb42",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/36694fea-ff49-4796-8b2c-711843567303/860.jpeg",
+  "directors": [
+   "Biljana Tutorov",
+   "Petar Glomazić"
+  ]
+ },
+ {
+  "id": "0f061f55-c45e-4306-b603-09e1c7b5fec4",
+  "title": "Best of IDFA on Tour 2027",
+  "start": "2027-01-24T10:00:00.000Z",
+  "end": "2027-01-24T16:58:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "82ee471e-9b6a-41a2-bbd9-40c6d4a8e36f",
+  "composition": "e575247c-ca95-4c2e-9cc2-ae91609a1243",
+  "image": "https://my.idfa.nl/image-transforms/61eb193b-3290-4167-881f-eeb4d9cdae70/860.jpeg",
+  "directors": [
+   "Izdihar Afyouni",
+   "Gelare Khoshgozaran"
+  ]
+ },
+ {
+  "id": "a5e055f4-0e08-4ca5-a306-7c6630e8d89b",
+  "title": "To Hold a Mountain",
+  "start": "2027-01-27T15:45:00.000Z",
+  "end": "2027-01-27T17:36:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "d80a35c9-ab26-4b31-84e6-280deccdcb42",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/36694fea-ff49-4796-8b2c-711843567303/860.jpeg",
+  "directors": [
+   "Biljana Tutorov",
+   "Petar Glomazić"
+  ]
+ },
+ {
+  "id": "5303b466-9292-4b69-9c92-c125abdcb160",
+  "title": "TalentScope",
+  "start": "2027-01-27T19:00:00.000Z",
+  "end": "2027-01-27T21:02:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": null,
+  "film": null,
+  "composition": "d6775c2d-29b6-4b29-9d65-037638bfeec3",
+  "image": null,
+  "directors": []
+ },
+ {
+  "id": "71102cc2-65eb-4968-9dba-8c1e399b136e",
+  "title": "Rehearsals for a Revolution",
+  "start": "2027-01-29T16:00:00.000Z",
+  "end": "2027-01-29T17:43:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "2d752b56-549d-48ae-a0ff-b0bf42c3aa25",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/0a5e4fd5-b370-49b0-a7cb-a951ec3de95a/860.jpeg",
+  "directors": [
+   "Pegah Ahangarani"
+  ]
+ },
+ {
+  "id": "308245a9-be10-4103-807b-7452e9f0ef59",
+  "title": "We + A Conversation with Orwa Nyrabia | Valiz & ECF",
+  "start": "2027-01-29T18:30:00.000Z",
+  "end": "2027-01-29T20:58:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "9bed1859-e0b5-4cb7-9310-71161de3a1e6",
+  "composition": "1ef1dee2-90ff-44e2-b84c-e8f58b139bf7",
+  "image": "https://my.idfa.nl/image-transforms/d49e6921-e922-4c74-b085-3fb6ec9d8ba1/860.jpeg",
+  "directors": [
+   "Alice Diop"
+  ]
+ },
+ {
+  "id": "97062af7-c804-40c0-aa46-a0ed09331bd6",
+  "title": "To Hold a Mountain",
+  "start": "2027-01-31T10:00:00.000Z",
+  "end": "2027-01-31T11:51:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "d80a35c9-ab26-4b31-84e6-280deccdcb42",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/36694fea-ff49-4796-8b2c-711843567303/860.jpeg",
+  "directors": [
+   "Biljana Tutorov",
+   "Petar Glomazić"
+  ]
+ },
+ {
+  "id": "a2f87a11-c0c8-4f3e-945d-89188dd94fbe",
+  "title": "Tristan Forever",
+  "start": "2027-01-31T12:30:00.000Z",
+  "end": "2027-01-31T14:06:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "83eca450-c7f8-40e7-b633-70c00e9e4ea4",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/ec31cd27-8d2c-4bde-a96d-a7ca80ac7e7d/860.jpeg",
+  "directors": [
+   "Tobias Nölle"
+  ]
+ },
+ {
+  "id": "68e53e06-0444-4ac6-864b-bcadaa5bcfeb",
+  "title": "Rehearsals for a Revolution",
+  "start": "2027-01-31T14:45:00.000Z",
+  "end": "2027-01-31T16:28:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "2d752b56-549d-48ae-a0ff-b0bf42c3aa25",
+  "composition": null,
+  "image": "https://my.idfa.nl/image-transforms/0a5e4fd5-b370-49b0-a7cb-a951ec3de95a/860.jpeg",
+  "directors": [
+   "Pegah Ahangarani"
+  ]
+ },
+ {
+  "id": "e7adfe8c-e543-4620-9850-87499e61e854",
+  "title": "Best of IDFA on Tour 2027",
+  "start": "2027-02-06T10:00:00.000Z",
+  "end": "2027-02-06T16:58:00.000Z",
+  "location": "Het Documentaire Paviljoen: De Spiegel",
+  "availability": "HIGH_AVAILABILITY",
+  "film": "82ee471e-9b6a-41a2-bbd9-40c6d4a8e36f",
+  "composition": "e575247c-ca95-4c2e-9cc2-ae91609a1243",
+  "image": "https://my.idfa.nl/image-transforms/61eb193b-3290-4167-881f-eeb4d9cdae70/860.jpeg",
+  "directors": [
+   "Izdihar Afyouni",
+   "Gelare Khoshgozaran"
+  ]
+ }
+]

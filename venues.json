@@ -437,6 +437,36 @@
    "address": "Waterlooplein, Amsterdam",
    "source": "osm:adres"
   },
+  "De Uitkijk": {
+   "lat": 52.36476,
+   "lng": 4.884395,
+   "address": "Prinsengracht 452, 1017 KE, Amsterdam",
+   "source": "osm:adres"
+  },
+  "Het Documentaire Paviljoen": {
+   "lat": 52.361078,
+   "lng": 4.875003,
+   "address": "Vondelpark 3, 1071 AA, Amsterdam",
+   "source": "osm:adres"
+  },
+  "CC Amstel": {
+   "lat": 52.353348,
+   "lng": 4.906315,
+   "address": "Cullinanplein 1, 1074 JN, Amsterdam",
+   "source": "osm:adres"
+  },
+  "DeLaMar": {
+   "lat": 52.364419,
+   "lng": 4.880688,
+   "address": "Marnixstraat 402, 1017 PL, Amsterdam",
+   "source": "osm:adres"
+  },
+  "Conservatorium van Amsterdam": {
+   "lat": 52.375961,
+   "lng": 4.908902,
+   "address": "Oosterdokskade 151, 1011 DL, Amsterdam",
+   "source": "osm:adres"
+  },
   "Melkweg": {
    "lat": 52.365009,
    "lng": 4.88161,
