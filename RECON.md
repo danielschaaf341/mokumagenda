@@ -113,7 +113,7 @@ Recon date: 2026-11-23. Build status updated after phase 2–4 (see "Status" col
 | Conservatorium van Amsterdam *(added 1 Jan 2027)* | `conservatorium` | HTML cards on /agenda/; only concerts in its own building | ✅ 1 req/run |
 | Sissi's *(added 1 Jan 2027)* | `sissis` | WeTicket RSS of its shop (linked from sissisamsterdam.nl) | ✅ 1 req/run |
 | Warehouse Elementenstraat *(added 1 Jan 2027)* | `elementenstraat` | HTML list on /events (Webflow) | ✅ 1 req/run, may be empty |
-| Clubs checked 1 Jan 2027, not built | – | No agenda on their site: Tilla Tec, Chicago Social Club, NYX, Club Church, Yellow House (calendar is an external frame). Mostly trance/hard dance, asked the user: WestWeelde (HTML, `/events`). Not reachable or gone: Claire, Disco Dolly, AIR, Jimmy Woo |
+| Clubs checked 1 Jan 2027, not built | – | No agenda on their site: Tilla Tec, Chicago Social Club, NYX, Club Church, Yellow House (calendar is an external frame). WestWeelde (HTML, `/events`): declined by the user (1 Jan 2027). Not reachable or gone: Claire, Disco Dolly, AIR, Jimmy Woo |
 | Checked 23 Dec 2026, not built | – | AFAS Live: declined by the user (1 Jan 2027). Too few events: NDSM (WeTicket), Tobacco Theater, Oude Kerk, Athenaeum/Scheltema, Vondelbunker (Radar). OBA, Foam: bot check (429). Basement (Leidseplein): no agenda site found. Murmur, Cruise Inn, Toomler, Saarein: unreachable from here | ⏸ |
 | Instagram accounts (`instagram/accounts.json`) | `instagram` | official Graph API Business Discovery (user's token, GitHub secrets IG_TOKEN/IG_USER_ID) → inbox branch → weekly Claude task reads posters → `instagram/events.json` | ⏳ waiting for token |
 
