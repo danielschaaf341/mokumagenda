@@ -16,5 +16,5 @@ def fetch(client, today: date) -> str:
 
 
 def parse(raw: str, today: date):
-    return parse_cards(raw, today, NAME, VENUE, title_sel="h4.activity__title", default_category="theatre",
-                       category_fn=lambda title, text: "theatre")  # regular nightly shows have no date → skipped
+    return parse_cards(raw, today, NAME, VENUE, title_sel="h4.activity__title", default_category="comedy",
+                       category_fn=lambda title, text: "comedy")  # regular nightly shows have no date → skipped

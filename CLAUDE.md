@@ -63,7 +63,7 @@ workflow runs `playwright install --with-deps chromium`. `_nuxt.py` needs `node`
 | `venue` | str, required | real venue name (Paradiso module yields Paradiso/Tolhuistuin/Bitterzoet/…) |
 | `start` | aware datetime | Europe/Amsterdam; serialised as ISO 8601 with offset |
 | `end` | datetime \| None | optional; must be ≥ start |
-| `category` | `film \| music \| club \| talk \| theatre \| jazz \| food \| other` | food = dinners, volkskeukens, eetcafé nights |
+| `category` | `film \| music \| club \| talk \| theatre \| comedy \| jazz \| food \| other` | food = dinners, volkskeukens, eetcafé nights; comedy = stand-up, cabaret, improv (own filter since 1 Jan 2027, user wish) |
 | `url` | str, required | event page (fallback: agenda page) |
 | `status` | `normal \| sold_out \| cancelled \| moved` | waiting list counts as sold_out |
 | `price` | str \| None | display text, e.g. `€ 15` or `€ 10,75–€ 25,00`, `gratis` |
@@ -144,7 +144,7 @@ all food places on each day) – there is no separate "Vaste prik" list any more
 subtitle "Elke wo, do 12:00–14:00 · …" – keep that format in scrapers and recurring.json. Don't add a weekly
 item that an aggregator already lists per day (Zaal 100: jazzin has wo/do separately → recurring.json only ma).
 **Layout (Dec 2026)**: slim header (date + title that names the current view) and a **bottom tab bar** Lijst · Clubs · Pils · Feedback (floating pill ≥ 900 px). **Filters (user choice C, 23 Dec 2026)**: only the
-seven categories without Club (`#cats`), two rows directly under the day strip; several can be on, remembered in
+eight categories without Club (`#cats`), two rows directly under the day strip; several can be on, remembered in
 localStorage. They slide away behind the day strip while scrolling down and return after a small scroll up
 (`bindCats`, user wish), but stay near the top and when a day is tapped; the day strip always stays. Filtering halfway down keeps the day in view (`keepDay`). The Filters button, the filter sheet, the venue filter and ★ favourite
 venues were removed, and so was the search button (user wish, 23 Dec 2026; cafés in Pils can still be searched). Taal, Weergave and Kleur

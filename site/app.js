@@ -172,7 +172,7 @@ function localText(s) {
     .replace(/^gratis \(donatie\)$/i, "free (donation)").replace(/^vanaf /i, "from ");
 }
 
-const CATS = { film: "Film", music: tr("Muziek"), club: "Club", talk: "Talk", theatre: tr("Theater"), jazz: "Jazz", food: tr("Eten"), other: tr("Overig") };
+const CATS = { film: "Film", music: tr("Muziek"), club: "Club", talk: "Talk", theatre: tr("Theater"), comedy: "Comedy", jazz: "Jazz", food: tr("Eten"), other: tr("Overig") };
 const STATUS = { sold_out: tr("Uitverkocht"), cancelled: tr("Afgelast"), moved: tr("Verplaatst") };
 
 // ---------------------------------------------------------------- storage (never trust it)

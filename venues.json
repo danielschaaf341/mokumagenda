@@ -467,6 +467,18 @@
    "address": "Oosterdokskade 151, 1011 DL, Amsterdam",
    "source": "osm:adres"
   },
+  "Sissi's": {
+   "lat": 52.344829,
+   "lng": 4.842582,
+   "address": "Anthony Fokkerweg 3, Amsterdam",
+   "source": "osm:adres"
+  },
+  "Warehouse Elementenstraat": {
+   "lat": 52.393968,
+   "lng": 4.851477,
+   "address": "Elementenstraat 25, Amsterdam",
+   "source": "osm:adres"
+  },
   "Melkweg": {
    "lat": 52.365009,
    "lng": 4.88161,

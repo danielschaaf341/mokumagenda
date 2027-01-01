@@ -21,7 +21,7 @@ WINDOW_DAYS = 50
 log = logging.getLogger(NAME)
 
 GENRE_CATEGORY = [("jazz", "jazz"), ("feest", "club"), ("dayrave", "club"), ("film", "film"),
-                  ("comedy", "theatre"), ("stand-up", "theatre"), ("cabaret", "theatre"), ("kleinkunst", "theatre"),
+                  ("comedy", "comedy"), ("stand-up", "comedy"), ("cabaret", "comedy"), ("kleinkunst", "theatre"),
                   ("toneel", "theatre"), ("theater", "theatre"), ("muziektheater", "theatre"), ("musical", "theatre"),
                   ("dans", "theatre"),
                   ("impro", "theatre"), ("mime", "theatre"), ("lezing", "talk"), ("literatuur", "talk"),

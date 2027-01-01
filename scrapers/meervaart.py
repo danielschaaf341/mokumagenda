@@ -71,7 +71,7 @@ def _category(tags: list[str], title: str) -> str:
         return "music"
     if low & {"literair", "theatercollege"} and not low & {"theater", "cabaret", "muziek", "dans"}:
         return "talk"
-    return "theatre"
+    return "comedy" if "cabaret" in low else "theatre"
 
 
 def _price(prices: list[str]) -> str | None:

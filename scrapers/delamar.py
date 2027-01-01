@@ -41,7 +41,9 @@ def _category(genres: list[str], title: str) -> str:
     if "concert" in genres:
         return "music"
     talk = "college" in title.lower() or "talkshow" in title.lower() or "live" in title.lower().split()
-    return "talk" if genres == ["specials"] and talk else "theatre"
+    if genres == ["specials"] and talk:
+        return "talk"
+    return "comedy" if "cabaret" in genres else "theatre"
 
 
 def parse(raw: list[dict], today: date) -> list[Event]:

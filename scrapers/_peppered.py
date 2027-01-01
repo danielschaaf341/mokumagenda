@@ -129,8 +129,8 @@ def _status(sub) -> str:
     return "normal"
 
 
-GENRE_CATEGORY = {"theater": "theatre", "toneel": "theatre", "dans": "theatre", "cabaret": "theatre",
-                  "comedy": "theatre", "muziek": "music", "muziektheater": "theatre", "jazz": "jazz",
+GENRE_CATEGORY = {"theater": "theatre", "toneel": "theatre", "dans": "theatre", "cabaret": "comedy",
+                  "comedy": "comedy", "muziek": "music", "muziektheater": "theatre", "jazz": "jazz",
                   "klassiek": "music", "talk": "talk", "lezing": "talk", "film": "film", "club": "club",
                   "performance": "theatre", "familie": "theatre", "jeugd": "theatre", "opera": "theatre"}
 

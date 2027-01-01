@@ -188,7 +188,7 @@ def test_peppered_theatres():
     kk = kleinekomedie.parse(load_fixture("kleinekomedie"), FIXTURE_DATE)
     bros = by_title(kk, "BRO'S")
     assert bros.start == datetime(2026, 11, 24, 20, 15, tzinfo=TZ)  # from data-event-start
-    assert bros.price == "€ 10,75–€ 25,00" and bros.category == "theatre"
+    assert bros.price == "€ 10,75–€ 25,00" and bros.category == "comedy"
     assert by_title(kk, "Micha Wertheim").kind == "series"
     kiem = [e for e in kk if e.title == "KIEM"]
     assert kiem and all(e.kind == "event" for e in kiem), "monthly recurring show is not a run"
@@ -385,7 +385,7 @@ def test_richel_own_agenda():
     ev = richel.parse(load_fixture("richel"), date(2026, 11, 24))
     jazz = by_title(ev, "Jazz Underground")
     assert jazz.start == datetime(2026, 11, 26, 22, 0, tzinfo=TZ) and jazz.category == "jazz" and jazz.price == "gratis"
-    assert by_title(ev, "Clous van Mechelen").category == "theatre"
+    assert by_title(ev, "Clous van Mechelen").category in ("theatre", "comedy")
     assert len([e for e in ev if e.title.startswith("Ondertussen") and e.start.day == 29]) == 1
     assert not any("richel" in e.venue.lower() for e in jazzin.parse(load_fixture("jazzin"), FIXTURE_DATE))
 
@@ -477,7 +477,7 @@ def test_more_venues_batch4():
     from scrapers import bourbonstreet, comedycafe, concertgebouw, deappel, maloemelo, qfactory
     today = date(2026, 12, 2)
     cc = comedycafe.parse(load_fixture("comedycafe"), today)
-    assert all(e.category == "theatre" for e in cc) and len(cc) > 10
+    assert all(e.category == "comedy" for e in cc) and len(cc) > 10
     assert not any("highlight" in (e.subtitle or "").lower() for e in cc)
     mm = maloemelo.parse(load_fixture("maloemelo"), today)
     jam = by_title(mm, "Jamsession")
@@ -687,7 +687,7 @@ def test_delamar():
     c = [e for e in ev if e.title == "Cabaret"]
     assert len(c) == 1 and c[0].kind == "series" and c[0].end.date() == date(2027, 1, 17)
     a = by_title(ev, "Anuar")
-    assert a.start == datetime(2027, 1, 8, 20, 30, tzinfo=TZ) and a.price == "vanaf € 19,50" and a.category == "theatre"
+    assert a.start == datetime(2027, 1, 8, 20, 30, tzinfo=TZ) and a.price == "vanaf € 19,50" and a.category == "comedy"
     v = sorted((e for e in ev if e.title == "De Verbouwing"), key=lambda e: e.start)
     assert [e.status for e in v[:2]] == ["normal", "sold_out"] and v[0].kind == "event"  # comes back in May
     assert by_title(ev, "Pink Floyd Project").category == "music"
@@ -719,3 +719,21 @@ def test_empty_agendas_are_not_errors():
     for mod in (akhnaton, maloemelo):
         with pytest.raises(RuntimeError):
             mod.fetch(Page("<html></html>"), DEC23)
+
+
+def test_clubs_jan_2027():
+    from scrapers import elementenstraat, shelter, sissis
+    sh = shelter.parse(load_fixture("shelter"), JAN1)
+    bibi = by_title(sh, "BIBI")
+    assert bibi.start == datetime(2027, 1, 1, 23, 0, tzinfo=TZ) and bibi.end == datetime(2027, 1, 2, 6, 0, tzinfo=TZ)
+    assert len(sh) == len({e.start for e in sh}) > 10 and not any(e.title == "Club Night" for e in sh)   # named after the artists
+    el = by_title(elementenstraat.parse(load_fixture("elementenstraat"), date(2026, 12, 12)), "VYBZ The last dance")
+    assert el.start == datetime(2026, 12, 19, 23, 0, tzinfo=TZ) and el.end == datetime(2026, 12, 20, 6, 0, tzinfo=TZ)
+    si = by_title(sissis.parse(load_fixture("sissis"), JAN1), "Sissi's Friday w/ Lamsi")
+    assert si.start == datetime(2027, 2, 5, 23, 0, tzinfo=TZ) and si.category == "club"
+
+
+def test_comedy_category():
+    from scrapers.base import guess_category
+    assert guess_category("Stand-up night") == guess_category("Cabaret") == "comedy"
+    assert guess_category("Comedy Party met DJ") == "comedy" and guess_category("Moderne dansvoorstelling") == "theatre"

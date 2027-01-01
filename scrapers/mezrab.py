@@ -22,7 +22,7 @@ def parse(raw: str, today: date) -> list[Event]:
         title = clean(v.get("SUMMARY"))
         text = f"{title} {v.get('CATEGORIES', '')}"
         if re.search(r"comedy|open mic|stand-?up|cabaret", text, re.I):
-            category = "theatre"
+            category = "comedy" if re.search(r"comedy|stand-?up|cabaret", text, re.I) else "theatre"
         elif re.search(r"stor(y|ies)|verhal|book|lezing|talk|poetry|poëzie", text, re.I):
             category = "talk"
         else:

@@ -15,5 +15,5 @@ def fetch(client, today: date) -> str:
 
 
 def parse(raw: str, today: date):
-    return parse_feed(raw, today, NAME, VENUE, HOMEPAGE, default_category="theatre",
-                      category_fn=lambda title, cats: "theatre")
+    return parse_feed(raw, today, NAME, VENUE, HOMEPAGE, default_category="comedy",
+                      category_fn=lambda title, cats: "comedy")

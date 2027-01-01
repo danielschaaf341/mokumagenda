@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Amsterdam")
 
-CATEGORIES = ("film", "music", "club", "talk", "theatre", "jazz", "food", "other")
+CATEGORIES = ("film", "music", "club", "talk", "theatre", "comedy", "jazz", "food", "other")
 STATUSES = ("normal", "sold_out", "cancelled", "moved")
 KINDS = ("event", "series", "weekly")  # series = themed period start..end; weekly = recurring (subtitle says when)
 
@@ -271,12 +271,13 @@ _CATEGORY_KEYWORDS = [
     ("jazz", r"\bjazz"),
     ("food", r"\b(diner|dinner|lunch|brunch|eetcaf[eé]|volkskeuken|voku|vokü|community kitchen|pop-?up dinner|"
              r"supper ?club|kitchen night|food)\b"),
+    ("comedy", r"\b(comedy|stand-?up|comedian|cabaret|cabaretiers?)\b"),
     # "house" only as a genre (not "SHIBAURA HOUSE", "Opera House", "Mike's house")
     ("club", r"\b(clubnacht|club ?night|dj|djs|techno|(deep|tech|afro|acid|progressive|minimal)[- ]?house|"
              r"house (music|night|party|en techno|& techno)|rave|party|feest|disco|all ?nighter|all night long)\b"),
     ("talk", r"\b(talk|lezing|debat|gesprek|in conversation|lecture|panel|podcast|boekpresentatie|interview)\b"),
     ("film", r"\b(film|films|screening|cinema|vertoning|documentaire)\b"),
-    ("theatre", r"\b(theater\w*|theatre|toneel\w*|voorstelling|dans|dansvoorstelling|dance performance|cabaret|comedy|opera)\b"),
+    ("theatre", r"\b(theater\w*|theatre|toneel\w*|voorstelling|dans|dansvoorstelling|dance performance|opera)\b"),
 ]
 
 

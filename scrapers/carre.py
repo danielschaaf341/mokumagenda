@@ -15,10 +15,10 @@ NAME = "carre"
 VENUE = "Carré"
 HOMEPAGE = "https://carre.nl/agenda"
 API = "https://carre.nl/api/render/production-page-list-nl"
-GENRE_CATEGORY = {"concert_internationaal": "music", "concert_nationaal": "music", "comedy_international": "theatre",
-                  "comedy_internationaal": "theatre", "cabaret": "theatre", "musical": "theatre", "toneel": "theatre",
+GENRE_CATEGORY = {"concert_internationaal": "music", "concert_nationaal": "music", "comedy_international": "comedy",
+                  "comedy_internationaal": "comedy", "cabaret": "comedy", "musical": "theatre", "toneel": "theatre",
                   "dans": "theatre", "ballet": "theatre", "opera": "theatre", "circus": "theatre",
-                  "one(wo)_menshow": "theatre", "amusement": "theatre"}
+                  "one(wo)_menshow": "comedy", "amusement": "theatre"}
 
 
 def fetch(client, today: date) -> list[dict]:
@@ -62,7 +62,8 @@ def parse(raw: list[dict], today: date) -> list[Event]:
             continue
         title = clean(p.get("title") or p.get("name"))
         url = "https://carre.nl" + p["url"] if p.get("url") else HOMEPAGE
-        category = next((GENRE_CATEGORY[g] for g in p["genres"] if g in GENRE_CATEGORY), "theatre")
+        cats = [GENRE_CATEGORY[g] for g in p["genres"] if g in GENRE_CATEGORY]
+        category = "music" if "music" in cats else cats[0] if cats else "theatre"
         genre = ", ".join(g.replace("_", " ") for g in p["genres"]) or None
         starts = [parse_iso(e["start_date"]) for e in perfs]
         if is_run(starts):

@@ -52,7 +52,7 @@ Recon date: 2026-11-23. Build status updated after phase 2–4 (see "Status" col
 | Sexyland *(added)* | `sexyland` | HTML (upcoming block); venue rebuilt, reopens autumn 2027 | ✅ pop-ups only |
 | Zaal 100 restaurant | `jazzin` + recurring.json | 'Restaurant: …' items → food; Yayang (Asian) Wednesdays as weekly item | ✅ |
 | Theater De Richel *(own scraper)* | `richel` | WP REST `evenementen` (dates) + detail pages (time, price, room); replaces jazzin's inaccurate data | ✅ |
-| Shelter | – | site lists only exhibitions; Stager shop is staff-only | ⛔ no public agenda found |
+| Shelter *(added 1 Jan 2027)* | `shelter` | HTML cards on its own homepage (whole programme since late 2026); tickets at fourvenues.com (403 for bots, only linked) | ✅ 1 req/run |
 | Kanarie Club | – | "Events" page = private hire, no public agenda | ⛔ |
 | DJGuide (aggregator) | – | blocks automated access from hosting networks on purpose (403 + robots.txt) → not used | ✗ |
 | Spui25 | – | Cloudflare Turnstile (also www.spui25.nl); uva.nl has no usable Spui25 feed | ⛔ not built |
@@ -111,6 +111,9 @@ Recon date: 2026-11-23. Build status updated after phase 2–4 (see "Status" col
 | CC Amstel *(added 1 Jan 2027)* | `ccamstel` | HTML cards on /programma/ with all dates and times | ✅ 1 req/run |
 | DeLaMar *(added 1 Jan 2027)* | `delamar` | JSON of its own agenda page (/Entity/GetProductions, productions with all performances); runs → series | ✅ 1 req/run |
 | Conservatorium van Amsterdam *(added 1 Jan 2027)* | `conservatorium` | HTML cards on /agenda/; only concerts in its own building | ✅ 1 req/run |
+| Sissi's *(added 1 Jan 2027)* | `sissis` | WeTicket RSS of its shop (linked from sissisamsterdam.nl) | ✅ 1 req/run |
+| Warehouse Elementenstraat *(added 1 Jan 2027)* | `elementenstraat` | HTML list on /events (Webflow) | ✅ 1 req/run, may be empty |
+| Clubs checked 1 Jan 2027, not built | – | No agenda on their site: Tilla Tec, Chicago Social Club, NYX, Club Church, Yellow House (calendar is an external frame). Mostly trance/hard dance, asked the user: WestWeelde (HTML, `/events`). Not reachable or gone: Claire, Disco Dolly, AIR, Jimmy Woo |
 | Checked 23 Dec 2026, not built | – | AFAS Live: declined by the user (1 Jan 2027). Too few events: NDSM (WeTicket), Tobacco Theater, Oude Kerk, Athenaeum/Scheltema, Vondelbunker (Radar). OBA, Foam: bot check (429). Basement (Leidseplein): no agenda site found. Murmur, Cruise Inn, Toomler, Saarein: unreachable from here | ⏸ |
 | Instagram accounts (`instagram/accounts.json`) | `instagram` | official Graph API Business Discovery (user's token, GitHub secrets IG_TOKEN/IG_USER_ID) → inbox branch → weekly Claude task reads posters → `instagram/events.json` | ⏳ waiting for token |
 

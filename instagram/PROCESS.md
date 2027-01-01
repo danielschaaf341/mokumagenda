@@ -10,7 +10,7 @@ Your job: turn the posts that announce events into entries in `instagram/events.
   (one script printing `[id] date | caption[:250]` per account), then open images only for candidates.
 - For each candidate, check `data/events.json` first: a venue's own scraper (Q-Factory, Radion, Nachbar,
   Thuishaven, Mezrab, Cavia, Lofi, …) usually has the event already → skip. Instagram adds most for
-  venues without a usable agenda (Shelter, LAB111, Studio/K when its site blocks, Café 40, Sexyland pop-ups).
+  venues without a usable agenda (LAB111, Studio/K when its site blocks, Café 40, Sexyland pop-ups).
 - Look at posters in **one contact sheet** (PIL: paste 3–6 images side by side, label each with the post
   id) instead of one Read per image; crop + enlarge small print (opening hours are often tiny in a corner,
   e.g. Shelter '23.00 – 06.00').
@@ -43,7 +43,7 @@ Your job: turn the posts that announce events into entries in `instagram/events.
     "subtitle": "<artists / short extra info or null>",
     "start": "2026-11-25T20:00"  (local time; "2026-11-25" when no time is given),
     "end": null | "2026-11-25T23:00" | "2026-12-06" (exhibitions/periods),
-    "category": "film|music|club|talk|theatre|jazz|food|other",
+    "category": "film|music|club|talk|theatre|comedy|jazz|food|other",
     "price": "€ 5" | "gratis" | "op donatie" | null,
     "status": "normal" | "sold_out" | "cancelled",
     "url": "<permalink>", "added": "<today YYYY-MM-DD>"}

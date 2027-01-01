@@ -12,10 +12,10 @@ Glance over the rest of each touched source too when something looks systematica
 
 ## How to judge (only from the event itself – title, subtitle, price, venue; open the event URL when unsure)
 
-- **category**: film | music | club | talk | theatre | jazz | food | other (see CLAUDE.md). Typical slips:
+- **category**: film | music | club | talk | theatre | comedy | jazz | food | other (see CLAUDE.md). Typical slips:
   aggregators (jazzin, amsterdamalternative) put everything under their default; workshops/markets/quizzes
   are `other`; dinner shows with a band can stay music/jazz, community dinners are `food`; a DJ night or
-  party is `club`, a concert with a band at 19:30 is `music`; comedy/cabaret/kleinkunst is `theatre`;
+  party is `club`, a concert with a band at 19:30 is `music`; comedy/stand-up/cabaret is `comedy` (since Jan 2027);
   readings/lezingen/salons/podcasts are `talk`; screenings incl. Q&A are `film`.
 - **title**: no "UITVERKOCHT:", "(sold out)", ticket-shop noise, emoji walls, ALL-CAPS only when it is the
   act's name; keep the act's own spelling.

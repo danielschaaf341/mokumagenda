@@ -9,14 +9,14 @@
   --chip: #ebe8e0;
   --star: #e0a100;
   --film: #6a4fc9; --music: #d6402b; --club: #c2187a; --talk: #1f7a8c;
-  --theatre: #b5651d; --jazz: #2f6f3e; --food: #8a6d00; --other: #6b6a70;
+  --theatre: #b5651d; --comedy: #2f6fd6; --jazz: #2f6f3e; --food: #8a6d00; --other: #6b6a70;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
   --bg: #16161a; --card: #202026; --text: #ecebf0; --muted: #9b9aa3; --line: #2f2f37;
   --chip: #2a2a31; --accent: #ff6a50; --accent-text: #16161a;
   --film: #a08cf0; --music: #ff7a63; --club: #f06ab5; --talk: #5cc2d6;
-  --theatre: #e4a05e; --jazz: #73c48a; --food: #e3c14b; --other: #a3a2ab;
+  --theatre: #e4a05e; --comedy: #7fb0ff; --jazz: #73c48a; --food: #e3c14b; --other: #a3a2ab;
   color-scheme: dark;
 }
 
@@ -112,7 +112,7 @@ main { padding: 0 16px 24px; max-width: 900px; margin: 0 auto; }
 
 [data-cat="film"] { --c: var(--film); } [data-cat="music"] { --c: var(--music); }
 [data-cat="club"] { --c: var(--club); } [data-cat="talk"] { --c: var(--talk); }
-[data-cat="theatre"] { --c: var(--theatre); } [data-cat="jazz"] { --c: var(--jazz); }
+[data-cat="theatre"] { --c: var(--theatre); } [data-cat="comedy"] { --c: var(--comedy); } [data-cat="jazz"] { --c: var(--jazz); }
 [data-cat="food"] { --c: var(--food); }
 [data-cat="other"] { --c: var(--other); }
 
@@ -177,7 +177,7 @@ html[data-design="beeld"] .daystrip button:first-child { width: 58px; }
 html[data-design="poster"] {
   --bg: #0d0d0d; --card: #0d0d0d; --text: #f4f1ea; --muted: #9a968c; --line: #2c2b28; --chip: #1c1b19;
   --accent: #ffe14d; --accent-text: #0d0d0d;
-  --film: #8f7bff; --music: #ff5a3c; --club: #ff3fa4; --talk: #34d1e0; --theatre: #ffa23a; --jazz: #5bd46b;
+  --film: #8f7bff; --music: #ff5a3c; --club: #ff3fa4; --talk: #34d1e0; --theatre: #ffa23a; --comedy: #7fb0ff; --jazz: #5bd46b;
   --food: #ffe14d; --other: #c9c5bb;
   color-scheme: dark;
 }
@@ -1008,7 +1008,7 @@ html.kb-open .tabbar { visibility: hidden; }
 .ps-flag.on svg { fill: currentColor; }
 #updated { touch-action: manipulation; -webkit-user-select: none; user-select: none; padding: 10px 0; }   /* five taps: see showUpdated() */
 
-/* Categories under the day strip (user choice C, 23 Dec 2026): all seven in view, no filter sheet any more.
+/* Categories under the day strip (user choice C, 23 Dec 2026): all eight in view, no filter sheet any more.
    They slide away behind the day strip while scrolling down and return after a small scroll up (app.js bindCats, user wish). */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 -16px; padding: 3px 16px 10px; border-bottom: 1px solid var(--line);
@@ -1025,7 +1025,7 @@ html.kb-open .tabbar { visibility: hidden; }
 html .daystrip.daystrip { border-bottom: 1px solid transparent; box-shadow: 0 1px 0 var(--bg); transition: border-color .2s; }
 html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 @media (max-width: 350px) { .cats button { font-size: 12.5px; gap: 4px; } .cats .dot { width: 6px; height: 6px; } }
-@media (min-width: 700px) { .cats { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (min-width: 700px) { .cats { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 
 /* language and look, at the bottom of the Feedback menu */
 .settings { margin-top: 28px; border-top: 1px solid var(--line); }

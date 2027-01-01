@@ -43,7 +43,7 @@ def _parse_cards(raw: str, today: date):
         hall = (e.subtitle or "").lower()
         if e.category == "other":   # the card text rarely says what it is; the hall does
             if "comedytrain" in hall:
-                e.category = "theatre"
+                e.category = "comedy"
             elif "gashouder" in hall or "pacific" in hall:
                 e.category = "music"
             elif "westweelde" in hall or "de club" in hall:
