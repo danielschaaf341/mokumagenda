@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T18:18:15+01:00",
+ "generated": "2027-01-01T18:32:44+01:00",
  "window_days": 42,
  "count": 1419,
  "events": [
@@ -396,7 +396,7 @@
    "url": "https://depijp.rialtofilm.nl/nl/films/la-bola-negra",
    "category": "film",
    "end": "2027-01-01T22:05:00+01:00",
-   "status": "sold_out",
+   "status": "normal",
    "image": "https://depijp.rialtofilm.nl/prod/media/la-bola-negra-poster.jpg?guid=cc15bb2d-00e2-4d64-bf2c-992fdaaea4ef",
    "kind": "event",
    "source": "rialto",
