@@ -246,14 +246,13 @@ The repo was renamed `amsterdam-agenda` → `mokumagenda` on 23 Dec 2026. A clou
 check `git remote -v` before pulling or pushing, it must be `danielschaaf341/mokumagenda` (`git remote set-url origin …`). The small repo `danielschaaf341/amsterdam-agenda` serves only
 `moved/` (English "We've moved" page for old home-screen apps) at the old address: never push the agenda there. The app name is Mokumagenda.
 `homeScreenSheet()` in app.js: phones on the new domain, outside the installed app, once get "Zet mokumagenda op je beginscherm"
-(Safari 27: ≡ in the address bar → Share → View More → Add to Home Screen, per the user's screenshots; Safari 26: ••• right of the bar, then the same;
-the bar shrinks while scrolling, so step 1 adds "Zie je die niet? Tik dan eerst onderin op mokumagenda.nl"; older iPhones: Share → Add;
+(Safari 27: ≡ in the address bar → Share → View More → Add to Home Screen, per the user's screenshots; Safari 26: ••• right of the bar, then the same;; older iPhones: Share → Add;
 Android: menu, or an install button where the browser offers one; the whole sheet follows the phone's language, not the site's). Steps per browser (researched Dec 2026). iPhone: Chrome + Firefox = share button in the address bar → Add; DuckDuckGo/Edge/Opera = menu → Share → Add
 (their share sheet gets the web view, iOS 16.4+), each with a "Not working? Open in Safari" link; Brave deliberately has no Add to Home Screen, and browsers inside apps
 can't either → only "Open in Safari". Android: Chrome/Brave "Install and create shortcut" → "Install" (Google help), Firefox ⋮ → More → "Add app to Home screen",
 Edge "Add to phone", Samsung "Add page to" → "Home screen", Opera "Add to" → "Home screen", DuckDuckGo "Add to Home Screen"; in-app → "Open in your browser".
-Step 1 has a beer-yellow button icon and a thin arrow above
-Safari's own button (people read over it). The farewell page opens Safari itself via `x-safari-https://` (works on the user's iPhone); `?van=oud` always shows it (the old app is only mentioned on the farewell page).
+Only numbered steps (user wish 1 Jan 2027: the bouncing arrow, the yellow first step and the extra hint did not work well).
+The farewell page opens Safari itself via `x-safari-https://` (works on the user's iPhone); `?van=oud` always shows it (the old app is only mentioned on the farewell page).
 
 ## Visitor counter
 

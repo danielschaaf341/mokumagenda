@@ -21,7 +21,7 @@ const EN_TEXT = {
   "Open in je browser": "Open in your browser", " in de adresbalk": " in the address bar",
   "Open in Safari": "Open in Safari", "Lukt het niet? Open in Safari": "Not working? Open in Safari",
   "Tik onderin op deze knop": "Tap this button at the bottom", "Tik rechtsonder op deze knop": "Tap this button at the bottom right",
-  "Zie je die niet? Tik dan eerst onderin op mokumagenda.nl.": "Don't see it? Tap mokumagenda.nl at the bottom first.", "Tik op het menu": "Tap the menu",
+  "Tik op het menu": "Tap the menu",
   "Niet nu": "Not now",
   // Pils (Dec 2026)
   "Nieuw in de app: een kaart met de prijs van een vaasje in heel Amsterdam. Weet jij er een? Zet hem erop.": "New in the app: a map with the price of a beer all over Amsterdam. Know one? Put it on the map.",
@@ -936,9 +936,10 @@ function homeScreenSheet() {
     return [dots, tap(ADD, "Installeren en snelkoppeling maken", "Install and create shortcut"), pick("Installeren", "Install")];   // Chrome, Brave
   }
   // our own fixed text (no visitor text), so innerHTML is fine
-  // iOS 27: ≡ in the address bar; iOS 26: a separate ••• right of it. Safari shrinks the bar while you scroll: tap it first.
-  const first = `<b>${say(safari27 ? "Tik onderin op deze knop" : "Tik rechtsonder op deze knop")}</b><small>${say("Zie je die niet? Tik dan eerst onderin op mokumagenda.nl.")}</small>`;
-  const rows = safari26 ? [[safari27 ? PAGE : DOTS, first, "", "hs-first"], share,
+  // iOS 27: ≡ in the address bar; iOS 26: a separate ••• right of it.
+  // Only the steps (user wish Jan 2027): no arrow, no highlighted first step, no extra hints there.
+  const first = say(safari27 ? "Tik onderin op deze knop" : "Tik rechtsonder op deze knop");
+  const rows = safari26 ? [[safari27 ? PAGE : DOTS, first], share,
       [MORE, say("Tik op") + " <b>View More</b>", "round"], add]
     : noAdd ? []
     : other ? [...(shareInBar ? [] : [[LINES, say("Tik op het menu")]]), shareInBar ? [SHARE, share[1] + say(" in de adresbalk")] : share,
@@ -948,11 +949,10 @@ function homeScreenSheet() {
   const layer = document.createElement("div");
   layer.className = "homescreen" + (installEvent ? " can-install" : "");
   layer.innerHTML = `<div class="hs-card" role="dialog" aria-modal="true" aria-labelledby="hs-title"><h2 id="hs-title">${say("Zet mokumagenda op je beginscherm")}</h2>
-    ${noAdd ? `<p class="hs-text">${say(ios ? "Hier kan dat niet. In Safari zie je hoe het moet." : "Hier kan dat niet. In je browser zie je hoe het moet.")}</p>` : ""}<ol>${rows.map(([i, t, cls, li]) => `<li class="hs-step ${li || ""}"><span class="${cls || ""}">${i}</span><div>${t}</div></li>`).join("")}</ol>
+    ${noAdd ? `<p class="hs-text">${say(ios ? "Hier kan dat niet. In Safari zie je hoe het moet." : "Hier kan dat niet. In je browser zie je hoe het moet.")}</p>` : ""}<ol>${rows.map(([i, t, cls]) => `<li class="hs-step"><span class="${cls || ""}">${i}</span><div>${t}</div></li>`).join("")}</ol>
     <button class="hs-install" type="button">${say("Installeer app")}</button>${
       noAdd ? `<a class="hs-safari hs-main" href="${SAFARI}">${say(ios ? "Open in Safari" : "Open in je browser")}</a>` : ""}<div class="hs-foot">${
-      other ? `<a class="hs-safari" href="${SAFARI}">${say("Lukt het niet? Open in Safari")}</a>` : ""}${
-      safari26 ? `<i class="hs-arrow${safari27 ? "" : " hs-right"}" aria-hidden="true">${svg("M12 3v17M5 13.5l7 7 7-7")}</i>` : ""}<button class="hs-later" type="button">${say("Niet nu")}</button></div></div>`;
+      other ? `<a class="hs-safari" href="${SAFARI}">${say("Lukt het niet? Open in Safari")}</a>` : ""}<button class="hs-later" type="button">${say("Niet nu")}</button></div></div>`;
   const close = () => { store.set("homescreen", true); layer.classList.remove("in"); setTimeout(() => layer.remove(), 250); };
   layer.addEventListener("click", (e) => { if (e.target === layer) close(); });
   layer.querySelector(".hs-later").addEventListener("click", close);
