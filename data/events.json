@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T22:39:48+01:00",
+ "generated": "2027-01-01T23:04:28+01:00",
  "window_days": 42,
  "count": 1450,
  "events": [
@@ -3786,7 +3786,7 @@
    "start": "2027-01-09T20:30:00+01:00",
    "url": "https://delamar.nl/voorstellingen/we-zijn-toch-familie/2027-01-09-2030/",
    "category": "comedy",
-   "status": "normal",
+   "status": "sold_out",
    "price": "vanaf € 19,50",
    "image": "https://delamar.nl/media/encnah0f/we-zijn-toch-familie-fotografie-annemieke-van-der-togt-1.jpg",
    "kind": "event",
