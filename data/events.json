@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-01T23:47:26+01:00",
+ "generated": "2027-01-02T00:02:41+01:00",
  "window_days": 42,
- "count": 1450,
+ "count": 1449,
  "events": [
   {
    "id": "eye-1633828",
@@ -150,80 +150,6 @@
    "added": "2026-12-03"
   },
   {
-   "id": "instagram-18123848234013110",
-   "title": "NYE: Sjakie's Nieuwjaarsfabriek",
-   "venue": "Café 40",
-   "start": "2026-12-31T21:00:00+01:00",
-   "url": "https://www.instagram.com/reel/DhfzAJcg3mK/",
-   "category": "club",
-   "end": "2027-01-01T02:00:00+01:00",
-   "status": "normal",
-   "price": "gratis",
-   "kind": "event",
-   "free": true,
-   "subtitle": "Korrel 80 b2b Funcles, Dj Sjaak, MC Memsie en de Mafklapper",
-   "source": "instagram",
-   "added": "2026-12-31"
-  },
-  {
-   "id": "tolhuistuin-a14714fb8e76",
-   "title": "Het Goede Voornemen",
-   "venue": "Tolhuistuin",
-   "start": "2026-12-31T21:00:00+01:00",
-   "url": "https://tolhuistuin.nl/evenementen/het-goede-voornemen-5",
-   "category": "music",
-   "end": "2027-01-01T06:00:00+01:00",
-   "status": "normal",
-   "price": "€ 28,20",
-   "image": "https://tolhuistuin-assets.ams3.cdn.digitaloceanspaces.com/pageheader/event-header-images/Schermafbeelding-2026-11-30-om-14.16.12.png",
-   "kind": "event",
-   "subtitle": "Het jaar loopt ten einde en daar is hij weer: de vraag \"wat doe jij met oud en nieuw?\" Al jaren is Het Goede Voornemen de place to be om het nieuwe jaar in te luiden met warmte, dans en gezelligheid. · Club",
-   "source": "tolhuistuin",
-   "added": "2027-01-01"
-  },
-  {
-   "id": "melkweg-28653",
-   "title": "Encore New Years Eve 2026",
-   "venue": "Melkweg",
-   "start": "2026-12-31T22:00:00+01:00",
-   "url": "https://www.melkweg.nl/nl/agenda/encore-new-years-eve-2026-31-12-2026",
-   "category": "club",
-   "end": "2027-01-01T06:00:00+01:00",
-   "status": "sold_out",
-   "image": "https://assets.melkweg.nl/eventpages/7eec5be0-fa46-4f5a-8771-056ca942b395/encore.png",
-   "kind": "event",
-   "source": "melkweg",
-   "added": "2027-01-01"
-  },
-  {
-   "id": "instagram-18100898762112654",
-   "title": "New Year's Eve",
-   "venue": "Shelter",
-   "start": "2026-12-31T22:00:00+01:00",
-   "url": "https://www.instagram.com/p/DgM1wk5AgOq/",
-   "category": "club",
-   "end": "2027-01-01T06:00:00+01:00",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Emvae B2B Laura Meester, PHIA, Tsepo, Young Marco · second area: Pablo, Walter, Zeldenrust",
-   "source": "instagram",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "elementenstraat-302b61f4bfd9",
-   "title": "Fiesta Macumba New Year's eve Xl Edition",
-   "venue": "Warehouse Elementenstraat",
-   "start": "2026-12-31T22:00:00+01:00",
-   "url": "https://shop.weeztix.com/4ae21f99-57e1-464d-b51c-55a76218c615/tickets",
-   "category": "club",
-   "end": "2027-01-01T05:00:00+01:00",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Fiesta Macumba Soundsystem, toda la noche!, Balbino / Jaff, DJ Toni / DJ Amazonika / Workshop by LUMOS.",
-   "source": "elementenstraat",
-   "added": "2027-01-01"
-  },
-  {
    "id": "uitkijk-reeks-Women-Made-202701",
    "title": "Women-Made",
    "venue": "De Uitkijk",
@@ -239,33 +165,6 @@
    "added": "2027-01-01"
   },
   {
-   "id": "instagram-18113834117337658",
-   "title": "Werwulf (voorpremière)",
-   "venue": "Studio/K",
-   "start": "2027-01-01T00:00:00+01:00",
-   "url": "https://www.instagram.com/p/Dhi_nd6gCjI/",
-   "category": "film",
-   "status": "normal",
-   "kind": "event",
-   "all_day": true,
-   "subtitle": "Robert Eggers",
-   "source": "instagram",
-   "added": "2026-12-31"
-  },
-  {
-   "id": "instagram-18136989910751691",
-   "title": "Oud & Nieuw: Inner City (Area 2)",
-   "venue": "Pllek",
-   "start": "2027-01-01T00:30:00+01:00",
-   "url": "https://www.instagram.com/reel/Df47AQXBvAz/",
-   "category": "club",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Inner City neemt Area 2 over vanaf 00:30",
-   "source": "instagram",
-   "added": "2026-12-03"
-  },
-  {
    "id": "raum-e_9muwe",
    "title": "ONWARD 48H",
    "venue": "Club RAUM",
@@ -274,6 +173,7 @@
    "category": "club",
    "end": "2027-01-03T01:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
    "kind": "event",
    "source": "raum",
@@ -294,20 +194,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "thuishaven-20270101denieuwjaarsdanswtja",
-   "title": "De Nieuwjaarsdans w/ Tjade & Friends",
-   "venue": "Thuishaven",
-   "start": "2027-01-01T14:00:00+01:00",
-   "url": "https://thuishaven.nl/01-jan-de-thuishaven-nieuwjaarsdans-tra/",
-   "category": "club",
-   "end": "2027-01-01T23:00:00+01:00",
-   "status": "sold_out",
-   "image": "https://thuishaven.nl/wp-content/uploads/2026/12/1-JAN-2027_3-01-scaled.jpg",
-   "kind": "event",
-   "source": "thuishaven",
-   "added": "2026-12-12"
-  },
-  {
    "id": "lofi-c37a15742685",
    "title": "Ratherlost – New Year’s Day",
    "venue": "Lofi",
@@ -316,6 +202,7 @@
    "category": "club",
    "end": "2027-01-02T10:00:00+01:00",
    "status": "normal",
+   "price": "€ 27,50",
    "kind": "event",
    "source": "lofi",
    "added": "2026-12-02"
@@ -329,64 +216,18 @@
    "category": "club",
    "end": "2027-01-02T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 21,50–€ 26,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/nyd__by_radioradio__cover_photo-01a27514-43d9-7e9b-b78a-f487f137bf90.jpg",
    "kind": "event",
+   "lineup": [
+    "Doppelgang",
+    "Elias Mazian",
+    "Emvae & Moxes",
+    "Laura Meester",
+    "Makam"
+   ],
    "source": "radioradio",
    "added": "2026-12-23"
-  },
-  {
-   "id": "jazzin-1770ec8dd635",
-   "title": "Leo Bouwmeester",
-   "venue": "Café Parisius",
-   "start": "2027-01-01T17:30:00+01:00",
-   "url": "http://jazzfry.nl/",
-   "category": "jazz",
-   "status": "normal",
-   "kind": "event",
-   "source": "jazzin",
-   "added": "2026-12-22"
-  },
-  {
-   "id": "recurring-5881cc1ac209",
-   "title": "Community Kitchen: vegan diner (op donatie)",
-   "venue": "De Sering",
-   "start": "2027-01-01T18:00:00+01:00",
-   "url": "https://desering.org/",
-   "category": "food",
-   "end": "2027-02-12T18:00:00+01:00",
-   "status": "normal",
-   "kind": "weekly",
-   "free": true,
-   "subtitle": "Elke ma, di, wo, do, vr, za 18:00–21:00 · Rhôneweg 6 (Sloterdijk) · ook lunch ma–vr 12:00–14:00",
-   "source": "recurring",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "jazzin-64aa1a2fb553",
-   "title": "Friday Session",
-   "venue": "Cafe Parisius",
-   "start": "2027-01-01T21:00:00+01:00",
-   "url": "https://www.cafebertjavaplein.nl/",
-   "category": "jazz",
-   "end": "2027-01-01T23:59:00+01:00",
-   "status": "normal",
-   "price": "gratis",
-   "kind": "event",
-   "free": true,
-   "source": "jazzin",
-   "added": "2026-12-06"
-  },
-  {
-   "id": "bourbonstreet-e1ec5202e21b",
-   "title": "GIULS",
-   "venue": "Bourbon Street",
-   "start": "2027-01-01T23:00:00+01:00",
-   "url": "https://www.bourbonstreet.nl/shows/giuls-22.html",
-   "category": "music",
-   "status": "normal",
-   "kind": "event",
-   "source": "bourbonstreet",
-   "added": "2026-12-29"
   },
   {
    "id": "shelter-20270101",
@@ -399,6 +240,12 @@
    "status": "normal",
    "kind": "event",
    "subtitle": "Eileen, HUNEE B2B Ryan Elliott, Tonno Disko, Tourist Trap Soundsystem (all night)",
+   "lineup": [
+    "Eileen",
+    "HUNEE B2B Ryan Elliott",
+    "Tonno Disko",
+    "Tourist Trap Soundsystem (all night)"
+   ],
    "source": "shelter",
    "added": "2027-01-01"
   },
@@ -459,31 +306,6 @@
    "added": "2026-12-31"
   },
   {
-   "id": "mozaiek-12189",
-   "title": "Licht",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-02T11:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/licht/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Dadodans · Dans, 2+, Empathie",
-   "source": "mozaiek",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "mozaiek-12190",
-   "title": "Mozaïek KIDS Winterfestival",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-02T11:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/mozaiek-kids-winterfestival/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "source": "mozaiek",
-   "added": "2026-12-15"
-  },
-  {
    "id": "carre-run17106",
    "title": "40e Wereldkerstcircus",
    "venue": "Carré",
@@ -496,32 +318,6 @@
    "subtitle": "circus",
    "source": "carre",
    "added": "2026-12-02"
-  },
-  {
-   "id": "mozaiek-12191",
-   "title": "Boekenwurmen van Mozaïek (alle leeftijden)",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-02T12:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/boekenwurmen-van-mozaiek-alle-leeftijden/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Mozaïek Kids",
-   "source": "mozaiek",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "mozaiek-12192",
-   "title": "Dansworkshop met een twist",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-02T12:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/dansworkshop-met-een-twist/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Podium Mozaïek Cultuurcoaches · 4+",
-   "source": "mozaiek",
-   "added": "2026-12-15"
   },
   {
    "id": "bellevue-run5778",
@@ -537,19 +333,6 @@
    "subtitle": "Katrien van Beurden | Troupe Courage · reprise | Bellevue Lunchvoorstelling",
    "source": "bellevue",
    "added": "2026-12-09"
-  },
-  {
-   "id": "mozaiek-12193",
-   "title": "Winterworkshop ‘Een tafel vol verhalen’",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-02T13:00:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/winterworkshop-een-tafel-vol-verhalen/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Khetam en Halima · 4+",
-   "source": "mozaiek",
-   "added": "2026-12-15"
   },
   {
    "id": "operaballet-5fd15fdbbdb0",
@@ -606,19 +389,6 @@
    "added": "2026-12-30"
   },
   {
-   "id": "mozaiek-12189-1400",
-   "title": "Licht",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-02T14:00:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/licht/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Dadodans · Dans, 2+, Empathie",
-   "source": "mozaiek",
-   "added": "2027-01-01"
-  },
-  {
    "id": "delamar-de-kleine-prins-202701021430",
    "title": "De Kleine Prins",
    "venue": "DeLaMar",
@@ -662,19 +432,6 @@
    "added": "2027-01-01"
   },
   {
-   "id": "mozaiek-12192-1500",
-   "title": "Dansworkshop met een twist",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-02T15:00:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/dansworkshop-met-een-twist/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Podium Mozaïek Cultuurcoaches · 4+",
-   "source": "mozaiek",
-   "added": "2027-01-01"
-  },
-  {
    "id": "ita-1078",
    "title": "Guided tour (in English)",
    "venue": "Stadsschouwburg (ITA)",
@@ -715,19 +472,6 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-06"
-  },
-  {
-   "id": "mozaiek-12195",
-   "title": "Silent Disco",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-02T15:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/silent-disco/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Podium Mozaïek Cultuurcoaches · 2+",
-   "source": "mozaiek",
-   "added": "2026-12-15"
   },
   {
    "id": "muziekgebouw-15957-202701021600",
@@ -796,6 +540,21 @@
    "kind": "event",
    "source": "comedycafe",
    "added": "2026-12-06"
+  },
+  {
+   "id": "recurring-5881cc1ac209",
+   "title": "Community Kitchen: vegan diner (op donatie)",
+   "venue": "De Sering",
+   "start": "2027-01-02T18:00:00+01:00",
+   "url": "https://desering.org/",
+   "category": "food",
+   "end": "2027-02-13T18:00:00+01:00",
+   "status": "normal",
+   "kind": "weekly",
+   "free": true,
+   "subtitle": "Elke ma, di, wo, do, vr, za 18:00–21:00 · Rhôneweg 6 (Sloterdijk) · ook lunch ma–vr 12:00–14:00",
+   "source": "recurring",
+   "added": "2026-12-02"
   },
   {
    "id": "paradiso-2954246",
@@ -953,6 +712,7 @@
    "url": "https://www.paradiso.nl/programma/paradisos-studentendisco/2952660",
    "category": "club",
    "status": "normal",
+   "price": "€ 5,50",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/Studentendisco-banner-LR.jpg",
    "kind": "event",
    "subtitle": "De hele nacht dansen en goedkoop drinken op de beste hits",
@@ -968,8 +728,13 @@
    "category": "club",
    "end": "2027-01-03T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 18,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/serge-detroit-in-effect__by_radioradio__cover_photo-01a29912-ed46-72f3-910b-2943d483b29a.jpg",
    "kind": "event",
+   "lineup": [
+    "Detroit In Effect",
+    "Serge"
+   ],
    "source": "radioradio",
    "added": "2026-12-23"
   },
@@ -1011,6 +776,7 @@
    "category": "club",
    "end": "2027-01-03T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/9c2d6a9e-1e55-40b4-845e-cf774ab6bdaa1785152395-019fa35f-d730-7312-8bc5-d1b450d32229.jpeg",
    "kind": "event",
    "source": "bitterzoet",
@@ -1154,58 +920,6 @@
    "added": "2026-12-06"
   },
   {
-   "id": "mozaiek-11940",
-   "title": "Roodkapje",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-03T11:00:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/roodkapje/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Het kleine theater · Kindervoorstelling, 3+",
-   "source": "mozaiek",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "mozaiek-12196",
-   "title": "Sprookjesland dans en voorstelling",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-03T12:00:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/sprookjesland-dans-en-voorstelling/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Amsterdamse Jeugd Theaterschool (AJTS) · Workshop, 4+",
-   "source": "mozaiek",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "mozaiek-12197",
-   "title": "Boekenwurmen van Mozaïek (alle leeftijden)",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-03T12:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/boekenwurmen-van-mozaiek-alle-leeftijden/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Mozaïek Kids",
-   "source": "mozaiek",
-   "added": "2026-12-15"
-  },
-  {
-   "id": "mozaiek-12198",
-   "title": "Winterworkshop ‘Een tafel vol verhalen’",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-03T12:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/winterworkshop-een-tafel-vol-verhalen/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Khetam en Halima · 4+",
-   "source": "mozaiek",
-   "added": "2026-12-15"
-  },
-  {
    "id": "instagram-18116771978578572",
    "title": "Double Bill: An American Werewolf in London + Werwulf (voorpremière)",
    "venue": "FC Hyena",
@@ -1263,19 +977,6 @@
    "added": "2026-12-29"
   },
   {
-   "id": "mozaiek-11940-1400",
-   "title": "Roodkapje",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-03T14:00:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/roodkapje/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Het kleine theater · Kindervoorstelling, 3+",
-   "source": "mozaiek",
-   "added": "2027-01-01"
-  },
-  {
    "id": "delamar-de-kleine-prins-202701031430",
    "title": "De Kleine Prins",
    "venue": "DeLaMar",
@@ -1328,19 +1029,6 @@
    "subtitle": "Met DJ's Mr & Mevr Koot · ook in het Engels",
    "source": "instagram",
    "added": "2026-12-28"
-  },
-  {
-   "id": "mozaiek-12200",
-   "title": "Silent Disco",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-03T15:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/silent-disco/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Podium Mozaïek Cultuurcoaches · 2+",
-   "source": "mozaiek",
-   "added": "2026-12-15"
   },
   {
    "id": "instagram-18245450794321085",
@@ -1447,7 +1135,7 @@
    "start": "2027-01-03T19:00:00+01:00",
    "url": "https://www.instagram.com/cafe40.ams/",
    "category": "other",
-   "end": "2027-02-12T19:00:00+01:00",
+   "end": "2027-02-13T19:00:00+01:00",
    "status": "normal",
    "kind": "weekly",
    "subtitle": "Elke zo 19:00–22:00 · via Instagram",
@@ -1569,7 +1257,7 @@
    "start": "2027-01-04T18:00:00+01:00",
    "url": "https://robinfoodkollektief.nl/",
    "category": "food",
-   "end": "2027-02-12T18:00:00+01:00",
+   "end": "2027-02-13T18:00:00+01:00",
    "status": "normal",
    "kind": "weekly",
    "subtitle": "Elke ma, di, do 18:00–21:00 · € 15 · Frederik Hendrikstraat 111 (achter De Nieuwe Anita) · check site voor sluitingsdagen",
@@ -1583,7 +1271,7 @@
    "start": "2027-01-04T18:00:00+01:00",
    "url": "https://zaal100.nl/",
    "category": "food",
-   "end": "2027-02-12T18:00:00+01:00",
+   "end": "2027-02-13T18:00:00+01:00",
    "status": "normal",
    "kind": "weekly",
    "subtitle": "Elke ma 18:00–20:00 · € 12 · reserveren 020-6880127 na 14:00, op = op · wo (Yayang) en do (gastkoks) staan apart via Jazzin",
@@ -2771,6 +2459,7 @@
    "category": "club",
    "end": "2027-01-08T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,00–€ 14,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/elevate-w-pvds-sens-copy__by_radioradio__cover_photo-01a29976-024f-7d3f-ae4b-49b9e4bd1c3a.jpg",
    "kind": "event",
    "source": "radioradio",
@@ -3140,19 +2829,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "mozaiek-11957",
-   "title": "Na Ruinas",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-08T20:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/na-ruinas/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Allthingsafrica: Gary Mendes · Multidisciplinair theater, Gedeeld Verleden - Gezamenlijke Toekomst",
-   "source": "mozaiek",
-   "added": "2026-12-02"
-  },
-  {
    "id": "splendor-111730699",
    "title": "CONCERT IN THE DARK - Unfiltered Dialogue",
    "venue": "Splendor",
@@ -3234,9 +2910,15 @@
    "category": "club",
    "end": "2027-01-09T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 22,00–€ 25,00",
    "image": "https://assets.melkweg.nl/eventpages/74908ce7-fbdb-4045-b71e-e054d4ea88a7/Onderwatercircus-in-Amsterdam.png",
    "kind": "event",
    "subtitle": "René le Blanc / gladde paling B2B explorers of the internet / Runerave",
+   "lineup": [
+    "René le Blanc",
+    "gladde paling B2B explorers of the internet",
+    "Runerave"
+   ],
    "source": "melkweg",
    "added": "2026-12-02"
   },
@@ -3249,6 +2931,7 @@
    "category": "club",
    "end": "2027-01-09T06:30:00+01:00",
    "status": "normal",
+   "price": "€ 15,50–€ 20,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/unobstructed-playground-w__by_garagenoord__cover_photo-01a297f0-44a3-7cc7-9e67-3bf2925b32a6.jpg",
    "kind": "event",
    "source": "garagenoord",
@@ -3263,8 +2946,13 @@
    "category": "club",
    "end": "2027-01-09T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 18,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/angel-dlite-zto__by_radioradio__cover_photo-01a29913-1b34-7ef5-b71f-7a90b53b42bb.jpg",
    "kind": "event",
+   "lineup": [
+    "Angel D'lite",
+    "ZTO"
+   ],
    "source": "radioradio",
    "added": "2026-12-23"
   },
@@ -3279,6 +2967,13 @@
    "status": "normal",
    "kind": "event",
    "subtitle": "Sasha GiGi, Thijs Koning (all night)",
+   "lineup": [
+    "Caleb Laurenson",
+    "Emma B",
+    "Mat Eclair",
+    "Sasha GiGi",
+    "Thijs Koning (all night)"
+   ],
    "source": "shelter",
    "added": "2027-01-01"
   },
@@ -3291,8 +2986,14 @@
    "category": "club",
    "end": "2027-01-09T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1bfff-f10f-73ef-8342-ebd951c9dcee.png",
    "kind": "event",
+   "lineup": [
+    "Mattik",
+    "Bram Noel",
+    "Ninavannina"
+   ],
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -3305,6 +3006,7 @@
    "category": "club",
    "end": "2027-01-09T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 14,00–€ 19,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/e126c0ae-af42-4801-9c39-2ca4c9e0281c1796646273-01a25076-8344-753b-b59d-dc2f5793df03.jpg",
    "kind": "event",
    "source": "bitterzoet",
@@ -3322,6 +3024,10 @@
    "price": "€ 14",
    "image": "https://www.volkshotel.nl/content/uploads/2026/03/Patroon-3.png",
    "kind": "event",
+   "lineup": [
+    "DTM Funk",
+    "Coco Coquelicot"
+   ],
    "source": "volkshotel",
    "added": "2026-12-23"
   },
@@ -3348,6 +3054,7 @@
    "url": "https://www.paradiso.nl/programma/iconic/2924506",
    "category": "club",
    "status": "normal",
+   "price": "€ 10,50",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/Iconic-socials-paradiso-8jan-1920x1080-1787223001.jpg",
    "kind": "event",
    "subtitle": "Queer pop party",
@@ -3675,6 +3382,7 @@
    "category": "club",
    "end": "2027-01-10T00:00:00+01:00",
    "status": "normal",
+   "price": "€ 10,00–€ 20,00",
    "image": "https://assets.melkweg.nl/eventpages/3007e8cf-9f9c-4af3-b781-1cff1e522b77/270109-Hart-Verloren-16-9.png",
    "kind": "event",
    "source": "melkweg",
@@ -3824,19 +3532,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "mozaiek-12038",
-   "title": "Ik, Frida Kahlo: Zelfportret",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-09T20:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/ik-frida-kahlo-zelfportret/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Bambu Theater",
-   "source": "mozaiek",
-   "added": "2026-12-02"
-  },
-  {
    "id": "bellevue-5919-202701092030",
    "title": "A View From Nowhere",
    "venue": "Theater Bellevue",
@@ -3901,6 +3596,7 @@
    "category": "club",
    "end": "2027-01-10T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-w-connection-art-3__by_sissisamsterdam__cover_photo-01a260a4-3b58-76b8-a83f-d0ede9a10f39.jpg",
    "kind": "event",
    "source": "sissis",
@@ -3915,6 +3611,7 @@
    "category": "club",
    "end": "2027-01-10T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 7,50–€ 17,50",
    "image": "https://assets.melkweg.nl/eventpages/cda312eb-b792-4f69-bfaa-78b9ef45feac/Homohop-Ticketmaster-afbeelding.png",
    "kind": "event",
    "source": "melkweg",
@@ -3929,8 +3626,14 @@
    "category": "club",
    "end": "2027-01-10T06:30:00+01:00",
    "status": "normal",
+   "price": "€ 15,50–€ 20,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/parrish-smith-cyberfairy777-diora__by_garagenoord__cover_photo-01a297f2-85f4-7132-b678-b7427062322e.jpg",
    "kind": "event",
+   "lineup": [
+    "Parrish Smith",
+    "CyberFairy777",
+    "Diora"
+   ],
    "source": "garagenoord",
    "added": "2026-12-15"
   },
@@ -3943,6 +3646,7 @@
    "category": "club",
    "end": "2027-01-10T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 18,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/de-sluwe-vos-rosati__by_radioradio__cover_photo-01a29913-406d-7eb8-80a7-f258e2d08d76.jpg",
    "kind": "event",
    "source": "radioradio",
@@ -3974,6 +3678,12 @@
    "status": "normal",
    "kind": "event",
    "subtitle": "Labouts B2B Mery (all night)",
+   "lineup": [
+    "BELLA",
+    "Danielle",
+    "Sophie McAlister",
+    "Labouts B2B Mery (all night)"
+   ],
    "source": "shelter",
    "added": "2027-01-01"
   },
@@ -3986,6 +3696,7 @@
    "category": "club",
    "end": "2027-01-10T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 11,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/do-you-remember-4__by_bitterzoet__cover_photo-01a1cf5f-f0aa-7044-8bd3-79008f578fbe.png",
    "kind": "event",
    "source": "bitterzoet",
@@ -4003,6 +3714,10 @@
    "price": "€ 14",
    "image": "https://www.volkshotel.nl/content/uploads/2026/07/Patroon-10-e1786437408994.png",
    "kind": "event",
+   "lineup": [
+    "Malou",
+    "David Vunk"
+   ],
    "source": "volkshotel",
    "added": "2026-12-23"
   },
@@ -4097,6 +3812,7 @@
    "category": "club",
    "end": "2027-01-11T01:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
    "kind": "event",
    "source": "raum",
@@ -4740,9 +4456,17 @@
    "category": "club",
    "end": "2027-01-12T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 8,50–€ 13,50",
    "image": "https://assets.melkweg.nl/eventpages/9957c5cf-de5b-4d63-9f67-c32bf367ce10/jan-2027-banner.jpg",
    "kind": "event",
    "subtitle": "Gridlok / 48Past / Adi-J / Lirios / A-Kid",
+   "lineup": [
+    "Gridlok",
+    "48Past",
+    "Adi-J",
+    "Lirios",
+    "A-Kid"
+   ],
    "source": "melkweg",
    "added": "2026-12-21"
   },
@@ -4781,6 +4505,7 @@
    "url": "https://www.paradiso.nl/programma/b-movie-lust-sound-in-west-berlin/2967454",
    "category": "club",
    "status": "normal",
+   "price": "€ 15,00",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2953209/01_Mark_Reeder_vor_dem_Reichstag_aus__BERLINER_TRANCE__von_Ben_Hardyment-1793895721.jpg",
    "kind": "event",
    "subtitle": "Filmvertoning, Q&A & DJ Mark Reeder",
@@ -5099,6 +4824,11 @@
    "image": "https://assets.melkweg.nl/eventpages/d87238cd-e628-4f64-b168-7ad0a0e8c5c9/techno-tuesday-maart-header-(2).jpg",
    "kind": "event",
    "subtitle": "Dexon / The Baptist / Unbekannt",
+   "lineup": [
+    "Dexon",
+    "The Baptist",
+    "Unbekannt"
+   ],
    "source": "melkweg",
    "added": "2026-12-09"
   },
@@ -5517,19 +5247,6 @@
    "subtitle": "Film & Soep",
    "source": "ketelhuis",
    "added": "2026-12-16"
-  },
-  {
-   "id": "mozaiek-12203",
-   "title": "Expositie: De Heilige Drempel",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-14T17:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/expositie-de-heilige-drempel/",
-   "category": "other",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Anita Prins",
-   "source": "mozaiek",
-   "added": "2026-12-21"
   },
   {
    "id": "nieuweanita-9870",
@@ -5959,6 +5676,7 @@
    "category": "club",
    "end": "2027-01-15T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 5,50–€ 7,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/elevate-bakru-jackie-ong-copy__by_radioradio__cover_photo-01a29979-e4b9-7d36-9a78-5bd61a21048c.jpg",
    "kind": "event",
    "source": "radioradio",
@@ -5976,6 +5694,12 @@
    "price": "€ 9,75",
    "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/2701/ticketShopLogo/blue-1d99.png",
    "kind": "event",
+   "lineup": [
+    "Underbouncers",
+    "Shakira Montana",
+    "Anini (hybrid)",
+    "IZLI"
+   ],
    "source": "nachbar",
    "added": "2026-12-30"
   },
@@ -5987,6 +5711,7 @@
    "url": "https://www.paradiso.nl/programma/dip-club-kids-presentsluxtura/2962834",
    "category": "club",
    "status": "normal",
+   "price": "€ 6,50",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/website-paradiso.jpg",
    "kind": "event",
    "subtitle": "Clubnacht gevuld met elektronische muziek, dans, kunst & lichtinstallaties",
@@ -6129,6 +5854,7 @@
    "category": "club",
    "end": "2027-01-15T23:00:00+01:00",
    "status": "normal",
+   "price": "€ 18,50",
    "image": "https://assets.melkweg.nl/eventpages/b1f310e1-8b46-4f4c-a13f-5e4ae7029889/FB---EVENT-–-80s-2027.png",
    "kind": "event",
    "source": "melkweg",
@@ -6335,6 +6061,7 @@
    "url": "https://www.paradiso.nl/programma/40up-lets-dance-again/2959149",
    "category": "club",
    "status": "normal",
+   "price": "€ 20,20",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/press-klein.jpg",
    "kind": "event",
    "subtitle": "Feest voor veertigplussers met muziek vanaf de nineties",
@@ -6510,19 +6237,6 @@
    "added": "2026-12-05"
   },
   {
-   "id": "mozaiek-11913",
-   "title": "De Surpriseshow",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-15T20:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/de-surpriseshow/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Via Rudolphi Producties | TOBAL | Nazanin Taheri · Theater, Sign of the Times",
-   "source": "mozaiek",
-   "added": "2026-12-05"
-  },
-  {
    "id": "ita-906",
    "title": "The Current",
    "venue": "Stadsschouwburg (ITA)",
@@ -6588,6 +6302,7 @@
    "category": "club",
    "end": "2027-01-15T23:00:00+01:00",
    "status": "normal",
+   "price": "€ 6,50–€ 11,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/runningman-presents-uk-techno-live__by_radioradio__cover_photo-01a29915-790a-7ad5-9d2e-3b0ec817603c.jpg",
    "kind": "event",
    "source": "radioradio",
@@ -6605,6 +6320,11 @@
    "image": "https://amsterdamalternative.nl/media/content/23536_large.jpg",
    "kind": "event",
    "subtitle": "Pedro da Mata, Not Yet, Guiz + special guests · Studios",
+   "lineup": [
+    "Pedro da Mata",
+    "Not Yet",
+    "Guiz"
+   ],
    "source": "ot301",
    "added": "2026-12-30"
   },
@@ -6632,8 +6352,14 @@
    "category": "club",
    "end": "2027-01-16T07:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
    "kind": "event",
+   "lineup": [
+    "Eric Cloutier",
+    "GNMR",
+    "Namer"
+   ],
    "source": "raum",
    "added": "2026-12-21"
   },
@@ -6649,6 +6375,11 @@
    "price": "€ 14",
    "image": "https://www.volkshotel.nl/content/uploads/2026/03/Patroon-0m-1.png",
    "kind": "event",
+   "lineup": [
+    "Cosmo",
+    "Rolmar",
+    "Nick F"
+   ],
    "source": "volkshotel",
    "added": "2026-12-23"
   },
@@ -6661,8 +6392,14 @@
    "category": "club",
    "end": "2027-01-16T06:30:00+01:00",
    "status": "normal",
+   "price": "€ 15,50–€ 20,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sub-basics-sub-basics-lara-renner__by_garagenoord__cover_photo-01a297f0-7c70-796f-a4a8-ff21ba57f70c.jpg",
    "kind": "event",
+   "lineup": [
+    "Sub Basics",
+    "nthng",
+    "Lara Renner"
+   ],
    "source": "garagenoord",
    "added": "2026-12-15"
   },
@@ -6675,8 +6412,14 @@
    "category": "club",
    "end": "2027-01-16T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 18,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/ineffekt-andy-jerrau__by_radioradio__cover_photo-01a29915-9815-76d4-a060-bad8bd40c1a0.jpg",
    "kind": "event",
+   "lineup": [
+    "Ineffekt",
+    "Andy",
+    "Jerrau"
+   ],
    "source": "radioradio",
    "added": "2026-12-23"
   },
@@ -6691,6 +6434,13 @@
    "status": "normal",
    "kind": "event",
    "subtitle": "Lorain B2B Kanalu, Mallie B2B nik-ey",
+   "lineup": [
+    "A for Alpha",
+    "Cromby B2B Retromigration",
+    "Wallace",
+    "Lorain B2B Kanalu",
+    "Mallie B2B nik-ey"
+   ],
    "source": "shelter",
    "added": "2027-01-01"
   },
@@ -6703,8 +6453,15 @@
    "category": "club",
    "end": "2027-01-16T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1bfff-f10f-73ef-8342-ebd951c9dcee.png",
    "kind": "event",
+   "lineup": [
+    "Job de Jong",
+    "Shanne",
+    "Bass Toast",
+    "Garnett"
+   ],
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -6717,6 +6474,7 @@
    "category": "club",
    "end": "2027-01-16T03:00:00+01:00",
    "status": "normal",
+   "price": "€ 11,00–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/moody-mehran-all-night__by_skatecafe__cover_photo-01a275ce-f8a1-7e9b-93e5-dc43dcfe21bc.jpg",
    "kind": "event",
    "source": "skatecafe",
@@ -6731,6 +6489,7 @@
    "category": "club",
    "end": "2027-01-16T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/jiva-2__by_bitterzoet__cover_photo-01a29908-8423-7415-bfd6-8b3d8876c5bd.jpg",
    "kind": "event",
    "source": "bitterzoet",
@@ -7355,19 +7114,6 @@
    "added": "2026-12-06"
   },
   {
-   "id": "mozaiek-11958",
-   "title": "Kameleon",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-16T20:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/kameleon/",
-   "category": "theatre",
-   "status": "sold_out",
-   "kind": "event",
-   "subtitle": "Sadettin K. · Uitverkocht, Storytelling, Sign of the Times",
-   "source": "mozaiek",
-   "added": "2026-12-06"
-  },
-  {
    "id": "ita-907",
    "title": "The Current",
    "venue": "Stadsschouwburg (ITA)",
@@ -7436,6 +7182,10 @@
    "image": "https://amsterdamalternative.nl/media/content/23372_large.jpg",
    "kind": "event",
    "subtitle": "Gysèle, Akemio Grey and more tba · Studios",
+   "lineup": [
+    "Gysèle",
+    "Akemio Grey"
+   ],
    "source": "ot301",
    "added": "2026-12-06"
   },
@@ -7448,8 +7198,17 @@
    "category": "club",
    "end": "2027-01-17T03:00:00+01:00",
    "status": "normal",
+   "price": "€ 11,00–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/skatecafe-presents__by_skatecafe__cover_photo-01a2a774-8b41-7224-9ed3-d6337c25dd93.jpg",
    "kind": "event",
+   "lineup": [
+    "AUNT & UNK",
+    "DRUM SONG (DJ)",
+    "IRAQIROMANCEQUEEN",
+    "SCREENAGE DJ",
+    "SKALAH (UK)",
+    "UNAUNA"
+   ],
    "source": "skatecafe",
    "added": "2026-12-24"
   },
@@ -7462,9 +7221,15 @@
    "category": "club",
    "end": "2027-01-17T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 15,00–€ 20,00",
    "image": "https://assets.melkweg.nl/eventpages/63625839-9cc4-46b3-a8a2-c5f09c148374/270116_CybersexPresents_Banner.jpg",
    "kind": "event",
    "subtitle": "Cybersex / Twiena / Melis",
+   "lineup": [
+    "Cybersex",
+    "Twiena",
+    "Melis"
+   ],
    "source": "melkweg",
    "added": "2026-12-06"
   },
@@ -7477,8 +7242,14 @@
    "category": "club",
    "end": "2027-01-17T07:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
    "kind": "event",
+   "lineup": [
+    "BLANKA",
+    "I-RO",
+    "Nørbak"
+   ],
    "source": "raum",
    "added": "2026-12-21"
   },
@@ -7491,6 +7262,7 @@
    "category": "club",
    "end": "2027-01-17T07:30:00+01:00",
    "status": "normal",
+   "price": "€ 15,50–€ 20,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/dj-marcelle-all-night-rozaly-all-night-bar40__by_garagenoord__cover_photo-01a297f0-c042-75f7-8d66-b4dc57c86095.jpg",
    "kind": "event",
    "source": "garagenoord",
@@ -7505,6 +7277,7 @@
    "category": "club",
    "end": "2027-01-17T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 21,00–€ 26,00",
    "kind": "event",
    "subtitle": "Colorfloor · zes uur",
    "source": "lofi",
@@ -7519,6 +7292,7 @@
    "category": "club",
    "end": "2027-01-17T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 18,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/de-sluwe-vos-invites-rosati-copy__by_radioradio__cover_photo-01a29984-e8bf-707c-9110-1ebe98fc93e0.jpg",
    "kind": "event",
    "source": "radioradio",
@@ -7550,6 +7324,13 @@
    "status": "normal",
    "kind": "event",
    "subtitle": "Luigi B2B Albe, Naïko",
+   "lineup": [
+    "Emma 2000",
+    "George Smeddles",
+    "Jesse Maas",
+    "Luigi B2B Albe",
+    "Naïko"
+   ],
    "source": "shelter",
    "added": "2027-01-01"
   },
@@ -7562,8 +7343,15 @@
    "category": "club",
    "end": "2027-01-17T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1bfff-f10f-73ef-8342-ebd951c9dcee.png",
    "kind": "event",
+   "lineup": [
+    "Luca v/d Hombergh b2b Kellar",
+    "Bambé",
+    "Benny2",
+    "LACATY"
+   ],
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -7576,6 +7364,7 @@
    "category": "club",
    "end": "2027-01-17T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/america-latina__by_bitterzoet__cover_photo-01a2b462-5a2f-7c3f-b7e9-2c3ce704eb3f.jpg",
    "kind": "event",
    "source": "bitterzoet",
@@ -7589,6 +7378,7 @@
    "url": "https://www.paradiso.nl/programma/indiesleaze/2962732",
    "category": "club",
    "status": "normal",
+   "price": "€ 10,50",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/INDIESLEAZE-banner.jpg",
    "kind": "event",
    "subtitle": "Dansnacht vol alternatieve y2k pop, sleazy indie en elektronische muziek",
@@ -7603,6 +7393,7 @@
    "url": "https://www.paradiso.nl/programma/we-love-00s/2962723",
    "category": "club",
    "status": "normal",
+   "price": "€ 10,50",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/WeLove00s.jpg",
    "kind": "event",
    "subtitle": "Nostalgische clubnacht brengt je terug naar de noughties",
@@ -7621,6 +7412,10 @@
    "price": "€ 9",
    "image": "https://www.volkshotel.nl/content/uploads/2026/03/Doka-1.png",
    "kind": "event",
+   "lineup": [
+    "Kennedy",
+    "Nedda Sou"
+   ],
    "source": "volkshotel",
    "added": "2026-12-23"
   },
@@ -7647,6 +7442,7 @@
    "url": "https://www.paradiso.nl/programma/day16/2962528",
    "category": "club",
    "status": "normal",
+   "price": "€ 10,50",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2964473/flyer-day-16-Presentatie.jpg.jpg",
    "kind": "event",
    "subtitle": "Clubnacht met hip-hop, r&b, dancehall, Afro en meer",
@@ -7829,10 +7625,16 @@
    "category": "club",
    "end": "2027-01-17T23:00:00+01:00",
    "status": "normal",
-   "price": "€33,50",
+   "price": "€ 33,50",
    "image": "https://thuishaven.nl/wp-content/uploads/2026/12/17-JAN-2026_POST-03-scaled.jpg",
    "kind": "event",
    "subtitle": "Hard Techno",
+   "lineup": [
+    "DIØN B2B Alignment 5HRS",
+    "Alex Farell",
+    "N00M1",
+    "OLI’S"
+   ],
    "source": "thuishaven",
    "added": "2026-12-12"
   },
@@ -8577,19 +8379,6 @@
    "added": "2026-12-23"
   },
   {
-   "id": "mozaiek-12205",
-   "title": "Ramadan Bites Theater Night",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-18T20:00:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/ramadan-bites-theater-night/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "NTR & The Media Brothers · Community, Community",
-   "source": "mozaiek",
-   "added": "2026-12-21"
-  },
-  {
    "id": "splendor-111681867",
    "title": "Luke Deane at the piano",
    "venue": "Splendor",
@@ -8653,9 +8442,22 @@
    "category": "club",
    "end": "2027-01-19T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 8,50–€ 13,50",
    "image": "https://assets.melkweg.nl/eventpages/2ee76be5-c8f0-48ae-a066-2433c0c22e30/jan-2027-banner.jpg",
    "kind": "event",
    "subtitle": "MRM Collective // Sændo / Chaz T / Neo / Noya / Silver / PJK / Fabski / Odyssey / WLLM / A-Kid",
+   "lineup": [
+    "MRM Collective // Sændo",
+    "Chaz T",
+    "Neo",
+    "Noya",
+    "Silver",
+    "PJK",
+    "Fabski",
+    "Odyssey",
+    "WLLM",
+    "A-Kid"
+   ],
    "source": "melkweg",
    "added": "2026-12-21"
   },
@@ -8933,6 +8735,10 @@
    "image": "https://assets.melkweg.nl/eventpages/8c136086-1ed7-48cf-b14f-c50dbfb3a4b5/techno-tuesday-maart-header-(2).jpg",
    "kind": "event",
    "subtitle": "Juan Sanchez / Dexon",
+   "lineup": [
+    "Juan Sanchez",
+    "Dexon"
+   ],
    "source": "melkweg",
    "added": "2026-12-09"
   },
@@ -9858,6 +9664,7 @@
    "category": "club",
    "end": "2027-01-22T22:00:00+01:00",
    "status": "normal",
+   "price": "€ 6,50–€ 9,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/kin-2__by_radioradio__cover_photo-01a2998c-cf8a-7207-9737-5ca5542e263e.jpg",
    "kind": "event",
    "source": "radioradio",
@@ -10131,6 +9938,7 @@
    "url": "https://www.paradiso.nl/programma/special-social-club/2955358",
    "category": "club",
    "status": "normal",
+   "price": "€ 5,00",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2958774/WEBSITE-BANNER-ssc220127-Large.jpg",
    "kind": "event",
    "subtitle": "Toegankelijk uitgaansfeest",
@@ -10482,19 +10290,6 @@
    "added": "2026-12-12"
   },
   {
-   "id": "mozaiek-11914",
-   "title": "Teckel",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-22T20:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/teckel/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Nina van Tongeren / Theater Bellevue · Laatste kaarten, Theater, Sign of the Times",
-   "source": "mozaiek",
-   "added": "2026-12-12"
-  },
-  {
    "id": "bellevue-5924-202701222030",
    "title": "Jean Cement",
    "venue": "Theater Bellevue",
@@ -10588,6 +10383,7 @@
    "category": "club",
    "end": "2027-01-23T03:00:00+01:00",
    "status": "normal",
+   "price": "€ 11,00–€ 17,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/identified-patient-all-night-long__by_skatecafe__cover_photo-01a28915-6d4f-7c9b-9bb2-4d350e0515e3.jpg",
    "kind": "event",
    "source": "skatecafe",
@@ -10602,6 +10398,7 @@
    "category": "club",
    "end": "2027-01-23T07:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
    "kind": "event",
    "source": "raum",
@@ -10616,6 +10413,7 @@
    "category": "club",
    "end": "2027-01-23T06:30:00+01:00",
    "status": "normal",
+   "price": "€ 15,50–€ 20,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/333-3-years__by_garagenoord__cover_photo-01a297f1-0019-7075-9dc8-ad39b7f014d8.jpg",
    "kind": "event",
    "source": "garagenoord",
@@ -10630,6 +10428,7 @@
    "category": "club",
    "end": "2027-01-23T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 23,00–€ 29,00",
    "kind": "event",
    "source": "lofi",
    "added": "2026-12-12"
@@ -10643,8 +10442,13 @@
    "category": "club",
    "end": "2027-01-23T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 18,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/bae2bae-cinthie-meat-all-night__by_radioradio__cover_photo-01a29915-c213-78dd-93a2-28f94c03a7b0.jpg",
    "kind": "event",
+   "lineup": [
+    "Cinthie",
+    "MEAT all night"
+   ],
    "source": "radioradio",
    "added": "2026-12-23"
   },
@@ -10674,6 +10478,10 @@
    "status": "normal",
    "kind": "event",
    "subtitle": "Simone De Kunovich B2B ISAbella (all night), Jordino (all night)",
+   "lineup": [
+    "Simone De Kunovich B2B ISAbella (all night)",
+    "Jordino (all night)"
+   ],
    "source": "shelter",
    "added": "2027-01-01"
   },
@@ -10686,8 +10494,15 @@
    "category": "club",
    "end": "2027-01-23T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1bfff-f10f-73ef-8342-ebd951c9dcee.png",
    "kind": "event",
+   "lineup": [
+    "Munay",
+    "Midas Field b2b Laura Meester",
+    "Phia",
+    "Tifra"
+   ],
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -10700,6 +10515,7 @@
    "category": "club",
    "end": "2027-01-23T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 16,00–€ 20,50",
    "image": "https://assets.melkweg.nl/eventpages/e1686853-6242-4aad-aa31-19128f18d31f/fiesta-macumba.jpg",
    "kind": "event",
    "subtitle": "MAX: Fiesta Macumba Soundsystem, toda la noche! / OZ (Salsa, Bachata & Merengue): DJ's: DJ Ryad + Latin Master / Show: TBA / Workshop & Animation: TBA / 1st Floor: Latin Karaoke / Cocktails by Showbar / Food by TBA",
@@ -10715,6 +10531,7 @@
    "category": "club",
    "end": "2027-01-23T06:00:00+01:00",
    "status": "normal",
+   "price": "€ 10,00–€ 20,00",
    "image": "https://assets.melkweg.nl/eventpages/14d81bd5-c3e1-4ee8-b0a4-684b270c30f1/261106_Banner_16x9.png",
    "kind": "event",
    "source": "melkweg",
@@ -10732,6 +10549,10 @@
    "price": "€ 9",
    "image": "https://www.volkshotel.nl/content/uploads/2025/12/Patroon-0e-4-e1766403526908.png",
    "kind": "event",
+   "lineup": [
+    "Retromigration",
+    "Aurelius"
+   ],
    "source": "volkshotel",
    "added": "2027-01-01"
   },
@@ -10758,6 +10579,7 @@
    "url": "https://www.paradiso.nl/programma/distant/2941885",
    "category": "club",
    "status": "normal",
+   "price": "€ 28,20",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/DISTANT-22-JAN-2027-COVER.jpg",
    "kind": "event",
    "subtitle": "Clubnacht met deephouse en melodische techno",
@@ -10948,6 +10770,7 @@
    "category": "club",
    "end": "2027-01-23T23:00:00+01:00",
    "status": "normal",
+   "price": "€ 15,00–€ 25,00",
    "image": "https://assets.melkweg.nl/eventpages/c07cf088-af3a-45bb-af84-e4273f31dded/Qmusic-The-Party---4-Uur-Fout-Ticketmaster-afbeelding-(1).png",
    "kind": "event",
    "source": "melkweg",
@@ -11115,6 +10938,7 @@
    "url": "https://www.paradiso.nl/programma/pax-romana-x-prncptl-ritvs-corporis-ii/2954974",
    "category": "club",
    "status": "normal",
+   "price": "€ 28,20",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2958483/PORN_PAX_Nov_Full_aangepast@05x-1795449532.jpg",
    "kind": "event",
    "subtitle": "Club night with DJ sets, pornographic art, and performances",
@@ -11410,6 +11234,7 @@
    "category": "club",
    "end": "2027-01-24T07:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
    "kind": "event",
    "source": "raum",
@@ -11439,8 +11264,14 @@
    "category": "club",
    "end": "2027-01-24T06:30:00+01:00",
    "status": "normal",
+   "price": "€ 15,50–€ 20,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sabla-timnah-nelly__by_garagenoord__cover_photo-01a297f1-35d5-7054-938f-1851d5898477.jpg",
    "kind": "event",
+   "lineup": [
+    "Sabla",
+    "Timnah",
+    "Nelly"
+   ],
    "source": "garagenoord",
    "added": "2026-12-15"
   },
@@ -11453,6 +11284,7 @@
    "category": "club",
    "end": "2027-01-24T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 35,00–€ 37,95",
    "kind": "event",
    "source": "lofi",
    "added": "2026-12-13"
@@ -11469,6 +11301,13 @@
    "image": "https://amsterdamalternative.nl/media/content/23373_large.jpg",
    "kind": "event",
    "subtitle": "Deeps, Sanjaya the Seer, Stong, C.O.N.E., MC Swift · Studios",
+   "lineup": [
+    "Deeps",
+    "Sanjaya the Seer",
+    "Stong",
+    "C.O.N.E.",
+    "MC Swift"
+   ],
    "source": "ot301",
    "added": "2026-12-13"
   },
@@ -11498,6 +11337,13 @@
    "status": "normal",
    "kind": "event",
    "subtitle": "Elias Mazian, Lizz.e, Philou Louzolo, Jackie Ong, Mixolydian",
+   "lineup": [
+    "Elias Mazian",
+    "Lizz.e",
+    "Philou Louzolo",
+    "Jackie Ong",
+    "Mixolydian"
+   ],
    "source": "shelter",
    "added": "2027-01-01"
   },
@@ -11510,6 +11356,7 @@
    "category": "club",
    "end": "2027-01-24T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1f40d-c173-75d7-9ad9-18ccce52fbd3.jpg",
    "kind": "event",
    "source": "sissis",
@@ -11524,6 +11371,7 @@
    "category": "club",
    "end": "2027-01-24T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/b6892192-2a84-49d2-9120-333356e7a38c1798490274-01a2be5f-bb17-731f-ad21-1857eafea87f.jpg",
    "kind": "event",
    "source": "bitterzoet",
@@ -11538,6 +11386,7 @@
    "category": "club",
    "end": "2027-01-24T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 14,50–€ 15,50",
    "image": "https://assets.melkweg.nl/eventpages/8567ca62-43fd-4a12-90dc-76f544e72af1/ONly10_s_Tivoli_12.10.2024_ShotByMeesterwerk_97.jpg",
    "kind": "event",
    "source": "melkweg",
@@ -11551,6 +11400,7 @@
    "url": "https://www.paradiso.nl/programma/la-casa-del-perreo/2965022",
    "category": "club",
    "status": "normal",
+   "price": "€ 12,50",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/LCDP-LR2.0-1797500495.jpg",
    "kind": "event",
    "subtitle": "Clubnacht met reggaeton, dembow en urban latin sounds",
@@ -12270,9 +12120,17 @@
    "category": "club",
    "end": "2027-01-26T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 8,50–€ 13,50",
    "image": "https://assets.melkweg.nl/eventpages/55958fc8-8f98-448a-ba87-10fdffc02b38/jan-2027-banner.jpg",
    "kind": "event",
    "subtitle": "Ant TC1 / Ter3nce / Serpnt / Tamza / A-kid",
+   "lineup": [
+    "Ant TC1",
+    "Ter3nce",
+    "Serpnt",
+    "Tamza",
+    "A-kid"
+   ],
    "source": "melkweg",
    "added": "2026-12-21"
   },
@@ -12553,6 +12411,11 @@
    "image": "https://assets.melkweg.nl/eventpages/493f7f1e-1dc3-4993-8c25-7309002fc6e2/techno-tuesday-maart-header-(2).jpg",
    "kind": "event",
    "subtitle": "Jayzo / Azin / Dexon",
+   "lineup": [
+    "Jayzo",
+    "Azin",
+    "Dexon"
+   ],
    "source": "melkweg",
    "added": "2026-12-16"
   },
@@ -13472,6 +13335,7 @@
    "category": "club",
    "end": "2027-01-29T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 11,00–€ 15,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/fermi__by_radioradio__cover_photo-01a299b5-27bc-7426-8b88-4b67087a7678.jpg",
    "kind": "event",
    "source": "radioradio",
@@ -13489,6 +13353,13 @@
    "price": "€ 8,75",
    "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/2701/ticketShopLogo/blue-1d99.png",
    "kind": "event",
+   "lineup": [
+    "Kaiena",
+    "rriddim",
+    "Tom Taju",
+    "Tsunamy",
+    "Kretekboyz"
+   ],
    "source": "nachbar",
    "added": "2026-12-30"
   },
@@ -13571,6 +13442,7 @@
    "category": "club",
    "end": "2027-01-29T08:30:00+01:00",
    "status": "normal",
+   "price": "€ 10,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/bar40-hosted-by-superstell__by_garagenoord__cover_photo-01a29d60-1943-7b0d-8f49-77af8b1bd443.jpg",
    "kind": "event",
    "source": "garagenoord",
@@ -14243,6 +14115,12 @@
    "image": "https://amsterdamalternative.nl/media/content/23543_large.jpg",
    "kind": "event",
    "subtitle": "eMEL, Tamahata, Saditz, No28 · Studios",
+   "lineup": [
+    "eMEL",
+    "Tamahata",
+    "Saditz",
+    "No28"
+   ],
    "source": "ot301",
    "added": "2027-01-01"
   },
@@ -14270,8 +14148,16 @@
    "category": "club",
    "end": "2027-01-30T03:00:00+01:00",
    "status": "normal",
+   "price": "€ 11,00–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/club-night-if__by_skatecafe__cover_photo-01a24101-b299-7ed9-89d0-445f4f3f83cc.jpg",
    "kind": "event",
+   "lineup": [
+    "I-F",
+    "BENNINJA B2B DJ PURPUR (DE)",
+    "FATMUSKA B2B ELLI B (DE)",
+    "JAMES BF B2B PEP",
+    "MALOU"
+   ],
    "source": "skatecafe",
    "added": "2026-12-19"
   },
@@ -14298,6 +14184,7 @@
    "category": "club",
    "end": "2027-01-30T07:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
    "kind": "event",
    "source": "raum",
@@ -14312,8 +14199,15 @@
    "category": "club",
    "end": "2027-01-30T06:30:00+01:00",
    "status": "normal",
+   "price": "€ 15,50–€ 20,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/amz-shannen-sp-awhlkuhn-april222__by_garagenoord__cover_photo-01a297f1-6af9-78e2-8b6d-0dc354790239.jpg",
    "kind": "event",
+   "lineup": [
+    "amz",
+    "Shannen SP",
+    "awhlkuhn",
+    "april222."
+   ],
    "source": "garagenoord",
    "added": "2026-12-19"
   },
@@ -14326,6 +14220,7 @@
    "category": "club",
    "end": "2027-01-30T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 18,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/phia-invites-sandrien-house-set__by_radioradio__cover_photo-01a29915-eac0-7c1c-8a17-952190e7ecef.jpg",
    "kind": "event",
    "source": "radioradio",
@@ -14357,6 +14252,13 @@
    "status": "normal",
    "kind": "event",
    "subtitle": "Jessie Dols, Lucky Done Gone, Paige Tomlinson, S3PPA B2B Mike Momburg, Secret line-up",
+   "lineup": [
+    "Jessie Dols",
+    "Lucky Done Gone",
+    "Paige Tomlinson",
+    "S3PPA B2B Mike Momburg",
+    "Secret line-up"
+   ],
    "source": "shelter",
    "added": "2027-01-01"
   },
@@ -14369,8 +14271,14 @@
    "category": "club",
    "end": "2027-01-30T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1bfff-f10f-73ef-8342-ebd951c9dcee.png",
    "kind": "event",
+   "lineup": [
+    "Teki Latex",
+    "Aems b2b Doa",
+    "Uran B."
+   ],
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -14383,6 +14291,7 @@
    "category": "club",
    "end": "2027-01-30T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 11,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/roadtrip-back-to-early-10s__by_bitterzoet__cover_photo-01a25ff4-8c5f-7189-8c8b-37d7609765c7.jpg",
    "kind": "event",
    "source": "bitterzoet",
@@ -14397,6 +14306,7 @@
    "category": "club",
    "end": "2027-01-30T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 17,50–€ 20,00",
    "image": "https://assets.melkweg.nl/eventpages/68b4dd2f-e952-4f54-9314-7b8b7e924e96/Banner.png",
    "kind": "event",
    "source": "melkweg",
@@ -14414,6 +14324,10 @@
    "price": "€ 18,75",
    "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/2701/ticketShopLogo/blue-1d99.png",
    "kind": "event",
+   "lineup": [
+    "Solit",
+    "Daisey Weweh"
+   ],
    "source": "nachbar",
    "added": "2026-12-30"
   },
@@ -14566,7 +14480,7 @@
    "category": "club",
    "end": "2027-01-30T23:00:00+01:00",
    "status": "normal",
-   "price": "€33,50",
+   "price": "€ 33,50",
    "image": "https://thuishaven.nl/wp-content/uploads/2026/12/30-JAN-2027-V2_POST-scaled.jpg",
    "kind": "event",
    "subtitle": "House",
@@ -15190,8 +15104,18 @@
    "category": "club",
    "end": "2027-01-31T03:00:00+01:00",
    "status": "normal",
+   "price": "€ 11,00–€ 18,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/dam-swindle-dj-kicks-w__by_skatecafe__cover_photo-01a27efd-3b0d-7543-a175-2b0aa6de8838.jpg",
    "kind": "event",
+   "lineup": [
+    "DAM SWINDLE (LIVE)",
+    "DJ POLO (UK)",
+    "ELEVATE",
+    "FENDI",
+    "MAKÈZ",
+    "STORM MOLLISON (UK)",
+    "VALILA"
+   ],
    "source": "skatecafe",
    "added": "2026-12-21"
   },
@@ -15218,8 +15142,14 @@
    "category": "club",
    "end": "2027-01-31T07:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
    "kind": "event",
+   "lineup": [
+    "Garçon",
+    "Nera",
+    "Woody92"
+   ],
    "source": "raum",
    "added": "2026-12-21"
   },
@@ -15232,8 +15162,14 @@
    "category": "club",
    "end": "2027-01-31T06:30:00+01:00",
    "status": "normal",
+   "price": "€ 15,50–€ 20,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/-w-dj-fart-in-the-club-anna-kost-sarkawt-hamad__by_garagenoord__cover_photo-01a297f2-1bd3-7373-97ad-4ff5c24dfa77.jpg",
    "kind": "event",
+   "lineup": [
+    "DJ Fart in the Club",
+    "Anna Kost",
+    "Sarkawt Hamad"
+   ],
    "source": "garagenoord",
    "added": "2026-12-21"
   },
@@ -15260,9 +15196,19 @@
    "category": "club",
    "end": "2027-01-31T06:00:00+01:00",
    "status": "normal",
+   "price": "€ 34,50–€ 57,50",
    "image": "https://assets.melkweg.nl/eventpages/c7fc1c50-e412-4585-8beb-9d1edcc92395/Banner.png",
    "kind": "event",
    "subtitle": "A-Z: Funky QLA / Henry X b2b Piero Farho / Kitty Amor / Mörda / Ricks / Thakzin / Host: Gary Black",
+   "lineup": [
+    "A-Z: Funky QLA",
+    "Henry X b2b Piero Farho",
+    "Kitty Amor",
+    "Mörda",
+    "Ricks",
+    "Thakzin",
+    "Host: Gary Black"
+   ],
    "source": "melkweg",
    "added": "2026-12-21"
   },
@@ -15275,9 +15221,21 @@
    "category": "club",
    "end": "2027-01-31T06:00:00+01:00",
    "status": "normal",
+   "price": "€ 15,00–€ 25,00",
    "image": "https://assets.melkweg.nl/eventpages/f7ccc75a-de38-47c1-93ba-3ac994c3920e/Nieuw-project-(6).jpg",
    "kind": "event",
    "subtitle": "Line-up (a-z): Anouque / Beau Collins / iMarly / Raveyed / RSCL / Rul3 / S3PPA / Tina Turnup / TONY JUNIOR",
+   "lineup": [
+    "Line-up (a-z): Anouque",
+    "Beau Collins",
+    "iMarly",
+    "Raveyed",
+    "RSCL",
+    "Rul3",
+    "S3PPA",
+    "Tina Turnup",
+    "TONY JUNIOR"
+   ],
    "source": "melkweg",
    "added": "2026-12-21"
   },
@@ -15290,8 +15248,13 @@
    "category": "club",
    "end": "2027-01-31T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 9,50–€ 18,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/hannecart-human-space-machine-herve__by_radioradio__cover_photo-01a29927-5c1e-785c-aa38-5a79cda5ac46.jpg",
    "kind": "event",
+   "lineup": [
+    "Hannecart invites Human Space Machine",
+    "Hervé"
+   ],
    "source": "radioradio",
    "added": "2026-12-23"
   },
@@ -15321,6 +15284,13 @@
    "status": "normal",
    "kind": "event",
    "subtitle": "Cam Stockman, Eline, Hidde van Wee, Lucas Alexander, Sonan (all night)",
+   "lineup": [
+    "Cam Stockman",
+    "Eline",
+    "Hidde van Wee",
+    "Lucas Alexander",
+    "Sonan (all night)"
+   ],
    "source": "shelter",
    "added": "2027-01-01"
   },
@@ -15333,8 +15303,13 @@
    "category": "club",
    "end": "2027-01-31T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1bfff-f10f-73ef-8342-ebd951c9dcee.png",
    "kind": "event",
+   "lineup": [
+    "Optimo",
+    "Rubse b2b Thym Flies"
+   ],
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -15346,6 +15321,7 @@
    "url": "https://www.paradiso.nl/programma/ouwe-stijl-is-botergeil/2933939",
    "category": "club",
    "status": "normal",
+   "price": "€ 32,00",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2934967/banner-zonder-tekst.jpg",
    "kind": "event",
    "subtitle": "Early hardcore clubnacht",
@@ -15591,6 +15567,17 @@
    "image": "https://thuishaven.nl/wp-content/uploads/2026/12/31-JAN-2027_POST-2-scaled.jpg",
    "kind": "event",
    "subtitle": "Hard House",
+   "lineup": [
+    "Morgan Seatree 5HRS",
+    "Helena Lauwaert",
+    "Jolani Jhones",
+    "Megra",
+    "Arman John",
+    "Azzurro",
+    "DJ IP b2b Hurts",
+    "HANAA",
+    "The Rocketman"
+   ],
    "source": "thuishaven",
    "added": "2026-12-21"
   },
@@ -15632,6 +15619,7 @@
    "category": "club",
    "end": "2027-01-31T23:00:00+01:00",
    "status": "normal",
+   "price": "€ 21,00–€ 29,00",
    "kind": "event",
    "source": "lofi",
    "added": "2026-12-21"
@@ -15787,19 +15775,6 @@
    "kind": "event",
    "subtitle": "House of Rat",
    "source": "amsterdamalternative",
-   "added": "2026-12-21"
-  },
-  {
-   "id": "mozaiek-12035",
-   "title": "Orchestre Partout Open Mic",
-   "venue": "Podium Mozaïek",
-   "start": "2027-01-31T15:00:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/orchestre-partout-open-mic/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Orchestre Partout e.a.",
-   "source": "mozaiek",
    "added": "2026-12-21"
   },
   {
@@ -16086,6 +16061,11 @@
    "status": "normal",
    "image": "https://img.celebratix.io/files/01a29812-9fb2-7000-bcd9-132ba20708cb",
    "kind": "event",
+   "lineup": [
+    "DEETRON PRESENTS SOULMATE",
+    "DECKA",
+    "LAMIQUE"
+   ],
    "source": "bret",
    "added": "2026-12-22"
   },
@@ -16704,19 +16684,6 @@
    "added": "2026-12-24"
   },
   {
-   "id": "mozaiek-12201",
-   "title": "Çok Tatlı Bi Hikâye",
-   "venue": "Podium Mozaïek",
-   "start": "2027-02-03T20:00:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/cok-tatli-bi-hikaye/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Alper Kul",
-   "source": "mozaiek",
-   "added": "2026-12-24"
-  },
-  {
    "id": "bellevue-5843-202702032000",
    "title": "Populisme de Musical",
    "venue": "Theater Bellevue",
@@ -17201,19 +17168,6 @@
    "added": "2026-12-25"
   },
   {
-   "id": "mozaiek-11915",
-   "title": "Café Kafávis",
-   "venue": "Podium Mozaïek",
-   "start": "2027-02-04T20:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/cafe-kafavis/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Club Classique, Abdelkader Benali & Orchestre Partout · Roots & Wings",
-   "source": "mozaiek",
-   "added": "2026-12-25"
-  },
-  {
    "id": "paradiso-2822089",
    "title": "Mansur Brown",
    "venue": "Tolhuistuin",
@@ -17379,6 +17333,7 @@
    "url": "https://www.melkweg.nl/nl/agenda/altego-05-02-2027",
    "category": "club",
    "status": "sold_out",
+   "price": "€ 22,00",
    "image": "https://assets.melkweg.nl/eventpages/ffaa87e4-dbb8-4bd9-9bb4-c17bcde7c995/270205_Altégo_Banner_16x9.jpg",
    "kind": "event",
    "source": "melkweg",
@@ -17556,6 +17511,7 @@
    "category": "club",
    "end": "2027-02-05T23:00:00+01:00",
    "status": "normal",
+   "price": "€ 25,00–€ 35,00",
    "kind": "event",
    "source": "lofi",
    "added": "2026-12-26"
@@ -17627,19 +17583,6 @@
    "kind": "event",
    "subtitle": "Celebrate the rich tapestry of LGBTQ+ experiences through the power of poetry. · Studio PDZ",
    "source": "zwijger",
-   "added": "2026-12-26"
-  },
-  {
-   "id": "mozaiek-12044",
-   "title": "BECOMING: Adopted",
-   "venue": "Podium Mozaïek",
-   "start": "2027-02-05T20:00:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/becoming-adopted/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Black Silk · Community",
-   "source": "mozaiek",
    "added": "2026-12-26"
   },
   {
@@ -17840,8 +17783,21 @@
    "category": "club",
    "end": "2027-02-06T03:00:00+01:00",
    "status": "normal",
+   "price": "€ 15,00–€ 19,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/tourist-trap-1__by_skatecafe__cover_photo-01a29d55-8829-7496-9f00-b4b8b489fe67.jpg",
    "kind": "event",
+   "lineup": [
+    "BONNE REIJN",
+    "CALLIE REIFF (LIVE",
+    "US)",
+    "HELMOND LANG",
+    "IGOR (LIVE)",
+    "NOT A FAN",
+    "NOYS SOUNDSYSTEM",
+    "THE TEENAGERS (LIVE",
+    "FR)",
+    "TOURIST TRAP SOUNDSYSTEM"
+   ],
    "source": "skatecafe",
    "added": "2026-12-26"
   },
@@ -17856,6 +17812,11 @@
    "status": "normal",
    "image": "https://img.celebratix.io/files/01a27434-4b12-7000-876c-46eed83ea8f2",
    "kind": "event",
+   "lineup": [
+    "DAVID VUNK",
+    "FUNK FUSION",
+    "ROZIE"
+   ],
    "source": "bret",
    "added": "2026-12-26"
   },
@@ -17867,6 +17828,7 @@
    "url": "https://www.paradiso.nl/programma/beats-drums-s-rene-live-with-junya/2955214",
    "category": "club",
    "status": "normal",
+   "price": "€ 20,00",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2957525/HDF25-DJs-NO-LOGO-34.jpg",
    "kind": "event",
    "subtitle": "Summer Dance Forever Weekender 2027",
@@ -17884,6 +17846,12 @@
    "status": "normal",
    "kind": "event",
    "subtitle": "Vulse",
+   "lineup": [
+    "Kara Okay (all night)",
+    "Iris Rijskamp",
+    "Lyrae",
+    "Vulse"
+   ],
    "source": "shelter",
    "added": "2027-01-01"
   },
@@ -17896,6 +17864,7 @@
    "category": "club",
    "end": "2027-02-06T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1bfff-f10f-73ef-8342-ebd951c9dcee.png",
    "kind": "event",
    "source": "sissis",
@@ -17910,6 +17879,7 @@
    "category": "club",
    "end": "2027-02-06T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 20,00",
    "image": "https://assets.melkweg.nl/eventpages/c6ac86c3-3acf-421a-96d3-e97684cd40f3/_2E8A8945.jpg",
    "kind": "event",
    "source": "melkweg",
@@ -17924,6 +17894,7 @@
    "category": "club",
    "end": "2027-02-06T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 25,00–€ 35,00",
    "image": "https://assets.melkweg.nl/eventpages/53c2afee-7250-4c9b-9c36-e9df678efced/270205_JazzyInvites_Banner_16x9.jpg",
    "kind": "event",
    "subtitle": "Line-up TBA",
@@ -18022,10 +17993,19 @@
    "category": "club",
    "end": "2027-02-06T23:00:00+01:00",
    "status": "normal",
-   "price": "€24,50",
+   "price": "€ 24,50",
    "image": "https://thuishaven.nl/wp-content/uploads/2026/12/6-FEB-2027_POST_4-scaled.jpg",
    "kind": "event",
    "subtitle": "House",
+   "lineup": [
+    "Burnski",
+    "Caleb Laurenson",
+    "Dennis Quin",
+    "Eliza Rose b2b La La",
+    "Jesse Maas",
+    "Mat Eclair",
+    "Stefan Meser"
+   ],
    "source": "thuishaven",
    "added": "2026-12-27"
   },
@@ -18233,6 +18213,7 @@
    "category": "club",
    "end": "2027-02-06T23:00:00+01:00",
    "status": "normal",
+   "price": "€ 19,55",
    "image": "https://assets.melkweg.nl/eventpages/5a8c5ccc-4ab6-493d-8559-b0126dd4c29d/VRZ-JAN-FEB-Campagnebeeld.jpg",
    "kind": "event",
    "source": "melkweg",
@@ -18475,19 +18456,6 @@
    "added": "2027-01-01"
   },
   {
-   "id": "mozaiek-12204",
-   "title": "Cem Erdost İleri",
-   "venue": "Podium Mozaïek",
-   "start": "2027-02-06T20:30:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/cem-erdost-ileri/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Een Avond van Authentieke Anatolische Volksmuziek",
-   "source": "mozaiek",
-   "added": "2026-12-27"
-  },
-  {
    "id": "ita-2048",
    "title": "Mami",
    "venue": "Stadsschouwburg (ITA)",
@@ -18552,8 +18520,17 @@
    "category": "club",
    "end": "2027-02-07T03:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,00–€ 17,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/3a402826-67b7-4154-ba4d-0c11af2d586c1796911659-01a26047-f828-752f-a02a-09006529dfb3.jpg",
    "kind": "event",
+   "lineup": [
+    "AYS",
+    "ESTAFÊTE",
+    "FATAMORGANA (LIVE)",
+    "LIKEMINDS (LIVE)",
+    "TOM TRAGO B2B MR WIX",
+    "SHAMIS"
+   ],
    "source": "skatecafe",
    "added": "2026-12-27"
   },
@@ -18580,6 +18557,7 @@
    "category": "club",
    "end": "2027-02-07T07:00:00+01:00",
    "status": "normal",
+   "price": "€ 32,00–€ 35,00",
    "kind": "event",
    "source": "lofi",
    "added": "2026-12-27"
@@ -18596,6 +18574,11 @@
    "image": "https://amsterdamalternative.nl/media/content/23494_large.jpg",
    "kind": "event",
    "subtitle": "Carlos GrabStein, AAKAARA, Dissonvnt · Studios",
+   "lineup": [
+    "Carlos GrabStein",
+    "AAKAARA",
+    "Dissonvnt"
+   ],
    "source": "ot301",
    "added": "2026-12-27"
   },
@@ -18610,6 +18593,12 @@
    "status": "normal",
    "kind": "event",
    "subtitle": "Pauly (all night)",
+   "lineup": [
+    "Boss Priester B2B Reeshy",
+    "Jhobei",
+    "Shanne",
+    "Pauly (all night)"
+   ],
    "source": "shelter",
    "added": "2027-01-01"
   },
@@ -18622,9 +18611,16 @@
    "category": "club",
    "end": "2027-02-07T06:00:00+01:00",
    "status": "normal",
+   "price": "€ 15,00–€ 25,00",
    "image": "https://assets.melkweg.nl/eventpages/9dd78895-f015-4db7-9568-a31c3048d99f/270206_IvyLab_Banner_16x9.jpg",
    "kind": "event",
    "subtitle": "Ivy Lab / Neffa-T / Madam X b2b Thys / Fryware b2b Minnie (Live PA)",
+   "lineup": [
+    "Ivy Lab",
+    "Neffa-T",
+    "Madam X b2b Thys",
+    "Fryware b2b Minnie (Live PA)"
+   ],
    "source": "melkweg",
    "added": "2026-12-27"
   },
@@ -18637,6 +18633,7 @@
    "category": "club",
    "end": "2027-02-07T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 20,00",
    "image": "https://assets.melkweg.nl/eventpages/ed4ac7f8-cfef-4b6f-abec-9de9684a402d/TDJ-Ticketmaster-afbeelding.png",
    "kind": "event",
    "source": "melkweg",
@@ -18651,6 +18648,7 @@
    "category": "club",
    "end": "2027-02-07T05:00:00+01:00",
    "status": "normal",
+   "price": "€ 17,25–€ 23,00",
    "image": "https://assets.melkweg.nl/eventpages/62136bbf-7359-4966-a745-53e7b7be2441/Ola-Brazil-Carnaval-edition.jpg",
    "kind": "event",
    "source": "melkweg",
@@ -18790,8 +18788,15 @@
    "category": "club",
    "end": "2027-02-07T23:00:00+01:00",
    "status": "normal",
+   "price": "€ 26,00–€ 35,00",
    "kind": "event",
    "subtitle": "slotdag Contrarium-weekend · presale vanaf 8 dec 12:00",
+   "lineup": [
+    "Benny Rodrigues",
+    "BSS",
+    "HAAi b2b Young Marco",
+    "MAKAM"
+   ],
    "source": "lofi",
    "added": "2026-12-28"
   },
@@ -18824,19 +18829,6 @@
    "subtitle": "Cheek & Bone",
    "source": "amsterdamalternative",
    "added": "2027-01-01"
-  },
-  {
-   "id": "mozaiek-12042",
-   "title": "VIJF!",
-   "venue": "Podium Mozaïek",
-   "start": "2027-02-07T14:00:00+01:00",
-   "url": "https://podiummozaiek.nl/programma/voorstellingen/vijf/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "OOrkaan · Muziektheater",
-   "source": "mozaiek",
-   "added": "2026-12-28"
   },
   {
    "id": "concertgebouw-7171cc20ac1b",
@@ -19154,6 +19146,7 @@
    "url": "https://www.melkweg.nl/nl/agenda/altego-08-02-2027",
    "category": "club",
    "status": "normal",
+   "price": "€ 22,00",
    "image": "https://assets.melkweg.nl/eventpages/2555b647-8075-425c-9ddc-bcf0735287fb/270205_Altégo_Banner_16x9.jpg",
    "kind": "event",
    "source": "melkweg",
@@ -20157,8 +20150,537 @@
    "price": "€ 7,50–€ 11,50",
    "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/2701/ticketShopLogo/blue-1d99.png",
    "kind": "event",
+   "lineup": [
+    "bambinodj",
+    "rriddim"
+   ],
    "source": "nachbar",
    "added": "2027-01-01"
+  },
+  {
+   "id": "richel-13209",
+   "title": "Betty Friday – vrij-mi-bo cabaret – MC020",
+   "venue": "Theater De Richel",
+   "start": "2027-02-12T17:30:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/betty-friday-vrij-mi-bo-cabaret-mc020-78/",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Kleinkunst, Muziek, Theater",
+   "source": "richel",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "bitterzoet-92e8fbaa-61c2-4488-b694-18da99eb278d",
+   "title": "Juicy | Early Edition | 27+",
+   "venue": "Bitterzoet",
+   "start": "2027-02-12T19:00:00+01:00",
+   "url": "https://bitterzoet.weticket.io/juicy-early-edition-27-2",
+   "category": "music",
+   "end": "2027-02-13T00:00:00+01:00",
+   "status": "normal",
+   "image": "https://weticket.ams3.digitaloceanspaces.com/event/juicy-early-edition-27-2__by_bitterzoet__cover_photo-01a23cb5-0379-7781-9213-e21bac759c46.jpg",
+   "kind": "event",
+   "source": "bitterzoet",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "melkweg-28647",
+   "title": "Fat Dog",
+   "venue": "Melkweg",
+   "start": "2027-02-12T19:00:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/fat-dog-12-02-2027",
+   "category": "jazz",
+   "status": "normal",
+   "image": "https://assets.melkweg.nl/eventpages/9abdb2ae-29ef-4fb0-9b9a-4a8f962ab3a7/FATDOG_PC_EMMATOMA_21.jpg",
+   "kind": "event",
+   "source": "melkweg",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "mezrab-4891",
+   "title": "Mezrab Friday Night Storytelling",
+   "venue": "Mezrab",
+   "start": "2027-02-12T19:00:00+01:00",
+   "url": "https://mezrab.nl/events/mezrab-friday-night-storytelling-2-2027-02-12/",
+   "category": "talk",
+   "end": "2027-02-12T22:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "mezrab",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "splendor-111737521",
+   "title": "KOOKPUNT",
+   "venue": "Splendor",
+   "start": "2027-02-12T19:00:00+01:00",
+   "url": "https://splendor.stager.co/shop/default/events/111737521",
+   "category": "music",
+   "end": "2027-02-13T01:00:00+01:00",
+   "status": "normal",
+   "price": "€ 50,00",
+   "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/32/eventpublicationitem/1481092/270212-SA-LR-KOOKPUNT-Splendor-43ad.jpg",
+   "kind": "event",
+   "source": "splendor",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "tolhuistuin-b4a937150992",
+   "title": "ONE FINE MESS",
+   "venue": "Tolhuistuin",
+   "start": "2027-02-12T19:00:00+01:00",
+   "url": "https://tolhuistuin.nl/evenementen/one-fine-mess-12",
+   "category": "music",
+   "end": "2027-02-12T23:59:00+01:00",
+   "status": "normal",
+   "price": "gratis",
+   "image": "https://tolhuistuin-assets.ams3.cdn.digitaloceanspaces.com/pageheader/Untitled_2026-09-11-113651_ccnq.jpg",
+   "kind": "event",
+   "free": true,
+   "subtitle": "ONE FINE MESS, dance early, sleep great, every second Friday of the month! Rob Manga, Taco Fett & Eelco 5000 will bring great records, you bring the dancing shoes! · IJzaal",
+   "source": "tolhuistuin",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "cinetol-111714299",
+   "title": "De Club Is Stuk - Clubavond",
+   "venue": "Cinetol",
+   "start": "2027-02-12T19:30:00+01:00",
+   "url": "https://Cinetol.stager.co/shop/cinetol-tickets/events/111714299",
+   "category": "music",
+   "end": "2027-02-12T23:59:00+01:00",
+   "status": "normal",
+   "price": "€ 15,25",
+   "image": "https://stager-prod.s3.eu-west-1.amazonaws.com/images/3117/eventpublicationitem/1457870/babs-web-1da6.jpg",
+   "kind": "event",
+   "subtitle": "Babs",
+   "source": "cinetol",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "melkweg-28087",
+   "title": "Alex Sampson",
+   "venue": "Melkweg",
+   "start": "2027-02-12T19:30:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/alex-sampson-12-02-2027",
+   "category": "music",
+   "status": "sold_out",
+   "image": "https://assets.melkweg.nl/eventpages/4a396d49-84a8-4c47-bd49-34fb37bb7ac7/Image.jpg",
+   "kind": "event",
+   "source": "melkweg",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "operaballet-f71463f75503",
+   "title": "Everything Moist Seems Alive",
+   "venue": "Nationale Opera & Ballet",
+   "start": "2027-02-12T19:30:00+01:00",
+   "url": "https://www.operaballet.nl/nationale-opera-ballet/2026-2027/everything-moist-seems-alive",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Studio Boekman",
+   "source": "operaballet",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "paradiso-2952988",
+   "title": "Mr Cutts",
+   "venue": "Paradiso",
+   "start": "2027-02-12T19:30:00+01:00",
+   "url": "https://www.paradiso.nl/programma/mr-cutts/2952988",
+   "category": "music",
+   "status": "sold_out",
+   "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/DSCF4713-1793981921.jpg",
+   "kind": "event",
+   "subtitle": "Producer maakt soulvolle mix van hiphop, samples en elektronische beats",
+   "source": "paradiso",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "qfactory-24dcea97-1d42-470f-a0f0-923ba801b4e3",
+   "title": "Erwin Nyhoff & The Prodigal Sons",
+   "venue": "Q-Factory",
+   "start": "2027-02-12T19:30:00+01:00",
+   "url": "https://q-factory.com/nl/events/erwin-nyhoff-the-prodigal-sons",
+   "category": "music",
+   "status": "normal",
+   "image": "https://a.storyblok.com/f/287632/1200x960/562c446ad2/erwin-nyhoff-en-prodigal-sons-door-stefan-schipper.jpg",
+   "kind": "event",
+   "subtitle": "Blues, Rock · Grote Zaal",
+   "source": "qfactory",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "ita-1191",
+   "title": "Naar het front in Oekraïne - Tommy Wieringa",
+   "venue": "Stadsschouwburg (ITA)",
+   "start": "2027-02-12T19:30:00+01:00",
+   "url": "https://ita.nl/nl/voorstellingen/naar-het-front-in-oekraine-tommy-wieringa",
+   "category": "talk",
+   "end": "2027-02-12T23:23:00+01:00",
+   "status": "normal",
+   "image": "https://media.ita.nl/media/naar-het-front-in-oekraine-landscape-versie-20.png?guid=57e5f649-7c1f-4765-bc7f-cacf8f4edfb0",
+   "kind": "event",
+   "subtitle": "Haagsch College · Perspectief",
+   "source": "ita",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "bijlmerparktheater-1728-202702122000",
+   "title": "Club Guy & Roni invites: Pink Smoke",
+   "venue": "Bijlmer Parktheater",
+   "start": "2027-02-12T20:00:00+01:00",
+   "url": "https://www.bijlmerparktheater.nl/agenda/club-guy-roni-invites-pink-smoke-5tq3",
+   "category": "music",
+   "status": "normal",
+   "price": "€ 16,50–€ 19,00",
+   "image": "https://img.bijlmerparktheater.nl/pWG9x51jrk9-dAcqJ3vbXyAqOOELLz4OQbs5tXpD48o/c:9449:5340:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cuYmlqbG1lcnBhcmt0aGVhdGVyLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxMDU4NF9vcmlnLmpwZw",
+   "kind": "event",
+   "subtitle": "Club Guy & Roni, Poetic Disasters Club en Mohamed Yusuf Boss",
+   "source": "bijlmerparktheater",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "carre-37063",
+   "title": "Severina",
+   "venue": "Carré",
+   "start": "2027-02-12T20:00:00+01:00",
+   "url": "https://carre.nl/voorstelling/severina-2027",
+   "category": "music",
+   "end": "2027-02-12T21:40:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "concert internationaal",
+   "source": "carre",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "roodebioscoop-e19fc5b1f531",
+   "title": "Nitrate Movie Nights & Amsterdam BeatClub present: The Return of the Living Death!",
+   "venue": "De Roode Bioscoop",
+   "start": "2027-02-12T20:00:00+01:00",
+   "url": "https://www.roodebioscoop.nl/nitrate-movie-nights-amsterdam-beatclub-present-the-return-of-the-living-death",
+   "category": "music",
+   "status": "normal",
+   "price": "€ 16,00",
+   "kind": "event",
+   "source": "roodebioscoop",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "delamar-fred-van-leer-202702122000",
+   "title": "Fred van Leer",
+   "venue": "DeLaMar",
+   "start": "2027-02-12T20:00:00+01:00",
+   "url": "https://delamar.nl/voorstellingen/fred-van-leer/2027-02-12-2000/",
+   "category": "theatre",
+   "status": "normal",
+   "price": "vanaf € 19,50",
+   "image": "https://delamar.nl/media/1swmpngd/fred-van-leer-ik-weet-het-even-niet-c-daeloshots.jpg",
+   "kind": "event",
+   "subtitle": "Ik weet het eigenlijk niet",
+   "source": "delamar",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "meervaart-feico-deutekom-202702122000",
+   "title": "Feico Deutekom",
+   "venue": "Meervaart",
+   "start": "2027-02-12T20:00:00+01:00",
+   "url": "https://meervaart.nl/agenda/feico-deutekom",
+   "category": "music",
+   "end": "2027-02-12T22:00:00+01:00",
+   "status": "normal",
+   "price": "€ 20",
+   "image": "https://media.meervaart.nl/019dd430-42cc-7907-b76e-1e9920947f62/ph-glass-f-deutekom-fotograaf-janiek-dam?crop=3407%2C2555%2C216%2C0&scale=1920&optimizer=image",
+   "kind": "event",
+   "subtitle": "Philip Glass 90 jaar",
+   "source": "meervaart",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "zwijger-van-harte-gecondoleerd",
+   "title": "Special: Van Harte Gecondoleerd",
+   "venue": "Pakhuis de Zwijger",
+   "start": "2027-02-12T20:00:00+01:00",
+   "url": "https://dezwijger.nl/programma/van-harte-gecondoleerd",
+   "category": "theatre",
+   "status": "normal",
+   "image": "https://images.intuitive.nl/unsafe/330x190/smart/https://admin.dezwijger.nl/wp-content/uploads/2026/12/image1.jpeg",
+   "kind": "event",
+   "subtitle": "De theatervoorstelling over rouw, zonder zwart randje. · Grote Zaal PDZ",
+   "source": "zwijger",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "ita-2107",
+   "title": "Mohamed Al Tayeb & Amsterdams Andalusisch Orkest",
+   "venue": "Stadsschouwburg (ITA)",
+   "start": "2027-02-12T20:00:00+01:00",
+   "url": "https://ita.nl/nl/voorstellingen/mohamed-al-tayeb-amsterdams-andalusisch-orkest",
+   "category": "music",
+   "end": "2027-02-12T23:23:00+01:00",
+   "status": "normal",
+   "image": "https://media.ita.nl/media/mohamed-al-tayeb_aao_campagnebeeld.jpeg?guid=ad469be0-0c6a-41c0-96f0-e9fcb8118458",
+   "kind": "event",
+   "subtitle": "Mohamed Al Tayeb & Amsterdams Andalusisch Orkest · Muziek",
+   "source": "ita",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "bellevue-6034-202702122000",
+   "title": "Habibi & NOTHING TASTES AS GOOD AS SKINNY FEELS",
+   "venue": "Theater Bellevue",
+   "start": "2027-02-12T20:00:00+01:00",
+   "url": "https://www.theaterbellevue.nl/agenda/habibi-nothing-tastes-as-good-as-skinny-feels-drcf",
+   "category": "comedy",
+   "status": "normal",
+   "price": "€ 20,00",
+   "image": "https://img.theaterbellevue.nl/DSW3yncf94K_iWM4lgt14Vj6fpQ5siN-k69Qeu8AM3k/c:1920:1085:fp:0.5:0.33/s:690:390:1/format:png/aHR0cHM6Ly93d3cudGhlYXRlcmJlbGxldnVlLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWczMjI1OF9vcmlnLnBuZw",
+   "kind": "event",
+   "subtitle": "Mohamed Abd El Hafeez & Mika Peeters",
+   "source": "bellevue",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "westergas-c70c820e7eb7",
+   "title": "Singlz F##k Valentine – Amsterdam",
+   "venue": "Westergas",
+   "start": "2027-02-12T20:00:00+01:00",
+   "url": "https://www.westweelde.nl/events/singlz-f-k-valentine-amsterdam-2027-02-12",
+   "category": "club",
+   "end": "2027-02-13T01:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "WestWeelde - De Club",
+   "source": "westergas",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "kleinekomedie-3465-202702122015",
+   "title": "Kim Karssen",
+   "venue": "De Kleine Komedie",
+   "start": "2027-02-12T20:15:00+01:00",
+   "url": "https://www.dekleinekomedie.nl/agenda/kim-karssen-shg6",
+   "category": "comedy",
+   "status": "normal",
+   "price": "€ 14,00–€ 25,00",
+   "image": "https://img.dekleinekomedie.nl/B8VTboTRQFnfyvwVhD_fxB_vvB2d9S0tW5VMuDXEr_A/c:7817:4418:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNzMzN19vcmlnLmpwZw",
+   "kind": "event",
+   "subtitle": "God is een snotje - première",
+   "source": "kleinekomedie",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "concertgebouw-ae1ed6c59057",
+   "title": "HearAndNow speelt het Pianokwintet van Schumann",
+   "venue": "Het Concertgebouw",
+   "start": "2027-02-12T20:15:00+01:00",
+   "url": "https://www.concertgebouw.nl/concerten/46302750-hearandnow-speelt-het-pianokwintet-van-schumann",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "source": "concertgebouw",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "meervaart-rayen-panday-202702122015",
+   "title": "Rayen Panday",
+   "venue": "Meervaart",
+   "start": "2027-02-12T20:15:00+01:00",
+   "url": "https://meervaart.nl/agenda/rayen-panday",
+   "category": "comedy",
+   "end": "2027-02-12T23:00:00+01:00",
+   "status": "normal",
+   "price": "€ 27,50",
+   "image": "https://media.meervaart.nl/019dafd5-fc64-7434-a422-645207b4ff50/rayen-panday-grip-anne-van-zantwijk-sjoerd-van-heumen-1?crop=3555%2C2666%2C0%2C132&scale=1920&optimizer=image",
+   "kind": "event",
+   "subtitle": "Grip",
+   "source": "meervaart",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "muziekgebouw-15606-202702122015",
+   "title": "Die schöne Müllerin",
+   "venue": "Muziekgebouw aan 't IJ",
+   "start": "2027-02-12T20:15:00+01:00",
+   "url": "https://www.muziekgebouw.nl/nl/agenda/die-schone-mullerin-bzgq",
+   "category": "music",
+   "status": "normal",
+   "image": "https://img.muziekgebouw.nl/zut0szF_VjvLkl03R9lx-CrToiNssQbLGPthYmZXsDM/c:4096:2315:nowe:0:1540/s:690:390:1/aHR0cHM6Ly93d3cubXV6aWVrZ2Vib3V3Lm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWc4NDM3OV9vcmlnLmpwZWc",
+   "kind": "event",
+   "subtitle": "Matthias Goerne + Alexander Schmalcz",
+   "source": "muziekgebouw",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "orgelpark-969466282ac0",
+   "title": "Olivier Latry",
+   "venue": "Orgelpark",
+   "start": "2027-02-12T20:15:00+01:00",
+   "url": "https://www.orgelpark.nl/agenda/olivier-latry",
+   "category": "music",
+   "status": "normal",
+   "kind": "event",
+   "source": "orgelpark",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "bimhuis-e6d1b4e3255f",
+   "title": "OLA TUNJI",
+   "venue": "Bimhuis",
+   "start": "2027-02-12T20:30:00+01:00",
+   "url": "https://www.bimhuis.nl/agenda/ola-tunji/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Saxofonist Ornella Noulet en haar band uit Brussel wijden zich aan jazz met een spirituele en politieke lading.",
+   "source": "bimhuis",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "frascati-2525-202702122030",
+   "title": "Best wel jammer als je hier niet bij bent",
+   "venue": "Frascati",
+   "start": "2027-02-12T20:30:00+01:00",
+   "url": "https://www.frascatitheater.nl/nl/agenda/best-wel-jammer-als-je-hier-niet-bij-bent-8l2y",
+   "category": "theatre",
+   "status": "normal",
+   "price": "€ 14,00–€ 20,00",
+   "image": "https://img.frascatitheater.nl/u8JZjKMkGCUJqim9wEGgrK-Doo3iL8sZrvsiJOhiJE0/c:3000:1695:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cuZnJhc2NhdGl0aGVhdGVyLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcyMDM3Ml9vcmlnLmpwZw",
+   "kind": "event",
+   "subtitle": "Theater Artemis & Theater Basel",
+   "source": "frascati",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "paradiso-2916053",
+   "title": "Chat Pile",
+   "venue": "Paradiso",
+   "start": "2027-02-12T20:30:00+01:00",
+   "url": "https://www.paradiso.nl/programma/chat-pile/2916053",
+   "category": "music",
+   "status": "normal",
+   "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/Bayley-Hanes-1.jpg",
+   "kind": "event",
+   "subtitle": "Bijtende sludgemetalband maakt nieuw album als genadeloze weergave van een wereld in verval",
+   "source": "paradiso",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "paradiso-2910807",
+   "title": "Fulu Miziki",
+   "venue": "Tolhuistuin",
+   "start": "2027-02-12T20:30:00+01:00",
+   "url": "https://www.paradiso.nl/programma/fulu-miziki/2910807",
+   "category": "music",
+   "status": "normal",
+   "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/fulumizikoi.jpg",
+   "kind": "event",
+   "subtitle": "Afrofuturistische grooves uit Congo",
+   "source": "paradiso",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "rialto-2218",
+   "title": "The 36th Chamber of Shaolin - Rumble in Hong Kong (Met inleiding)",
+   "venue": "Rialto De Pijp",
+   "start": "2027-02-12T21:15:00+01:00",
+   "url": "https://depijp.rialtofilm.nl/nl/films/the-36th-chamber-of-shaolin-rumble-in-hong-kong",
+   "category": "film",
+   "end": "2027-02-12T23:21:00+01:00",
+   "status": "normal",
+   "image": "https://depijp.rialtofilm.nl/prod/media/36th-chamber-of-shaolin.jpg?guid=3ecf908d-e762-4040-920f-0b33bf6b4cac",
+   "kind": "event",
+   "source": "rialto",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "paradiso-2944377",
+   "title": "BINA.",
+   "venue": "Paradiso",
+   "start": "2027-02-12T22:00:00+01:00",
+   "url": "https://www.paradiso.nl/programma/bina/2944377",
+   "category": "music",
+   "status": "normal",
+   "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/BINA-1792163614.jpg",
+   "kind": "event",
+   "subtitle": "Alternatieve r&b, neo-soul en postpunk uit Londen",
+   "source": "paradiso",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "raum-e_pqrxm",
+   "title": "12+13 FEBRUARY SPIELRAUM Weekender",
+   "venue": "Club RAUM",
+   "start": "2027-02-12T23:00:00+01:00",
+   "url": "https://www.clubraum.nl/events/12-13-february-spielraum-weekender",
+   "category": "club",
+   "end": "2027-02-14T07:00:00+01:00",
+   "status": "normal",
+   "price": "€ 13,50",
+   "image": "https://img.celebratix.io/files/01a0b39c-8421-7000-8b5d-1051aa1689f6",
+   "kind": "event",
+   "source": "raum",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "lofi-406a3861dc6a",
+   "title": "Lofi by Jyoty",
+   "venue": "Lofi",
+   "start": "2027-02-12T23:00:00+01:00",
+   "url": "https://weeztix.shop/jxqqxqrd",
+   "category": "club",
+   "end": "2027-02-13T06:00:00+01:00",
+   "status": "normal",
+   "price": "€ 29,00",
+   "kind": "event",
+   "source": "lofi",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "shelter-20270212",
+   "title": "Luuk van Dijk (all night), TBA",
+   "venue": "Shelter",
+   "start": "2027-02-12T23:00:00+01:00",
+   "url": "https://www.fourvenues.com/shelter-amsterdam/UYIL",
+   "category": "club",
+   "end": "2027-02-13T06:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "pre-sale via link in bio",
+   "source": "shelter",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "sissis-14afd629-a19d-4648-8450-af437cfb08bc",
+   "title": "Sissi's Friday w/ Omnibus Collective",
+   "venue": "Sissi's",
+   "start": "2027-02-12T23:00:00+01:00",
+   "url": "https://sissisamsterdam.weticket.io/sissis-friday-w-omnibus-collective",
+   "category": "club",
+   "end": "2027-02-13T04:00:00+01:00",
+   "status": "normal",
+   "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1bfff-f10f-73ef-8342-ebd951c9dcee.png",
+   "kind": "event",
+   "source": "sissis",
+   "added": "2027-01-02"
+  },
+  {
+   "id": "paradiso-2958707",
+   "title": "Freddi invites x No Entry",
+   "venue": "Paradiso",
+   "start": "2027-02-12T23:59:00+01:00",
+   "url": "https://www.paradiso.nl/programma/no-entry/2958707",
+   "category": "club",
+   "status": "normal",
+   "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/no-entry-press-1796225725.jpg",
+   "kind": "event",
+   "subtitle": "Clubnacht met house, tech house, hard house en trance",
+   "source": "paradiso",
+   "added": "2027-01-02"
   }
  ]
 }

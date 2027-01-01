@@ -139,10 +139,6 @@
   "price": "€ 13,50–€ 20,00",
   "checked": "2027-01-02"
  },
- "https://sissisamsterdam.weticket.io/sissis-friday-w-omnibus-collective": {
-  "price": "€ 13,50–€ 20,00",
-  "checked": "2027-01-02"
- },
  "https://sissisamsterdam.weticket.io/sissis-saturday-by-tonno-disko-friends": {
   "price": "€ 13,50–€ 20,00",
   "checked": "2027-01-02"
@@ -189,173 +185,94 @@
  },
  "https://www.clubraum.nl/events/12-13-february-spielraum-weekender": {
   "price": "€ 13,50",
-  "about": "Doors are open from 23:00 to 05:00 on Friday night. Doors reopen Saturday morning at 08:00 till 05:00 at night.",
-  "lineup": [
-   "Answer Code Request",
-   "Cobahn",
-   "Fafi Abdel Nour",
-   "Luigi Tozzi (live)",
-   "Sandrien",
-   "Valley Dolly",
-   "DJ MARIA.",
-   "Katy De Jesus",
-   "Lea Occhi",
-   "Magdō",
-   "Mary Lake",
-   "Mike Servito",
-   "Randomer",
-   "RÆZA",
-   "Rob Manga",
-   "SALOME",
-   "Virginia"
-  ],
   "checked": "2027-01-02"
  },
  "https://www.clubraum.nl/events/alex-kassian-all-night-long": {
   "price": "€ 13,50",
-  "about": null,
   "checked": "2027-01-02"
  },
  "https://www.clubraum.nl/events/altinbass-all-night-long": {
   "price": "€ 13,50",
-  "about": null,
   "checked": "2027-01-02"
  },
  "https://www.clubraum.nl/events/amore": {
   "price": "€ 13,50",
-  "about": "A Sunday morning around the Turkish breakfast table, the way it's meant to be: slow, loud and generous.",
   "checked": "2027-01-02"
  },
  "https://www.clubraum.nl/events/blanka-i-ro-norbak": {
   "price": "€ 13,50",
-  "about": null,
   "checked": "2027-01-02"
  },
  "https://www.clubraum.nl/events/eric-cloutier-gnmr-namer": {
   "price": "€ 13,50",
-  "about": null,
   "checked": "2027-01-02"
  },
  "https://www.clubraum.nl/events/garcon-nera-woody92": {
   "price": "€ 13,50",
-  "about": null,
   "checked": "2027-01-02"
  },
  "https://www.clubraum.nl/events/onward-48h": {
   "price": "€ 13,50",
-  "about": "Our NYD party is back, and this year it’s twice as nice! Starting just one hour after midnight, we dance ONWARD for a full 48 hours into the unknown.",
-  "lineup": [
-   "36framez",
-   "Amanda Mussi",
-   "Amoral",
-   "Andy Martin",
-   "Bashkka",
-   "Byron Yeates",
-   "Delano Legito",
-   "DJ Pete aka Substance",
-   "Doppelgang",
-   "Fafi Abdel Nour",
-   "Faustin",
-   "Human Space Machine",
-   "Ignez",
-   "ISAbella",
-   "Jasmín",
-   "Jen Cardini",
-   "Josey Rebelle",
-   "Karina Schneider",
-   "Loradeniz",
-   "Moxie",
-   "Nelly",
-   "nthng",
-   "Oceanic",
-   "Paurro",
-   "Phase Fatale",
-   "Rachel Noon",
-   "Spray",
-   "Talismann",
-   "Twiena",
-   "Zeynep"
-  ],
   "checked": "2027-01-02"
  },
  "https://www.clubraum.nl/events/qeone-5yrs": {
   "price": "€ 13,50",
-  "about": "Polygonia's label celebrates 5 years at Club RAUM.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/40up-lets-dance-again/2959149": {
   "price": "€ 20,20",
-  "about": "Op vrijdag 15 januari 2027 keert 40UP terug naar Paradiso Amsterdam! De iconische poptempel waar zij al zoveel onvergetelijke avonden mochten beleven én de plek waar het voor 40UP allemaal begon.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/b-movie-lust-sound-in-west-berlin/2967454": {
   "price": "€ 15,00",
-  "about": "In 1978 verhuisde de uit Manchester afkomstige punker Mark Reeder naar West-Berlijn, waar hij midden in de actie belandde: Factory Records, Einstürzende Neubauten, Malaria!, Nick Cave en de eerste kiemen van de techno. B-Movie is zijn wilde reis door een ommuurde stad die nooit sliep.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/beats-drums-s-rene-live-with-junya/2955214": {
   "price": "€ 20,00",
-  "about": "On Friday 5 February, we're serving up a DJ set with a live twist! Dutch DJ/producer S!RENE will hit the decks alongside Junya on percussion, blending his eclectic sounds with live rhythms.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/day16/2962528": {
   "price": "€ 10,50",
-  "about": "Nieuw jaar, nieuwe voornemens, nieuwe routines. Maar wie zegt dat je je eraan moet houden? Op 16 januari 2027 neemt DAY 16 Parallel over en nodigt je uit om je gewoontes even los te laten. Eén nacht lang geen alledaagse sleur.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/dip-club-kids-presentsluxtura/2962834": {
   "price": "€ 6,50",
-  "about": "Club Kids & Common Culture presenteren: LUXTURA op donderdag 14 januari in de Kelder van Paradiso. Je bent uitgenodigd in een droomwereld, waar mensen en kunst met elkaar verweven zijn.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/distant/2941885": {
   "price": "€ 28,20",
-  "about": "De Nederlandse deep house-producer en dj Mees Salomé leerde zichzelf op jonge leeftijd gitaar, piano en drums spelen en stortte zich op zijn zeventiende op muziekproductie. Al snel volgde een EP-release op Filth on Acid, het label van Reinier Zonneveld.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/iconic/2924506": {
   "price": "€ 10,50",
-  "about": "Van Lowlands tot de grootste Pride afterparties en knallende nachten in Paradiso en TivoliVredenburg: ICONIC brengt de beste queer pop van dit moment weer naar Mokum.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/indiesleaze/2962732": {
   "price": "€ 10,50",
-  "about": "Paradiso's clubnacht INDIESLEAZE neemt je mee op een nostalgische trip naar de rauwe energie van de vroege jaren 2000: electroclash, indie, nu-disco, pop, electro en dance-punk. Maar dit is geen throwback: het is een rebelse remix van toen en nu.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/la-casa-del-perreo/2965022": {
   "price": "€ 12,50",
-  "about": "La Casa del Perreo keert op zaterdag 23 januari terug naar Parallel en we starten het jaar goed: een nacht gevuld met reggaeton en perreo met een line-up met de meest dynamische selectors uit de Latin scene.",
-  "checked": "2027-01-02"
- },
- "https://www.paradiso.nl/programma/no-entry/2958707": {
-  "price": "€ 33,95",
-  "about": "No Entry is een Amsterdams collectief dat clubavonden organiseert voor de mensen die blijven tot de lichten aangaan. Het is opgericht door vijf vrienden uit de Amsterdamse horeca-, evenementen- en productiesector. Zij brengen house, tech-house en hard house naar unieke locaties in Amsterdam.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/ouwe-stijl-is-botergeil/2933939": {
   "price": "€ 32,00",
-  "about": "Op 30 januari strijkt het early hardcore circus van Ouwe Stijl is Botergeil opnieuw neer in de muziektempel van Nederland: Paradiso Amsterdam.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/paradisos-studentendisco/2952660": {
   "price": "€ 5,50",
-  "about": "Geen kans op de woningmarkt, maar op de dansvloer ligt de stad weer even aan je voeten. Welkom bij Paradiso's Studentendisco, de nieuwste studentenavond van Amsterdam.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/pax-romana-x-prncptl-ritvs-corporis-ii/2954974": {
   "price": "€ 28,20",
-  "about": "Once again, two forces converge beneath the stained glass of Paradiso on January 23rd, 2027! Through music, performance & encounters, we explore the boundaries of pleasure, identity and expression. A space to play with who we are, how we feel and to celebrate the many ways of being human.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/special-social-club/2955358": {
   "price": "€ 5,00",
-  "about": "Tijdens deze avond wordt extra rekening gehouden met bezoekers met een beperking. De Special Social Club zorgt ervoor dat mensen met een beperking niet beperkt worden om van het leven te genieten.",
   "checked": "2027-01-02"
  },
  "https://www.paradiso.nl/programma/we-love-00s/2962723": {
   "price": "€ 10,50",
-  "about": "Ook in het nieuwe jaar stap je in Paradiso weer in de Y2K-tijdmachine tijdens We Love 00s. De muziek in de Grote Zaal is één grote no-skip playlist: van pop, r&b en hiphop tot rock en indie. Denk aan Kesha, Britney en de Sugababes, maar net zo goed aan Muse, Arctic Monkeys en Linkin Park.",
   "checked": "2027-01-02"
  }
 }
