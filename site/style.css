@@ -1127,3 +1127,5 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .hs-head { display: flex; align-items: center; gap: 15px; margin-bottom: 14px; }
 .hs-head img { flex: none; border-radius: 14px; }
 .hs-head h2 { margin: 0; }
+/* Pils map being drawn before the tab is opened (pils.js warm) */
+.pils-view.warming { display: block !important; position: fixed; left: 16px; right: 16px; top: var(--header-h, 68px); z-index: -1; visibility: hidden; pointer-events: none; }

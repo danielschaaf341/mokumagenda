@@ -993,6 +993,7 @@
   }
 
   async function render() {
+    $("#map-view").classList.remove("warming");
     bind();
     try { await load(); } catch (e) {
       console.error(e);
@@ -1026,8 +1027,13 @@
 
   // background warm-up (app.js preloadPils): cafés + prices, and the map style into the HTTP cache
   function preload() {
-    load().catch(() => {});
-    if (window.maplibregl) fetch("https://tiles.openfreemap.org/styles/positron").catch(() => {});
+    load().then(() => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 2000 }) : warm()), 400), () => {});
+  }
+  // the whole map is already drawn behind the scenes (invisible, real size), so the tab opens at once (user wish Jan 2027)
+  function warm() {
+    if (map || mode !== "map" || document.documentElement.dataset.view === "map") return;
+    $("#map-view").classList.add("warming");
+    try { initMap(); drawMarkers(); } catch (e) { console.warn(e); $("#map-view").classList.remove("warming"); }
   }
   window.PilsMap = { render, preload, add: () => { if (!$("#pils-sheet").hidden && addMode) return; setAddMode(false); openAdd(); } };
 })();

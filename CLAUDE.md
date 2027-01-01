@@ -186,7 +186,7 @@ Saving events (☆, "Alleen bewaard") was removed on 23 Dec 2026 (user wish); ol
 Crowd-sourced beer prices: "what does a vaasje cost in every café in Amsterdam" (user idea Dec 2026; the event
 map was hardly used – it is kept on branch `bewaard/eventkaart-2026-12` to restore). `?view=pils` (old `?view=kaart`
 links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 1.9.4 + `site/pils/config.js` +
-`site/pils.js` – in the background ~1.5 s after the agenda shows (`preloadPils`, also cafés/prices/map style; skipped with data saver), so the tab opens fast. Agenda filters are hidden in this view. Details and setup: `pils/README.md`.
+`site/pils.js` – in the background ~1.5 s after the agenda shows (`preloadPils`, also cafés/prices; then the whole map is drawn invisibly at its real size, `warm()` + `.warming`, user wish Jan 2027; skipped with data saver), so the tab opens fast. Agenda filters are hidden in this view. Details and setup: `pils/README.md`.
 - Cafés: `site/pils/places.json` (~770; OSM amenity=bar|pub|biergarten|nightclub + craft=brewery with a name, plus
   the agenda's own venues from venues.json – Pllek, Paradiso, … are often tagged restaurant/theatre in OSM – with
   id "u-"+uuid5; seeded by `pils/fetch_places.py`, OSM addr:* → "addr"; ODbL attribution) + cafés visitors add
