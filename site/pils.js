@@ -846,6 +846,7 @@
     $("#pils-map").hidden = m !== "map";
     $("#pils-list").hidden = m !== "list";
     $("#pils-find").hidden = m !== "map";
+    $("#pils-mode").hidden = layer === "quiz";                 // Top is about beer prices only (user wish Jan 2027)
     if (m !== "map") findOpen(false);
     $("#pils-all-wrap").hidden = m !== "map" || layer === "quiz";                  // the top list has no search bar (user wish Dec 2026)
     if (m === "map" && map) requestAnimationFrame(() => map.invalidateSize());

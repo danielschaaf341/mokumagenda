@@ -1102,3 +1102,4 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .qz-beer { display: flex; justify-content: space-between; width: 100%; margin-top: 14px; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); }
 .qz-beer span { color: var(--muted); }
 .qz-src { margin: 12px 0 0; color: var(--muted); font-size: .8rem; }
+.pils-seg[hidden] { display: none; }

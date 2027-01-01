@@ -61,7 +61,7 @@ const EN_TEXT = {
   "Kies het café, of tik een café op de kaart aan.": "Pick the bar, or tap one on the map.",
   "Café staat er niet bij? Zet het op de kaart": "Bar not listed? Put it on the map",
   "Pils": "Beer",
-  "Wat kost een vaasje?": "What does a beer cost?", "Waar is een pubquiz?": "Where is a pub quiz?", "Bierprijs": "Beer price", "Pubquiz": "Pub quiz",
+  "Wat kost een vaasje?": "What does a beer cost?", "Waar kun je quizzen?": "Where can you play?", "Bierprijs": "Beer price", "Pubquiz": "Pub quiz",
   "Wat staat er op de kaart": "What the map shows", "Zoek quizcafé": "Find a quiz bar", "elke week": "every week", "om de week": "every other week",
   "1e": "1st", "2e": "2nd", "3e": "3rd", "4e": "4th", "laatste": "last", "en": "and", "van de maand": "of the month", "per team": "per team",
   "vanavond": "tonight", "vandaag": "today", "morgen": "tomorrow", "Begintijd staat niet op de site": "The site gives no starting time",
@@ -621,9 +621,9 @@ function render() {
 // ---------------------------------------------------------------- header title, tab bar, filter badge
 function renderChrome() {
   const quiz = document.documentElement.dataset.pils === "quiz";
-  const h1 = tr(state.view === "feedback" ? "Wat mis je?" : state.view === "map" ? "Pils" : state.view === "week" ? "Week" : "Agenda");
+  const h1 = tr(state.view === "feedback" ? "Wat mis je?" : state.view === "map" ? (quiz ? "Pubquiz" : "Pils") : state.view === "week" ? "Week" : "Agenda");
   $("#top-h1").textContent = h1;
-  $("#top-sub").textContent = state.view === "map" ? tr(quiz ? "Waar is een pubquiz?" : "Wat kost een vaasje?") : state.view === "feedback"
+  $("#top-sub").textContent = state.view === "map" ? tr(quiz ? "Waar kun je quizzen?" : "Wat kost een vaasje?") : state.view === "feedback"
     ? "Feedback" : fmtDay.format(keyToDate(todayKey()));
   $("#cats").hidden = state.view === "map" || state.view === "feedback";   // agenda filters don't apply there
   $("#pils-plus").hidden = state.view !== "map" || quiz;   // quizzes come from our own search: nothing to add (user wish Jan 2027)
