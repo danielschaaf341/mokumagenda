@@ -226,6 +226,7 @@ real dates, four weeks ahead, next to the search (`drawDays`, user choice 1 Jan 
 Button "Alleen Engels" bottom left (`onlyEn`, remembered, off by default; user wish) keeps only quizzes whose `lang` has EN. Data: `site/pils/quizzes.json`, filled by our own weekly search of ~800 café sites + Instagram (Graph API) in `pils/quiz/`
 (README.md there; workflow quiz.yml; reviewed by the scheduled Claude task). No way for visitors to add one (user wish): "+ Plek toevoegen" and Kaart/Top are hidden in this layer
 and the page title reads "Pubquiz" (user wish).
+The café sheet shows the beer price under the address when it is known (user choice); a tap opens the café in Bierprijs.
 Share link: `?view=pils&laag=quiz&cafe=<id>`.
 
 `venues.json` (venue coordinates) is still kept up to date for the agenda data (`unmapped_venues`), but no view

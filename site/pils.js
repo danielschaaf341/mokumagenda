@@ -365,18 +365,23 @@
     });
     const s = score(c.id);
     const listed = list.some((x) => x.q.listed);
+    // the beer price, only when we have one (mockup A, user choice Jan 2027); a tap opens the café in the Bierprijs layer
+    const beer = s ? el("button", { class: "qz-beer" + (isOld(s.last) ? " old" : ""), type: "button", onclick: () => { setLayer("beer"); openPlace(c.id); } }) : null;
+    if (beer) {
+      beer.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 8h10l-1 13H7z"/><path d="M16 11h2.5a2 2 0 0 1 2 2v2.5a2 2 0 0 1-2 2h-3"/><path d="M6 8a2.5 2.5 0 0 1 .5-5c1-1.5 3.5-1.5 4.5 0 1.5-1 4 0 4 2a1.8 1.8 0 0 1 1 3"/></svg>';
+      beer.append(el("b", { text: eur(prices.get(c.id)[s.size].price) }), el("span", { text: sizeWord(s.size) }));
+    }
     sheet(el("div", { class: "ps-head" },
-      el("div", { class: "ps-name" }, el("h2", { class: "ps-title", text: c.name }), el("p", { class: "ps-sub", text: c.addr || "" })),
+      el("div", { class: "ps-name" }, el("h2", { class: "ps-title", text: c.name }), el("p", { class: "ps-sub", text: c.addr || "" }), beer),
       el("div", { class: "ps-icons" },
         iconBtn("route", tr("Route"), { href: mapsLink(c), target: "_blank", rel: "noopener" }),
         iconBtn("share", tr("Delen"), { onclick: () => shareCafe(c, "quiz") }),
         iconBtn("close", tr("Sluiten"), { onclick: closeSheet }))),
       ...blocks,
       el("a", { class: "ps-go qz-link", href: c.url, target: "_blank", rel: "noopener", text: tr("Info en aanmelden") }),
-      s ? el("button", { class: "qz-beer", type: "button", onclick: () => { setLayer("beer"); openPlace(c.id); } },
-        el("span", { text: sizeName(s.size) }), el("b", {}, ...priceKids(s))) : null,
       el("p", { class: "qz-src", text: `${tr(listed ? "Volgens pubquiznederland.nl" : /instagram\.com/.test(c.url) ? "Volgens de Instagram van het café" : "Volgens de site van het café")} · ${tr("gecheckt op")} ${fmtDayMonth.format(new Date(quizUpdated + "T12:00"))}` }));
     requestAnimationFrame(() => focusMap(c));
+    setTimeout(() => focusMap(c), 400);                     // again once a map move (shared link, search) has settled
   }
   // Bierprijs | Pubquiz, floating on the map (mockup A, user choice Jan 2027)
   function setLayer(l) {

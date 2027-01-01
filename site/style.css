@@ -1111,7 +1111,8 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .qz-facts { margin: 4px 0 0; }
 .qz-info { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
 .qz-link { display: grid; place-items: center; margin-top: 16px; text-decoration: none; }
-.qz-beer { display: flex; justify-content: space-between; width: 100%; margin-top: 14px; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); }
-.qz-beer span { color: var(--muted); }
+.qz-beer { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; margin-top: 10px; padding: 0 12px 0 9px; border: 0; border-radius: 10px; background: var(--beer); color: var(--beer-ink); font-size: 15px; }
+.qz-beer.old { opacity: .6; }
+.qz-beer span { opacity: .8; }
 .qz-src { margin: 12px 0 0; color: var(--muted); font-size: .8rem; }
 .pils-seg[hidden] { display: none; }
