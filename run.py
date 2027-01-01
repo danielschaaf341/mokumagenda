@@ -52,7 +52,7 @@ def _event_from_dict(d: dict) -> Event:
 
 
 AGGREGATORS = {"jazzin", "amsterdamalternative", "instagram"}   # lose against a venue's own scraper
-OVERRIDE_FIELDS = {"title", "subtitle", "category", "status", "kind", "price", "venue", "url", "lineup"}
+OVERRIDE_FIELDS = {"title", "subtitle", "category", "status", "kind", "price", "venue", "url", "lineup", "genre", "about"}
 
 
 def load_overrides() -> dict[str, dict]:
@@ -167,6 +167,7 @@ def dedupe(events: list[Event]) -> list[Event]:
                     keep.image = keep.image or other.image
                     keep.subtitle = keep.subtitle or other.subtitle
                     keep.lineup = keep.lineup or other.lineup
+                    keep.genre, keep.about = keep.genre or other.genre, keep.about or other.about
                     log.debug("duplicate: %s (%s) = %s (%s)", other.title, other.source, keep.title, keep.source)
     if drop:
         log.info("merged %d cross-source duplicates", len(drop))

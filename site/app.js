@@ -562,6 +562,7 @@ function openPoster(ev, from) {
   const x = mk("button", "pv-btn pv-x"); x.type = "button"; x.setAttribute("aria-label", tr("Sluiten")); x.append(icon("x"));
   const share = tpl.content.querySelector(".share").cloneNode(true); share.classList.add("pv-btn", "pv-share"); shareButton(share, ev);
   txt.append(mk("p", "pv-venue", ev.venue), mk("h2", tile ? "sr-only" : "pv-title" + (ev.title.length > 70 ? " xs" : ""), ev.title));
+  if (ev.genre) txt.append(mk("p", "pv-genre", ev.genre));
   const fact = (k, a, b, link) => {
     const row = mk("div", "pv-fact"), t = mk("span", ""); t.append(mk("b", "", a)); if (b) t.append(mk("small", "", b)); row.append(icon(k), t);
     if (link) { const l = mk("a", "", tr("Route")); l.href = link; l.target = "_blank"; l.rel = "noopener"; row.append(l); }
@@ -575,8 +576,9 @@ function openPoster(ev, from) {
   const price = localText(ev.price || (ev.free ? "gratis" : ""));
   if (price || STATUS[ev.status]) facts.append(fact("ticket", STATUS[ev.status] || price, STATUS[ev.status] && price));
   txt.append(facts);
+  if (ev.about) txt.append(mk("p", "pv-sub", ev.about));           // the club's own words
   if (ev.lineup) { const l = mk("div", "pv-lineup"), u = mk("ul", ""); l.append(mk("h3", "", tr("Line-up"))); for (const n of ev.lineup) u.append(mk("li", "", n)); l.append(u); txt.append(l); }
-  else if (ev.subtitle) txt.append(mk("p", "pv-sub", localText(ev.subtitle)));
+  else if (ev.subtitle && !ev.about && ev.subtitle !== ev.genre) txt.append(mk("p", "pv-sub", localText(ev.subtitle)));
   const foot = mk("div", "pv-foot"), buy = mk("a", "pv-buy", tr(ev.status === "normal" && !/instagram\.com/.test(ev.url) && !ev.free ? "Tickets" : "Meer info"));
   buy.href = ev.url; buy.target = "_blank"; buy.rel = "noopener"; buy.dataset.toVenue = ev.venue; foot.append(buy);
   scroll.append(art, txt); view.append(scroll, x, share, foot); document.body.append(view);

@@ -174,7 +174,8 @@ the venues' files are up to 6 MB); the next three nights are fetched in the back
 (the venue's page; "Meer info" when sold out, free or from Instagram). Close: X, the phone's back, pull down, Esc. Uses `<hash>-l.webp`, a copy of twice the size, only fetched on opening.
 **Line-ups and prices** (`scrapers/_clubinfo.py`, run by every `run.py`): line-up from the venue's own data or a title that is a list of names, never guessed; price incl. fees from the event
 page, once a week per night (WeTicket, Club RAUM, Paradiso; Lofi via Weeztix, Melkweg via the snapshot), kept in `data/clubinfo.json`. Counts in `status.json → clubs` (QA.md).
-Not possible: Shelter (fourvenues.com refuses bots), BRET (DataDome).
+`genre` (Melkweg, Bitterzoet, Thuishaven) and `about` (the club's own first sentences, ≤ 300 characters, `about()` leaves out house rules and sales talk) because the view felt empty
+(user, 2 Jan 2027); little to tell = the poster takes the free room. Not possible: Shelter (fourvenues.com refuses bots), BRET (DataDome).
 
 **Motion** (user wish 2 Jan 2027: like the Bierprijs/Pubquiz switch; short, calm, shows where things go; nothing bounces): `glide` (coloured day block slides, Clubs + Pubquiz),
 `toNight`/`bindSwipe` (swipe between nights, only nights with something on), `moveList` (filters: what stays slides to its place), `fadeIn` (tabs, pictures), small press on cards (`:active`).

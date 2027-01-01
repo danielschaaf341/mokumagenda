@@ -2,7 +2,7 @@
 import json
 from datetime import date, datetime
 
-from scrapers._clubinfo import enrich, euro, from_text, from_title, paradiso_price, raum_price, split_list, weticket_price
+from scrapers._clubinfo import about, enrich, euro, from_text, from_title, genre, paradiso_price, raum_price, split_list, weticket_price
 from scrapers.base import TZ, Event
 from scrapers.melkweg import page_prices
 
@@ -21,6 +21,17 @@ def test_lineup_from_text_stops_at_the_empty_line():
     assert from_text(html) == ["Eileen", "Retromigration", "Polli Panda"]
     assert from_text("<p>A great party</p>") is None
     assert split_list("Pedro da Mata, Not Yet, Guiz + special guests") == ["Pedro da Mata", "Not Yet", "Guiz"]
+
+
+def test_about_and_genre():
+    assert about(["Zaal open : 23:59 , Zaal sluit : 04:30 , Hoofdprogramma : 23:59", "Our party is back, twice as nice!Starting after midnight we dance ONWARD. ❤️🔥 Get your tickets now."]) \
+        == "Our party is back, twice as nice! Starting after midnight we dance ONWARD."
+    assert about(["As always, we will cover your phone’s camera with a sticker at the entrance."]) is None
+    assert about(["Expect heavy percussions and familiar faces. THE NIGHT: 📍 Bitterzoet ⏰ 23:30", "LINE-UP A, B"]) == "Expect heavy percussions and familiar faces."
+    long = about(["Een hele fijne avond in de club met muziek. " * 12])
+    assert len(long) <= 300 and long.endswith(".")
+    assert genre("Hip-hop, R&B, Reggaeton") == "Hip-hop · R&B · Reggaeton" and genre(["Techno", "Groovy", "Clubnacht"]) == "Techno · Groovy"
+    assert genre(["LGBTQIA+", "DJ"]) == "Queer" and genre(["Clubnacht"]) is None and genre("") is None
 
 
 def test_prices():

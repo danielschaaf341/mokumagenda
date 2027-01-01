@@ -12,11 +12,11 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import date
 
-from ._clubinfo import from_text
+from ._clubinfo import about, from_text, genre, paragraphs
 from .base import Event, clean, guess_category, make_id, parse_iso
 
 NS = {"ev": "http://purl.org/rss/1.0/modules/event/", "media": "http://search.yahoo.com/mrss/",
-      "content": "http://purl.org/rss/1.0/modules/content/"}
+      "content": "http://purl.org/rss/1.0/modules/content/", "weticket": "https://weticket.com/rss"}
 STATUS_RE = re.compile(r"^\s*\[(sold ?out|uitverkocht|cancelled|geannuleerd|afgelast|verplaatst|moved)\]\s*", re.I)
 
 
@@ -65,5 +65,7 @@ def parse_feed(xml: str, source: str, venue: str) -> list[Event]:
             status=status,
             image=media.get("url") if media is not None else None,
             lineup=from_text(item.findtext("content:encoded", namespaces=NS) or ""),      # dropped again for other categories (_clubinfo.enrich)
+            genre=genre(item.findtext("weticket:shortDescription", namespaces=NS) or "") if "," in (item.findtext("weticket:shortDescription", namespaces=NS) or "") else None,
+            about=about(paragraphs(item.findtext("content:encoded", namespaces=NS) or ""), raw_title),
         ))
     return out

@@ -10,7 +10,7 @@ from datetime import date, datetime
 
 from bs4 import BeautifulSoup
 
-from ._clubinfo import names
+from ._clubinfo import genre, names
 from .base import Event, clean, local, make_id, parse_hhmm
 
 NAME = "thuishaven"
@@ -45,7 +45,7 @@ def parse(raw: str, today: date) -> list[Event]:
         price_txt = clean(p.select_one(".agenda-details__price").get_text(" ")) if p.select_one(".agenda-details__price") else ""
         text = clean(p.get_text(" ")).lower()
         g = re.search(r"Genre:\s*([A-Za-z &/-]+?)\s+\d{1,2}-\d{1,2}-\d{4}", clean(p.get_text(" ")))
-        genre = g.group(1).strip() if g else ""
+        genre_txt = g.group(1).strip() if g else ""
         link = next((a["href"] for a in p.select("a[href]") if "meer info" in a.get_text(" ").lower()), HOMEPAGE)
         ev_id = make_id(NAME, f"{d:%Y%m%d}{re.sub(r'[^a-z0-9]', '', title.lower())[:20]}")
         if ev_id in seen:
@@ -55,13 +55,14 @@ def parse(raw: str, today: date) -> list[Event]:
         out.append(Event(
             id=ev_id,
             title=title,
-            subtitle=genre.title() or None,
+            subtitle=genre_txt.title() or None,
             venue=VENUE,
             start=start,
             end=end if end and end > start else None,
             all_day=not hhmm,
             url=link,
             category="club",
+            genre=genre(genre_txt),
             lineup=names(x for li in p.select(".agenda-line-up__line-up li") if not li.find(["strong", "b"]) for x in li.get_text("\n").split("\n")),      # bold = the name of a room
             image=next((x for x in pics if x.startswith("http")), None),
             status="sold_out" if "sold out" in text or "uitverkocht" in text else "normal",

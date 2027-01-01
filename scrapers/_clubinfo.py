@@ -77,6 +77,54 @@ def from_text(html: str) -> list[str] | None:
     return None
 
 
+RULES = re.compile(r"cookie|javascript|awareness|harass|huisregels|house rules|minimum ?age|minimumleeftijd|ear ?plugs|doorhost|listen to your body|lidmaatschap|"
+                   r"membership|verkocht ticket doneert|privacy|nieuwsbrief|newsletter|stadspas|nachtpas|refund|embed|"
+                   r"camera|sticker|reserve the right|zaal open|hoofdprogramma|^in paradiso\b|aanmelden|indiestadpas|this program is part|please (read|adhere)|time slots?|matineevertoning", re.I)
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u2300-\u23FF]+")
+PLACE_TIME = re.compile("[\U0001F4CD\U0001F5D3\U0001F4C5\u23F0\U0001F39F]")      # a list with pin, calendar, clock, ticket
+SALES = re.compile(r"^(\W*(get|grab|buy|koop|haal) .*tickets?\b.*|.*klik hier.*|.*tickets? (are |zijn )?(now )?(available|verkrijgbaar).*|.*(coming|announced|revealed) soon.*|see you .*|stay tuned.*|.*\bfollow (us|@).*|re-?entry.*|tot dan.*|doors? (open|at).*|"
+                   r"\W*(line[- ]?up|date|datum|when|where|locatie|location|time|tijd)\b.*)$", re.I)
+
+
+def about(paragraphs, title: str = "", most: int = 300) -> str | None:
+    """The first real sentences of the venue's own text, at most `most` characters. House rules, sales talk and headings are left out."""
+    out = ""
+    for p in paragraphs:
+        p = PLACE_TIME.split(clean(p))[0]
+        p = re.sub(r"https?://\S+|\S+@\S+\.\w+", "", EMOJI.sub(" ", p))
+        p = re.sub(r"\s+([,.!?])", r"\1", re.sub(r"([a-zà-ÿ][.!?])(?=[A-Z][a-z])", r"\1 ", clean(p)))
+        p = re.sub(r"\s*\b[A-Z ]{5,}:\s*$", "", p)                     # 'THE NIGHT:' with the list cut off
+        if p.count("●") + p.count("•") >= 3:
+            continue                                                # names, not a text
+        if re.match(r"^\W*(line[- ]?up|good to know|dinner|diner)\b", p, re.I):
+            break                                                   # from here on it is a list or practical
+        if len(p) < 40 or RULES.search(p) or p.upper() == p or p.casefold() == title.casefold():
+            if out and RULES.search(p):
+                break
+            continue
+        for s in re.split(r"(?<=[.!?…])\s+(?=[\"'“‘A-ZÀ-Ý0-9])", p):
+            if SALES.match(s) or (title and s.casefold().strip(" .!") == title.casefold()):
+                continue
+            if len(out) + len(s) + 1 > most:
+                return out.strip() or None if out else s[:most].rsplit(" ", 1)[0].rstrip(" ,;:–-") + "…"
+            out += s + " "
+    return out.strip() or None
+
+
+def paragraphs(html: str) -> list[str]:
+    """Shop text (HTML with <p> and <br>) → its paragraphs."""
+    return [clean(x) for x in re.split(r"(?:<br\s*/?>\s*){2,}|</(?:p|div|h\d|li)>", html or "") if clean(x)]
+
+
+def genre(text) -> str | None:
+    """'Hip Hop, R&B, Throwbacks' or ['Techno', 'Clubnacht'] → 'Techno · Groovy'; None when it reads like a sentence."""
+    parts = text if isinstance(text, (list, tuple)) else re.split(r"\s*[,/|·]\s*", clean(text))
+    parts = [clean(p) for p in parts]
+    parts = [p for p in parts if p and not re.match(r"^(clubnacht|club ?night|concert|club|dance|overig|other|dj|producer|dansbaar|feest|hitjes|live)$", p, re.I)]
+    parts = ["Queer" if p == "LGBTQIA+" else p for p in parts]
+    return " · ".join(parts[:4]) if parts and all(len(p) <= 28 for p in parts[:4]) else None
+
+
 def euro(amounts) -> str | None:
     """Prices in cents → '€ 12,50' or '€ 12,50–€ 18,00'; only zeros → 'gratis'."""
     amounts = sorted({int(a) for a in amounts})
@@ -117,9 +165,20 @@ def paradiso_price(html: str) -> str | None:
     return euro(round(float(p) * 100) for p in re.findall(r'"price":"?(\d+(?:\.\d+)?)"?,"priceCurrency":"EUR"', html.replace('\\"', '"')))
 
 
-READERS = {"weticket.io": _weticket,
-           "clubraum.nl": lambda c, u: raum_price(c.get_text(u)),
-           "paradiso.nl": lambda c, u: paradiso_price(c.get_text(u))}
+def _page(price):
+    """Price and text from one page; texts of the shop feeds come with the feed."""
+    def read(client, url: str) -> dict:
+        html = client.get_text(url)
+        soup = BeautifulSoup(html, "html.parser")
+        for t in soup(["script", "style", "nav", "footer", "header"]):
+            t.decompose()
+        ps = [p.get_text(" ") for p in soup.select("p")]
+        acts = names(x for p in ps if p.count("●") >= 3 for x in p.split("●"))
+        return {"price": price(html), "about": about(ps), **({"lineup": acts} if acts else {})}
+    return read
+
+
+READERS = {"weticket.io": lambda c, u: {"price": _weticket(c, u)}, "clubraum.nl": _page(raum_price), "paradiso.nl": _page(paradiso_price)}
 
 
 def _reader(url: str):
@@ -135,31 +194,35 @@ def enrich(events: list[Event], client, today: date, cache_path: Path = CACHE) -
         cache = {}
     for e in events:
         if e.category != "club":
-            e.lineup = None
+            e.lineup = e.genre = e.about = None
     clubs, asked, failed = [e for e in events if e.category == "club" and e.kind == "event"], 0, {}
     for e in clubs:
         e.lineup = max((e.lineup, from_title(e.title)), key=lambda x: len(x or ()))      # a shop text sometimes stops halfway
         e.price = re.sub(r"€(?=\d)", "€ ", e.price) if e.price else None
+        host = urlparse(e.url).netloc
         read = None if e.price else _reader(e.url)
         if not read:
             continue
         old = cache.get(e.url)
-        host = urlparse(e.url).netloc
+        if old and "about" not in old and not host.endswith("weticket.io"):
+            old = None                                          # kept from before the texts were read too
         keep = 2 if e.start.date() <= today + timedelta(days=3) else 7
         due = not old or date.fromisoformat(old["checked"]) + timedelta(days=keep) <= today
         if due and asked < PER_RUN and failed.get(host, 0) < 3:          # a site that fails three times is left alone this run
             asked += 1
             try:
-                old = {"price": read(client, e.url), "checked": today.isoformat()}
+                old = {**read(client, e.url), "checked": today.isoformat()}
                 cache[e.url] = old
             except Exception as exc:  # a price is a bonus
                 failed[host] = failed.get(host, 0) + 1
                 log.warning("no price from %s: %s: %s", e.url, type(exc).__name__, str(exc)[:120])
-        e.price = (old or {}).get("price")
+        e.price, e.about = (old or {}).get("price"), e.about or (old or {}).get("about")
+        e.lineup = e.lineup or (old or {}).get("lineup")
         e.free = e.free or e.price == "gratis"
     wanted = {e.url for e in clubs}
     cache_path.write_text(json.dumps({u: v for u, v in sorted(cache.items()) if u in wanted}, ensure_ascii=False, indent=1) + "\n")
     counts = {"nights": len(clubs), "lineup": sum(bool(e.lineup) for e in clubs), "price": sum(bool(e.price) for e in clubs),
+              "genre": sum(bool(e.genre) for e in clubs), "about": sum(bool(e.about) for e in clubs),
               "pages_read": asked, "pages_failed": sum(failed.values())}
     log.info("clubs: %s", counts)
     return counts

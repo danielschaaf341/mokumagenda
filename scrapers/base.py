@@ -36,6 +36,8 @@ class Event:
     free: bool = False     # free or donation-based entry; set centrally by run.py via is_free()
     subtitle: str | None = None
     lineup: list[str] | None = None  # acts of a club night, see _clubinfo.py
+    genre: str | None = None         # music of a club night, in the venue's own words: 'Techno · Groovy'
+    about: str | None = None         # the first sentences of the venue's own text about a club night
     source: str = ""  # scraper module name, filled in by run.py
     added: str | None = None  # date (YYYY-MM-DD) this event id was first seen; set by run.py (daily QA)
 

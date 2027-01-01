@@ -27,7 +27,8 @@ Glance over the rest of each touched source too when something looks systematica
 
 - **club nights** (shown with a poster view: line-up, price, times): `lineup` holds only acts – no rooms, genres, slogans or "all night
   long"; `price` is what a visitor pays. Both are filled by every daily run (`scrapers/_clubinfo.py`), Melkweg's by the snapshot. Look at
-  `data/status.json → clubs`: on 2 Jan 2027 78 % of the nights had a price and 38 % a line-up. Price below 50 %, or many `pages_failed`:
+  `data/status.json → clubs`: on 2 Jan 2027 78 % of the nights had a price and 38 % a line-up. `genre` and `about`
+  (the club's own first sentences) must be about the night: no house rules, opening times or sales talk; wrong → override with `"about": null`. Price below 50 %, or many `pages_failed`:
   a shop changed → report it. One wrong line-up → override `"lineup": ["A", "B"]`; wrong for a whole club → fix the rule with a test.
 
 ## How to fix
