@@ -1113,15 +1113,14 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 
 /* the icon in the app (user choice Jan 2027): next to the title, on the opening screen, in the home screen popup, and with the lights out when there is nothing */
 .top-icon { flex: none; width: 38px; height: 38px; border-radius: 9px; }
-.splash { position: fixed; inset: 0; z-index: 9999; background: #d6402b; color: #fff; display: grid; place-content: center; justify-items: center; gap: 20px;
-  font: 600 22px "Space Grotesk", system-ui, sans-serif; transition: opacity .18s ease-out; animation: splash-gone 0s 6s forwards; }
+/* one still picture (user wish): the word is drawn in the SVG (no font that swaps), its place is set once in index.html, nothing moves */
+.splash { position: fixed; inset: 0; z-index: 9999; background: #d6402b; transition: opacity .2s ease-out; animation: splash-gone 0s 6s forwards; }
+.splash svg { position: absolute; left: calc(50% - 80px); top: calc(50% - 93px); }
 /* a quick fade (user choice). iOS colours the status bar after a fixed element at the top edge and only lets go when it is gone:
    no longer fixed from the first moment of the fade, so the bar changes along instead of leaving a red strip */
-.splash.out { position: absolute; bottom: auto; height: 100vh; opacity: 0; pointer-events: none; }
-.splash .lamp { animation: lamp .3s .25s ease-out backwards; }
-@keyframes lamp { from { opacity: 0; } 35% { opacity: 1; } 55% { opacity: .35; } }
+.splash.out { position: absolute; bottom: auto; height: 100lvh; opacity: 0; pointer-events: none; }
 @keyframes splash-gone { to { visibility: hidden; } }   /* should the script fail, the page still shows */
-@media (prefers-reduced-motion: reduce) { .splash .lamp { animation: none; } .splash { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .splash { transition: none; } }
 .nobody { display: grid; justify-items: center; gap: 8px; padding: 64px 20px; text-align: center; color: var(--muted); }
 .nobody svg { margin-bottom: 8px; fill: var(--line); }
 .nobody .dark { fill: var(--muted); }
