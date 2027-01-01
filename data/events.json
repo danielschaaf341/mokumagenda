@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-02T00:02:41+01:00",
+ "generated": "2027-01-02T00:18:30+01:00",
  "window_days": 42,
- "count": 1449,
+ "count": 1457,
  "events": [
   {
    "id": "eye-1633828",
@@ -176,6 +176,39 @@
    "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
    "kind": "event",
+   "lineup": [
+    "36framez",
+    "Amanda Mussi",
+    "Amoral",
+    "Andy Martin",
+    "Bashkka",
+    "Byron Yeates",
+    "Delano Legito",
+    "DJ Pete aka Substance",
+    "Doppelgang",
+    "Fafi Abdel Nour",
+    "Faustin",
+    "Human Space Machine",
+    "Ignez",
+    "ISAbella",
+    "Jasmín",
+    "Jen Cardini",
+    "Josey Rebelle",
+    "Karina Schneider",
+    "Loradeniz",
+    "Moxie",
+    "Nelly",
+    "nthng",
+    "Oceanic",
+    "Paurro",
+    "Phase Fatale",
+    "Rachel Noon",
+    "Spray",
+    "Talismann",
+    "Twiena",
+    "Zeynep"
+   ],
+   "about": "Our NYD party is back, and this year it’s twice as nice! Starting just one hour after midnight, we dance ONWARD for a full 48 hours into the unknown.",
    "source": "raum",
    "added": "2026-12-21"
   },
@@ -716,6 +749,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/Studentendisco-banner-LR.jpg",
    "kind": "event",
    "subtitle": "De hele nacht dansen en goedkoop drinken op de beste hits",
+   "about": "Geen kans op de woningmarkt, maar op de dansvloer ligt de stad weer even aan je voeten. Welkom bij Paradiso's Studentendisco, de nieuwste studentenavond van Amsterdam.",
    "source": "paradiso",
    "added": "2026-12-02"
   },
@@ -779,6 +813,8 @@
    "price": "€ 9,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/9c2d6a9e-1e55-40b4-845e-cf774ab6bdaa1785152395-019fa35f-d730-7312-8bc5-d1b450d32229.jpeg",
    "kind": "event",
+   "genre": "Hip-hop · R&B · Reggaeton",
+   "about": "Bij Wasserette leren wij jou hoe je je wasjes moet draaien. Met een heet wasprogramma, bestaande uit Dancehall, Reggaeton, Hiphop en RnB, is het hoog tijd om te centrifugeren, schrobben en boenen. Hoe het er nou precies aan toe gaat in de Wasserette? VIES, al klinkt dat heel tegenstrijdig.",
    "source": "bitterzoet",
    "added": "2026-12-29"
   },
@@ -2062,6 +2098,19 @@
    "added": "2026-12-18"
   },
   {
+   "id": "vrankrijk-67c378b02158",
+   "title": "What The Fuck Queer Wednesdays/No Voku Today",
+   "venue": "Vrankrijk",
+   "start": "2027-01-06T21:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-06/what-fuck-queer-wednesdays-no-voku-today",
+   "category": "food",
+   "end": "2027-01-07T00:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-02"
+  },
+  {
    "id": "rialto-3952",
    "title": "Ink (Voorpremière)",
    "venue": "Rialto De Pijp",
@@ -2112,6 +2161,19 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-23"
+  },
+  {
+   "id": "vrankrijk-d05f2c32017a",
+   "title": "AAAH ! Anarchist Action Assistance Hour",
+   "venue": "Vrankrijk",
+   "start": "2027-01-07T19:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-07/aaah-anarchist-action-assistance-hour",
+   "category": "other",
+   "end": "2027-01-07T20:30:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-02"
   },
   {
    "id": "nieuweanita-9639",
@@ -2919,6 +2981,8 @@
     "gladde paling B2B explorers of the internet",
     "Runerave"
    ],
+   "genre": "Rave",
+   "about": "Beste vrienden en kameraden van de visafdeling, opgelet! Voor de vijfde keer op rij zwemt gladde paling's glibberige VISSA naar Melkweg. Op vrijdag 8 januari is het zoetwater op perfecte tempratuur voor een nieuwjaarsduik in de MAX.",
    "source": "melkweg",
    "added": "2026-12-02"
   },
@@ -2994,6 +3058,7 @@
     "Bram Noel",
     "Ninavannina"
    ],
+   "about": "On Friday, January 8, Jangala takes over Sissi's with Mattik, Bram Noel and Ninavannina for a night in the Club.",
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -3009,6 +3074,7 @@
    "price": "€ 14,00–€ 19,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/e126c0ae-af42-4801-9c39-2ca4c9e0281c1796646273-01a25076-8344-753b-b59d-dc2f5793df03.jpg",
    "kind": "event",
+   "genre": "Hiphop · RnB · Dancehall · Afro-House",
    "source": "bitterzoet",
    "added": "2026-12-08"
   },
@@ -3058,6 +3124,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/Iconic-socials-paradiso-8jan-1920x1080-1787223001.jpg",
    "kind": "event",
    "subtitle": "Queer pop party",
+   "about": "Van Lowlands tot de grootste Pride afterparties en knallende nachten in Paradiso en TivoliVredenburg: ICONIC brengt de beste queer pop van dit moment weer naar Mokum.",
    "source": "paradiso",
    "added": "2026-12-02"
   },
@@ -3385,6 +3452,8 @@
    "price": "€ 10,00–€ 20,00",
    "image": "https://assets.melkweg.nl/eventpages/3007e8cf-9f9c-4af3-b781-1cff1e522b77/270109-Hart-Verloren-16-9.png",
    "kind": "event",
+   "genre": "Nostalgie · Pop",
+   "about": "Iedereen goed opgelet, want dit is je grote kans. Heb jij ook je hart verloren in de discotheek? Dan is deze avond speciaal voor jou! Zing en dans mee met alle iconische hits, zoals Ya Ya Yippee, Oya Lélé, Tele-Romeo en wie weet komen De Ganzenpas en Het Geheim ook wel voorbij.",
    "source": "melkweg",
    "added": "2026-12-02"
   },
@@ -3599,6 +3668,7 @@
    "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-w-connection-art-3__by_sissisamsterdam__cover_photo-01a260a4-3b58-76b8-a83f-d0ede9a10f39.jpg",
    "kind": "event",
+   "about": "On Saturday, January 9, Connection Art invites House Jam Rotterdam to Sissi's for a night full of dance for all the house lovers.",
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -3614,6 +3684,8 @@
    "price": "€ 7,50–€ 17,50",
    "image": "https://assets.melkweg.nl/eventpages/cda312eb-b792-4f69-bfaa-78b9ef45feac/Homohop-Ticketmaster-afbeelding.png",
    "kind": "event",
+   "genre": "Queer · Hiphop",
+   "about": "\"Homohop\" ontstond in de jaren '70 als een krachtig antwoord op homofobie binnen de rap- en hiphopscene. Queer artiesten en liefhebbers gebruikten de term om hun plek op te eisen in een cultuur die hen vaak buitensloot, maar ook om te laten zien dat hiphop ook hun verhaal kon vertellen.",
    "source": "melkweg",
    "added": "2026-12-02"
   },
@@ -3699,6 +3771,8 @@
    "price": "€ 11,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/do-you-remember-4__by_bitterzoet__cover_photo-01a1cf5f-f0aa-7044-8bd3-79008f578fbe.png",
    "kind": "event",
+   "genre": "Hip Hop · R&B · Throwbacks",
+   "about": "Do you miss the throwbacks? Still lose it when a track from back in the day comes on? Ready to relive a night full of the songs you grew up with? On January 9th, Do You Remember takes you back to 2000 - 2018.",
    "source": "bitterzoet",
    "added": "2026-12-02"
   },
@@ -3815,6 +3889,7 @@
    "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
    "kind": "event",
+   "about": "A Sunday morning around the Turkish breakfast table, the way it's meant to be: slow, loud and generous.",
    "source": "raum",
    "added": "2026-12-21"
   },
@@ -4467,6 +4542,8 @@
     "Lirios",
     "A-Kid"
    ],
+   "genre": "Drum & Bass · Jungle",
+   "about": "Every Monday for the past 21 years, the bass community has gathered at Melkweg for Cheeky Monday - the only weekly jungle and drum & bass event in the Netherlands.",
    "source": "melkweg",
    "added": "2026-12-21"
   },
@@ -4509,6 +4586,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2953209/01_Mark_Reeder_vor_dem_Reichstag_aus__BERLINER_TRANCE__von_Ben_Hardyment-1793895721.jpg",
    "kind": "event",
    "subtitle": "Filmvertoning, Q&A & DJ Mark Reeder",
+   "about": "In 1978 verhuisde de uit Manchester afkomstige punker Mark Reeder naar West-Berlijn, waar hij midden in de actie belandde: Factory Records, Einstürzende Neubauten, Malaria!, Nick Cave en de eerste kiemen van de techno. B-Movie is zijn wilde reis door een ommuurde stad die nooit sliep.",
    "source": "paradiso",
    "added": "2026-12-22"
   },
@@ -4829,6 +4907,8 @@
     "The Baptist",
     "Unbekannt"
    ],
+   "genre": "Techno · Groovy",
+   "about": "What?! Techno on a Tuesday? Yes, really! For over 17 years, Techno Tuesday is organizing the events for the love of the music and to give people a night to enjoy. Resident DJ Dexon curates the lineup, featuring three artists who each get plenty of time to share their passion.",
    "source": "melkweg",
    "added": "2026-12-09"
   },
@@ -5715,6 +5795,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/website-paradiso.jpg",
    "kind": "event",
    "subtitle": "Clubnacht gevuld met elektronische muziek, dans, kunst & lichtinstallaties",
+   "about": "Club Kids & Common Culture presenteren: LUXTURA op donderdag 14 januari in de Kelder van Paradiso. Je bent uitgenodigd in een droomwereld, waar mensen en kunst met elkaar verweven zijn.",
    "source": "paradiso",
    "added": "2026-12-12"
   },
@@ -5857,6 +5938,8 @@
    "price": "€ 18,50",
    "image": "https://assets.melkweg.nl/eventpages/b1f310e1-8b46-4f4c-a13f-5e4ae7029889/FB---EVENT-–-80s-2027.png",
    "kind": "event",
+   "genre": "Party hits · 80's",
+   "about": "80’s Verantwoord is al meer dan 25 jaar de grootste, leukste en kleurrijkste nacht bomvol credible knallers uit een nooit vergeten tijd. Dompel je onder in de jaren van neon licht, Pac-man en een flinke bos gewafeld haar, compleet met al die foute en net zo goede moves!",
    "source": "melkweg",
    "added": "2026-12-08"
   },
@@ -6065,6 +6148,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/press-klein.jpg",
    "kind": "event",
    "subtitle": "Feest voor veertigplussers met muziek vanaf de nineties",
+   "about": "Op vrijdag 15 januari 2027 keert 40UP terug naar Paradiso Amsterdam! De iconische poptempel waar zij al zoveel onvergetelijke avonden mochten beleven én de plek waar het voor 40UP allemaal begon.",
    "source": "paradiso",
    "added": "2026-12-05"
   },
@@ -6462,6 +6546,7 @@
     "Bass Toast",
     "Garnett"
    ],
+   "about": "Job de Jong returns to Sissi’s on January 15 for another night in the Club. Known for his selections of 90s house, underground house, minimal house and garage, Job brings together old-school influences and contemporary club sounds.",
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -6477,6 +6562,7 @@
    "price": "€ 11,00–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/moody-mehran-all-night__by_skatecafe__cover_photo-01a275ce-f8a1-7e9b-93e5-dc43dcfe21bc.jpg",
    "kind": "event",
+   "about": "Na een korte pauze en vol nieuwe energie trappen we ons clubseizoen af met een All Nighter van niemand minder dan Moody Mehran! Als medeoprichter van Diaspora Radio en Acid Hamam en als onderdeel van het dj-trio TLM Airlines is Mehran al jaren een vertrouwd gezicht binnen de Nederlandse clubscene.",
    "source": "skatecafe",
    "added": "2026-12-15"
   },
@@ -6492,6 +6578,8 @@
    "price": "€ 9,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/jiva-2__by_bitterzoet__cover_photo-01a29908-8423-7415-bfd6-8b3d8876c5bd.jpg",
    "kind": "event",
+   "genre": "Amapiano · Afro · Afrohouse · 3Step & Gqom",
+   "about": "This time we’re taking over Bitterzoet once again on the 15th of January to welcome 2027 the way it should be welcomed. Expect heavy percussions, pure energy and familiar faces coming together for an unforgettable night. You don’t want to miss what’s next.",
    "source": "bitterzoet",
    "added": "2026-12-21"
   },
@@ -7167,6 +7255,8 @@
    "status": "normal",
    "image": "https://assets.melkweg.nl/eventpages/d6d4d049-5002-4ffd-aca2-78630e003e55/AA-PAASPOPSTDS_04042026_TIMMENGERINK-10.jpg",
    "kind": "event",
+   "genre": "Disco · 80's · Hits",
+   "about": "Ergens tussen disco, klassiekers uit de jaren '70 en '80 en house vind je Team Disco Snolly: een legendarisch kwartet dat met trots Disco Snolly vertegenwoordigt, hét ultieme discofeest van Nederland. Meer Snolly krijg je niet!",
    "source": "melkweg",
    "added": "2026-12-06"
   },
@@ -7209,6 +7299,7 @@
     "SKALAH (UK)",
     "UNAUNA"
    ],
+   "about": "In Skatecafe, Skalah, raised on the pulse of London's underground, is flying the flag for the new wave of grime and dubstep. Joining her is UNAUNA, delivering warm, wobbly and bold bass selections.",
    "source": "skatecafe",
    "added": "2026-12-24"
   },
@@ -7230,6 +7321,8 @@
     "Twiena",
     "Melis"
    ],
+   "genre": "House · Queer",
+   "about": "Duo Cybersex, bestaande uit Stef de Haan en Nick Edwards, zoekt de grenzen van speed house op.",
    "source": "melkweg",
    "added": "2026-12-06"
   },
@@ -7352,6 +7445,7 @@
     "Benny2",
     "LACATY"
    ],
+   "about": "On Saturday, January 16, Luca v/d Hombergh and Kellar join forces for a b2b in the Club, with Bambé opening the night. In the Bar, Benny2 and LACATY take care of the music.",
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -7367,6 +7461,8 @@
    "price": "€ 9,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/america-latina__by_bitterzoet__cover_photo-01a2b462-5a2f-7c3f-b7e9-2c3ce704eb3f.jpg",
    "kind": "event",
+   "genre": "Reggaeton · Latin · Dembow & Perreo",
+   "about": "A night dedicated to reggaeton, underground Latin sounds and unfiltered perreo. The DJ booth in the middle, the crowd all around.",
    "source": "bitterzoet",
    "added": "2026-12-27"
   },
@@ -7382,6 +7478,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/INDIESLEAZE-banner.jpg",
    "kind": "event",
    "subtitle": "Dansnacht vol alternatieve y2k pop, sleazy indie en elektronische muziek",
+   "about": "Paradiso's clubnacht INDIESLEAZE neemt je mee op een nostalgische trip naar de rauwe energie van de vroege jaren 2000: electroclash, indie, nu-disco, pop, electro en dance-punk. Maar dit is geen throwback: het is een rebelse remix van toen en nu.",
    "source": "paradiso",
    "added": "2026-12-21"
   },
@@ -7397,6 +7494,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/WeLove00s.jpg",
    "kind": "event",
    "subtitle": "Nostalgische clubnacht brengt je terug naar de noughties",
+   "about": "Ook in het nieuwe jaar stap je in Paradiso weer in de Y2K-tijdmachine tijdens We Love 00s. De muziek in de Grote Zaal is één grote no-skip playlist: van pop, r&b en hiphop tot rock en indie. Denk aan Kesha, Britney en de Sugababes, maar net zo goed aan Muse, Arctic Monkeys en Linkin Park.",
    "source": "paradiso",
    "added": "2026-12-18"
   },
@@ -7446,6 +7544,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2964473/flyer-day-16-Presentatie.jpg.jpg",
    "kind": "event",
    "subtitle": "Clubnacht met hip-hop, r&b, dancehall, Afro en meer",
+   "about": "Nieuw jaar, nieuwe voornemens, nieuwe routines. Maar wie zegt dat je je eraan moet houden? Op 16 januari 2027 neemt DAY 16 Parallel over en nodigt je uit om je gewoontes even los te laten. Eén nacht lang geen alledaagse sleur.",
    "source": "paradiso",
    "added": "2026-12-15"
   },
@@ -7635,6 +7734,7 @@
     "N00M1",
     "OLI’S"
    ],
+   "genre": "Hard Techno",
    "source": "thuishaven",
    "added": "2026-12-12"
   },
@@ -8458,6 +8558,8 @@
     "WLLM",
     "A-Kid"
    ],
+   "genre": "Drum & Bass · Jungle",
+   "about": "Every Monday for the past 21 years, the bass community has gathered at Melkweg for Cheeky Monday - the only weekly drum & bass event in the Netherlands. Run by the Amsterdam-based crew, this is one of the longest-running club nights in Europe, known worldwide for its unbeatable atmosphere.",
    "source": "melkweg",
    "added": "2026-12-21"
   },
@@ -8739,6 +8841,8 @@
     "Juan Sanchez",
     "Dexon"
    ],
+   "genre": "Groovy · Techno",
+   "about": "What?! Techno on a Tuesday? Yes, really! For over 17 years, Techno Tuesday is organizing the events for the love of the music and to give people a night to enjoy. Resident DJ Dexon curates the lineup, featuring three artists who each get plenty of time to share their passion.",
    "source": "melkweg",
    "added": "2026-12-09"
   },
@@ -9265,6 +9369,19 @@
    "subtitle": "Irina Österberg, Tashi Iwaoka, Emily Welther · 4bid Gallery",
    "source": "ot301",
    "added": "2026-12-22"
+  },
+  {
+   "id": "vrankrijk-e907cb6eaf4d",
+   "title": "AAAH ! Anarchist Action Assistance Hour",
+   "venue": "Vrankrijk",
+   "start": "2027-01-21T19:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-21/aaah-anarchist-action-assistance-hour",
+   "category": "other",
+   "end": "2027-01-21T20:30:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-02"
   },
   {
    "id": "ccamstel-refugio-202701211930",
@@ -9942,6 +10059,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2958774/WEBSITE-BANNER-ssc220127-Large.jpg",
    "kind": "event",
    "subtitle": "Toegankelijk uitgaansfeest",
+   "about": "Tijdens deze avond wordt extra rekening gehouden met bezoekers met een beperking. De Special Social Club zorgt ervoor dat mensen met een beperking niet beperkt worden om van het leven te genieten.",
    "source": "paradiso",
    "added": "2026-12-12"
   },
@@ -10386,6 +10504,7 @@
    "price": "€ 11,00–€ 17,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/identified-patient-all-night-long__by_skatecafe__cover_photo-01a28915-6d4f-7c9b-9bb2-4d350e0515e3.jpg",
    "kind": "event",
+   "about": "End of January we're going all in with Identified Patient. Coming out of your winter sleep for a night that skates freely between techno, house, breaks, bass, and a curation you can hedge your bets on. All the rooms are going to be taken over with an all-night approach. Warm feelings for cold days.",
    "source": "skatecafe",
    "added": "2026-12-19"
   },
@@ -10503,6 +10622,7 @@
     "Phia",
     "Tifra"
    ],
+   "about": "On Friday, January 22, Midas Field b2b Laura Meester headline the Club, with Munay opening. Tifra and Phia play in the Bar.",
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -10519,6 +10639,8 @@
    "image": "https://assets.melkweg.nl/eventpages/e1686853-6242-4aad-aa31-19128f18d31f/fiesta-macumba.jpg",
    "kind": "event",
    "subtitle": "MAX: Fiesta Macumba Soundsystem, toda la noche! / OZ (Salsa, Bachata & Merengue): DJ's: DJ Ryad + Latin Master / Show: TBA / Workshop & Animation: TBA / 1st Floor: Latin Karaoke / Cocktails by Showbar / Food by TBA",
+   "genre": "Latin",
+   "about": "Je eerste perreo van 2027 in Amsterdam staat op de planning… 22 januari! Fiesta Macumba is terug in Melkweg met onze BIENVENIDO 2027 editie! Drie areas en geen enkel excuus om stil te staan!",
    "source": "melkweg",
    "added": "2026-12-23"
   },
@@ -10534,6 +10656,8 @@
    "price": "€ 10,00–€ 20,00",
    "image": "https://assets.melkweg.nl/eventpages/14d81bd5-c3e1-4ee8-b0a4-684b270c30f1/261106_Banner_16x9.png",
    "kind": "event",
+   "genre": "Italodisco · Synthpop · Electro · Hi-NRG",
+   "about": "Italorator komt voor het eerst naar Amsterdam! Na meerdere succesvolle uitverkochte nachten in Rotterdam, brengt Italorator nu de Rotterdamse legends David Vunk en Marsman naar Club annie.",
    "source": "melkweg",
    "added": "2026-12-12"
   },
@@ -10583,6 +10707,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/DISTANT-22-JAN-2027-COVER.jpg",
    "kind": "event",
    "subtitle": "Clubnacht met deephouse en melodische techno",
+   "about": "De Nederlandse deep house-producer en dj Mees Salomé leerde zichzelf op jonge leeftijd gitaar, piano en drums spelen en stortte zich op zijn zeventiende op muziekproductie. Al snel volgde een EP-release op Filth on Acid, het label van Reinier Zonneveld.",
    "source": "paradiso",
    "added": "2026-12-12"
   },
@@ -10773,6 +10898,8 @@
    "price": "€ 15,00–€ 25,00",
    "image": "https://assets.melkweg.nl/eventpages/c07cf088-af3a-45bb-af84-e4273f31dded/Qmusic-The-Party---4-Uur-Fout-Ticketmaster-afbeelding-(1).png",
    "kind": "event",
+   "genre": "Hits · Pop",
+   "about": "Een avond helemaal losgaan op: ABBA, Backstreet Boys, Macarena, Rainbow in the Sky en nog veel meer. Bereid je voor op gezelligheid vanaf de eerste minuut en pijnlijke voeten van het dansen in de laatste minuut. Qmusic is al meer dan 15 jaar ongekend populair en uitvinder van het genre fout.",
    "source": "melkweg",
    "added": "2026-12-13"
   },
@@ -10942,6 +11069,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2958483/PORN_PAX_Nov_Full_aangepast@05x-1795449532.jpg",
    "kind": "event",
    "subtitle": "Club night with DJ sets, pornographic art, and performances",
+   "about": "Once again, two forces converge beneath the stained glass of Paradiso on January 23rd, 2027! Through music, performance & encounters, we explore the boundaries of pleasure, identity and expression. A space to play with who we are, how we feel and to celebrate the many ways of being human.",
    "source": "paradiso",
    "added": "2026-12-13"
   },
@@ -11237,6 +11365,7 @@
    "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a11a86-a2ad-7000-af63-b0285b69a72d",
    "kind": "event",
+   "about": "Polygonia's label celebrates 5 years at Club RAUM.",
    "source": "raum",
    "added": "2026-12-21"
   },
@@ -11359,6 +11488,7 @@
    "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1f40d-c173-75d7-9ad9-18ccce52fbd3.jpg",
    "kind": "event",
+   "about": "Tonno Disko & Friends returns to Sissi’s for a full night of disco, house and funk. Known for his energetic sets and eclectic selections, Amsterdam-based Tonno Disko brings together different influences from disco, old-school house, funk and beyond.",
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -11374,6 +11504,8 @@
    "price": "€ 9,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/b6892192-2a84-49d2-9120-333356e7a38c1798490274-01a2be5f-bb17-731f-ad21-1857eafea87f.jpg",
    "kind": "event",
+   "genre": "Hip-Hop · R&B · Dancehall",
+   "about": "New year. Same obsession with good music. Attention Worldwide returns to Bitterzoet on January 23 for our first edition of 2027. Rooted in hip hop and R&B, powered by Jersey Club, UK Garage, Dancehall and everything in between. Built for people who appreciate music beyond the obvious.",
    "source": "bitterzoet",
    "added": "2026-12-29"
   },
@@ -11389,6 +11521,8 @@
    "price": "€ 14,50–€ 15,50",
    "image": "https://assets.melkweg.nl/eventpages/8567ca62-43fd-4a12-90dc-76f544e72af1/ONly10_s_Tivoli_12.10.2024_ShotByMeesterwerk_97.jpg",
    "kind": "event",
+   "genre": "10's · Party hits",
+   "about": "Look at all those chickens! Op 23 januari reis je terug naar de tijd dat het internet nog zorgeloos en onbezonnen was. Terug naar 2010-2019, vol eerste Instagram posts, snorren, Vine, Tumblr en hondenfilters op Snapchat.",
    "source": "melkweg",
    "added": "2026-12-13"
   },
@@ -11404,6 +11538,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/LCDP-LR2.0-1797500495.jpg",
    "kind": "event",
    "subtitle": "Clubnacht met reggaeton, dembow en urban latin sounds",
+   "about": "La Casa del Perreo keert op zaterdag 23 januari terug naar Parallel en we starten het jaar goed: een nacht gevuld met reggaeton en perreo met een line-up met de meest dynamische selectors uit de Latin scene.",
    "source": "paradiso",
    "added": "2026-12-18"
   },
@@ -12131,6 +12266,8 @@
     "Tamza",
     "A-kid"
    ],
+   "genre": "Drum & Bass · Jungle",
+   "about": "Every Monday for the past 21 years, the bass community has gathered at Melkweg for Cheeky Monday - the only weekly jungle and drum & bass event in the Netherlands.",
    "source": "melkweg",
    "added": "2026-12-21"
   },
@@ -12416,6 +12553,8 @@
     "Azin",
     "Dexon"
    ],
+   "genre": "Groovy · Techno",
+   "about": "What?! Techno on a Tuesday? Yes, really! For over 17 years, Techno Tuesday is organizing the events for the love of the music and to give people a night to enjoy. Resident DJ Dexon curates the lineup, featuring three artists who each get plenty of time to share their passion.",
    "source": "melkweg",
    "added": "2026-12-16"
   },
@@ -12641,6 +12780,19 @@
    "subtitle": "Nonchalante hiphop van Amsterdamse rapbelofte",
    "source": "paradiso",
    "added": "2026-12-17"
+  },
+  {
+   "id": "vrankrijk-3297f6d21337",
+   "title": "What The Fuck Queer Wednesdays",
+   "venue": "Vrankrijk",
+   "start": "2027-01-27T19:30:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-27/what-fuck-queer-wednesdays",
+   "category": "food",
+   "end": "2027-01-28T00:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-02"
   },
   {
    "id": "bijlmerparktheater-1671-202701272000",
@@ -13001,6 +13153,19 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-23"
+  },
+  {
+   "id": "vrankrijk-24f4189fc37b",
+   "title": "AAAH ! Anarchist Action Assistance Hour",
+   "venue": "Vrankrijk",
+   "start": "2027-01-28T19:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-28/aaah-anarchist-action-assistance-hour",
+   "category": "other",
+   "end": "2027-01-28T20:30:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-02"
   },
   {
    "id": "melkweg-28854",
@@ -14158,6 +14323,7 @@
     "JAMES BF B2B PEP",
     "MALOU"
    ],
+   "about": "Januari duurt altijd nét iets te lang, maar gelukkig is het in de club goed vertoeven. We sluiten de maand af op de dansvloer met niemand minder dan I-F en een paar van onze favoriete lokale dj’s. Ondertussen geven we de sleutels van Club 1900 aan onze vrienden van OG2G uit Leipzig.",
    "source": "skatecafe",
    "added": "2026-12-19"
   },
@@ -14279,6 +14445,7 @@
     "Aems b2b Doa",
     "Uran B."
    ],
+   "about": "On Friday, January 29, Koperblond invites his friends to Sissi's, with Teki Latex in the Club. Aems b2b Doa and Uran B. play in the Bar.",
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -14294,6 +14461,7 @@
    "price": "€ 11,50–€ 15,50",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/roadtrip-back-to-early-10s__by_bitterzoet__cover_photo-01a25ff4-8c5f-7189-8c8b-37d7609765c7.jpg",
    "kind": "event",
+   "about": "A trip back to an era that shaped a generation. The music, the dances, the fashion and the culture. On January 29, we're bringing the early 2010s back to life for one special night. Roadtrip pays tribute to the sounds and moments that defined the era.",
    "source": "bitterzoet",
    "added": "2026-12-19"
   },
@@ -14309,6 +14477,8 @@
    "price": "€ 17,50–€ 20,00",
    "image": "https://assets.melkweg.nl/eventpages/68b4dd2f-e952-4f54-9314-7b8b7e924e96/Banner.png",
    "kind": "event",
+   "genre": "Afrobeats · Afro",
+   "about": "Lagos In NL brengt hun kenmerkende afrobeats-sound terug naar de Melkweg, dit keer met een throwback-twist. Maak een reis langs de beste afrobeats uit de jaren 00 en 10, met alle tracks die het genre op de kaart hebben gezet.",
    "source": "melkweg",
    "added": "2026-12-19"
   },
@@ -14484,6 +14654,7 @@
    "image": "https://thuishaven.nl/wp-content/uploads/2026/12/30-JAN-2027-V2_POST-scaled.jpg",
    "kind": "event",
    "subtitle": "House",
+   "genre": "House",
    "source": "thuishaven",
    "added": "2026-12-21"
   },
@@ -15116,6 +15287,7 @@
     "STORM MOLLISON (UK)",
     "VALILA"
    ],
+   "about": "30 januari, Skatecafe. Dam Swindle dropten onlangs hun DJ-Kicks album en voegen zich bij een rijtje iconische artiesten zoals Moodymann, Peggy Gou en DJ Koze. Leuk feitje? Ze zijn de eerste Nederlands artiest in de 30 jaar dat deze mix serie bestaat.",
    "source": "skatecafe",
    "added": "2026-12-21"
   },
@@ -15209,6 +15381,8 @@
     "Thakzin",
     "Host: Gary Black"
    ],
+   "genre": "Electronic",
+   "about": "Na een geweldige én uitverkochte ADE 2026 editie keert de nacht in 2027 weer terug in onze MAX. Op zaterdag 30 januari vindt Blends World opnieuw plaats in het hart van de stad, met een speciale African elektronische nacht.",
    "source": "melkweg",
    "added": "2026-12-21"
   },
@@ -15236,6 +15410,8 @@
     "Tina Turnup",
     "TONY JUNIOR"
    ],
+   "genre": "Hardhouse · EDM",
+   "about": "Met zijn kenmerkende rock-’n-rolluitstraling en explosieve energie is Tony Junior al jaren een vaste naam in de Nederlandse dancescene. Sinds zijn doorbraak met ‘Loesje’ in 2010 werkte hij samen met artiesten als Tiësto en Steve Aoki en stond hij op festivals als Tomorrowland, Ultra en Mysteryland.",
    "source": "melkweg",
    "added": "2026-12-21"
   },
@@ -15310,6 +15486,7 @@
     "Optimo",
     "Rubse b2b Thym Flies"
    ],
+   "about": "On Saturday, January 30, Glasgow's legendary Optimo (Espacio) comes to Sissi's, joined by SWEAV, who plays both the Club and the Bar. Rubse b2b Thym Flies complete the Club, while a special guest b2b Faedro and more friends take over the Bar.",
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -15325,6 +15502,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2934967/banner-zonder-tekst.jpg",
    "kind": "event",
    "subtitle": "Early hardcore clubnacht",
+   "about": "Op 30 januari strijkt het early hardcore circus van Ouwe Stijl is Botergeil opnieuw neer in de muziektempel van Nederland: Paradiso Amsterdam.",
    "source": "paradiso",
    "added": "2026-12-21"
   },
@@ -15578,6 +15756,7 @@
     "HANAA",
     "The Rocketman"
    ],
+   "genre": "Hard House",
    "source": "thuishaven",
    "added": "2026-12-21"
   },
@@ -16868,6 +17047,19 @@
    "added": "2026-12-24"
   },
   {
+   "id": "vrankrijk-e1250bf389a9",
+   "title": "What The Fuck Queer Wednesdays/No Voku Today",
+   "venue": "Vrankrijk",
+   "start": "2027-02-03T21:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-02-03/what-fuck-queer-wednesdays-no-voku-today",
+   "category": "food",
+   "end": "2027-02-04T00:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-02"
+  },
+  {
    "id": "instagram-18004177583824152-2",
    "title": "Sandor DJ all night long",
    "venue": "Nachbar",
@@ -16907,6 +17099,19 @@
    "kind": "event",
    "source": "melkweg",
    "added": "2026-12-25"
+  },
+  {
+   "id": "vrankrijk-c894716d81c0",
+   "title": "AAAH ! Anarchist Action Assistance Hour",
+   "venue": "Vrankrijk",
+   "start": "2027-02-04T19:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-02-04/aaah-anarchist-action-assistance-hour",
+   "category": "other",
+   "end": "2027-02-04T20:30:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-02"
   },
   {
    "id": "westergas-httpsgashoudernlprogrammaijsland20270204",
@@ -17336,6 +17541,8 @@
    "price": "€ 22,00",
    "image": "https://assets.melkweg.nl/eventpages/ffaa87e4-dbb8-4bd9-9bb4-c17bcde7c995/270205_Altégo_Banner_16x9.jpg",
    "kind": "event",
+   "genre": "House",
+   "about": "Wegens succes voegt ALTÉGO een extra show toe in Melkweg op maandag 8 februari! De tweelingbroers Michael en Lucas, beter bekend als ALTÉGO, kregen bekendheid op TikTok met hun genre-overstijgende mash-ups van nummers van je favoriete artiesten.",
    "source": "melkweg",
    "added": "2026-12-26"
   },
@@ -17832,6 +18039,7 @@
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/2957525/HDF25-DJs-NO-LOGO-34.jpg",
    "kind": "event",
    "subtitle": "Summer Dance Forever Weekender 2027",
+   "about": "On Friday 5 February, we're serving up a DJ set with a live twist! Dutch DJ/producer S!RENE will hit the decks alongside Junya on percussion, blending his eclectic sounds with live rhythms.",
    "source": "paradiso",
    "added": "2026-12-26"
   },
@@ -17867,6 +18075,7 @@
    "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1bfff-f10f-73ef-8342-ebd951c9dcee.png",
    "kind": "event",
+   "about": "Amsterdam-based DJ and producer Lamsi takes over Sissi’s for his first ever headline show on Friday, February 5. Rooted in Surinamese musical traditions, Lamsi brings together UK garage, UK funky, bubbling, house and Afro-diasporic club sounds.",
    "source": "sissis",
    "added": "2027-01-01"
   },
@@ -17882,6 +18091,8 @@
    "price": "€ 20,00",
    "image": "https://assets.melkweg.nl/eventpages/c6ac86c3-3acf-421a-96d3-e97684cd40f3/_2E8A8945.jpg",
    "kind": "event",
+   "genre": "House · Techno · Melodic",
+   "about": "Het Londense duo Dusky, bestaande uit Nick Harriman en Alfie Granger-Howell, maakt al meer dan tien jaar muziek. Vanuit hun gedeelde liefde voor piratenradio, 90s-elektronica en happy hardcore, de muziek die hun tienerjaren kleurde, begonnen ze te experimenteren met produceren.",
    "source": "melkweg",
    "added": "2026-12-26"
   },
@@ -17898,6 +18109,8 @@
    "image": "https://assets.melkweg.nl/eventpages/53c2afee-7250-4c9b-9c36-e9df678efced/270205_JazzyInvites_Banner_16x9.jpg",
    "kind": "event",
    "subtitle": "Line-up TBA",
+   "genre": "Hard techno · Rave",
+   "about": "Berlin-based DJ and producer JAZZY is carving out her own place in the hard techno scene. Entirely self-taught, her approach to music is rooted in discipline, creative freedom and a strong sense of her own identity. On Saturday 05 February, she curated her own headliner night at Melkweg's MAX.",
    "source": "melkweg",
    "added": "2026-12-26"
   },
@@ -18006,6 +18219,7 @@
     "Mat Eclair",
     "Stefan Meser"
    ],
+   "genre": "House",
    "source": "thuishaven",
    "added": "2026-12-27"
   },
@@ -18216,6 +18430,8 @@
    "price": "€ 19,55",
    "image": "https://assets.melkweg.nl/eventpages/5a8c5ccc-4ab6-493d-8559-b0126dd4c29d/VRZ-JAN-FEB-Campagnebeeld.jpg",
    "kind": "event",
+   "genre": "Hits",
+   "about": "Een ouderwets goed feest en toch op een normale tijd weer naar bed? Bij VroegZat kan dat! VroegZat is perfect voor dertigers en veertigers die de volgende dag verplichtingen hebben, kinderen die s'ochtends aan hun bed hebben staan of simpelweg voor degene die de volgende dag weer fit wilt zijn.",
    "source": "melkweg",
    "added": "2026-12-27"
   },
@@ -18531,6 +18747,7 @@
     "TOM TRAGO B2B MR WIX",
     "SHAMIS"
    ],
+   "about": "Dick & Disko is returning to Skatecafe to serve up some of that good ol’ disco we all know and love with a fun, fresh and funky lineup dedicated to making you move and groove on the dancefloor all night long!",
    "source": "skatecafe",
    "added": "2026-12-27"
   },
@@ -18621,6 +18838,8 @@
     "Madam X b2b Thys",
     "Fryware b2b Minnie (Live PA)"
    ],
+   "genre": "Drum & Bass · Bass",
+   "about": "Curated by welcomes Ivy Lab’s ‘A Farewell Tour’ accompanied by selectors from the scene: a special edition for the connoisseurs.",
    "source": "melkweg",
    "added": "2026-12-27"
   },
@@ -18636,6 +18855,8 @@
    "price": "€ 20,00",
    "image": "https://assets.melkweg.nl/eventpages/ed4ac7f8-cfef-4b6f-abec-9de9684a402d/TDJ-Ticketmaster-afbeelding.png",
    "kind": "event",
+   "genre": "Trance · Acid",
+   "about": "In de etherische wereld van de dansmuziek schittert TDJ als een ware lichtbron. Beïnvloed door zowel klassieke trance als emo-invloeden overstijgt haar muziek moeiteloos genres, geworteld in haar inspiratiebronnen, maar onmiskenbaar eigen.",
    "source": "melkweg",
    "added": "2026-12-27"
   },
@@ -18651,6 +18872,8 @@
    "price": "€ 17,25–€ 23,00",
    "image": "https://assets.melkweg.nl/eventpages/62136bbf-7359-4966-a745-53e7b7be2441/Ola-Brazil-Carnaval-edition.jpg",
    "kind": "event",
+   "genre": "Braziliaans Carnaval · MPB",
+   "about": "Op zaterdag 6 februari verandert de MAX in Melkweg voor één nacht in een stukje Brazilië! Tijdens Olá Brazil! Carnaval vier je de mooiste nacht van het jaar met een mix van live muziek en de beste Braziliaanse DJ's.",
    "source": "melkweg",
    "added": "2026-12-27"
   },
@@ -19149,6 +19372,8 @@
    "price": "€ 22,00",
    "image": "https://assets.melkweg.nl/eventpages/2555b647-8075-425c-9ddc-bcf0735287fb/270205_Altégo_Banner_16x9.jpg",
    "kind": "event",
+   "genre": "House",
+   "about": "Dit is de extra show van ALTÉGO op maandag 8 februari. De tweelingbroers Michael en Lucas, beter bekend als ALTÉGO, kregen bekendheid op TikTok met hun genre-overstijgende mash-ups van nummers van je favoriete artiesten.",
    "source": "melkweg",
    "added": "2026-12-29"
   },
@@ -19776,6 +20001,19 @@
    "added": "2027-01-01"
   },
   {
+   "id": "vrankrijk-652632f98bc6",
+   "title": "AAAH ! Anarchist Action Assistance Hour",
+   "venue": "Vrankrijk",
+   "start": "2027-02-11T19:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-02-11/aaah-anarchist-action-assistance-hour",
+   "category": "other",
+   "end": "2027-02-11T20:30:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-02"
+  },
+  {
    "id": "ccamstel-outcast-in-ccamstel-202702111930",
    "title": "Outcast",
    "venue": "CC Amstel",
@@ -20158,16 +20396,17 @@
    "added": "2027-01-01"
   },
   {
-   "id": "richel-13209",
-   "title": "Betty Friday – vrij-mi-bo cabaret – MC020",
-   "venue": "Theater De Richel",
-   "start": "2027-02-12T17:30:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/betty-friday-vrij-mi-bo-cabaret-mc020-78/",
-   "category": "theatre",
+   "id": "vrankrijk-7f920b99eed3",
+   "title": "Friday Pirate Kitchen and Punk Night",
+   "venue": "Vrankrijk",
+   "start": "2027-02-12T00:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-02-12/friday-pirate-kitchen-and-punk-night-0",
+   "category": "food",
    "status": "normal",
+   "price": "op donatie",
    "kind": "event",
-   "subtitle": "Kleinkunst, Muziek, Theater",
-   "source": "richel",
+   "free": true,
+   "source": "vrankrijk",
    "added": "2027-01-02"
   },
   {
@@ -20623,6 +20862,26 @@
    "price": "€ 13,50",
    "image": "https://img.celebratix.io/files/01a0b39c-8421-7000-8b5d-1051aa1689f6",
    "kind": "event",
+   "lineup": [
+    "Answer Code Request",
+    "Cobahn",
+    "Fafi Abdel Nour",
+    "Luigi Tozzi (live)",
+    "Sandrien",
+    "Valley Dolly",
+    "DJ MARIA.",
+    "Katy De Jesus",
+    "Lea Occhi",
+    "Magdō",
+    "Mary Lake",
+    "Mike Servito",
+    "Randomer",
+    "RÆZA",
+    "Rob Manga",
+    "SALOME",
+    "Virginia"
+   ],
+   "about": "Doors are open from 23:00 to 05:00 on Friday night. Doors reopen Saturday morning at 08:00 till 05:00 at night.",
    "source": "raum",
    "added": "2027-01-02"
   },
@@ -20663,8 +20922,10 @@
    "category": "club",
    "end": "2027-02-13T04:00:00+01:00",
    "status": "normal",
+   "price": "€ 13,50–€ 20,00",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/sissis-saturday-by-tonno-disko-friends__by_sissisamsterdam__cover_photo-01a1bfff-f10f-73ef-8342-ebd951c9dcee.png",
    "kind": "event",
+   "about": "On Friday, February 12, Omnibus Collective takes over the Bar at Sissi's.",
    "source": "sissis",
    "added": "2027-01-02"
   },
@@ -20676,9 +20937,11 @@
    "url": "https://www.paradiso.nl/programma/no-entry/2958707",
    "category": "club",
    "status": "normal",
+   "price": "€ 33,95",
    "image": "https://assets.paradiso.nl/images/transforms/event/_1920x1080_crop_center-center_none/no-entry-press-1796225725.jpg",
    "kind": "event",
    "subtitle": "Clubnacht met house, tech house, hard house en trance",
+   "about": "No Entry is een Amsterdams collectief dat clubavonden organiseert voor de mensen die blijven tot de lichten aangaan. Het is opgericht door vijf vrienden uit de Amsterdamse horeca-, evenementen- en productiesector. Zij brengen house, tech-house en hard house naar unieke locaties in Amsterdam.",
    "source": "paradiso",
    "added": "2027-01-02"
   }
