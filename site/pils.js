@@ -209,6 +209,16 @@
         "aria-checked": String(l === layer), text: tr(text), onclick: () => setLayer(l) })));
     L.DomEvent.disableClickPropagation(pick);
     box.append(pick);
+    const en = el("button", { type: "button", class: "pils-en", id: "pils-en", hidden: true, "aria-pressed": String(onlyEn), text: tr("Alleen Engels"), onclick: () => {
+      onlyEn = !onlyEn; store.set("pilsQuizEn", onlyEn);
+      en.setAttribute("aria-pressed", String(onlyEn));
+      if (onlyEn) tally("gebruikt: pubquiz engels", "Filters");
+      if (!quizzes) return;
+      drawMarkers();
+      if (!query) pickDay(quizDay);
+    } });
+    L.DomEvent.disableClickPropagation(en);
+    box.append(en);
     box.classList.toggle("far", map.getZoom() < 14);
     window.addEventListener("resize", () => map && map.invalidateSize());
   }
@@ -276,6 +286,7 @@
   const upcoming = (c, now = new Date()) => c.quizzes.map((q) => ({ q, d: nextQuiz(q, now) })).filter((x) => x.d || x.q.every === "2weeks")
     .sort((a, b) => (a.d || Infinity) - (b.d || Infinity) || (a.q.time || "").localeCompare(b.q.time || ""));
   const isToday = (d) => d && +d === +midnight(new Date());
+  const LANG = { NL: "in het Nederlands", EN: "in het Engels", "NL + EN": "Nederlands en Engels" };
   const NTH = { 1: "1e", 2: "2e", 3: "3e", 4: "4e", "-1": "laatste" };
   function howOften({ q }) {
     if (q.every) return tr(q.every === "week" ? "elke week" : "om de week");
@@ -285,15 +296,21 @@
   // day buttons (mockup A, user choice Jan 2027): real dates, four weeks ahead, so "the third Tuesday" is only on that Tuesday.
   // The map shows the quizzes that are certain on the chosen date; the tags only say the time
   const QUIZ_DAYS = 28;
+  let onlyEn = store.get("pilsQuizEn", false);                 // "Alleen Engels" (user wish Jan 2027): only quizzes that say so; unknown language = hidden
+  const inEnglish = (q) => !onlyEn || /EN/.test(q.lang || "");
   let quizDay = null;                                            // days from today; null = the first day that has a quiz
   const dayAt = (i) => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + i); };
   function quizOn(c, i) {
     const d = dayAt(i);
-    return c.quizzes.filter((q) => +(nextQuiz(q, i ? d : new Date()) || 0) === +d).sort((a, b) => (a.time || "99").localeCompare(b.time || "99"))[0];
+    return c.quizzes.filter((q) => inEnglish(q) && +(nextQuiz(q, i ? d : new Date()) || 0) === +d).sort((a, b) => (a.time || "99").localeCompare(b.time || "99"))[0];
   }
   function drawDays() {
     const n = Array.from({ length: QUIZ_DAYS }, (_, i) => quizzes.filter((c) => quizOn(c, i)).length);
-    if (quizDay === null || !n[quizDay]) quizDay = Math.max(0, n.findIndex(Boolean));
+    if (quizDay === null) quizDay = 0;
+    if (!n[quizDay]) {                                           // nothing (left) that day: the next day that has one
+      const next = n.findIndex((count, i) => count && i > quizDay);
+      quizDay = next >= 0 ? next : Math.max(0, n.findIndex(Boolean));
+    }
     const box = $("#pils-days"), left = box.scrollLeft;
     box.replaceChildren(...n.map((count, i) => el("button", { type: "button", role: "radio", "aria-checked": String(i === quizDay),
       "aria-label": `${fmtWeekday.format(dayAt(i))} ${fmtDayMonth.format(dayAt(i))}, ${count} ${tr(count === 1 ? "quiz" : "quizzen")}`,
@@ -316,7 +333,7 @@
     for (const c of quizzes) {
       let tag;
       if (find) {                                                // searching: every quiz café with that name, whatever the day
-        if (!c.name.toLowerCase().includes(find) || !upcoming(c).length) continue;
+        if (!c.name.toLowerCase().includes(find) || !upcoming(c).some((x) => inEnglish(x.q))) continue;
         tag = el("span", { class: "pm qz" }, c.name);
       } else {
         const q = quizOn(c, quizDay);
@@ -329,6 +346,7 @@
   }
   function openQuiz(c, from = 0) {                               // from = the chosen day: its date comes first
     tally("pils: quiz geopend", "Pubquiz bekeken");
+    if (map.getZoom() < 13) map.setView([c.lat, c.lng], 13, { animate: false });     // zoomed out the map can't slide the café above the sheet
     select(c, null);
     const list = upcoming(c, from ? dayAt(from) : new Date());
     const blocks = list.map((x) => {
@@ -336,12 +354,13 @@
       const days = d ? Math.round((d - midnight(new Date())) / DAY) : null;
       const when = days === 0 ? tr(!q.time || q.time >= "18" ? "vanavond" : "vandaag") : days === 1 ? tr("morgen") : d ? fmtDayMonth.format(d) : "";
       const facts = [howOften(x), q.price && (q.price === "gratis" ? tr("gratis") : q.price),
-        q.team && `${q.team} ${tr("per team")}`, q.lang].filter(Boolean).join(" · ");
+        q.team && `${q.team} ${tr("per team")}`, q.lang && tr(LANG[q.lang])].filter(Boolean).join(" · ");
       return el("div", { class: "qz-block" },
         el("p", { class: "qz-when" }, el("b", { text: `${cap(fmtWeekday.format(d || aDay(q.day)))} ${q.time || ""}`.trim() }), el("span", { text: when })),
         facts ? el("p", { class: "qz-facts", text: facts }) : null,
         q.time ? null : el("p", { class: "qz-info", text: tr("Begintijd staat niet op de site") }),
         q.every === "2weeks" ? el("p", { class: "qz-info", text: tr("Kijk op de site welke week") }) : null,
+        EN && !q.lang ? el("p", { class: "qz-info", text: tr("Taal staat niet op de site, waarschijnlijk Nederlands") }) : null,
         q.info ? el("p", { class: "qz-info", text: q.info }) : null);
     });
     const s = score(c.id);
@@ -371,7 +390,12 @@
     setMode(mode);
     if (l !== "quiz") { drawMarkers(); return; }
     tally("gebruikt: pubquizkaart", "Filters");
-    loadQuizzes().then(() => { drawMarkers(); if (map.getZoom() > 13) map.setZoom(13); },
+    loadQuizzes().then(() => {
+      if (layer !== "quiz") return;
+      drawMarkers();
+      if (map.getZoom() > 13) map.setZoom(13, { animate: false });
+      if ($("#pils-sheet").hidden) pickDay(quizDay);              // brings a quiz into view when they are all off screen
+    },
       () => toast(tr("Kon de quizzen niet laden. Probeer het later opnieuw.")));
   }
 
@@ -880,6 +904,7 @@
     $("#pils-list").hidden = m !== "list";
     $("#pils-find").hidden = m !== "map";
     $("#pils-days").hidden = layer !== "quiz";
+    if ($("#pils-en")) $("#pils-en").hidden = layer !== "quiz";
     $("#pils-mode").hidden = layer === "quiz";                 // Top is about beer prices only (user wish Jan 2027)
     if (m !== "map") findOpen(false);
     $("#pils-all-wrap").hidden = m !== "map" || layer === "quiz";                  // the top list has no search bar (user wish Dec 2026)

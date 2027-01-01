@@ -1097,6 +1097,12 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .pils-days button:disabled { color: var(--muted); opacity: .5; cursor: default; }
 .pils-days button[aria-checked="true"] { background: #2f4b9e; color: #fff; }
 .pils-days button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.pils-en { position: absolute; z-index: 900; left: 12px; bottom: 20px; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: #fff; color: #1f1b16;
+  font-size: 15px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.pils-en[hidden] { display: none; }
+.pils-en[aria-pressed="true"] { background: #2f4b9e; color: #fff; }
+.pils-en[aria-pressed="true"]::before { content: "✓ "; }
+.pils-en:focus-visible { outline: 2px solid #1f1b16; outline-offset: 2px; }
 .qz-block { margin-top: 14px; }
 .qz-block + .qz-block { padding-top: 12px; border-top: 1px solid var(--line); }
 .qz-when { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin: 0; color: var(--quiz-ink); }

@@ -18,6 +18,7 @@ and times the sites lacked (TapZuid, Czaar, Waterkant). Part 1 (no quiz on the s
    - only real, public quizzes in Amsterdam (not private parties, music bingo, "take our coffee quiz", a branch in another city);
    - `every: "week"`, `nth: [1, 3]` / `[-1]` (last), or `dates: [...]` when the site names dates. `every: "2weeks"` only when no dates are given;
    - **never guess** a day or time: no day → leave it out; no time → omit `time`. An old date without a new one → leave it out;
+   - `lang` ("NL", "EN", "NL + EN") only when the café says so; the map's "Alleen Engels" button shows only quizzes with EN;
    - a quiz that disappeared from the café's own site → remove it. Remove `dates` that are over;
    - `listed: true` = only known from pubquiznederland.nl; prefer the café's own page as `url`;
    - a café without an id in `places.json` gets `q-<name>` and coordinates from Nominatim.

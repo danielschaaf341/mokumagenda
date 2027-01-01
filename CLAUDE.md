@@ -222,7 +222,8 @@ links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 
 
 **Pubquiz layer** (user wish 1 Jan 2027, mockup A): switch "Bierprijs | Pubquiz" on the map (`setLayer` in pils.js, always opens on Bierprijs); day buttons with
 real dates, four weeks ahead, next to the search (`drawDays`, user choice 1 Jan 2027: no "Ma/Di" on the map); the map shows only the quizzes that are certain on that date
-("third Tuesday" only on that Tuesday; "every other week" without dates only via search) as blue tags with the time ("?" = unknown); searching finds every quiz café, whatever the day. Data: `site/pils/quizzes.json`, filled by our own weekly search of ~800 café sites + Instagram (Graph API) in `pils/quiz/`
+("third Tuesday" only on that Tuesday; "every other week" without dates only via search) as blue tags with the time ("?" = unknown); searching finds every quiz café, whatever the day.
+Button "Alleen Engels" bottom left (`onlyEn`, remembered, off by default; user wish) keeps only quizzes whose `lang` has EN. Data: `site/pils/quizzes.json`, filled by our own weekly search of ~800 café sites + Instagram (Graph API) in `pils/quiz/`
 (README.md there; workflow quiz.yml; reviewed by the scheduled Claude task). No way for visitors to add one (user wish): "+ Plek toevoegen" and Kaart/Top are hidden in this layer
 and the page title reads "Pubquiz" (user wish).
 Share link: `?view=pils&laag=quiz&cafe=<id>`.
