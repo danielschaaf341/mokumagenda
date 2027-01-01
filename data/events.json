@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-01T16:15:41+01:00",
+ "generated": "2027-01-01T16:30:45+01:00",
  "window_days": 42,
- "count": 1415,
+ "count": 1413,
  "events": [
   {
    "id": "eye-1633828",
@@ -182,20 +182,6 @@
    "added": "2027-01-01"
   },
   {
-   "id": "melkweg-28653",
-   "title": "Encore New Years Eve 2026",
-   "venue": "Melkweg",
-   "start": "2026-12-31T22:00:00+01:00",
-   "url": "https://www.melkweg.nl/nl/agenda/encore-new-years-eve-2026-31-12-2026",
-   "category": "club",
-   "end": "2027-01-01T06:00:00+01:00",
-   "status": "sold_out",
-   "image": "https://assets.melkweg.nl/eventpages/7eec5be0-fa46-4f5a-8771-056ca942b395/encore.png",
-   "kind": "event",
-   "source": "melkweg",
-   "added": "2027-01-01"
-  },
-  {
    "id": "instagram-18100898762112654",
    "title": "New Year's Eve",
    "venue": "Shelter",
@@ -333,42 +319,13 @@
    "added": "2026-12-02"
   },
   {
-   "id": "rialto-3392",
-   "title": "You Can See Everything (Voorpremière)",
-   "venue": "Rialto De Pijp",
-   "start": "2027-01-01T15:45:00+01:00",
-   "url": "https://depijp.rialtofilm.nl/nl/films/you-can-see-everything",
-   "category": "film",
-   "end": "2027-01-01T18:50:00+01:00",
-   "status": "sold_out",
-   "image": "https://depijp.rialtofilm.nl/prod/media/you-can-see-everything-poster.jpg?guid=f55e2962-831e-4074-b1d6-aa730bed53b5",
-   "kind": "event",
-   "source": "rialto",
-   "added": "2026-12-18"
-  },
-  {
-   "id": "rialto-0c1dc324124d",
-   "title": "Rumble in Hong Kong with the Shaw Brothers",
-   "venue": "Rialto De Pijp",
-   "start": "2027-01-01T16:15:00+01:00",
-   "url": "https://depijp.rialtofilm.nl/nl/specials/rumble-in-hongkong-with-the-shaw-brothers",
-   "category": "film",
-   "end": "2027-02-26T21:15:00+01:00",
-   "status": "normal",
-   "image": "https://depijp.rialtofilm.nl/prod/media/specialbeeld_web_klein.jpg?guid=f67a778a-6a9d-430e-a86c-e03b1dfc543f",
-   "kind": "series",
-   "subtitle": "8 films: Come Drink With Me - Rumble in Hong Kong, Intimate Confessions of a Chinese Courtesan - Rumble in Hong Kong, Killer Constable - Rumble in Hong Kong, King Boxer - Rumble in Hong Kong, The 36th Chamber of Shaolin - Rumble in Hong Kong …",
-   "source": "rialto",
-   "added": "2026-12-02"
-  },
-  {
    "id": "concertgebouw-cfb8bc38cb48",
    "title": "Nieuwjaarsconcert 2027 - Nederlands Blazers Ensemble",
    "venue": "Het Concertgebouw",
    "start": "2027-01-01T16:30:00+01:00",
    "url": "https://www.concertgebouw.nl/concerten/46174443-nieuwjaarsconcert-2027---nederlands-blazers-ensemble",
    "category": "music",
-   "status": "sold_out",
+   "status": "normal",
    "kind": "event",
    "source": "concertgebouw",
    "added": "2026-12-02"
@@ -450,7 +407,7 @@
    "url": "https://depijp.rialtofilm.nl/nl/films/la-bola-negra",
    "category": "film",
    "end": "2027-01-01T22:05:00+01:00",
-   "status": "normal",
+   "status": "sold_out",
    "image": "https://depijp.rialtofilm.nl/prod/media/la-bola-negra-poster.jpg?guid=cc15bb2d-00e2-4d64-bf2c-992fdaaea4ef",
    "kind": "event",
    "source": "rialto",
@@ -1729,6 +1686,21 @@
    "kind": "event",
    "source": "ketelhuis",
    "added": "2026-12-28"
+  },
+  {
+   "id": "rialto-0c1dc324124d",
+   "title": "Rumble in Hong Kong with the Shaw Brothers",
+   "venue": "Rialto De Pijp",
+   "start": "2027-01-04T21:15:00+01:00",
+   "url": "https://depijp.rialtofilm.nl/nl/specials/rumble-in-hongkong-with-the-shaw-brothers",
+   "category": "film",
+   "end": "2027-02-26T21:15:00+01:00",
+   "status": "normal",
+   "image": "https://depijp.rialtofilm.nl/prod/media/specialbeeld_web_klein.jpg?guid=f67a778a-6a9d-430e-a86c-e03b1dfc543f",
+   "kind": "series",
+   "subtitle": "8 films: Come Drink With Me - Rumble in Hong Kong, Intimate Confessions of a Chinese Courtesan - Rumble in Hong Kong, Killer Constable - Rumble in Hong Kong, King Boxer - Rumble in Hong Kong, The 36th Chamber of Shaolin - Rumble in Hong Kong …",
+   "source": "rialto",
+   "added": "2026-12-02"
   },
   {
    "id": "bourbonstreet-3bb716ca3ef7",
