@@ -185,7 +185,7 @@
     box.replaceChildren();
     // attribution is shown at the bottom of the Feedback view instead of over the map (agreed with them, Dec 2026)
     map = L.map(box, { zoomControl: false, attributionControl: false, tap: true,
-      maxBounds: BOUNDS, maxBoundsViscosity: 1, minZoom: 11 }).setView(CENTER, 14);
+      maxBounds: BOUNDS, maxBoundsViscosity: 1, minZoom: 11 }).setView(CENTER, 13);      // 13 = also right for the pub quizzes, so switching never moves the map (user wish Jan 2027)
     const where = L.control({ position: "bottomright" });
     where.onAdd = () => {
       const b = el("button", { type: "button", class: "pils-locate", "aria-label": tr("Waar ben ik?"), title: tr("Waar ben ik?") });
@@ -430,9 +430,8 @@
       if (layer !== "quiz") return;
       drawDays(); slideIn($("#pils-days"), 1);
       swapTags(() => {
-        if (map.getZoom() > 13) map.setZoom(13, { animate: calm });
         drawMarkers();
-        if ($("#pils-sheet").hidden) pickDay(quizDay);            // brings a quiz into view when they are all off screen
+        if ($("#pils-sheet").hidden) pickDay(quizDay);            // the map stays put; it only moves when every quiz is off screen
       });
     },
       () => toast(tr("Kon de quizzen niet laden. Probeer het later opnieuw.")));
@@ -1027,7 +1026,9 @@
 
   // background warm-up (app.js preloadPils): cafés + prices, and the map style into the HTTP cache
   function preload() {
-    load().then(() => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 2000 }) : warm()), 400), () => {});
+    const later = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 2000 }) : warm()), 400);
+    load().then(() => (document.getElementById("splash") ? warm() : later()), () => {});      // behind the opening screen nobody notices the work
+    loadQuizzes().catch(() => {});
   }
   // the whole map is already drawn behind the scenes (invisible, real size), so the tab opens at once (user wish Jan 2027)
   function warm() {

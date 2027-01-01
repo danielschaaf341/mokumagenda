@@ -723,6 +723,12 @@ function loadAsset([kind, url, sri]) {
 }
 function loadMapAssets() {
   if (!mapReady) {
+    for (const [kind, url, sri] of MAP_ASSETS) {             // download the scripts side by side, run them in order below
+      if (kind !== "js") continue;
+      const l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = url;
+      if (sri) { l.integrity = sri; l.crossOrigin = "anonymous"; }
+      document.head.append(l);
+    }
     // scripts in order (leaflet before markercluster before map.js), styles in parallel
     mapReady = Promise.all(MAP_ASSETS.filter((a) => a[0] === "css").map((a) => loadAsset(a).catch(() => {})))
       .then(() => MAP_ASSETS.filter((a) => a[0] === "js").reduce((p, a) => p.then(() => loadAsset(a)
@@ -742,7 +748,8 @@ function renderMapView() {
 // and map style are then ready by the time someone taps the Pils tab. Skipped with data saver on.
 function preloadPils() {
   if (navigator.connection && navigator.connection.saveData) return;
-  const go = () => { if (!mapReady) loadMapAssets().then(() => window.PilsMap && window.PilsMap.preload && window.PilsMap.preload()).catch(() => {}); };
+  const go = () => { loadMapAssets().then(() => window.PilsMap && window.PilsMap.preload && window.PilsMap.preload()).catch(() => {}); };
+  if ($("#splash")) return void setTimeout(go, 0);                     // everything loads behind the opening screen (user wish Jan 2027)
   setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 3000 }) : go()), 1500);
 }
 
@@ -1102,8 +1109,8 @@ function startTour() {
   requestAnimationFrame(() => box.classList.add("in"));
 }
 
-// the opening screen stays at least a second from the moment you see it, also when the agenda is ready sooner (user wish Jan 2027)
-const SPLASH_MS = 1000;
+// the opening screen stays at least two seconds from the moment you see it, also when the agenda is ready sooner (user wish Jan 2027)
+const SPLASH_MS = 2000;
 function hideSplash() {
   const s = $("#splash");
   if (!s) return;
@@ -1114,8 +1121,9 @@ function hideSplash() {
 
 async function load() {
   bind();
+  if ($("#splash") && !navigator.connection?.saveData) loadMapAssets().catch(() => {});     // the map scripts come in together with the agenda
   try {
-    const evRes = await fetch("data/events.json", { cache: "no-cache" });
+    const evRes = await (window.eventsReq || fetch("data/events.json", { cache: "no-cache" }));      // already started in the head of index.html
     const data = await evRes.json();
     const loaded = data.events.map((ev) => {
       const s = new Date(ev.start);
@@ -1137,8 +1145,9 @@ async function load() {
   render();
   hideSplash();
   setTimeout(() => { if (!homeScreenSheet()) announce(); }, 1600);   // never both on one visit
+  const busy = !!$("#splash");
   preloadPils();
-  setTimeout(preloadClubs, 1200);
+  setTimeout(preloadClubs, busy ? 0 : 1200);
 }
 
 load();
