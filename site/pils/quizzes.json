@@ -1,6 +1,6 @@
 {
  "_help": "Reviewed pub quizzes for the Pils map; see pils/quiz/README.md. day 0 = Monday; every week|2weeks, nth [1,3] / [-1] = last, or dates.",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "cafes": [
   {
    "id": "osm-n391800517",
@@ -8,7 +8,7 @@
    "lat": 52.391218,
    "lng": 4.938228,
    "addr": "Nieuwendammerdijk 297",
-   "url": "https://cafehetsluisje.nl/evenement/pubquiz-29-november-2026/",
+   "url": "https://cafehetsluisje.nl/",
    "quizzes": [
     {
      "dates": [
@@ -135,6 +135,15 @@
      "price": "€ 4,50 p.p.",
      "team": "2–5",
      "lang": "NL"
+    },
+    {
+     "dates": [
+      "2027-01-13"
+     ],
+     "time": "20:00",
+     "lang": "EN",
+     "team": "max. 6",
+     "info": "Pubquiz XL: Avatar"
     }
    ]
   },
@@ -164,6 +173,25 @@
      "day": 2,
      "every": "week",
      "time": "20:00"
+    }
+   ]
+  },
+  {
+   "id": "osm-n1223057292",
+   "name": "Café de Poort",
+   "lat": 52.382205,
+   "lng": 4.888172,
+   "addr": "Haarlemmerdijk 44-H",
+   "url": "https://cafedepoort.amsterdam/events",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-05",
+      "2027-01-19"
+     ],
+     "time": "19:30",
+     "price": "€ 3,50 p.p.",
+     "team": "max. 4"
     }
    ]
   },
@@ -200,6 +228,36 @@
      "time": "20:30",
      "lang": "NL",
      "info": "Op inloop, reserveren kan niet"
+    }
+   ]
+  },
+  {
+   "id": "q-cafe-kosmos",
+   "name": "Café Kosmos",
+   "lat": 52.381269,
+   "lng": 4.873492,
+   "addr": "De Wittenkade 190",
+   "url": "https://www.kosmosamsterdam.nl/",
+   "quizzes": [
+    {
+     "day": 2,
+     "nth": [
+      1
+     ],
+     "time": "19:30",
+     "team": "max. 5",
+     "lang": "NL",
+     "listed": true
+    },
+    {
+     "day": 2,
+     "nth": [
+      3
+     ],
+     "time": "19:30",
+     "team": "max. 5",
+     "lang": "EN",
+     "listed": true
     }
    ]
   },
@@ -301,7 +359,9 @@
    "quizzes": [
     {
      "dates": [
-      "2027-01-14"
+      "2027-01-14",
+      "2027-02-11",
+      "2027-03-11"
      ],
      "time": "19:00",
      "team": "max. 4"
@@ -351,6 +411,40 @@
      "time": "13:00",
      "price": "€ 10 per team",
      "info": "Sportquiz"
+    }
+   ]
+  },
+  {
+   "id": "osm-n2722208470",
+   "name": "Café van Daele",
+   "lat": 52.372416,
+   "lng": 4.890335,
+   "addr": "Paleisstraat 101",
+   "url": "https://nl.cafevandaele.com/",
+   "quizzes": [
+    {
+     "day": 0,
+     "nth": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "osm-n5309990890",
+   "name": "Café Vlaming",
+   "lat": 52.364986,
+   "lng": 4.925873,
+   "addr": "Dapperstraat 10",
+   "url": "https://www.cafevlaming.nl/pubquiz",
+   "quizzes": [
+    {
+     "day": 3,
+     "nth": [
+      2,
+      -1
+     ],
+     "lang": "NL + EN"
     }
    ]
   },
@@ -407,15 +501,41 @@
      "dates": [
       "2027-01-03"
      ],
+     "time": "15:00",
+     "info": "Is This It? De Popquiz"
+    },
+    {
+     "dates": [
+      "2027-01-03"
+     ],
      "time": "19:00",
      "info": "Is This It? De Popquiz"
     },
     {
      "dates": [
-      "2027-01-21"
+      "2027-01-21",
+      "2027-02-11"
      ],
      "time": "19:30",
      "info": "Jim en Daans bovenstebeste pubquiz"
+    }
+   ]
+  },
+  {
+   "id": "osm-n1556442447",
+   "name": "De Zuid",
+   "lat": 52.376517,
+   "lng": 4.937665,
+   "addr": "Azartplein 2a",
+   "url": "https://www.dezuid.amsterdam/",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-20"
+     ],
+     "time": "20:30",
+     "price": "€ 5 per team",
+     "team": "2–5"
     }
    ]
   },
@@ -540,6 +660,92 @@
    ]
   },
   {
+   "id": "q-oceaan",
+   "name": "Oceaan",
+   "lat": 52.371437,
+   "lng": 4.94676,
+   "addr": "R.J.H. Fortuynplein 29",
+   "url": "https://www.oceaan.amsterdam/events",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-13",
+      "2027-02-03",
+      "2027-03-03"
+     ],
+     "time": "20:00",
+     "price": "€ 3 p.p.",
+     "team": "2–6"
+    },
+    {
+     "day": 2,
+     "nth": [
+      -1
+     ],
+     "time": "19:30",
+     "info": "Popquiz"
+    }
+   ]
+  },
+  {
+   "id": "q-pension-homeland",
+   "name": "Pension Homeland",
+   "lat": 52.374068,
+   "lng": 4.91439,
+   "addr": "Kattenburgerstraat 5",
+   "url": "https://www.pensionhomeland.com/nl/agenda/",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-02-16",
+      "2027-03-16"
+     ],
+     "time": "20:00",
+     "price": "gratis",
+     "team": "max. 4"
+    }
+   ]
+  },
+  {
+   "id": "osm-n2189999314",
+   "name": "Piet de Gruyter",
+   "lat": 52.384588,
+   "lng": 4.875272,
+   "addr": "Van Limburg Stirumplein 4",
+   "url": "https://pietdegruyter.com/",
+   "quizzes": [
+    {
+     "day": 2,
+     "nth": [
+      3
+     ],
+     "time": "20:00",
+     "price": "gratis",
+     "team": "max. 6",
+     "listed": true
+    }
+   ]
+  },
+  {
+   "id": "u-e6ab3753-a41b-5775-917f-f09241e0de68",
+   "name": "Restaurant Elixer",
+   "lat": 52.359522,
+   "lng": 4.938207,
+   "addr": "Batjanstraat 1A",
+   "url": "https://www.restaurantelixer.com/agenda",
+   "quizzes": [
+    {
+     "day": 2,
+     "nth": [
+      1
+     ],
+     "time": "20:00",
+     "price": "gratis",
+     "team": "max. 5"
+    }
+   ]
+  },
+  {
    "id": "osm-n2814628159",
    "name": "Schinkelhaven",
    "lat": 52.354611,
@@ -559,6 +765,58 @@
      "every": "week",
      "time": "19:00",
      "lang": "EN"
+    }
+   ]
+  },
+  {
+   "id": "q-strandcafe-buiten",
+   "name": "Strandcafé Buiten",
+   "lat": 52.371412,
+   "lng": 4.82126,
+   "addr": "Th.J. Lammerslaan 3",
+   "url": "https://www.buiten-amsterdam.nl/events-1",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-27",
+      "2027-02-24"
+     ],
+     "time": "19:30"
+    }
+   ]
+  },
+  {
+   "id": "q-stretch-and-fold",
+   "name": "Stretch and Fold",
+   "lat": 52.396645,
+   "lng": 4.907441,
+   "addr": "Papaverhof 71",
+   "url": "https://www.stretchandfold.nl/events/monthly-pub-quiz-january-2027",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-17"
+     ],
+     "time": "16:00",
+     "team": "max. 6",
+     "lang": "EN"
+    }
+   ]
+  },
+  {
+   "id": "osm-n764719692",
+   "name": "Studio/K",
+   "lat": 52.365149,
+   "lng": 4.936146,
+   "addr": "Timorplein 62",
+   "url": "https://www.instagram.com/p/DhVCnC7s3cp/",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-26"
+     ],
+     "time": "20:00",
+     "info": "Pub/Quiz with Marlin"
     }
    ]
   },
@@ -617,6 +875,24 @@
      "price": "€ 3,75 p.p.",
      "team": "max. 5",
      "info": "Winnaars krijgen hun rekening terug"
+    }
+   ]
+  },
+  {
+   "id": "q-we-are-edn-bar",
+   "name": "WE ARE EDN Bar",
+   "lat": 52.376792,
+   "lng": 4.904873,
+   "addr": "Oosterdoksstraat 4",
+   "url": "https://weareedn.com/amsterdam/whats-on/",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-20"
+     ],
+     "time": "19:00",
+     "price": "gratis",
+     "lang": "EN"
     }
    ]
   }

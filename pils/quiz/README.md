@@ -10,6 +10,13 @@ User wish (1 Jan 2027): a "Pubquiz" layer on the Pils map, filled by our own wid
 First test (1 Jan 2027): sites 702 of 809 readable, 64 mention a quiz. Instagram part 0 (cafés that mention one): 72 accounts, 15 with quiz posts, with dates
 and times the sites lacked (TapZuid, Czaar, Waterkant). Part 1 (no quiz on the site): 44 accounts, 0 hits, then Meta's hourly limit (~130 calls/hour).
 
+Second search (2 Jan 2027): 32 → 45 cafés, from web searches, the lists of deanderequiz.nl and quizagenda.nl (both now in `sources.json`) and a check of
+each café's own page. Not used: pubquizagenda.nl, wannado.nl and oazis.app refuse automated visits. One café or a few at once:
+`scan.py --instagram 0 --accounts name1,name2` (also an input of the workflow).
+Quiz exists but no certain date yet, look again each week: Oerknal, Onder de Ooievaar, Café Struis, Binnen Buiten, Café de Vlieger, Walhalla, Café Mulder,
+Blaffende Vis, Bar Guzzo, Oedipus, Festina Lente, VIA, Hotel Jansen Bajeskwartier, Social Hub West (28 Jan only on a reseller), Café Lust (theme quiz last Thursday; site down),
+Dorst, De Kleine Appel, De Beren Noord, Eighty-Four, Lola (queer quiz).
+
 ## Weekly review (scheduled Claude task)
 
 1. Skip this when `_reviewed` in `evidence.json` is less than 6 days old.
