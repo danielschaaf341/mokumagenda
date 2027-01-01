@@ -118,7 +118,7 @@ def scan_sites(sources: list[dict], ev: dict) -> None:
     print(f"sites: {ok}/{len(todo)} read, {hits} mention a quiz")
 
 
-def scan_instagram(sources: list[dict], ev: dict, part: int) -> None:
+def scan_instagram(sources: list[dict], ev: dict, part: int, only: str = "") -> None:
     sys.path.insert(0, str(HERE.parent.parent / "instagram"))
     from fetch import discover                           # official Graph API, Business Discovery
     token, user = os.environ["IG_TOKEN"], os.environ["IG_USER_ID"]
@@ -129,6 +129,9 @@ def scan_instagram(sources: list[dict], ev: dict, part: int) -> None:
     session = requests.Session()
     session.headers["User-Agent"] = UA["User-Agent"]
     ok = hits = 0
+    if only:                                             # a few accounts by name, e.g. cafés that were just added
+        names = {n.strip().lstrip("@") for n in only.split(",")}
+        accounts, part, size = [s for s in accounts if s["ig"] in names], 0, len(accounts)
     for src in accounts[part * size:(part + 1) * size]:
         if bad.get(src["ig"], "") > (date.today() - timedelta(days=56)).isoformat():
             continue
@@ -165,6 +168,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sites", action="store_true")
     ap.add_argument("--instagram", type=int, choices=range(7), metavar="0-6")
+    ap.add_argument("--accounts", default="", help="with --instagram: only these Instagram names, comma separated")
     ap.add_argument("--todo", action="store_true")
     ap.add_argument("--done", action="store_true")
     args = ap.parse_args()
@@ -186,7 +190,7 @@ def main() -> int:
     if args.sites:
         scan_sites(sources, ev)
     if args.instagram is not None:
-        scan_instagram(sources, ev, args.instagram)
+        scan_instagram(sources, ev, args.instagram, args.accounts)
     EVIDENCE.write_text(json.dumps(ev, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     return 0
 

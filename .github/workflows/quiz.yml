@@ -10,6 +10,7 @@ on:
     inputs:
       sites: { description: "Search the café sites too", type: boolean, default: true }
       part: { description: "Instagram part 0-6 (0 = cafés that already mentioned a quiz)", default: "0" }
+      accounts: { description: "Only these Instagram accounts (comma separated)", default: "" }
 
 permissions:
   contents: write
@@ -37,7 +38,8 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           PART: ${{ inputs.part }}
-        run: python pils/quiz/scan.py --instagram "${PART:-$(date +%w)}"
+          ACCOUNTS: ${{ inputs.accounts }}
+        run: python pils/quiz/scan.py --instagram "${PART:-$(date +%w)}" --accounts "$ACCOUNTS"
       - name: Save evidence
         run: |
           git config user.name "agenda-bot"
