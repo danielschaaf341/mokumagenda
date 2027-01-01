@@ -1102,11 +1102,14 @@ function startTour() {
   requestAnimationFrame(() => box.classList.add("in"));
 }
 
-// the opening screen stays just long enough to see the light go on, and never longer than the loading takes
+// the opening screen stays at least a second from the moment you see it, also when the agenda is ready sooner (user wish Jan 2027)
+const SPLASH_MS = 1000;
 function hideSplash() {
   const s = $("#splash");
   if (!s) return;
-  setTimeout(() => { s.classList.add("out"); setTimeout(() => s.remove(), 260); }, Math.max(0, 750 - performance.now()));
+  requestAnimationFrame((t) => {
+    setTimeout(() => { s.classList.add("out"); setTimeout(() => s.remove(), 260); }, Math.max(0, (window.splashAt ?? t) + SPLASH_MS - performance.now()));
+  });
 }
 
 async function load() {
@@ -1133,7 +1136,7 @@ async function load() {
   renderCats();
   render();
   hideSplash();
-  setTimeout(() => { if (!homeScreenSheet()) announce(); }, 1100);   // never both on one visit
+  setTimeout(() => { if (!homeScreenSheet()) announce(); }, 1600);   // never both on one visit
   preloadPils();
   setTimeout(preloadClubs, 1200);
 }

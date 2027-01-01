@@ -273,7 +273,7 @@ Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counte
   (+ an install button where the browser fires `beforeinstallprompt`). Bump `CACHE` in sw.js only when the
   cache layout changes – content updates arrive anyway (network-first).
   Icon (user choice 1 Jan 2027): two canal houses forming an M with one yellow window; source `site/icons/icon.svg`, PNGs next to it (maskable = drawn at 84 %).
-  In the app (user choice): next to the title, opening screen (`#splash`, once per session, ≥ 0.75 s, the lamp goes on), home screen popup, and "Niemand thuis" with both lights out for an empty list.
+  In the app (user choice): next to the title, opening screen (`#splash`, once per session, at least 1 s in sight, the lamp goes on), home screen popup, and "Niemand thuis" with both lights out for an empty list.
   Changed the icon? Raise `?v=` in index.html and the manifest, phones keep old ones for long.
 - **Share button**: the standard share icon on each event in the list
   opens the phone's share sheet (`navigator.share({url})` – only the link, no pre-written message); without
