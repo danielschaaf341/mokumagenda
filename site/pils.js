@@ -316,8 +316,7 @@
       ...(count ? {} : { disabled: "" }), onclick: () => pickDay(i) },
       el("small", { text: cap(fmtWd.format(dayAt(i))) }), el("b", { text: String(dayAt(i).getDate()) }))));
     box.scrollLeft = left;
-    const on = box.children[quizDay];
-    if (on.offsetLeft < box.scrollLeft || on.offsetLeft + on.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = on.offsetLeft - 8;
+    glide(box, box.children[quizDay]);                         // app.js
   }
   function pickDay(i) {
     quizDay = i;

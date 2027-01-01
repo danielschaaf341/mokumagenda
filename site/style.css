@@ -965,7 +965,7 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .pils-days small { font-size: 12px; line-height: 1.15; }
 .pils-days b { font-size: 16px; line-height: 1.15; font-weight: 600; }
 .pils-days button:disabled { color: var(--muted); opacity: .5; cursor: default; }
-.pils-days button[aria-checked="true"] { background: #2f4b9e; color: #fff; }
+.pils-days button[aria-checked="true"] { color: #fff; }
 .pils-days button:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
 .pils-en { position: absolute; z-index: 900; left: 12px; bottom: 20px; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: #fff; color: #1f1b16;
   font-size: 15px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
@@ -997,7 +997,12 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .club-days small::first-letter { text-transform: uppercase; }
 .club-days b { font-size: 16px; line-height: 1.15; font-weight: 600; }
 .club-days button:disabled { opacity: .38; cursor: default; }
-.club-days button[aria-pressed="true"] { background: var(--pink); color: #fff; }
+.club-days button[aria-pressed="true"] { color: #fff; }
+.club-days button, .pils-days button { position: relative; z-index: 1; }
+.day-thumb { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 11px; background: var(--pink); pointer-events: none; }
+.pils-days .day-thumb { border-radius: 10px; background: #2f4b9e; }
+.club-days, .pils-days { color: var(--text); }
+.club-night { margin: 0 -16px; padding: 0 16px; overflow-x: clip; touch-action: pan-y; }
 .club-days button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
 .club-title { display: flex; align-items: baseline; gap: 7px; margin: 16px 0 10px; font-size: 1.05rem; font-weight: 400; color: var(--muted); }
 .club-title b { color: var(--text); font-size: 1.25rem; font-weight: 700; }
@@ -1034,3 +1039,11 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .hs-head h2 { margin: 0; }
 /* Pils map being drawn before the tab is opened (pils.js warm) */
 .pils-view.warming { display: block !important; position: fixed; left: 16px; right: 16px; top: var(--header-h, 68px); z-index: -1; visibility: hidden; pointer-events: none; }
+
+/* a small press on cards, posters and buttons (user wish Jan 2027) */
+@media (prefers-reduced-motion: no-preference) {
+  .ev, .po-pic, .cats button, .fb-row, .tabbar button, .seg button { transition: transform .18s cubic-bezier(.2, .8, .3, 1); }
+  .ev:active:not(:has(.share:active)), .po-link:active .po-pic { transform: scale(.975); transition: transform .1s .05s ease-out; }
+  .cats button:active, .fb-row:active, .tabbar button:active svg { transform: scale(.95); transition: transform .08s ease-out; }
+  .tabbar button svg { transition: transform .18s cubic-bezier(.2, .8, .3, 1); }
+}

@@ -238,8 +238,49 @@ function matches(ev) {
 const $ = (sel) => document.querySelector(sel);
 const tpl = $("#event-tpl");
 
+// ---------------------------------------------------------------- motion (user wish Jan 2027: short, calm, and it shows where things go)
+const calm = !matchMedia("(prefers-reduced-motion: reduce)").matches;       // false = nothing moves
+const EASE = "cubic-bezier(.2, .8, .3, 1)";
+const fadeIn = (n, ms = 240) => { if (calm && n.isConnected) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: "ease-out" }); };
+// the coloured block behind the chosen day slides to the next one (Clubs and Pubquiz)
+function glide(strip, on) {
+  let thumb = strip.querySelector(".day-thumb");
+  if (!thumb) { thumb = document.createElement("i"); thumb.className = "day-thumb"; thumb.setAttribute("aria-hidden", "true"); strip.append(thumb); }
+  thumb.hidden = !on;
+  if (!on) { strip.dataset.x = ""; return; }
+  const from = strip.dataset.x, x = on.offsetLeft;
+  thumb.style.transform = `translateX(${x}px)`; thumb.style.top = on.offsetTop + "px"; thumb.style.width = on.offsetWidth + "px"; thumb.style.height = on.offsetHeight + "px";
+  strip.dataset.x = x;
+  const moves = calm && from && +from !== x && strip.offsetWidth;
+  if (moves) {
+    thumb.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${x}px)` }], { duration: 300, easing: EASE });
+    const ink = getComputedStyle(strip).color, old = [...strip.querySelectorAll("button")].find((b) => b.offsetLeft === +from);
+    on.animate([{ color: ink }, { color: "#fff" }], { duration: 200 });
+    old?.animate([{ color: "#fff" }, { color: ink }], { duration: 200 });
+  }
+  if (x < strip.scrollLeft || x + on.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollTo({ left: x - 16, behavior: moves ? "smooth" : "auto" });
+}
+// a filter: what goes fades out, what stays slides to its new place
+function moveList(change) {
+  const list = $("#list"), seen = () => [...list.querySelectorAll(".ev, .day > h2, .untimed, #series")].filter((n) => { const r = n.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+  const key = (n) => n._ev || (n.id === "series" ? n.id : n.className + n.parentNode.id);
+  if (!calm || state.view !== "list") { change(); return; }
+  const old = new Map(seen().map((n) => [key(n), n.getBoundingClientRect().top]));
+  for (const n of seen()) if (n._ev && !matches(n._ev)) n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" });
+  clearTimeout(moveList.t);
+  moveList.t = setTimeout(() => {
+    change();
+    for (const n of seen()) {
+      const was = old.get(key(n)), d = was === undefined ? null : was - n.getBoundingClientRect().top;
+      if (d === null) n.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: EASE });
+      else if (Math.abs(d) > 1) n.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 280, easing: EASE });
+    }
+  }, 110);
+}
+
 function eventNode(ev) {
   const node = tpl.content.firstElementChild.cloneNode(true);
+  node._ev = ev;
   node.dataset.cat = ev.category;
   const time = node.querySelector(".ev-time");
   time.textContent = ev.all_day ? "–" : fmtTime.format(ev._start);
@@ -258,7 +299,7 @@ function eventNode(ev) {
   if (ev.status === "cancelled") node.classList.add("dim");
   shareButton(node.querySelector(".share"), ev);
   const img = node.querySelector(".ev-img");
-  if (ev.image) { img.src = ev.image; img.hidden = false; img.onerror = () => { img.hidden = true; node.classList.add("no-img"); }; }
+  if (ev.image) { img.src = ev.image; img.hidden = false; img.onload = () => fadeIn(img); img.onerror = () => { img.hidden = true; node.classList.add("no-img"); }; }
   else node.classList.add("no-img");
   return node;
 }
@@ -518,7 +559,7 @@ function makePoster(ev) {
   if (ev.poster || ev.image) {                                          // poster = our own small copy (posters.py)
     const img = new Image();
     img.loading = ev.poster ? "eager" : "lazy"; img.decoding = "async"; img.alt = ""; img.referrerPolicy = "no-referrer";
-    img.onload = () => initial.remove();                                // some posters are see-through
+    img.onload = () => { fadeIn(img); initial.remove(); };                                // some posters are see-through
     img.onerror = () => { if (ev.poster && ev.image && !img.dataset.own) { img.dataset.own = "1"; img.src = ev.image; } else { img.remove(); tile(); } };
     img.src = ev.poster || ev.image;
     pic.append(img);
@@ -537,20 +578,19 @@ function makePoster(ev) {
 function renderClubs() {
   const nights = clubNights(), keys = [...nights.keys()].sort(), strip = $("#club-days"), left = strip.scrollLeft;
   if (!nights.has(state.night)) state.night = keys[0] || null;
-  strip.replaceChildren();
-  const first = nightOf(Date.now()), last = keys[keys.length - 1];
-  for (let k = first; last && k <= last; k = addDays(k, 1)) {
+  const first = nightOf(Date.now()), last = keys[keys.length - 1], all = first + keys.join();
+  if (strip.dataset.all === all) for (const b of strip.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.k === state.night));
+  else { strip.replaceChildren(); strip.dataset.all = all; for (let k = first; last && k <= last; k = addDays(k, 1)) {
     const b = document.createElement("button"), n = (nights.get(k) || []).length;
-    b.type = "button"; b.disabled = !n;
+    b.type = "button"; b.disabled = !n; b.dataset.k = k;
     b.setAttribute("aria-pressed", String(k === state.night));
     b.setAttribute("aria-label", `${fmtDay.format(keyToDate(k))}, ${n}`);
     b.innerHTML = `<small>${fmtWeekday.format(keyToDate(k))}</small><b>${keyToDate(k).getUTCDate()}</b>`;
-    b.addEventListener("click", () => { state.night = k; renderClubs(); window.scrollTo({ top: 0 }); });
+    b.addEventListener("click", () => toNight(k));
     strip.append(b);
   }
-  strip.scrollLeft = left;
-  const on = strip.querySelector('[aria-pressed="true"]');
-  if (on && (on.offsetLeft < strip.scrollLeft || on.offsetLeft + on.offsetWidth > strip.scrollLeft + strip.clientWidth)) strip.scrollLeft = on.offsetLeft - 16;
+  strip.scrollLeft = left; }
+  glide(strip, strip.querySelector('[aria-pressed="true"]'));
   const evs = nights.get(state.night) || [], h = $("#club-title");
   h.replaceChildren();
   if (state.night) {
@@ -565,6 +605,42 @@ function renderClubs() {
   setTimeout(() => preloadClubs(keys.indexOf(state.night) + 1, 3), 300);
 }
 
+// to another night: the posters leave to one side, the next ones come in from the other
+function toNight(k, from = 0) {
+  if (!k || k === state.night) return;
+  const box = $("#club-night"), dir = k > state.night ? 1 : -1;
+  const show = () => {
+    state.night = k; renderClubs(); window.scrollTo({ top: 0 });
+    box.style.transform = "";
+    if (calm) box.animate([{ opacity: 0, transform: `translateX(${dir * 70}px)` }, { opacity: 1, transform: "none" }], { duration: 260, easing: EASE });
+  };
+  if (!calm) return show();
+  const days = $("#club-days");                              // the marker leaves at once, together with the finger
+  for (const b of days.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.k === k));
+  glide(days, days.querySelector('[aria-pressed="true"]'));
+  box.animate([{ opacity: 1, transform: `translateX(${from}px)` }, { opacity: 0, transform: `translateX(${from - dir * 70}px)` }], { duration: 110, easing: "ease-in", fill: "forwards" }).finished.then((a) => { show(); a.cancel(); });
+}
+function bindSwipe() {                                      // left = the next night with something on, right = the one before
+  const box = $("#club-night"); let x0 = null, y0 = 0, dx = 0, going = false, t0 = 0;
+  const next = (d) => { const keys = [...clubNights().keys()].sort(); return keys[keys.indexOf(state.night) + d]; };
+  box.addEventListener("touchstart", (e) => { const t = e.touches[0]; x0 = e.touches.length > 1 || t.clientX < 24 ? null : t.clientX; y0 = t.clientY; dx = 0; going = false; t0 = Date.now(); }, { passive: true });      // the edge belongs to the phone's own "back"
+  box.addEventListener("touchmove", (e) => {
+    if (x0 === null) return;
+    const t = e.touches[0], mx = t.clientX - x0, my = t.clientY - y0;
+    if (!going) { if (Math.abs(mx) < 10 && Math.abs(my) < 10) return; if (Math.abs(mx) < Math.abs(my) * 1.3) { x0 = null; return; } going = true; }
+    e.preventDefault();
+    dx = next(mx < 0 ? 1 : -1) ? mx : mx / 4;                 // nothing on that side: it gives way a little
+    box.style.transform = `translateX(${dx}px)`; box.style.opacity = 1 - Math.min(.5, Math.abs(dx) / 500);
+  }, { passive: false });
+  const end = () => {
+    if (x0 === null || !going) return;
+    x0 = null; going = false; box.style.opacity = "";
+    const k = Math.abs(dx) > 70 || (Math.abs(dx) > 25 && Math.abs(dx) / (Date.now() - t0) > .4) ? next(dx < 0 ? 1 : -1) : null;
+    if (k) { toNight(k, dx); return; }
+    box.style.transform = ""; if (calm) box.animate([{ transform: `translateX(${dx}px)` }, { transform: "none" }], { duration: 220, easing: EASE });
+  };
+  box.addEventListener("touchend", end); box.addEventListener("touchcancel", end);
+}
 function renderCats() {
   const box = $("#cats");
   box.replaceChildren();
@@ -838,6 +914,7 @@ function bind() {
     if (!v) return;
     if (v === state.view) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     state.view = v; store.set("view", v); render(); window.scrollTo({ top: 0 });
+    for (const n of [$("#top-h1"), $("#daystrip"), $("#cats"), $("#list"), $("#clubs"), $("#map-view"), $("#feedback")]) if (n.offsetWidth) fadeIn(n, 200);
   });
   $("#pils-plus").addEventListener("click", () => { renderMapView(); mapReady && mapReady.then(() => window.PilsMap.add()); });
   const pickTheme = () => document.querySelectorAll("#theme-pick button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.themePick === store.get("theme", "auto"))));
@@ -847,14 +924,15 @@ function bind() {
     store.set("theme", v); applyTheme(); pickTheme();    // applyTheme: in the head of index.html
   });
   pickTheme();
-  bindFeedback();
+  bindFeedback(); bindSwipe();
+  document.addEventListener("touchstart", () => {}, { passive: true });      // iPhone: makes :active (the small press) work
   $("#cats").addEventListener("click", (e) => {
     const c = e.target.closest("button")?.dataset.cat;
     if (!c) return;
     state.cats.has(c) ? state.cats.delete(c) : state.cats.add(c);
     tally("gebruikt: filter wat", "Filter Wat (soort event)");
     store.set("cats", [...state.cats]);
-    renderCats(); keepDay(render);
+    renderCats(); moveList(() => keepDay(render));
   });
   document.body.addEventListener("click", (e) => {
     const share = e.target.closest(".share[data-url]");

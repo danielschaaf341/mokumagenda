@@ -170,6 +170,10 @@ Mockup B (user choice): pink day strip + two posters next to each other per nigh
 without an end counts until 05:00, a 48-hour party stays under tonight; 23:59 is shown as 00:00. Posters are our own small copies (`posters.py` in the workflow → `_site/posters/`, field `poster` added by build.py;
 the venues' files are up to 6 MB); the next three nights are fetched in the background (`preloadClubs`). No poster = tile in the club's own colour with the name of the night (`tileColor`, user choice F). Opens on the first night that has something.
 
+**Motion** (user wish 2 Jan 2027: like the Bierprijs/Pubquiz switch; short, calm, shows where things go; nothing bounces): `glide` (coloured day block slides, Clubs + Pubquiz),
+`toNight`/`bindSwipe` (swipe between nights, only nights with something on), `moveList` (filters: what stays slides to its place), `fadeIn` (tabs, pictures), small press on cards (`:active`).
+All in app.js, all off with reduced motion (`calm`).
+
 ## Feedback tab (tab 4, replaced Bewaard Dec 2026)
 
 `?view=feedback`, title "Wat mis je?": three buttons (event of plek / functie / algemene feedback) → short form (text; a link only for
