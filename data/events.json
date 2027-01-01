@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T23:04:28+01:00",
+ "generated": "2027-01-01T23:17:48+01:00",
  "window_days": 42,
  "count": 1450,
  "events": [
@@ -19755,20 +19755,6 @@
    "added": "2027-01-01"
   },
   {
-   "id": "richel-15172",
-   "title": "Café het Schuiven",
-   "venue": "Theater De Richel",
-   "start": "2027-02-11T00:00:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/cafe-het-schuiven-7/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "all_day": true,
-   "subtitle": "Kleinkunst, Poëzie",
-   "source": "richel",
-   "added": "2027-01-01"
-  },
-  {
    "id": "ketelhuis-elsinore-film-soep-202702111045",
    "title": "Elsinore",
    "venue": "Het Ketelhuis",
@@ -20117,6 +20103,19 @@
    "kind": "event",
    "subtitle": "Zena Wood · Muziektheater",
    "source": "ita",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "richel-15172",
+   "title": "Café het Schuiven",
+   "venue": "Theater De Richel",
+   "start": "2027-02-11T20:30:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/cafe-het-schuiven-7/",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Kleinkunst, Poëzie",
+   "source": "richel",
    "added": "2027-01-01"
   },
   {
