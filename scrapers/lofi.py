@@ -10,6 +10,7 @@ import json
 import re
 from datetime import date, datetime, time, timedelta
 
+from ._clubinfo import euro
 from .base import Event, clean, local, make_id
 
 NAME = "lofi"
@@ -38,11 +39,19 @@ def fetch(client, today: date) -> list[dict]:
         try:
             m = re.search(r"shop\.weeztix\.com/([0-9a-f-]{36})", client.redirect_target(url))
             data = client.get_json(f"https://shop.api.openticket.tech/{m.group(1)}/data") if m else {}
-            shops[url] = [{"name": x.get("name"), "start": x.get("start"), "end": x.get("end")}
+            shops[url] = [{"name": x.get("name"), "start": x.get("start"), "end": x.get("end"), "price": _price(data, x.get("guid"))}
                           for x in data.get("events") or []]
         except Exception:  # times are a bonus: keep the date-only event
             shops[url] = []
     return {"events": events, "shops": shops}
+
+
+def _price(data: dict, event: str | None) -> str | None:
+    """What you pay incl. fee, of the tickets still for sale (all of them when nothing is)."""
+    tickets = data.get("tickets") or {}
+    mine = [t for t in (tickets.values() if isinstance(tickets, dict) else tickets) if t.get("event_id") == event and not t.get("require_coupon")]
+    left = [t for t in mine if t.get("status") != "sold_out"] or mine
+    return euro((t.get("min_price") or 0) + ((t.get("fees") or {}).get("total") or 0) for t in left)
 
 
 def _shop_url(e: dict) -> str | None:
@@ -62,7 +71,7 @@ def _shop_time(shop: list[dict], d: date) -> tuple[datetime, datetime | None] | 
         except (TypeError, ValueError, KeyError):
             continue
         if s.date() == d or (s.date() == d + timedelta(days=1) and s.hour < 6):
-            starts.append((s, e))
+            starts.append((s, e, x.get("price")))
     return min(starts, key=lambda t: t[0]) if starts else None
 
 
@@ -74,10 +83,10 @@ def parse(raw, today: date) -> list[Event]:
         d = date.fromisoformat(e["startDate"][:10])
         has_time = len(e["startDate"]) > 10
         start = local(datetime.fromisoformat(e["startDate"])) if has_time else local(datetime.combine(d, time(0, 0)))
-        end = None
+        end = price = None
         shop_time = None if has_time else _shop_time(raw["shops"].get(_shop_url(e) or "", []), d)
         if shop_time:
-            start, end = shop_time
+            start, end, price = shop_time
             has_time = True
         offers = e.get("offers") or {}
         offers = offers[0] if isinstance(offers, list) and offers else offers
@@ -92,6 +101,7 @@ def parse(raw, today: date) -> list[Event]:
             all_day=not has_time,
             url=e.get("url") or offers.get("url") or HOMEPAGE,
             category="club",
+            price=price,
             status="sold_out" if avail == "SoldOut" else "cancelled" if "Cancelled" in str(e.get("eventStatus")) else "normal",
             image=e.get("image") if isinstance(e.get("image"), str) else None,
         ))

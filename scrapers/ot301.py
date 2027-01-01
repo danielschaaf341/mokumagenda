@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from datetime import date, datetime
 
+from ._clubinfo import split_list
 from .base import Event, TZ, clean, collapse_recurring, guess_category, make_id
 
 NAME = "ot301"
@@ -85,6 +86,7 @@ def parse_items(raw: list[dict], venue: str | None, source: str = NAME) -> list[
             url=f"https://www.ot301.nl/agenda/{x['id']}" if source == NAME
             else f"https://amsterdamalternative.nl/agenda/{x['id']}",
             category=category,
+            lineup=split_list(lineup) if category == "club" and "," in lineup else None,
             # only for the posters in the Clubs tab; the list stays as it was
             image=f"https://amsterdamalternative.nl/media/content/{header['id']}_large.jpg"
             if category == "club" and header.get("kind") == "image" and header.get("id") else None,

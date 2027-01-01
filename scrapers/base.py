@@ -35,6 +35,7 @@ class Event:
     all_day: bool = False  # True when only the date is known (start is then 00:00 local)
     free: bool = False     # free or donation-based entry; set centrally by run.py via is_free()
     subtitle: str | None = None
+    lineup: list[str] | None = None  # acts of a club night, see _clubinfo.py
     source: str = ""  # scraper module name, filled in by run.py
     added: str | None = None  # date (YYYY-MM-DD) this event id was first seen; set by run.py (daily QA)
 
@@ -47,6 +48,8 @@ class Event:
             raise ValueError(f"bad status {self.status!r} for {self.title!r}")
         if self.kind not in KINDS:
             raise ValueError(f"bad kind {self.kind!r} for {self.title!r}")
+        if self.lineup is not None and not all(isinstance(n, str) and n for n in self.lineup):
+            raise ValueError(f"bad lineup for {self.title!r}")
         if self.start.tzinfo is None:
             raise ValueError(f"naive start datetime for {self.title!r}")
         if self.end is not None and self.end < self.start:

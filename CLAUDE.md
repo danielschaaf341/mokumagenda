@@ -169,6 +169,11 @@ not for a bare "club" (Club Amsterdam Klezmer, book club).
 Mockup B (user choice): pink day strip + two posters next to each other per night (`renderClubs`, `clubNights`, `posterNode` in app.js). A night runs until 06:00 (`nightOf`), a party
 without an end counts until 05:00, a 48-hour party stays under tonight; 23:59 is shown as 00:00. Posters are our own small copies (`posters.py` in the workflow → `_site/posters/`, field `poster` added by build.py;
 the venues' files are up to 6 MB); the next three nights are fetched in the background (`preloadClubs`). No poster = tile in the club's own colour with the name of the night (`tileColor`, user choice F). Opens on the first night that has something.
+**Poster view** (user choice A, 2 Jan 2027; `openPoster` in app.js): a tap lets the poster grow to the full screen with date, times, address + route, price, line-up and "Tickets"
+(the venue's page; "Meer info" when sold out, free or from Instagram). Close: X, the phone's back, pull down, Esc. Uses `<hash>-l.webp`, a copy of twice the size, only fetched on opening.
+**Line-ups and prices** (`scrapers/_clubinfo.py`, run by every `run.py`): line-up from the venue's own data or a title that is a list of names, never guessed; price incl. fees from the event
+page, once a week per night (WeTicket, Club RAUM, Paradiso; Lofi via Weeztix, Melkweg via the snapshot), kept in `data/clubinfo.json`. Counts in `status.json → clubs` (QA.md).
+Not possible: Shelter (fourvenues.com refuses bots), BRET (DataDome).
 
 **Motion** (user wish 2 Jan 2027: like the Bierprijs/Pubquiz switch; short, calm, shows where things go; nothing bounces): `glide` (coloured day block slides, Clubs + Pubquiz),
 `toNight`/`bindSwipe` (swipe between nights, only nights with something on), `moveList` (filters: what stays slides to its place), `fadeIn` (tabs, pictures), small press on cards (`:active`).

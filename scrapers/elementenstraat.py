@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta
 
 from bs4 import BeautifulSoup
 
+from ._clubinfo import split_list
 from .base import Event, clean, local, make_id, parse_hhmm
 
 NAME = "elementenstraat"
@@ -45,5 +46,5 @@ def parse(raw: list[dict], today: date) -> list[Event]:
             continue
         seen.add((slug, d))
         out.append(Event(id=make_id(NAME, f"{slug}-{d:%Y%m%d}"), title=c["title"], subtitle=c["lineup"] or None, venue=VENUE, start=start,
-                         end=end, url=c["url"] if c["url"].startswith("http") else HOMEPAGE, category="club"))
+                         end=end, url=c["url"] if c["url"].startswith("http") else HOMEPAGE, category="club", lineup=split_list(c["lineup"]) if "," in c["lineup"] else None))
     return out

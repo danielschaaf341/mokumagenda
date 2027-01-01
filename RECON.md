@@ -67,7 +67,7 @@ Recon date: 2026-11-23. Build status updated after phase 2–4 (see "Status" col
 | Het Ketelhuis | `ketelhuis` | RSS `/feed/upcoming_events/` → specials by title → detail pages for times | ✅ specials only |
 | Studio/K | `studiok` | HTML `/events/` (`_cards`) | ⚠️ sometimes "no cards" (previous data kept) |
 | Boom Chicago | `boomchicago` | HTML activity grid (`_cards`); dated specials only | ✅ |
-| Podium Mozaïek | `mozaiek` | HTML rows on `/agenda/?toon=100` (new site, Dec 2026; the JSON API is gone) | ✅ |
+| Podium Mozaïek | `mozaiek` | HTML rows on `/agenda/?toon=100` (new site, Dec 2026; the JSON API is gone); **switched off 2 Jan 2027 (user wish: too many events)** | ⛔ off |
 | W139 | `w139` | Events Calendar iCal | ✅ |
 | Plantage Dok | `plantagedok` | Events Calendar iCal; Dok Night dinners → food | ✅ |
 | Hartwig Proxy *(added Dec 2026)* | `hartwigproxy` | Inertia `data-page` JSON on /programme (dates) + item pages (`dateandtimedescription` → times); video room → series | ✅ ~10 req/run, no bot protection |

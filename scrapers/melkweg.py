@@ -7,6 +7,7 @@ import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from ._clubinfo import euro, split_list
 from .base import Event, clean, guess_category, make_id, parse_iso
 
 NAME = "melkweg"
@@ -31,7 +32,7 @@ URLS = (HOMEPAGE, "https://www.melkweg.nl/en/agenda/", "https://melkweg.nl/nl/ag
 SNAPSHOT = Path(__file__).resolve().parent.parent / "snapshots" / "melkweg.json"
 SNAPSHOT_MAX_AGE = timedelta(days=7)
 KEEP = ("name", "startTime", "startDate", "endDate", "isPrivateEvent", "profile", "tags", "isCancelled",
-        "isMovedToNewDate", "isSoldOut", "isMultiDayEvent", "artists", "url", "locations")
+        "isMovedToNewDate", "isSoldOut", "isMultiDayEvent", "artists", "url", "locations", "prices")
 LOCATION_DAYS = 45            # how far ahead the snapshot looks up the hall on the event page
 
 
@@ -59,7 +60,24 @@ def _known_locations() -> dict:
             if e["attributes"].get("locations")}
 
 
-def _slim(item: dict, locations: dict) -> dict:
+def _known_prices() -> dict:
+    if not SNAPSHOT.exists():
+        return {}
+    return {str(e["id"]): e["attributes"]["prices"] for e in json.loads(SNAPSHOT.read_text()).get("events", []) if "prices" in e["attributes"]}
+
+
+def page_prices(html: str) -> list[int]:
+    """Cents per ticket shown on an event page ('ticketPrices'), without members' and hidden ones."""
+    out = []
+    m = re.search(r'"ticketPrices":(\{(?:[^{}]|\{[^{}]*\})*\})', html.replace('\\"', '"'))
+    for t in (json.loads(m.group(1)) if m else {}).values():
+        p = re.search(r"(\d+)(?:[.,](\d\d?))?", str(t.get("price") or "")) if isinstance(t, dict) and t.get("show") and not t.get("membership_required") else None
+        if p:
+            out.append(int(p.group(1)) * 100 + int((p.group(2) or "0").ljust(2, "0")))
+    return sorted(set(out))
+
+
+def _slim(item: dict, locations: dict, prices: dict | None = None) -> dict:
     a = item["attributes"]
     images = (a.get("media") or {}).get("featuredImage") or []
     slim = {k: a[k] for k in KEEP if k in a}
@@ -67,13 +85,15 @@ def _slim(item: dict, locations: dict) -> dict:
         slim["media"] = {"featuredImage": [{"filename": images[0]["filename"]}]}
     if str(item["id"]) in locations:
         slim["locations"] = locations[str(item["id"])]
+    if prices and str(item["id"]) in prices:
+        slim["prices"] = prices[str(item["id"])]
     return {"id": item["id"], "attributes": slim}
 
 
 def fetch(client, today: date) -> str:
     try:
-        known = _known_locations()
-        return _wrap([_slim(item, known) for item in _initial_events(_live(client))])
+        known, prices = _known_locations(), _known_prices()
+        return _wrap([_slim(item, known, prices) for item in _initial_events(_live(client))])
     except Exception as exc:
         if SNAPSHOT.exists():
             snap = json.loads(SNAPSHOT.read_text())
@@ -85,19 +105,23 @@ def fetch(client, today: date) -> str:
 
 def snapshot(client, today: date) -> int:
     """Save the upcoming agenda (trimmed to the fields parse() uses) to SNAPSHOT; returns the count."""
-    events, known = [], _known_locations()
+    events, known, prices = [], _known_locations(), _known_prices()
     until = (today + timedelta(days=LOCATION_DAYS)).isoformat()
     for item in _initial_events(_live(client)):
         a = item["attributes"]
         if (a.get("endDate") or a.get("startDate") or "")[:10] < today.isoformat():
             continue
-        if str(item["id"]) not in known and (a.get("startDate") or "")[:10] <= until:
+        club = (a.get("profile") or "").lower() == "clubnacht"
+        if (str(item["id"]) not in known or club and str(item["id"]) not in prices) and (a.get("startDate") or "")[:10] <= until:
             try:  # one request per new event; later snapshots reuse it
-                m = re.search(r'"locations":\[(.*?)\]', client.get_text("https://www.melkweg.nl" + a["url"]).replace('\\"', '"'))
+                page = client.get_text("https://www.melkweg.nl" + a["url"])
+                if club:
+                    prices[str(item["id"])] = page_prices(page)
+                m = re.search(r'"locations":\[(.*?)\]', page.replace('\\"', '"'))
                 known[str(item["id"])] = json.loads(f"[{m.group(1)}]") if m else []
             except Exception as exc:  # a missing hall is no reason to lose the snapshot
                 print(f"no location for {a['url']}: {exc}", file=sys.stderr)
-        events.append(_slim(item, known))
+        events.append(_slim(item, known, prices))
     SNAPSHOT.parent.mkdir(exist_ok=True)
     SNAPSHOT.write_text(json.dumps({"fetched": datetime.now().isoformat(timespec="seconds"), "events": events},
                                    ensure_ascii=False, separators=(",", ":")) + "\n")
@@ -157,6 +181,8 @@ def parse(raw: str, today: date) -> list[Event]:
             category=category,
             status=status,
             image=images[0]["filename"] if images else None,
+            price=euro(a["prices"]) if a.get("prices") and category == "club" else None,
+            lineup=split_list(clean(a.get("artists"))) if category == "club" and " / " in (a.get("artists") or "") else None,
             kind="series" if multi_day else "event",
         ))
     return out

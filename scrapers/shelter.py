@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta
 
 from bs4 import BeautifulSoup
 
+from ._clubinfo import names
 from .base import Event, clean, local, make_id, parse_hhmm
 
 NAME = "shelter"
@@ -53,5 +54,5 @@ def parse(raw: list[dict], today: date) -> list[Event]:
         title = ", ".join(artists[:3]) if generic and artists else c["title"] or "Club Night"
         rest = artists[3:] if generic else artists
         out.append(Event(id=make_id(NAME, f"{d:%Y%m%d}"), title=title, subtitle=", ".join(rest) or None, venue=VENUE, start=start,
-                         end=end, url=c["url"] or HOMEPAGE, category="club"))
+                         end=end, url=c["url"] or HOMEPAGE, category="club", lineup=names(artists)))
     return out

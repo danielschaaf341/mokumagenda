@@ -23,6 +23,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from scrapers import all_scrapers
+from scrapers._clubinfo import enrich as enrich_clubs
 from scrapers.base import TZ, Event, is_free
 from scrapers.http import Client
 from ics import write_ics
@@ -51,7 +52,7 @@ def _event_from_dict(d: dict) -> Event:
 
 
 AGGREGATORS = {"jazzin", "amsterdamalternative", "instagram"}   # lose against a venue's own scraper
-OVERRIDE_FIELDS = {"title", "subtitle", "category", "status", "kind", "price", "venue", "url"}
+OVERRIDE_FIELDS = {"title", "subtitle", "category", "status", "kind", "price", "venue", "url", "lineup"}
 
 
 def load_overrides() -> dict[str, dict]:
@@ -165,6 +166,7 @@ def dedupe(events: list[Event]) -> list[Event]:
                     keep.price = keep.price or other.price
                     keep.image = keep.image or other.image
                     keep.subtitle = keep.subtitle or other.subtitle
+                    keep.lineup = keep.lineup or other.lineup
                     log.debug("duplicate: %s (%s) = %s (%s)", other.title, other.source, keep.title, keep.source)
     if drop:
         log.info("merged %d cross-source duplicates", len(drop))
@@ -323,6 +325,13 @@ def main(argv=None) -> int:
         ev.added = first_seen.get(ev.id) or today.isoformat()
     events = sorted(dedupe(all_events), key=lambda e: (e.start, e.venue, e.title))
     DATA.mkdir(exist_ok=True)
+    info, clubs = Client(use_cache=not args.no_cache), {}
+    try:
+        clubs = enrich_clubs(events, info, today)
+    except Exception as exc:  # line-ups and prices are a bonus
+        log.warning("club info failed: %s", exc)
+    finally:
+        info.close()
     generated = now.isoformat(timespec="seconds")
     (DATA / "events.json").write_text(json.dumps(
         {"generated": generated, "window_days": WINDOW_DAYS, "count": len(events),
@@ -330,7 +339,7 @@ def main(argv=None) -> int:
     unmapped = unmapped_venues(events)
     if unmapped:
         log.warning("venues without coordinates (add to venues.json): %s", " | ".join(unmapped))
-    status_path.write_text(json.dumps({"generated": generated, "venues": status, "unmapped_venues": unmapped},
+    status_path.write_text(json.dumps({"generated": generated, "venues": status, "clubs": clubs, "unmapped_venues": unmapped},
                                       ensure_ascii=False, indent=1),
                            encoding="utf-8")
     write_ics(events, DATA / "events.ics", generated=now)

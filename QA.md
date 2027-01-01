@@ -25,6 +25,11 @@ Glance over the rest of each touched source too when something looks systematica
 - **not wanted**: regular cinema screenings (CLAUDE.md ground rules), events outside Amsterdam, private
   hire, online-only, "save the date" placeholders → hide.
 
+- **club nights** (shown with a poster view: line-up, price, times): `lineup` holds only acts – no rooms, genres, slogans or "all night
+  long"; `price` is what a visitor pays. Both are filled by every daily run (`scrapers/_clubinfo.py`), Melkweg's by the snapshot. Look at
+  `data/status.json → clubs`: on 2 Jan 2027 78 % of the nights had a price and 38 % a line-up. Price below 50 %, or many `pages_failed`:
+  a shop changed → report it. One wrong line-up → override `"lineup": ["A", "B"]`; wrong for a whole club → fix the rule with a test.
+
 ## How to fix
 
 1. **One event** → `overrides.json → events["<id>"] = {<field>: <value>, "why": "…", "by": "qa YYYY-MM-DD",

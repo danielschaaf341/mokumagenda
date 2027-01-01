@@ -10,6 +10,7 @@ from datetime import date, datetime
 
 from bs4 import BeautifulSoup
 
+from ._clubinfo import names
 from .base import Event, clean, local, make_id, parse_hhmm
 
 NAME = "thuishaven"
@@ -61,6 +62,7 @@ def parse(raw: str, today: date) -> list[Event]:
             all_day=not hhmm,
             url=link,
             category="club",
+            lineup=names(x for li in p.select(".agenda-line-up__line-up li") if not li.find(["strong", "b"]) for x in li.get_text("\n").split("\n")),      # bold = the name of a room
             image=next((x for x in pics if x.startswith("http")), None),
             status="sold_out" if "sold out" in text or "uitverkocht" in text else "normal",
             price=price_txt if price_txt.startswith("€") else None,

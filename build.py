@@ -27,6 +27,17 @@ def version_assets(out: Path) -> None:
     replace("index.html", ["app.js", "style.css"])
 
 
+def add_addresses(path: Path) -> None:
+    """Street and position of the venue in each club night, for the poster view."""
+    venues = json.loads((ROOT / "venues.json").read_text())
+    data = json.loads(path.read_text())
+    for e in data["events"]:
+        v = venues["venues"].get(e["venue"]) or venues["venues"].get(venues.get("aliases", {}).get(e["venue"], ""))
+        if e.get("category") == "club" and v:
+            e["place"] = {"addr": re.split(r",|\(", v.get("address") or "")[0].strip(), "lat": v["lat"], "lng": v["lng"]}
+    path.write_text(json.dumps(data, ensure_ascii=False))
+
+
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -34,12 +45,15 @@ def main() -> None:
     (OUT / "data").mkdir()
     for name in ("events.json", "status.json"):
         shutil.copy2(ROOT / "data" / name, OUT / "data" / name)
+    add_addresses(OUT / "data" / "events.json")
     if (ROOT / ".posters").is_dir():                        # small club posters, see posters.py
         data = json.loads((OUT / "data" / "events.json").read_text())
         for e in data["events"]:
             name = hashlib.sha1((e.get("image") or "").encode()).hexdigest()[:16] + ".webp"
             if e.get("category") == "club" and (ROOT / ".posters" / name).exists():
                 e["poster"] = "posters/" + name
+                if (ROOT / ".posters" / name.replace(".webp", "-l.webp")).exists():
+                    e["big"] = True                                 # the larger copy for the poster view
         (OUT / "data" / "events.json").write_text(json.dumps(data, ensure_ascii=False))
         shutil.copytree(ROOT / ".posters", OUT / "posters")
     shutil.copy2(ROOT / "data" / "events.ics", OUT / "events.ics")

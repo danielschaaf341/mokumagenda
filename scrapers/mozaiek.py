@@ -14,6 +14,8 @@ from .base import Event, clean, guess_category, local, make_id, parse_hhmm
 NAME = "mozaiek"
 VENUE = "Podium Mozaïek"
 HOMEPAGE = "https://podiummozaiek.nl/agenda/"
+ENABLED = False
+DISABLED_REASON = "user wish 2 Jan 2027: too many events from this venue"
 
 
 def fetch(client, today: date) -> list[dict]:

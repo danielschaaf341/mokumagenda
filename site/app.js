@@ -14,6 +14,7 @@ const LANG = (() => {
 const EN = LANG === "en";
 const LOCALE = EN ? "en-GB" : "nl-NL";
 const EN_TEXT = {
+  "Meer info": "More info",
   "Zet mokumagenda op je beginscherm": "Put mokumagenda on your home screen", "Tik op": "Tap", "Kies": "Choose",
   "Zie je die niet? Tik dan eerst op View More.": "Don't see it? Tap View More first.",
   "Hier kan dat niet. In Safari zie je hoe het moet.": "That's not possible here. Safari will show you how.",
@@ -542,12 +543,94 @@ function preloadClubs(from = 0, n = 3) {
 const TILE = ["#2448c8", "#c2410c", "#0b7a4b", "#7a2fc0", "#b91c3c", "#0e7490", "#8a5a00", "#a8156b"];
 const TILE_OF = { Shelter: 0, Lofi: 1, Doka: 2, Thuishaven: 3, OT301: 4, "Warehouse Elementenstraat": 5, Nachbar: 6, "Café 40": 7 };     // the clubs that often have none: never the same colour
 const tileColor = (venue) => TILE[TILE_OF[venue] ?? [...venue].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % TILE.length];
+// ---------------------------------------------------------------- the poster view (user choice A, Jan 2027): a poster grows to the full screen
+const ICON = { x: "M6 6l12 12M18 6L6 18", time: "M12 3.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zM12 7.500V12l3 2", pin: "M12 21s7-6.200 7-11.300a7 7 0 10-14 0C5 14.800 12 21 12 21zM12 7.200a2.500 2.500 0 100 5 2.500 2.500 0 000-5z",
+  ticket: "M4 7h16v3.500a1.500 1.500 0 000 3V17H4v-3.500a1.500 1.500 0 000-3z" };
+const icon = (k) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", ICON[k]); s.append(p); return s; };
+const fmtNight = new Intl.DateTimeFormat(LOCALE, { timeZone: "Europe/Amsterdam", weekday: "short", day: "numeric", month: "long" });
+let closePoster = null;
+function openPoster(ev, from) {
+  if (closePoster) return;
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; if (text) n.textContent = text; return n; };
+  const view = mk("div", "pv clubs"), scroll = mk("div", "pv-scroll"), art = mk("div", "pv-art"), txt = mk("div", "pv-txt"), pic = from.querySelector(".po-pic"), tile = from.classList.contains("tile");
+  view.setAttribute("role", "dialog"); view.setAttribute("aria-modal", "true"); view.setAttribute("aria-label", `${ev.venue}: ${ev.title}`);
+  if (tile) { art.classList.add("pv-tile"); art.style.setProperty("--tile", tileColor(ev.venue)); art.append(mk("span", "pv-name" + (ev.title.length > 70 ? " xs" : ev.title.length > 38 ? " s" : ""), ev.title)); }
+  else {
+    const small = new Image(); small.alt = ""; small.referrerPolicy = "no-referrer"; small.src = pic.querySelector("img").currentSrc || ev.poster || ev.image; art.append(small);
+    if (ev.big) { const big = new Image(); big.alt = ""; big.onload = () => { art.append(big); fadeIn(big, 200); }; big.src = ev.poster.replace(".webp", "-l.webp"); }      // sharper, as soon as it is in
+  }
+  const x = mk("button", "pv-btn pv-x"); x.type = "button"; x.setAttribute("aria-label", tr("Sluiten")); x.append(icon("x"));
+  const share = tpl.content.querySelector(".share").cloneNode(true); share.classList.add("pv-btn", "pv-share"); shareButton(share, ev);
+  txt.append(mk("p", "pv-venue", ev.venue), mk("h2", tile ? "sr-only" : "pv-title" + (ev.title.length > 70 ? " xs" : ""), ev.title));
+  const fact = (k, a, b, link) => {
+    const row = mk("div", "pv-fact"), t = mk("span", ""); t.append(mk("b", "", a)); if (b) t.append(mk("small", "", b)); row.append(icon(k), t);
+    if (link) { const l = mk("a", "", tr("Route")); l.href = link; l.target = "_blank"; l.rel = "noopener"; row.append(l); }
+    return row;
+  };
+  const hm = (d) => fmtTime.format(d).replace("23:59", "00:00"), end = ev.end && new Date(ev.end), long = end && end - ev._start > 24 * 3600e3;
+  const facts = mk("div", "pv-facts");
+  facts.append(fact("time", fmtNight.format(ev._start), ev.all_day ? tr("Tijd onbekend") : long ? `${hm(ev._start)} – ${fmtNight.format(end)} ${hm(end)}` : end ? `${hm(ev._start)} – ${hm(end)}` : hm(ev._start)));
+  const p = ev.place, ios = /iP(hone|ad|od)|Mac/.test(navigator.platform);
+  facts.append(fact("pin", ev.venue, p?.addr, p && (ios ? `https://maps.apple.com/?q=${encodeURIComponent(ev.venue)}&ll=${p.lat},${p.lng}` : `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`)));
+  const price = localText(ev.price || (ev.free ? "gratis" : ""));
+  if (price || STATUS[ev.status]) facts.append(fact("ticket", STATUS[ev.status] || price, STATUS[ev.status] && price));
+  txt.append(facts);
+  if (ev.lineup) { const l = mk("div", "pv-lineup"), u = mk("ul", ""); l.append(mk("h3", "", tr("Line-up"))); for (const n of ev.lineup) u.append(mk("li", "", n)); l.append(u); txt.append(l); }
+  else if (ev.subtitle) txt.append(mk("p", "pv-sub", localText(ev.subtitle)));
+  const foot = mk("div", "pv-foot"), buy = mk("a", "pv-buy", tr(ev.status === "normal" && !/instagram\.com/.test(ev.url) && !ev.free ? "Tickets" : "Meer info"));
+  buy.href = ev.url; buy.target = "_blank"; buy.rel = "noopener"; buy.dataset.toVenue = ev.venue; foot.append(buy);
+  scroll.append(art, txt); view.append(scroll, x, share, foot); document.body.append(view);
+  document.documentElement.classList.add("pv-open");
+  tally("clubs: poster geopend", "Poster geopend");
+  history.pushState({ poster: 1 }, "");                         // the phone's "back" closes it
+
+  // the picture travels between its place in the grid and the top of the screen
+  const fly = (out) => {
+    const a = pic.getBoundingClientRect(), b = art.getBoundingClientRect(), seen = a.bottom > 0 && a.top < innerHeight, o = { duration: out ? 260 : 340, easing: EASE, fill: "both" };
+    if (!calm) return Promise.resolve();
+    const rest = [txt, foot, x, share].map((n) => n.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { ...o, direction: out ? "reverse" : "normal", duration: out ? 140 : 260, delay: out ? 0 : 110 }));
+    view.animate([{ backgroundColor: "transparent" }, {}], { ...o, direction: out ? "reverse" : "normal", fill: "backwards" });
+    if (!seen || !b.width) return view.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "both" }).finished;
+    const ghost = art.cloneNode(true); ghost.classList.add("pv-ghost"); view.append(ghost); art.style.visibility = "hidden"; pic.style.visibility = "hidden";
+    const at = (r, radius) => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: radius });
+    const small = at(a, "14px"), large = at(b, "0px");
+    return ghost.animate(out ? [large, small] : [small, large], o).finished.then(() => { if (!out) { art.style.visibility = ""; ghost.remove(); rest.forEach((r) => r.cancel()); } pic.style.visibility = ""; });
+  };
+  let busy = fly(false).catch(() => {}), leaving = false;
+  const back = () => { if (!leaving) { leaving = true; history.back(); } };      // once: two quick taps must not leave the site
+  const keys = (e) => { if (e.key === "Escape") back(); else if (e.key === "Tab") { const f = [...view.querySelectorAll("a, button:not([hidden])")], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); } };
+  closePoster = async () => {
+    closePoster = null; document.removeEventListener("keydown", keys);
+    await busy; scroll.scrollTop = Math.min(scroll.scrollTop, 400);
+    await fly(true).catch(() => {});
+    view.remove(); document.documentElement.classList.remove("pv-open"); from.querySelector(".po-link").focus({ preventScroll: true });
+  };
+  document.addEventListener("keydown", keys);
+  x.addEventListener("click", back);
+  // pull down at the top to close, as in the phone's own apps
+  let y0 = null, x0 = 0, dy = 0;
+  scroll.addEventListener("touchstart", (e) => { y0 = scroll.scrollTop <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null; x0 = e.touches[0].clientX; dy = 0; }, { passive: true });
+  scroll.addEventListener("touchmove", (e) => {
+    if (y0 === null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy <= 0 || Math.abs(e.touches[0].clientX - x0) > dy) { if (!view.style.transform) y0 = null; dy = Math.max(0, dy); if (y0 === null) return; }
+    e.preventDefault(); view.style.transform = `translateY(${dy * .55}px) scale(${1 - Math.min(.08, dy / 3000)})`; view.style.borderRadius = "22px";
+  }, { passive: false });
+  scroll.addEventListener("touchend", () => {
+    if (y0 === null || !view.style.transform) return;
+    y0 = null; const was = view.style.transform; view.style.transform = ""; view.style.borderRadius = "";
+    if (dy > 110) back(); else if (calm) view.animate([{ transform: was }, { transform: "none" }], { duration: 220, easing: EASE });
+  });
+  x.focus({ preventScroll: true });
+}
+addEventListener("popstate", () => { if (closePoster) closePoster(); });
+
 function makePoster(ev) {
   const card = document.createElement("article");
   card.className = "poster" + (ev.status === "cancelled" ? " dim" : "");
   const mk = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; if (text) n.textContent = text; return n; };
   const a = mk("a", "po-link");
-  a.href = ev.url; a.target = "_blank"; a.rel = "noopener"; a.dataset.toVenue = ev.venue;
+  a.href = ev.url; a.target = "_blank"; a.rel = "noopener";
   const pic = mk("span", "po-pic"), initial = mk("span", "po-initial", ev.venue.replace(/^Club /, "").charAt(0));
   pic.append(initial);
   const tile = () => {
@@ -572,6 +655,7 @@ function makePoster(ev) {
   if (price) a.append(mk("small", "po-price", price));
   const share = tpl.content.querySelector(".share").cloneNode(true);
   shareButton(share, ev);
+  a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); openPoster(ev, card); });
   card.append(a, share);
   return card;
 }
