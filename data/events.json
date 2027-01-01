@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T22:25:25+01:00",
+ "generated": "2027-01-01T22:39:48+01:00",
  "window_days": 42,
  "count": 1450,
  "events": [
@@ -179,6 +179,20 @@
    "kind": "event",
    "subtitle": "Het jaar loopt ten einde en daar is hij weer: de vraag \"wat doe jij met oud en nieuw?\" Al jaren is Het Goede Voornemen de place to be om het nieuwe jaar in te luiden met warmte, dans en gezelligheid. · Club",
    "source": "tolhuistuin",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "melkweg-28653",
+   "title": "Encore New Years Eve 2026",
+   "venue": "Melkweg",
+   "start": "2026-12-31T22:00:00+01:00",
+   "url": "https://www.melkweg.nl/nl/agenda/encore-new-years-eve-2026-31-12-2026",
+   "category": "club",
+   "end": "2027-01-01T06:00:00+01:00",
+   "status": "sold_out",
+   "image": "https://assets.melkweg.nl/eventpages/7eec5be0-fa46-4f5a-8771-056ca942b395/encore.png",
+   "kind": "event",
+   "source": "melkweg",
    "added": "2027-01-01"
   },
   {
