@@ -203,7 +203,7 @@
     dots.options.renderer = canvas;
     map.on("click", (e) => { if (addMode) pickSpot(e.latlng); });
     map.on("contextmenu", (e) => pickSpot(e.latlng));                     // long press on phones
-    map.on("zoomend", () => { box.classList.toggle("far", map.getZoom() < 14); box.classList.toggle("farther", map.getZoom() < 13); });
+    map.on("zoomend", () => { box.classList.toggle("far", map.getZoom() < 14); });
     const pick = el("div", { class: "pils-layer", id: "pils-layer", role: "radiogroup", "aria-label": tr("Wat staat er op de kaart") },
       ...[["beer", "Bierprijs"], ["quiz", "Pubquiz"]].map(([l, text]) => el("button", { type: "button", role: "radio", "data-layer": l,
         "aria-checked": String(l === layer), text: tr(text), onclick: () => setLayer(l) })));
@@ -273,7 +273,7 @@
     return null;
   }
   // a café's quizzes with their next date, soonest first; dated quizzes that are over are left out
-  const upcoming = (c) => c.quizzes.map((q) => ({ q, d: nextQuiz(q) })).filter((x) => x.d || x.q.every === "2weeks")
+  const upcoming = (c, now = new Date()) => c.quizzes.map((q) => ({ q, d: nextQuiz(q, now) })).filter((x) => x.d || x.q.every === "2weeks")
     .sort((a, b) => (a.d || Infinity) - (b.d || Infinity) || (a.q.time || "").localeCompare(b.q.time || ""));
   const isToday = (d) => d && +d === +midnight(new Date());
   const NTH = { 1: "1e", 2: "2e", 3: "3e", 4: "4e", "-1": "laatste" };
@@ -282,22 +282,55 @@
     if (!q.nth) return null;
     return `${q.nth.map((n) => tr(NTH[n])).join(` ${tr("en")} `)} ${fmtWeekday.format(aDay(q.day))} ${tr("van de maand")}`;
   }
+  // day buttons (mockup A, user choice Jan 2027): real dates, four weeks ahead, so "the third Tuesday" is only on that Tuesday.
+  // The map shows the quizzes that are certain on the chosen date; the tags only say the time
+  const QUIZ_DAYS = 28;
+  let quizDay = null;                                            // days from today; null = the first day that has a quiz
+  const dayAt = (i) => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + i); };
+  function quizOn(c, i) {
+    const d = dayAt(i);
+    return c.quizzes.filter((q) => +(nextQuiz(q, i ? d : new Date()) || 0) === +d).sort((a, b) => (a.time || "99").localeCompare(b.time || "99"))[0];
+  }
+  function drawDays() {
+    const n = Array.from({ length: QUIZ_DAYS }, (_, i) => quizzes.filter((c) => quizOn(c, i)).length);
+    if (quizDay === null || !n[quizDay]) quizDay = Math.max(0, n.findIndex(Boolean));
+    const box = $("#pils-days"), left = box.scrollLeft;
+    box.replaceChildren(...n.map((count, i) => el("button", { type: "button", role: "radio", "aria-checked": String(i === quizDay),
+      "aria-label": `${fmtWeekday.format(dayAt(i))} ${fmtDayMonth.format(dayAt(i))}, ${count} ${tr(count === 1 ? "quiz" : "quizzen")}`,
+      ...(count ? {} : { disabled: "" }), onclick: () => pickDay(i) },
+      el("small", { text: cap(fmtWd.format(dayAt(i))) }), el("b", { text: String(dayAt(i).getDate()) }))));
+    box.scrollLeft = left;
+    const on = box.children[quizDay];
+    if (on.offsetLeft < box.scrollLeft || on.offsetLeft + on.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = on.offsetLeft - 8;
+  }
+  function pickDay(i) {
+    quizDay = i;
+    closeSheet(); drawMarkers();
+    const spots = quizzes.filter((c) => quizOn(c, i)).map((c) => [c.lat, c.lng]);
+    if (spots.length && !spots.some((s) => map.getBounds().pad(-0.1).contains(s))) map.fitBounds(spots, { padding: [60, 80], maxZoom: 13 });
+  }
   function drawQuizzes() {
+    if (!quizzes) return;
+    drawDays();
     const find = query.toLowerCase();
-    for (const c of quizzes || []) {
-      if (find && !c.name.toLowerCase().includes(find)) continue;
-      const first = upcoming(c)[0];
-      if (!first) continue;
-      const tag = el("span", { class: "pm qz" + (isToday(first.d) ? " now" : "") },
-        el("b", { text: cap(fmtWd.format(first.d || aDay(first.q.day))) }), first.q.time ? el("span", { text: " " + first.q.time }) : null);
+    for (const c of quizzes) {
+      let tag;
+      if (find) {                                                // searching: every quiz café with that name, whatever the day
+        if (!c.name.toLowerCase().includes(find) || !upcoming(c).length) continue;
+        tag = el("span", { class: "pm qz" }, c.name);
+      } else {
+        const q = quizOn(c, quizDay);
+        if (!q) continue;
+        tag = el("span", { class: "pm qz" }, q.time || "?");
+      }
       L.marker([c.lat, c.lng], { icon: L.divIcon({ className: "pm-wrap", iconSize: null, iconAnchor: [0, 0], html: tag }), title: c.name,
-        riseOnHover: true, zIndexOffset: isToday(first.d) ? 2000 : 0 }).on("click", () => openQuiz(c)).addTo(priced);
+        riseOnHover: true }).on("click", () => openQuiz(c, find ? 0 : quizDay)).addTo(priced);
     }
   }
-  function openQuiz(c) {
+  function openQuiz(c, from = 0) {                               // from = the chosen day: its date comes first
     tally("pils: quiz geopend", "Pubquiz bekeken");
     select(c, null);
-    const list = upcoming(c);
+    const list = upcoming(c, from ? dayAt(from) : new Date());
     const blocks = list.map((x) => {
       const { q, d } = x;
       const days = d ? Math.round((d - midnight(new Date())) / DAY) : null;
@@ -846,6 +879,7 @@
     $("#pils-map").hidden = m !== "map";
     $("#pils-list").hidden = m !== "list";
     $("#pils-find").hidden = m !== "map";
+    $("#pils-days").hidden = layer !== "quiz";
     $("#pils-mode").hidden = layer === "quiz";                 // Top is about beer prices only (user wish Jan 2027)
     if (m !== "map") findOpen(false);
     $("#pils-all-wrap").hidden = m !== "map" || layer === "quiz";                  // the top list has no search bar (user wish Dec 2026)
@@ -914,7 +948,11 @@
       if (quiz) {
         setMode("map"); setLayer("quiz");
         const c = (await loadQuizzes().catch(() => [])).find((x) => x.id === shared);
-        if (c) { map.setView([c.lat, c.lng], 15); openQuiz(c); }
+        if (c) {
+          const d = upcoming(c)[0]?.d, i = d ? Math.round((d - midnight(new Date())) / DAY) : QUIZ_DAYS;
+          if (i < QUIZ_DAYS) { quizDay = i; drawMarkers(); }
+          map.setView([c.lat, c.lng], 15); openQuiz(c, i < QUIZ_DAYS ? i : 0);
+        }
         return;
       }
       const p = places.get(shared);

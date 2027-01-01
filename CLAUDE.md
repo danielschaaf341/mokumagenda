@@ -220,8 +220,9 @@ links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 
   (`findOpen` in pils.js), "Klaar" clears it and brings the row back; an empty field closes by itself. No attribution over the map: it sits at the bottom of the Feedback view
   (`#map-credits`, agreed with them by the user), and the agenda footer is hidden in the Pils view.
 
-**Pubquiz layer** (user wish 1 Jan 2027, mockup A): switch "Bierprijs | Pubquiz" on the map (`setLayer` in pils.js, always opens on Bierprijs); blue tags with
-day + time of the next quiz, filled = today. Data: `site/pils/quizzes.json`, filled by our own weekly search of ~800 café sites + Instagram (Graph API) in `pils/quiz/`
+**Pubquiz layer** (user wish 1 Jan 2027, mockup A): switch "Bierprijs | Pubquiz" on the map (`setLayer` in pils.js, always opens on Bierprijs); day buttons with
+real dates, four weeks ahead, next to the search (`drawDays`, user choice 1 Jan 2027: no "Ma/Di" on the map); the map shows only the quizzes that are certain on that date
+("third Tuesday" only on that Tuesday; "every other week" without dates only via search) as blue tags with the time ("?" = unknown); searching finds every quiz café, whatever the day. Data: `site/pils/quizzes.json`, filled by our own weekly search of ~800 café sites + Instagram (Graph API) in `pils/quiz/`
 (README.md there; workflow quiz.yml; reviewed by the scheduled Claude task). No way for visitors to add one (user wish): "+ Plek toevoegen" and Kaart/Top are hidden in this layer
 and the page title reads "Pubquiz" (user wish).
 Share link: `?view=pils&laag=quiz&cafe=<id>`.
