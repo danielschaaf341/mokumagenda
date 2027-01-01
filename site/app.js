@@ -689,8 +689,6 @@ function renderChrome() {
   const quiz = document.documentElement.dataset.pils === "quiz";
   const h1 = tr(state.view === "feedback" ? "Wat mis je?" : state.view === "map" ? (quiz ? "Pubquiz" : "Pils") : state.view === "club" ? "Clubs" : "Agenda");
   $("#top-h1").textContent = h1;
-  $("#top-sub").textContent = state.view === "map" ? "" : state.view === "feedback"
-    ? "Feedback" : fmtDay.format(keyToDate(todayKey()));
   $("#cats").hidden = state.view !== "list";   // agenda filters don't apply there
   $("#pils-plus").hidden = state.view !== "map" || quiz;   // quizzes come from our own search: nothing to add (user wish Jan 2027)
   $("#map-credits").hidden = state.view !== "feedback";   // map attribution lives here, not over the map (agreed with them, Dec 2026)

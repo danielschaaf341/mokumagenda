@@ -143,7 +143,7 @@ normal event on every day they run** (app.js `expandWeekly`, 6 weeks ahead, user
 all food places on each day) – there is no separate "Vaste prik" list any more. Days/time are parsed from the
 subtitle "Elke wo, do 12:00–14:00 · …" – keep that format in scrapers and recurring.json. Don't add a weekly
 item that an aggregator already lists per day (Zaal 100: jazzin has wo/do separately → recurring.json only ma).
-**Layout (Dec 2026)**: slim header (date + title that names the current view) and a **bottom tab bar** Lijst · Clubs · Pils · Feedback (floating pill ≥ 900 px). **Filters (user choice C, 23 Dec 2026)**: only the
+**Layout (Dec 2026)**: slim header (only the title that names the current view; no date or small line above it, user wish Jan 2027) and a **bottom tab bar** Lijst · Clubs · Pils · Feedback (floating pill ≥ 900 px). **Filters (user choice C, 23 Dec 2026)**: only the
 eight categories without Club (`#cats`), two rows directly under the day strip; several can be on, remembered in
 localStorage. They slide away behind the day strip while scrolling down and return after a small scroll up
 (`bindCats`, user wish), but stay near the top and when a day is tapped; the day strip always stays. Filtering halfway down keeps the day in view (`keepDay`). The Filters button, the filter sheet, the venue filter and ★ favourite
@@ -232,7 +232,7 @@ real dates, four weeks ahead, next to the search (`drawDays`, user choice 1 Jan 
 ("third Tuesday" only on that Tuesday; "every other week" without dates only via search) as blue tags with the time ("?" = unknown); searching finds every quiz café, whatever the day.
 Button "Alleen Engels" bottom left (`onlyEn`, remembered, off by default; user wish) keeps only quizzes whose `lang` has EN. Data: `site/pils/quizzes.json`, filled by our own weekly search of ~800 café sites + Instagram (Graph API) in `pils/quiz/`
 (README.md there; workflow quiz.yml; reviewed by the scheduled Claude task). No way for visitors to add one (user wish): "+ Plek toevoegen" and Kaart/Top are hidden in this layer
-and the page title reads "Pubquiz" (user wish). No small line above the title in Pils and Pubquiz (user wish).
+and the page title reads "Pubquiz" (user wish). 
 Switching is animated (user wish 1 Jan 2027: `smoothSwitch`, `swapTags` in pils.js): the coloured block glides, old tags shrink, new ones pop up from the middle; off with reduced motion.
 The café sheet shows the beer price under the address when it is known (user choice); a tap opens the café in Bierprijs.
 Keep that sheet short (user wish): language as "NL"/"EN", no "language not stated", no source or check date.

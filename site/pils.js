@@ -407,7 +407,7 @@
   function smoothSwitch() {
     moveThumb();
     if (!calm) return;
-    for (const n of [$("#top-h1"), $("#top-sub")]) n.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
+    $("#top-h1").animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
     const parts = [...document.querySelectorAll(".pils-bar > :not([hidden])"), $("#pils-en")].filter((n) => n && n.offsetWidth && n.id !== "pils-days");
     parts.forEach(slideIn);
   }
