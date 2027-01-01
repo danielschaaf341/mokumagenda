@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-01T22:13:41+01:00",
+ "generated": "2027-01-01T22:25:25+01:00",
  "window_days": 42,
- "count": 1440,
+ "count": 1450,
  "events": [
   {
    "id": "eye-1633828",
@@ -288,6 +288,7 @@
    "category": "club",
    "end": "2027-01-01T23:00:00+01:00",
    "status": "sold_out",
+   "image": "https://thuishaven.nl/wp-content/uploads/2026/12/1-JAN-2027_3-01-scaled.jpg",
    "kind": "event",
    "source": "thuishaven",
    "added": "2026-12-12"
@@ -871,7 +872,7 @@
    "url": "https://depijp.rialtofilm.nl/nl/films/you-can-see-everything",
    "category": "film",
    "end": "2027-01-02T23:20:00+01:00",
-   "status": "normal",
+   "status": "sold_out",
    "image": "https://depijp.rialtofilm.nl/prod/media/you-can-see-everything-poster.jpg?guid=f55e2962-831e-4074-b1d6-aa730bed53b5",
    "kind": "event",
    "source": "rialto",
@@ -1714,6 +1715,19 @@
    "subtitle": "Robert Eggers",
    "source": "instagram",
    "added": "2026-12-31"
+  },
+  {
+   "id": "vrankrijk-818f14e40bd1",
+   "title": "ABC Community Bike Repair",
+   "venue": "Vrankrijk",
+   "start": "2027-01-05T13:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-05/abc-community-bike-repair",
+   "category": "other",
+   "end": "2027-01-05T18:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-01"
   },
   {
    "id": "mollichaoot-1579fbe54dcb",
@@ -4094,7 +4108,7 @@
    "venue": "Pllek",
    "start": "2027-01-10T13:00:00+01:00",
    "url": "https://pllek.nl/ruige-rakkers/ruige-rakkers-circus-kristal/",
-   "category": "club",
+   "category": "other",
    "status": "normal",
    "kind": "event",
    "source": "pllek",
@@ -4527,6 +4541,18 @@
    "all_day": true,
    "source": "boomchicago",
    "added": "2026-12-02"
+  },
+  {
+   "id": "vrankrijk-54391d86123c",
+   "title": "Amsterdam Street Medics",
+   "venue": "Vrankrijk",
+   "start": "2027-01-11T00:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-11/amsterdam-street-medics",
+   "category": "other",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-01"
   },
   {
    "id": "mkz-7da650c3cb09",
@@ -5197,6 +5223,19 @@
    "free": true,
    "source": "amsterdamalternative",
    "added": "2026-12-14"
+  },
+  {
+   "id": "vrankrijk-fd1efabe0618",
+   "title": "What The Fuck Queer Wednesdays",
+   "venue": "Vrankrijk",
+   "start": "2027-01-13T19:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-13/what-fuck-queer-wednesdays",
+   "category": "food",
+   "end": "2027-01-14T00:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-01"
   },
   {
    "id": "paradiso-2903047",
@@ -6549,6 +6588,7 @@
    "category": "club",
    "status": "normal",
    "price": "€ 8–€ 12",
+   "image": "https://amsterdamalternative.nl/media/content/23536_large.jpg",
    "kind": "event",
    "subtitle": "Pedro da Mata, Not Yet, Guiz + special guests · Studios",
    "source": "ot301",
@@ -6734,6 +6774,7 @@
    "category": "club",
    "end": "2027-01-16T23:00:00+01:00",
    "status": "sold_out",
+   "image": "https://thuishaven.nl/wp-content/uploads/2026/12/16-JAN-2027_POST2-scaled.jpg",
    "kind": "event",
    "source": "thuishaven",
    "added": "2026-12-12"
@@ -7378,6 +7419,7 @@
    "category": "club",
    "status": "normal",
    "price": "€ 5–€ 10",
+   "image": "https://amsterdamalternative.nl/media/content/23372_large.jpg",
    "kind": "event",
    "subtitle": "Gysèle, Akemio Grey and more tba · Studios",
    "source": "ot301",
@@ -7758,7 +7800,7 @@
    "venue": "Pllek",
    "start": "2027-01-17T13:00:00+01:00",
    "url": "https://pllek.nl/ruige-rakkers/ruige-rakkers-pllek-technika10/",
-   "category": "club",
+   "category": "other",
    "status": "normal",
    "kind": "event",
    "source": "pllek",
@@ -7774,6 +7816,7 @@
    "end": "2027-01-17T23:00:00+01:00",
    "status": "normal",
    "price": "€33,50",
+   "image": "https://thuishaven.nl/wp-content/uploads/2026/12/17-JAN-2026_POST-03-scaled.jpg",
    "kind": "event",
    "subtitle": "Hard Techno",
    "source": "thuishaven",
@@ -8311,6 +8354,18 @@
    "added": "2027-01-01"
   },
   {
+   "id": "vrankrijk-c45d24a89449",
+   "title": "Amsterdam Street Medics",
+   "venue": "Vrankrijk",
+   "start": "2027-01-18T00:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-18/amsterdam-street-medics",
+   "category": "other",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-01"
+  },
+  {
    "id": "concertgebouw-ecc6dd886e5a",
    "title": "Babyconcert (0 t/m 18 maanden)",
    "venue": "Het Concertgebouw",
@@ -8604,6 +8659,19 @@
    "subtitle": "Maddy Caldwell & Ilya Stasevich · Food",
    "source": "hartwigproxy",
    "added": "2026-12-15"
+  },
+  {
+   "id": "vrankrijk-fae1d1640ff2",
+   "title": "ABC Community Bike Repair",
+   "venue": "Vrankrijk",
+   "start": "2027-01-19T13:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-19/abc-community-bike-repair",
+   "category": "other",
+   "end": "2027-01-19T18:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-01"
   },
   {
    "id": "mezrab-4945",
@@ -9057,6 +9125,19 @@
    "subtitle": "Wetenschapslezing met goede cocktails en livemuziek",
    "source": "paradiso",
    "added": "2026-12-10"
+  },
+  {
+   "id": "vrankrijk-cea081105cd8",
+   "title": "What The Fuck Queer Wednesdays",
+   "venue": "Vrankrijk",
+   "start": "2027-01-20T19:30:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-20/what-fuck-queer-wednesdays",
+   "category": "food",
+   "end": "2027-01-21T00:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-01"
   },
   {
    "id": "documentairepaviljoen-c4661e33-6b4d-4247-a643-ad4e1c38a008",
@@ -10478,6 +10559,7 @@
    "category": "club",
    "status": "normal",
    "price": "€ 10",
+   "image": "https://amsterdamalternative.nl/media/content/23367_large.jpg",
    "kind": "event",
    "subtitle": "TBA · Studios",
    "source": "ot301",
@@ -11370,6 +11452,7 @@
    "category": "club",
    "status": "normal",
    "price": "€ 5",
+   "image": "https://amsterdamalternative.nl/media/content/23373_large.jpg",
    "kind": "event",
    "subtitle": "Deeps, Sanjaya the Seer, Stong, C.O.N.E., MC Swift · Studios",
    "source": "ot301",
@@ -11548,7 +11631,7 @@
    "venue": "Pllek",
    "start": "2027-01-24T13:00:00+01:00",
    "url": "https://pllek.nl/ruige-rakkers/ruige-rakkers-pllek-circus-kristal/",
-   "category": "club",
+   "category": "other",
    "status": "normal",
    "kind": "event",
    "source": "pllek",
@@ -12023,6 +12106,18 @@
    "subtitle": "Dance · Kleine Zaal",
    "source": "qfactory",
    "added": "2026-12-13"
+  },
+  {
+   "id": "vrankrijk-0e097f38c665",
+   "title": "Amsterdam Street Medics",
+   "venue": "Vrankrijk",
+   "start": "2027-01-25T00:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-01-25/amsterdam-street-medics",
+   "category": "other",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-01"
   },
   {
    "id": "ita-2051",
@@ -13440,20 +13535,6 @@
    "added": "2027-01-01"
   },
   {
-   "id": "richel-14604",
-   "title": "Comedy Queens",
-   "venue": "Theater De Richel",
-   "start": "2027-01-29T00:00:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/comedy-queens-4/",
-   "category": "comedy",
-   "status": "normal",
-   "kind": "event",
-   "all_day": true,
-   "subtitle": "Comedy",
-   "source": "richel",
-   "added": "2026-12-19"
-  },
-  {
    "id": "vrankrijk-bbd82cfb700a",
    "title": "Friday Pirate Kitchen and Punk Night",
    "venue": "Vrankrijk",
@@ -13942,6 +14023,19 @@
    "added": "2026-12-19"
   },
   {
+   "id": "richel-14604",
+   "title": "Comedy Queens",
+   "venue": "Theater De Richel",
+   "start": "2027-01-29T20:00:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/comedy-queens-4/",
+   "category": "comedy",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Comedy",
+   "source": "richel",
+   "added": "2026-12-19"
+  },
+  {
    "id": "kleinekomedie-3417-202701292015",
    "title": "David Linszen",
    "venue": "De Kleine Komedie",
@@ -14132,6 +14226,7 @@
    "category": "club",
    "status": "normal",
    "price": "€ 5–€ 10",
+   "image": "https://amsterdamalternative.nl/media/content/23543_large.jpg",
    "kind": "event",
    "subtitle": "eMEL, Tamahata, Saditz, No28 · Studios",
    "source": "ot301",
@@ -14458,6 +14553,7 @@
    "end": "2027-01-30T23:00:00+01:00",
    "status": "normal",
    "price": "€33,50",
+   "image": "https://thuishaven.nl/wp-content/uploads/2026/12/30-JAN-2027-V2_POST-scaled.jpg",
    "kind": "event",
    "subtitle": "House",
    "source": "thuishaven",
@@ -15478,6 +15574,7 @@
    "category": "club",
    "end": "2027-01-31T23:00:00+01:00",
    "status": "sold_out",
+   "image": "https://thuishaven.nl/wp-content/uploads/2026/12/31-JAN-2027_POST-2-scaled.jpg",
    "kind": "event",
    "subtitle": "Hard House",
    "source": "thuishaven",
@@ -16187,6 +16284,19 @@
    "subtitle": "De stem van 'Da Doo Ron Ron' en 'Then He Kissed Me'",
    "source": "paradiso",
    "added": "2026-12-22"
+  },
+  {
+   "id": "vrankrijk-d97d3c98a82f",
+   "title": "ABC Community Bike Repair",
+   "venue": "Vrankrijk",
+   "start": "2027-02-02T13:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-02-02/abc-community-bike-repair",
+   "category": "other",
+   "end": "2027-02-02T18:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-01"
   },
   {
    "id": "conservatorium-da469f4c44bb",
@@ -17335,6 +17445,7 @@
    "category": "club",
    "status": "normal",
    "price": "gratis",
+   "image": "https://amsterdamalternative.nl/media/content/23293_large.jpg",
    "kind": "event",
    "free": true,
    "source": "amsterdamalternative",
@@ -17898,6 +18009,7 @@
    "end": "2027-02-06T23:00:00+01:00",
    "status": "normal",
    "price": "€24,50",
+   "image": "https://thuishaven.nl/wp-content/uploads/2026/12/6-FEB-2027_POST_4-scaled.jpg",
    "kind": "event",
    "subtitle": "House",
    "source": "thuishaven",
@@ -18467,6 +18579,7 @@
    "category": "club",
    "status": "normal",
    "price": "€ 8",
+   "image": "https://amsterdamalternative.nl/media/content/23494_large.jpg",
    "kind": "event",
    "subtitle": "Carlos GrabStein, AAKAARA, Dissonvnt · Studios",
    "source": "ot301",
@@ -18635,6 +18748,7 @@
    "category": "club",
    "end": "2027-02-07T23:00:00+01:00",
    "status": "sold_out",
+   "image": "https://thuishaven.nl/wp-content/uploads/2026/12/7-FEB-2027-V2_POST-scaled.jpg",
    "kind": "event",
    "source": "thuishaven",
    "added": "2026-12-28"
@@ -19005,6 +19119,18 @@
    "subtitle": "Nieuw duo met Scandinavische giganten die hokjes als folk, punk en jazz omverblazen. · Impro Focus",
    "source": "bimhuis",
    "added": "2026-12-28"
+  },
+  {
+   "id": "vrankrijk-e3708e50143e",
+   "title": "Amsterdam Street Medics",
+   "venue": "Vrankrijk",
+   "start": "2027-02-08T00:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/vrankrijk/2027-02-08/amsterdam-street-medics",
+   "category": "other",
+   "status": "normal",
+   "kind": "event",
+   "source": "vrankrijk",
+   "added": "2027-01-01"
   },
   {
    "id": "melkweg-29003",
@@ -19615,6 +19741,20 @@
    "added": "2027-01-01"
   },
   {
+   "id": "richel-15172",
+   "title": "Café het Schuiven",
+   "venue": "Theater De Richel",
+   "start": "2027-02-11T00:00:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/cafe-het-schuiven-7/",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "all_day": true,
+   "subtitle": "Kleinkunst, Poëzie",
+   "source": "richel",
+   "added": "2027-01-01"
+  },
+  {
    "id": "ketelhuis-elsinore-film-soep-202702111045",
    "title": "Elsinore",
    "venue": "Het Ketelhuis",
@@ -19963,19 +20103,6 @@
    "kind": "event",
    "subtitle": "Zena Wood · Muziektheater",
    "source": "ita",
-   "added": "2027-01-01"
-  },
-  {
-   "id": "richel-15172",
-   "title": "Café het Schuiven",
-   "venue": "Theater De Richel",
-   "start": "2027-02-11T20:30:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/cafe-het-schuiven-7/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Kleinkunst, Poëzie",
-   "source": "richel",
    "added": "2027-01-01"
   },
   {
