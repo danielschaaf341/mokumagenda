@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T17:01:57+01:00",
+ "generated": "2027-01-01T17:17:19+01:00",
  "window_days": 42,
  "count": 1417,
  "events": [
@@ -9688,6 +9688,20 @@
    "added": "2027-01-01"
   },
   {
+   "id": "richel-12984",
+   "title": "Klaplopers- Stand-up Comedy",
+   "venue": "Theater De Richel",
+   "start": "2027-01-22T00:00:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/klaplopers-stand-up-comedy-13/",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "all_day": true,
+   "subtitle": "Comedy, Stand-Up",
+   "source": "richel",
+   "added": "2026-12-12"
+  },
+  {
    "id": "vrankrijk-dcfcd4f98a14",
    "title": "Friday Pirate Kitchen and Punk Night",
    "venue": "Vrankrijk",
@@ -10304,19 +10318,6 @@
    "kind": "event",
    "source": "comedycafe",
    "added": "2026-12-29"
-  },
-  {
-   "id": "richel-12984",
-   "title": "Klaplopers- Stand-up Comedy",
-   "venue": "Theater De Richel",
-   "start": "2027-01-22T21:00:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/klaplopers-stand-up-comedy-13/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Comedy, Stand-Up",
-   "source": "richel",
-   "added": "2026-12-12"
   },
   {
    "id": "rialto-2215",
