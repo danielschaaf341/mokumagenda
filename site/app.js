@@ -61,7 +61,13 @@ const EN_TEXT = {
   "Kies het café, of tik een café op de kaart aan.": "Pick the bar, or tap one on the map.",
   "Café staat er niet bij? Zet het op de kaart": "Bar not listed? Put it on the map",
   "Pils": "Beer",
-  "Wat kost een vaasje?": "What does a beer cost?",
+  "Wat kost een vaasje?": "What does a beer cost?", "Waar is een pubquiz?": "Where is a pub quiz?", "Bierprijs": "Beer price", "Pubquiz": "Pub quiz",
+  "Wat staat er op de kaart": "What the map shows", "Zoek quizcafé": "Find a quiz bar", "elke week": "every week", "om de week": "every other week",
+  "1e": "1st", "2e": "2nd", "3e": "3rd", "4e": "4th", "laatste": "last", "en": "and", "van de maand": "of the month", "per team": "per team",
+  "vanavond": "tonight", "vandaag": "today", "morgen": "tomorrow", "Begintijd staat niet op de site": "The site gives no starting time",
+  "Kijk op de site welke week": "Check the site for which week", "Info en aanmelden": "Info and sign-up", "gecheckt op": "checked on",
+  "Volgens de site van het café": "According to the bar's site", "Volgens pubquiznederland.nl": "According to pubquiznederland.nl",
+  "Kon de quizzen niet laden. Probeer het later opnieuw.": "Could not load the quizzes. Try again later.",
   "Vaasje": "Vaasje",
   "Pint": "Pint", "Andere maat": "Other size", "Maat in liter": "Size in litres", "voor": "for",
   "Welke maat? Bijvoorbeeld 0,4 l.": "Which size? For example 0,4 l.",
@@ -614,14 +620,17 @@ function render() {
 
 // ---------------------------------------------------------------- header title, tab bar, filter badge
 function renderChrome() {
+  const quiz = document.documentElement.dataset.pils === "quiz";
   const h1 = tr(state.view === "feedback" ? "Wat mis je?" : state.view === "map" ? "Pils" : state.view === "week" ? "Week" : "Agenda");
   $("#top-h1").textContent = h1;
-  $("#top-sub").textContent = state.view === "map" ? tr("Wat kost een vaasje?") : state.view === "feedback"
+  $("#top-sub").textContent = state.view === "map" ? tr(quiz ? "Waar is een pubquiz?" : "Wat kost een vaasje?") : state.view === "feedback"
     ? "Feedback" : fmtDay.format(keyToDate(todayKey()));
   $("#cats").hidden = state.view === "map" || state.view === "feedback";   // agenda filters don't apply there
-  $("#pils-plus").hidden = state.view !== "map";
+  $("#pils-plus").hidden = state.view !== "map" || quiz;   // quizzes come from our own search: nothing to add (user wish Jan 2027)
   $("#map-credits").hidden = state.view !== "feedback";   // map attribution lives here, not over the map (agreed with them, Dec 2026)
 }
+
+window.pilsChrome = renderChrome;                         // pils.js: after the Bierprijs | Pubquiz switch
 
 function syncURL() {
   const p = new URLSearchParams(location.search);

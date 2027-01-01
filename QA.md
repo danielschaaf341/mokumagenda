@@ -36,6 +36,10 @@ Glance over the rest of each touched source too when something looks systematica
    check the log line "applied N overrides".
 4. Set `_last_review` to today, `git checkout -- data/`, commit (`QA <date>: N fixes`) and push.
 
+## Pub quizzes (once a week)
+
+When `_reviewed` in `pils/quiz/evidence.json` is 6 or more days old: follow "Weekly review" in `pils/quiz/README.md`.
+
 ## Report (Dutch, short)
 
 Number of new events reviewed, fixes per kind (category / title / status / hidden), rule fixes made,

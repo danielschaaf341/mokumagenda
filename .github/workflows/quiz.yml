@@ -1,0 +1,48 @@
+name: Pubquiz search
+
+# Wide search for pub quizzes (user wish, 1 Jan 2027: once a week). Café sites on Sunday, Instagram (official Graph API)
+# one seventh of the accounts per day, so Meta's hourly limit is not reached and every café gets its turn once a week.
+# Only collects evidence in pils/quiz/evidence.json; the scheduled Claude task reviews it (pils/quiz/README.md).
+on:
+  schedule:
+    - cron: "37 1 * * *"     # ~02:37 Amsterdam in winter, well before the agenda's Instagram run (03:17 UTC)
+  workflow_dispatch:
+    inputs:
+      sites: { description: "Search the café sites too", type: boolean, default: true }
+      part: { description: "Instagram part 0-6 (0 = cafés that already mentioned a quiz)", default: "0" }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quiz
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install requests beautifulsoup4 pillow
+      - name: "Café sites (Sundays)"
+        if: github.event_name == 'workflow_dispatch' && inputs.sites || github.event_name == 'schedule'
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(date +%u)" = "7" ]; then python pils/quiz/scan.py --sites; fi
+      - name: "Instagram (official Graph API)"
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          PART: ${{ inputs.part }}
+        run: python pils/quiz/scan.py --instagram "${PART:-$(date +%w)}"
+      - name: Save evidence
+        run: |
+          git config user.name "agenda-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pils/quiz/evidence.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Pubquiz search $(date +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep $((i * 10)); done

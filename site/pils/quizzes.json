@@ -1,0 +1,601 @@
+{
+ "_help": "Reviewed pub quizzes for the Pils map; see pils/quiz/README.md. day 0 = Monday; every week|2weeks, nth [1,3] / [-1] = last, or dates.",
+ "updated": "2027-01-01",
+ "cafes": [
+  {
+   "id": "osm-n391800517",
+   "name": "'t Sluisje",
+   "lat": 52.391218,
+   "lng": 4.938228,
+   "addr": "Nieuwendammerdijk 297",
+   "url": "https://cafehetsluisje.nl/evenement/pubquiz-29-november-2026/",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-10"
+     ],
+     "time": "20:00"
+    }
+   ]
+  },
+  {
+   "id": "osm-n1338089288",
+   "name": "Bar Baarsch",
+   "lat": 52.370437,
+   "lng": 4.853556,
+   "addr": "Jan Evertsenstraat 91",
+   "url": "https://barbaarsch.nl/",
+   "quizzes": [
+    {
+     "day": 0,
+     "every": "week",
+     "time": "19:30",
+     "price": "€ 3,75 p.p.",
+     "team": "max. 5",
+     "info": "De winnaars betalen hun drankrekening niet"
+    }
+   ]
+  },
+  {
+   "id": "osm-n5252310421",
+   "name": "Blek",
+   "lat": 52.346082,
+   "lng": 4.899624,
+   "addr": "Waalstraat 48",
+   "url": "https://www.cafeblek.nl/evenementen",
+   "quizzes": [
+    {
+     "day": 0,
+     "nth": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "osm-n2816954517",
+   "name": "Borrelbar",
+   "lat": 52.344694,
+   "lng": 4.858331,
+   "addr": "Stadionplein 5",
+   "url": "https://www.borrelbar.nl/agenda.html",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-02-07"
+     ],
+     "team": "3–5"
+    }
+   ]
+  },
+  {
+   "id": "osm-n2414357175",
+   "name": "Bosco",
+   "lat": 52.365207,
+   "lng": 4.873945,
+   "addr": "Eerste Constantijn Huygensstraat 7-9",
+   "url": "https://www.cafebosco.nl/quizzen",
+   "quizzes": [
+    {
+     "day": 1,
+     "nth": [
+      1
+     ],
+     "time": "19:00",
+     "info": "Elke keer een ander thema"
+    }
+   ]
+  },
+  {
+   "id": "osm-n3855416069",
+   "name": "Brouwerij Troost",
+   "lat": 52.350533,
+   "lng": 4.891054,
+   "addr": "Cornelis Troostplein 21",
+   "url": "https://brouwerijtroost.nl/pubquiz/",
+   "quizzes": [
+    {
+     "day": 0,
+     "every": "week",
+     "time": "20:00",
+     "price": "€ 4,50 p.p.",
+     "team": "2–5",
+     "lang": "NL"
+    },
+    {
+     "day": 1,
+     "every": "week",
+     "time": "20:00",
+     "price": "€ 4,50 p.p.",
+     "team": "2–5",
+     "lang": "EN"
+    }
+   ]
+  },
+  {
+   "id": "osm-n2788449102",
+   "name": "Brouwerij Troost",
+   "lat": 52.386089,
+   "lng": 4.872816,
+   "addr": "Pazzanistraat 27",
+   "url": "https://brouwerijtroost.nl/pubquiz/",
+   "quizzes": [
+    {
+     "day": 0,
+     "every": "week",
+     "time": "20:00",
+     "price": "€ 4,50 p.p.",
+     "team": "2–5",
+     "lang": "EN"
+    },
+    {
+     "day": 1,
+     "every": "week",
+     "time": "20:00",
+     "price": "€ 4,50 p.p.",
+     "team": "2–5",
+     "lang": "NL"
+    }
+   ]
+  },
+  {
+   "id": "osm-n440009810",
+   "name": "Cafe Koosje",
+   "lat": 52.366643,
+   "lng": 4.91166,
+   "addr": "Plantage Middenlaan 37",
+   "url": "https://koosjeamsterdam.nl/",
+   "quizzes": [
+    {
+     "day": 1,
+     "every": "2weeks"
+    }
+   ]
+  },
+  {
+   "id": "osm-n5088397236",
+   "name": "Café Czaar",
+   "lat": 52.37184,
+   "lng": 4.931803,
+   "addr": "Czaar Peterstraat 281",
+   "url": "https://www.czaaramsterdam.nl/nl",
+   "quizzes": [
+    {
+     "day": 2,
+     "every": "week"
+    }
+   ]
+  },
+  {
+   "id": "osm-n1415725026",
+   "name": "Café Eijlders",
+   "lat": 52.364905,
+   "lng": 4.882462,
+   "addr": "Korte Leidsedwarsstraat 47",
+   "url": "https://www.cafeeijlders.com/agenda-cafe-eijlders",
+   "quizzes": [
+    {
+     "day": 6,
+     "nth": [
+      1
+     ],
+     "time": "17:00",
+     "price": "€ 5 per team",
+     "team": "max. 4"
+    }
+   ]
+  },
+  {
+   "id": "osm-n2506068142",
+   "name": "Café Gollem",
+   "lat": 52.356087,
+   "lng": 4.890872,
+   "addr": "Daniël Stalpertstraat 74-H",
+   "url": "https://cafegollem.nl/events/",
+   "quizzes": [
+    {
+     "day": 1,
+     "every": "week",
+     "time": "20:30",
+     "lang": "NL",
+     "info": "Op inloop, reserveren kan niet"
+    }
+   ]
+  },
+  {
+   "id": "osm-n393146256",
+   "name": "Café Kuijper",
+   "lat": 52.359905,
+   "lng": 4.925798,
+   "addr": "Linnaeusstraat 79",
+   "url": "https://www.cafekuijper.nl/events",
+   "quizzes": [
+    {
+     "day": 1,
+     "every": "week",
+     "time": "20:00"
+    }
+   ]
+  },
+  {
+   "id": "osm-n257441001",
+   "name": "Café Lust",
+   "lat": 52.350717,
+   "lng": 4.889086,
+   "addr": "Cornelis Trooststraat 49",
+   "url": "https://pubquiznederland.nl/pubquiz-amsterdam/",
+   "quizzes": [
+    {
+     "day": 1,
+     "every": "week",
+     "time": "20:30",
+     "price": "€ 4,50 p.p.",
+     "lang": "NL + EN",
+     "listed": true
+    }
+   ]
+  },
+  {
+   "id": "q-maxwell",
+   "name": "Café Maxwell",
+   "lat": 52.356748,
+   "lng": 4.918577,
+   "addr": "Beukenplein 27",
+   "url": "https://pubquiznederland.nl/pubquiz-amsterdam/",
+   "quizzes": [
+    {
+     "day": 0,
+     "every": "week",
+     "time": "21:00",
+     "team": "max. 5",
+     "lang": "NL + EN",
+     "listed": true
+    }
+   ]
+  },
+  {
+   "id": "q-nassau",
+   "name": "Café Nassau",
+   "lat": 52.382925,
+   "lng": 4.877188,
+   "addr": "De Wittenkade 105A",
+   "url": "https://www.cafenassau.com/pubquiz",
+   "quizzes": [
+    {
+     "day": 3,
+     "nth": [
+      1,
+      3
+     ],
+     "time": "21:00",
+     "price": "€ 15 per team",
+     "team": "max. 5",
+     "info": "Winnaars krijgen een dinercheque van € 50"
+    }
+   ]
+  },
+  {
+   "id": "osm-n1688841879",
+   "name": "Café Parck",
+   "lat": 52.35998,
+   "lng": 4.863367,
+   "addr": "Overtoom 428",
+   "url": "https://cafeparck.nl/pub-quiz/",
+   "quizzes": [
+    {
+     "day": 6,
+     "every": "week",
+     "time": "15:00",
+     "lang": "EN"
+    }
+   ]
+  },
+  {
+   "id": "osm-n1824490959",
+   "name": "Café Pierewaaier",
+   "lat": 52.37175,
+   "lng": 4.879284,
+   "addr": "Laurierstraat 101",
+   "url": "https://cafepierewaaier.nl/",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-14"
+     ],
+     "time": "19:00",
+     "team": "max. 4"
+    },
+    {
+     "dates": [
+      "2027-02-28",
+      "2027-03-28"
+     ],
+     "time": "16:00",
+     "team": "2–4"
+    }
+   ]
+  },
+  {
+   "id": "osm-n616765675",
+   "name": "Café Thijssen",
+   "lat": 52.380781,
+   "lng": 4.887363,
+   "addr": "Brouwersgracht 107",
+   "url": "https://cafethijssen.nl/nl/quiz-en-borrels",
+   "quizzes": [
+    {
+     "day": 0,
+     "nth": [
+      -1
+     ],
+     "time": "20:00",
+     "price": "€ 3 p.p.",
+     "team": "max. 5",
+     "lang": "NL + EN"
+    }
+   ]
+  },
+  {
+   "id": "osm-n1904756987",
+   "name": "Café Zilt",
+   "lat": 52.375202,
+   "lng": 4.901142,
+   "addr": "Zeedijk 49",
+   "url": "https://pubquiznederland.nl/pubquiz-amsterdam/",
+   "quizzes": [
+    {
+     "day": 3,
+     "nth": [
+      3
+     ],
+     "time": "20:30",
+     "price": "gratis",
+     "team": "max. 4",
+     "info": "Popquiz",
+     "listed": true
+    }
+   ]
+  },
+  {
+   "id": "osm-n251156412",
+   "name": "De Groene Olifant",
+   "lat": 52.364011,
+   "lng": 4.920004,
+   "addr": "Sarphatistraat 510",
+   "url": "https://degroeneolifant.nl/evenementen",
+   "quizzes": [
+    {
+     "day": 0,
+     "nth": [
+      1,
+      3
+     ],
+     "time": "20:00",
+     "price": "€ 3 p.p.",
+     "team": "max. 5"
+    }
+   ]
+  },
+  {
+   "id": "osm-n1089777276",
+   "name": "De Nieuwe Anita",
+   "lat": 52.374158,
+   "lng": 4.872693,
+   "addr": "Frederik Hendrikstraat 111",
+   "url": "https://denieuweanita.nl/",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-03"
+     ],
+     "time": "19:00",
+     "info": "Is This It? De Popquiz"
+    },
+    {
+     "dates": [
+      "2027-01-21"
+     ],
+     "time": "19:30",
+     "info": "Jim en Daans bovenstebeste pubquiz"
+    }
+   ]
+  },
+  {
+   "id": "osm-n1556476762",
+   "name": "Fosco",
+   "lat": 52.374109,
+   "lng": 4.935541,
+   "addr": "Rietlandpark 373",
+   "url": "https://fosco.amsterdam/",
+   "quizzes": [
+    {
+     "day": 1,
+     "nth": [
+      1
+     ],
+     "time": "20:45",
+     "team": "max. 5",
+     "info": "De drankrekening van de winnaar gaat in de fik"
+    }
+   ]
+  },
+  {
+   "id": "osm-n1656117435",
+   "name": "Gebrouwen door Vrouwen",
+   "lat": 52.362515,
+   "lng": 4.864316,
+   "addr": "Jan Pieter Heijestraat 119 D",
+   "url": "https://www.gebrouwendoorvrouwen.nl/de-bar/pubquiz-amsterdam-west",
+   "quizzes": [
+    {
+     "day": 0,
+     "nth": [
+      1
+     ],
+     "time": "20:00",
+     "price": "€ 5 p.p.",
+     "team": "max. 5",
+     "lang": "NL",
+     "info": "Met een bierproefronde"
+    },
+    {
+     "day": 0,
+     "nth": [
+      3
+     ],
+     "time": "20:00",
+     "price": "€ 5 p.p.",
+     "team": "max. 5",
+     "lang": "EN",
+     "info": "Met een bierproefronde"
+    }
+   ]
+  },
+  {
+   "id": "osm-n587668671",
+   "name": "Gollem’s Proeflokaal",
+   "lat": 52.362344,
+   "lng": 4.872977,
+   "addr": "Overtoom 160",
+   "url": "https://cafegollem.nl/events/",
+   "quizzes": [
+    {
+     "day": 0,
+     "every": "week",
+     "time": "20:30",
+     "lang": "NL"
+    }
+   ]
+  },
+  {
+   "id": "q-watt",
+   "name": "House of Watt",
+   "lat": 52.349559,
+   "lng": 4.922101,
+   "addr": "James Wattstraat 73",
+   "url": "https://www.quizitive.nl/events-list",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-13",
+      "2027-02-24",
+      "2027-03-24",
+      "2027-04-21",
+      "2027-05-26",
+      "2027-06-30"
+     ],
+     "time": "19:00",
+     "lang": "EN"
+    }
+   ]
+  },
+  {
+   "id": "osm-n2506017794",
+   "name": "O'Donnell's",
+   "lat": 52.356685,
+   "lng": 4.890816,
+   "addr": "Ferdinand Bolstraat 5-H",
+   "url": "https://www.odonnellsamsterdam.nl/agenda/",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-06"
+     ],
+     "time": "20:00"
+    }
+   ]
+  },
+  {
+   "id": "osm-n4648726258",
+   "name": "o'reilly's",
+   "lat": 52.37233,
+   "lng": 4.890092,
+   "addr": "Paleisstraat 105",
+   "url": "https://www.oreillys.com/amsterdam",
+   "quizzes": [
+    {
+     "day": 0,
+     "every": "week",
+     "lang": "EN"
+    }
+   ]
+  },
+  {
+   "id": "osm-n2814628159",
+   "name": "Schinkelhaven",
+   "lat": 52.354611,
+   "lng": 4.855262,
+   "addr": "Amstelveenseweg 126-H",
+   "url": "https://cafeschinkelhaven.nl/",
+   "quizzes": [
+    {
+     "day": 0,
+     "every": "week",
+     "time": "19:00",
+     "lang": "NL",
+     "info": "Winnaars krijgen € 50 korting op de rekening"
+    },
+    {
+     "day": 2,
+     "every": "week",
+     "time": "19:00",
+     "lang": "EN"
+    }
+   ]
+  },
+  {
+   "id": "osm-n4987260565",
+   "name": "Tap Zuid",
+   "lat": 52.345235,
+   "lng": 4.894861,
+   "addr": "Maasstraat 70",
+   "url": "https://www.tapzuid.amsterdam/pubquiz/",
+   "quizzes": [
+    {
+     "day": 0,
+     "every": "2weeks",
+     "time": "20:00"
+    }
+   ]
+  },
+  {
+   "id": "osm-n2801420145",
+   "name": "tHuis aan de Amstel",
+   "lat": 52.339529,
+   "lng": 4.91488,
+   "addr": "Korte Ouderkerkerdijk 45",
+   "url": "https://www.thuisaandeamstel.nl/events-1-1",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-25"
+     ],
+     "time": "19:00",
+     "team": "4–6"
+    }
+   ]
+  },
+  {
+   "id": "osm-n3245003914",
+   "name": "Waterkant",
+   "lat": 52.369721,
+   "lng": 4.876188,
+   "addr": "Marnixstraat 246",
+   "url": "https://www.waterkantamsterdam.nl/agenda",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-12",
+      "2027-01-26",
+      "2027-02-09",
+      "2027-02-23"
+     ],
+     "time": "18:00",
+     "price": "€ 3,75 p.p.",
+     "team": "max. 5",
+     "info": "Winnaars krijgen hun rekening terug"
+    }
+   ]
+  }
+ ]
+}

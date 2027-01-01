@@ -1077,3 +1077,28 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .seg { flex: none; display: flex; padding: 3px; border-radius: 9px; background: var(--chip); }
 .seg button { border: 0; background: none; min-height: 34px; padding: 0 12px; border-radius: 7px; font-size: 14px; color: var(--muted); white-space: nowrap; }
 .seg button[aria-checked="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+
+/* Pubquiz layer on the Pils map (mockup A, Jan 2027): switch on the map, blue tags with day + time; filled = today */
+.pils-view { --quiz: #2f4b9e; --quiz-ink: #2f4b9e; }
+:root[data-theme="dark"] .pils-view { --quiz-ink: #a9bcf7; }
+.pils-layer { position: absolute; z-index: 900; left: 50%; top: 12px; transform: translateX(-50%); display: flex; padding: 3px; border-radius: 14px;
+  background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+.pils-layer button { min-height: 40px; border: 0; background: none; border-radius: 11px; padding: 0 18px; font-weight: 600; font-size: 15px; color: #6b6a70; white-space: nowrap; }
+.pils-layer button[aria-checked="true"] { background: #f6e7c1; color: #5c4100; }
+.pils-layer button[data-layer="quiz"][aria-checked="true"] { background: #2f4b9e; color: #fff; }
+.pils-layer button:focus-visible { outline: 2px solid #1f1b16; outline-offset: 1px; }
+.pm.qz { background: #fff; color: #2f4b9e; box-shadow: 0 0 0 1.5px #2f4b9e, 0 1px 3px rgba(0,0,0,.2); }
+.pm.qz.now { background: #2f4b9e; color: #fff; }
+.pm.qz b { font-weight: 700; }
+.pils-map.farther .pm.qz span, .pils-map.far .pm.qz:not(.now) span { display: none; }   /* zoomed out: only the day, tonight keeps its time */
+.qz-block { margin-top: 14px; }
+.qz-block + .qz-block { padding-top: 12px; border-top: 1px solid var(--line); }
+.qz-when { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin: 0; color: var(--quiz-ink); }
+.qz-when b { font-size: 1.7rem; line-height: 1.15; letter-spacing: -.02em; }
+.qz-when span { color: var(--muted); }
+.qz-facts { margin: 4px 0 0; }
+.qz-info { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+.qz-link { display: grid; place-items: center; margin-top: 16px; text-decoration: none; }
+.qz-beer { display: flex; justify-content: space-between; width: 100%; margin-top: 14px; padding: 12px 0 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); }
+.qz-beer span { color: var(--muted); }
+.qz-src { margin: 12px 0 0; color: var(--muted); font-size: .8rem; }

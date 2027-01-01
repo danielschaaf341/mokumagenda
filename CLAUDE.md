@@ -220,6 +220,11 @@ links land here too; internal view id stays "map"). `app.js` lazy-loads Leaflet 
   (`findOpen` in pils.js), "Klaar" clears it and brings the row back; an empty field closes by itself. No attribution over the map: it sits at the bottom of the Feedback view
   (`#map-credits`, agreed with them by the user), and the agenda footer is hidden in the Pils view.
 
+**Pubquiz layer** (user wish 1 Jan 2027, mockup A): switch "Bierprijs | Pubquiz" on the map (`setLayer` in pils.js, always opens on Bierprijs); blue tags with
+day + time of the next quiz, filled = today. Data: `site/pils/quizzes.json`, filled by our own weekly search of ~800 café sites + Instagram (Graph API) in `pils/quiz/`
+(README.md there; workflow quiz.yml; reviewed by the scheduled Claude task). No way for visitors to add one (user wish): "+ Plek toevoegen" is hidden in this layer.
+Share link: `?view=pils&laag=quiz&cafe=<id>`.
+
 `venues.json` (venue coordinates) is still kept up to date for the agenda data (`unmapped_venues`), but no view
 shows it any more.
 

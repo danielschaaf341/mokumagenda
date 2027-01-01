@@ -203,13 +203,19 @@
     dots.options.renderer = canvas;
     map.on("click", (e) => { if (addMode) pickSpot(e.latlng); });
     map.on("contextmenu", (e) => pickSpot(e.latlng));                     // long press on phones
-    map.on("zoomend", () => box.classList.toggle("far", map.getZoom() < 14));
+    map.on("zoomend", () => { box.classList.toggle("far", map.getZoom() < 14); box.classList.toggle("farther", map.getZoom() < 13); });
+    const pick = el("div", { class: "pils-layer", id: "pils-layer", role: "radiogroup", "aria-label": tr("Wat staat er op de kaart") },
+      ...[["beer", "Bierprijs"], ["quiz", "Pubquiz"]].map(([l, text]) => el("button", { type: "button", role: "radio", "data-layer": l,
+        "aria-checked": String(l === layer), text: tr(text), onclick: () => setLayer(l) })));
+    L.DomEvent.disableClickPropagation(pick);
+    box.append(pick);
     box.classList.toggle("far", map.getZoom() < 14);
     window.addEventListener("resize", () => map && map.invalidateSize());
   }
   function drawMarkers() {
     if (!map) return;
     dots.clearLayers(); priced.clearLayers();
+    if (layer === "quiz") { drawQuizzes(); return; }
     const q = query.toLowerCase();
     for (const p of places.values()) {
       if (q && !p.name.toLowerCase().includes(q)) continue;
@@ -231,6 +237,109 @@
       L.marker([p.lat, p.lng], { icon, title: p.name, riseOnHover: true, zIndexOffset: 1000 - Math.round(s.liter * 10) })
         .on("click", () => openPlace(p.id)).addTo(priced);
     }
+  }
+
+  // ------------------------------------------------------------ pub quizzes (user wish Jan 2027: a second layer on the same map)
+  // pils/quizzes.json: reviewed by hand/Claude from the weekly search (pils/quiz/); visitors can't add any (user wish)
+  let layer = "beer", quizzes = null, quizUpdated = null;
+  const DAY = 864e5;
+  const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const fmtWd = new Intl.DateTimeFormat(LOCALE, { weekday: "short" }), fmtWeekday = new Intl.DateTimeFormat(LOCALE, { weekday: "long" }),
+    fmtDayMonth = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short" });
+  const aDay = (day) => new Date(2027, 0, 4 + day);              // 4 Jan 2027 is a Monday: only for the name of a weekday
+  async function loadQuizzes() {
+    if (quizzes) return quizzes;
+    const d = await (await fetch("pils/quizzes.json", { cache: "no-cache" })).json();
+    quizUpdated = d.updated;
+    return (quizzes = d.cafes);
+  }
+  // the next evening of a quiz; null = the rule gives no date ("every other week") or all its dates are over
+  function nextQuiz(q, now = new Date()) {
+    const today = midnight(now);
+    const [h, m] = (q.time || "23:59").split(":").map(Number);
+    for (let i = 0; i < 400; i++) {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+      if (i === 0 && now > new Date(d.getFullYear(), d.getMonth(), d.getDate(), h + 2, m)) continue;      // started over 2 h ago
+      if (q.dates) {
+        if (q.dates.includes(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`)) return d;
+        continue;
+      }
+      if (q.every === "2weeks") return null;
+      if ((d.getDay() + 6) % 7 !== q.day) continue;
+      if (q.every === "week" || q.nth.includes(Math.ceil(d.getDate() / 7))) return d;
+      if (q.nth.includes(-1) && new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7).getMonth() !== d.getMonth()) return d;
+    }
+    return null;
+  }
+  // a café's quizzes with their next date, soonest first; dated quizzes that are over are left out
+  const upcoming = (c) => c.quizzes.map((q) => ({ q, d: nextQuiz(q) })).filter((x) => x.d || x.q.every === "2weeks")
+    .sort((a, b) => (a.d || Infinity) - (b.d || Infinity) || (a.q.time || "").localeCompare(b.q.time || ""));
+  const isToday = (d) => d && +d === +midnight(new Date());
+  const NTH = { 1: "1e", 2: "2e", 3: "3e", 4: "4e", "-1": "laatste" };
+  function howOften({ q }) {
+    if (q.every) return tr(q.every === "week" ? "elke week" : "om de week");
+    if (!q.nth) return null;
+    return `${q.nth.map((n) => tr(NTH[n])).join(` ${tr("en")} `)} ${fmtWeekday.format(aDay(q.day))} ${tr("van de maand")}`;
+  }
+  function drawQuizzes() {
+    const find = query.toLowerCase();
+    for (const c of quizzes || []) {
+      if (find && !c.name.toLowerCase().includes(find)) continue;
+      const first = upcoming(c)[0];
+      if (!first) continue;
+      const tag = el("span", { class: "pm qz" + (isToday(first.d) ? " now" : "") },
+        el("b", { text: cap(fmtWd.format(first.d || aDay(first.q.day))) }), first.q.time ? el("span", { text: " " + first.q.time }) : null);
+      L.marker([c.lat, c.lng], { icon: L.divIcon({ className: "pm-wrap", iconSize: null, iconAnchor: [0, 0], html: tag }), title: c.name,
+        riseOnHover: true, zIndexOffset: isToday(first.d) ? 2000 : 0 }).on("click", () => openQuiz(c)).addTo(priced);
+    }
+  }
+  function openQuiz(c) {
+    tally("pils: quiz geopend", "Pubquiz bekeken");
+    select(c, null);
+    const list = upcoming(c);
+    const blocks = list.map((x) => {
+      const { q, d } = x;
+      const days = d ? Math.round((d - midnight(new Date())) / DAY) : null;
+      const when = days === 0 ? tr(!q.time || q.time >= "18" ? "vanavond" : "vandaag") : days === 1 ? tr("morgen") : d ? fmtDayMonth.format(d) : "";
+      const facts = [howOften(x), q.price && (q.price === "gratis" ? tr("gratis") : q.price),
+        q.team && `${q.team} ${tr("per team")}`, q.lang].filter(Boolean).join(" · ");
+      return el("div", { class: "qz-block" },
+        el("p", { class: "qz-when" }, el("b", { text: `${cap(fmtWeekday.format(d || aDay(q.day)))} ${q.time || ""}`.trim() }), el("span", { text: when })),
+        facts ? el("p", { class: "qz-facts", text: facts }) : null,
+        q.time ? null : el("p", { class: "qz-info", text: tr("Begintijd staat niet op de site") }),
+        q.every === "2weeks" ? el("p", { class: "qz-info", text: tr("Kijk op de site welke week") }) : null,
+        q.info ? el("p", { class: "qz-info", text: q.info }) : null);
+    });
+    const s = score(c.id);
+    const listed = list.some((x) => x.q.listed);
+    sheet(el("div", { class: "ps-head" },
+      el("div", { class: "ps-name" }, el("h2", { class: "ps-title", text: c.name }), el("p", { class: "ps-sub", text: c.addr || "" })),
+      el("div", { class: "ps-icons" },
+        iconBtn("route", tr("Route"), { href: mapsLink(c), target: "_blank", rel: "noopener" }),
+        iconBtn("share", tr("Delen"), { onclick: () => shareCafe(c, "quiz") }),
+        iconBtn("close", tr("Sluiten"), { onclick: closeSheet }))),
+      ...blocks,
+      el("a", { class: "ps-go qz-link", href: c.url, target: "_blank", rel: "noopener", text: tr("Info en aanmelden") }),
+      s ? el("button", { class: "qz-beer", type: "button", onclick: () => { setLayer("beer"); openPlace(c.id); } },
+        el("span", { text: sizeName(s.size) }), el("b", {}, ...priceKids(s))) : null,
+      el("p", { class: "qz-src", text: `${tr(listed ? "Volgens pubquiznederland.nl" : "Volgens de site van het café")} · ${tr("gecheckt op")} ${fmtDayMonth.format(new Date(quizUpdated + "T12:00"))}` }));
+    requestAnimationFrame(() => focusMap(c));
+  }
+  // Bierprijs | Pubquiz, floating on the map (mockup A, user choice Jan 2027)
+  function setLayer(l) {
+    if (l === layer) return;
+    layer = l;
+    closeSheet(); findOpen(false); setAddMode(false);
+    document.documentElement.dataset.pils = l;
+    document.querySelectorAll("#pils-layer button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.layer === l)));
+    $("#pils-search").placeholder = tr(l === "quiz" ? "Zoek quizcafé" : "Zoek café");
+    if (window.pilsChrome) window.pilsChrome();
+    setMode(mode);
+    if (l !== "quiz") { drawMarkers(); return; }
+    tally("gebruikt: pubquizkaart", "Filters");
+    loadQuizzes().then(() => { drawMarkers(); if (map.getZoom() > 13) map.setZoom(13); },
+      () => toast(tr("Kon de quizzen niet laden. Probeer het later opnieuw.")));
   }
 
   // ------------------------------------------------------------ list
@@ -329,9 +438,10 @@
     return b;
   }
   // a café can be shared as ?view=pils&cafe=<id>; the link opens this sheet
-  async function shareCafe(p) {
+  async function shareCafe(p, laag) {
     const url = new URL(location.pathname, location.origin);
     url.searchParams.set("view", "pils"); url.searchParams.set("cafe", p.id);
+    if (laag) url.searchParams.set("laag", laag);
     if (navigator.share) { try { await navigator.share({ url: url.href }); tally("delen: café", "Café gedeeld"); } catch { /* cancelled */ } }
     else { tally("delen: café", "Café gedeeld"); window.open("https://wa.me/?text=" + encodeURIComponent(url.href), "_blank", "noopener"); }
   }
@@ -737,7 +847,7 @@
     $("#pils-list").hidden = m !== "list";
     $("#pils-find").hidden = m !== "map";
     if (m !== "map") findOpen(false);
-    $("#pils-all-wrap").hidden = m !== "map";                  // the top list has no search bar (user wish Dec 2026)
+    $("#pils-all-wrap").hidden = m !== "map" || layer === "quiz";                  // the top list has no search bar (user wish Dec 2026)
     if (m === "map" && map) requestAnimationFrame(() => map.invalidateSize());
     if (m === "list") { drawList(); loadFeed().then(() => mode === "list" && !query && drawList()); }
   }
@@ -776,7 +886,7 @@
       query = e.target.value.trim();
       drawMarkers(); if (mode === "list") drawList();
       if (query && mode === "map") {
-        const hits = [...places.values()].filter((p) => p.name.toLowerCase().includes(query.toLowerCase()));
+        const hits = (layer === "quiz" ? quizzes || [] : [...places.values()]).filter((p) => p.name.toLowerCase().includes(query.toLowerCase()));
         if (hits.length && hits.length < 40) map.fitBounds(hits.map((p) => [p.lat, p.lng]), { padding: [40, 40], maxZoom: 16 });
       }
     });
@@ -798,8 +908,14 @@
     requestAnimationFrame(() => map.invalidateSize());
     const shared = new URLSearchParams(location.search).get("cafe");      // a shared café link (?view=pils&cafe=<id>)
     if (shared) {
-      const u = new URLSearchParams(location.search); u.delete("cafe");
+      const u = new URLSearchParams(location.search), quiz = u.get("laag") === "quiz"; u.delete("cafe"); u.delete("laag");
       try { history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash); } catch { /* file:// */ }
+      if (quiz) {
+        setMode("map"); setLayer("quiz");
+        const c = (await loadQuizzes().catch(() => [])).find((x) => x.id === shared);
+        if (c) { map.setView([c.lat, c.lng], 15); openQuiz(c); }
+        return;
+      }
       const p = places.get(shared);
       if (p) { if (mode !== "map") setMode("map"); map.setView([p.lat, p.lng], 16); openPlace(shared); }
     }
