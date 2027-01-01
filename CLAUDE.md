@@ -35,6 +35,7 @@ instagram/           accounts.json (who to follow), fetch.py (official Graph API
                      BROWSER_TASK.md = alternative: weekly task in the user's own logged-in Chrome
 run.py               runs all scrapers, validates, dedupes, keeps 6 weeks, writes data/
 ics.py               writes data/events.ics
+checksite.py         opens the site like a visitor and checks that it works (before and after going live)
 build.py             assembles _site/ (site/ + data) for GitHub Pages
 site/                index.html, style.css, app.js, pils.js (lazy) + pils/ – plain JS, no build step, Dutch UI
 pils/                Pilskaart backend: schema.sql (Supabase), fetch_places.py (OSM seed), README.md
@@ -286,6 +287,10 @@ Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counte
 - **Page and scripts always from the same build** (2 Jan 2027: a new index.html with a script the phone still had for 10 minutes left the app empty):
   build.py adds `?v=<hash>` to style.css and the scripts (`version_assets`; a new script in the site must be listed there), sw.js always checks the page with
   the server, and a small script in index.html reloads everything once when the app breaks before `window.appReady`.
+- **Site check** (user wish 2 Jan 2027): `checksite.py` opens the site as a phone (list, filter, clubs + poster view, map, feedback, second visit, offline) in the update workflow:
+  before the deploy on `_site` (fails = nothing goes live; also tests the live version with the new events.json, because phones open their saved app first) and afterwards on
+  mokumagenda.nl. Broken → GitHub issue `site-kapot` (e-mail to the owner), closed by itself. Run `python checksite.py _site` before every push that touches `site/`.
+  Changed an element it uses (#list .ev, .poster, .pv, .pm, .fb-row, #pils-days)? Change the check too.
 - **Share button**: the standard share icon on each event in the list
   opens the phone's share sheet (`navigator.share({url})` – only the link, no pre-written message); without
   Web Share (most desktops) it opens WhatsApp (`wa.me/?text=<url>`). User wish Dec 2026. The Spotify/YouTube

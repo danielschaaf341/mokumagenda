@@ -11,7 +11,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["site/**", "scrapers/**", "run.py", "ics.py", "build.py", "posters.py", "recurring.json", "venues.json", "notify.py", "instagram/events.json", "snapshots/**", ".github/workflows/update.yml"]
+    paths: ["site/**", "scrapers/**", "run.py", "ics.py", "build.py", "posters.py", "checksite.py", "recurring.json", "venues.json", "notify.py", "instagram/events.json", "snapshots/**", ".github/workflows/update.yml"]
 
 permissions:
   contents: write   # commit refreshed data/ back to the repo
@@ -119,6 +119,14 @@ jobs:
         if: steps.guard.outputs.run == 'true'
         run: python build.py
 
+      # Opens the new site like a visitor on a phone. Broken = the job stops here and the previous version stays live.
+      - name: "Check the new site before it goes live"
+        if: steps.guard.outputs.run == 'true'
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python checksite.py _site --report
+
       - uses: actions/upload-pages-artifact@v3
         if: steps.guard.outputs.run == 'true'
         with:
@@ -140,3 +148,10 @@ jobs:
         id: deploy2
         if: steps.guard.outputs.run == 'true' && steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+      - name: "Check the real site"
+        if: always() && (steps.deploy1.outcome == 'success' || steps.deploy2.outcome == 'success')
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python checksite.py https://mokumagenda.nl --build _site --report
