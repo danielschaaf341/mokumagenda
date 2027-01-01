@@ -106,19 +106,6 @@
    "added": "2026-12-04"
   },
   {
-   "id": "18135247240828318",
-   "venue": "De Sering",
-   "title": "De Sering Dinner: Holiday Edition",
-   "subtitle": "lange tafel · alleen op reservering (desering.org) · eerder komen om mee te koken",
-   "start": "2026-12-24T18:00",
-   "end": null,
-   "category": "food",
-   "price": "op donatie",
-   "status": "normal",
-   "url": "https://www.instagram.com/p/DgfRvQVAEbZ/",
-   "added": "2026-12-04"
-  },
-  {
    "id": "18135247240828318-2",
    "venue": "De Sering",
    "title": "De Sering Dinner: Holiday Edition",
@@ -301,19 +288,6 @@
    "added": "2026-12-22"
   },
   {
-   "id": "18187019395465054",
-   "venue": "Café 40",
-   "title": "Xmas Night Karaoke",
-   "subtitle": "Gehost door Mila",
-   "start": "2026-12-24T20:00",
-   "end": null,
-   "category": "other",
-   "price": null,
-   "status": "normal",
-   "url": "https://www.instagram.com/p/DhP_7nWCGU2/",
-   "added": "2026-12-23"
-  },
-  {
    "id": "18187019395465054-2",
    "venue": "Café 40",
    "title": "Foute Kerst Karaoke",
@@ -363,19 +337,6 @@
    "price": null,
    "status": "normal",
    "url": "https://www.instagram.com/p/DhN9uLzCPKu/",
-   "added": "2026-12-23"
-  },
-  {
-   "id": "18068753789794887",
-   "venue": "FC Hyena",
-   "title": "The Holdovers",
-   "subtitle": "In het restaurant · inclusief popcorn, diner vanaf 18:00",
-   "start": "2026-12-24T21:00",
-   "end": null,
-   "category": "film",
-   "price": "€ 5",
-   "status": "normal",
-   "url": "https://www.instagram.com/p/DhQf_eTjRTZ/",
    "added": "2026-12-23"
   },
   {
@@ -461,7 +422,7 @@
    "venue": "Cinecenter",
    "title": "Vergeet ons niet. Terug naar de Molukken (voorpremière)",
    "subtitle": "Documentaire · voorpremières vanaf 3 januari",
-   "start": "2027-01-03",
+   "start": "2027-01-03T15:40",
    "end": null,
    "category": "film",
    "price": null,
@@ -650,6 +611,58 @@
    "status": "normal",
    "url": "https://www.instagram.com/reel/DhiuGB_q6dD/",
    "added": "2026-12-31"
+  },
+  {
+   "id": "17922835212508801",
+   "venue": "Cinecenter",
+   "title": "Vergeet ons niet. Terug naar de Molukken (voorpremière)",
+   "subtitle": null,
+   "start": "2027-01-10T14:45",
+   "end": null,
+   "category": "film",
+   "price": null,
+   "status": "normal",
+   "url": "https://www.instagram.com/p/Dhlki2pFaAB/",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "17940269613141594",
+   "venue": "Kriterion",
+   "title": "Kriterion Unreleased: The Southern Chronicles",
+   "subtitle": null,
+   "start": "2027-01-13",
+   "end": null,
+   "category": "film",
+   "price": null,
+   "status": "normal",
+   "url": "https://www.instagram.com/p/Dhklug9B_NN/",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "17940269613141594-2",
+   "venue": "Kriterion",
+   "title": "Kriterion Unreleased: The Southern Chronicles",
+   "subtitle": null,
+   "start": "2027-01-22",
+   "end": null,
+   "category": "film",
+   "price": null,
+   "status": "normal",
+   "url": "https://www.instagram.com/p/Dhklug9B_NN/",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "17940269613141594-3",
+   "venue": "Kriterion",
+   "title": "Kriterion Unreleased: The Southern Chronicles",
+   "subtitle": null,
+   "start": "2027-01-29",
+   "end": null,
+   "category": "film",
+   "price": null,
+   "status": "normal",
+   "url": "https://www.instagram.com/p/Dhklug9B_NN/",
+   "added": "2027-01-01"
   }
  ]
 }
