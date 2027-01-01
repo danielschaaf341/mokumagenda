@@ -1111,11 +1111,16 @@ function startTour() {
 
 // the opening screen stays at least two seconds from the moment you see it, also when the agenda is ready sooner (user wish Jan 2027)
 const SPLASH_MS = 2000;
+window.splashLeft = () => ($("#splash") ? Math.max(0, (window.splashAt ?? performance.now()) + SPLASH_MS - performance.now()) : 0);      // pils.js: heavy work only while it covers the page
 function hideSplash() {
   const s = $("#splash");
   if (!s) return;
   requestAnimationFrame((t) => {
-    setTimeout(() => { s.classList.add("out"); setTimeout(() => s.remove(), 260); }, Math.max(0, (window.splashAt ?? t) + SPLASH_MS - performance.now()));
+    setTimeout(() => {
+      s.classList.add("out");
+      s.addEventListener("transitionend", () => s.remove(), { once: true });
+      setTimeout(() => s.remove(), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 260);
+    }, Math.max(0, (window.splashAt ?? t) + SPLASH_MS - performance.now()));
   });
 }
 

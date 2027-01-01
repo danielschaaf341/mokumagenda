@@ -1026,8 +1026,8 @@
 
   // background warm-up (app.js preloadPils): cafés + prices, and the map style into the HTTP cache
   function preload() {
-    const later = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 2000 }) : warm()), 400);
-    load().then(() => (document.getElementById("splash") ? warm() : later()), () => {});      // behind the opening screen nobody notices the work
+    const later = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 2000 }) : warm()), 800 + (window.splashLeft?.() || 0));
+    load().then(() => (window.splashLeft?.() > 1200 ? warm() : later()), () => {});     // behind the opening screen, but only on phones quick enough to have most of it left: the work must never hold it up
     loadQuizzes().catch(() => {});
   }
   // the whole map is already drawn behind the scenes (invisible, real size), so the tab opens at once (user wish Jan 2027)
