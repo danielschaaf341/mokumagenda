@@ -131,6 +131,7 @@ const EN_TEXT = {
   "Uitverkocht": "Sold out", "Afgelast": "Cancelled", "Verplaatst": "Moved",
   "Vandaag": "Today", "Morgen": "Tomorrow", "vandaag": "today",
   "Tijd onbekend": "Time unknown", "Tijd nog onbekend": "Time not known yet",
+  "Niemand thuis": "Nobody home", "Zie je die niet? Ga door naar stap 2.": "Can't find it? Go on to step 2.",
   "Geen events gevonden met deze filters.": "No events match these filters.",
   "Agenda": "What's on",
   "Kaart": "Map", "Lijst": "List",
@@ -401,6 +402,9 @@ function parseWeekly(ev) {
   return { days, firstDay: days[0] ?? 7, time: m[2], label: `${parts.join(", ")} ${m[2]}`, rest: m[3] || "" };
 }
 
+// nothing to show: the house of the icon with both lights out (user wish Jan 2027)
+const nobodyHome = (text) => `<div class="nobody"><svg width="104" viewBox="64 82 384 348" aria-hidden="true"><path d="M84 410V206l86-104 86 104 86-104 86 104v204h-84V300l-88 96-88-96v110z"/><path class="dark" d="M146 186h48v56h-48zM318 186h48v56h-48z"/></svg><b>${tr("Niemand thuis")}</b><span>${tr(text)}</span></div>`;
+
 function renderList() {
   const list = $("#list");
   const series = $("#series");
@@ -444,7 +448,7 @@ function renderList() {
   list.replaceChildren(frag);
   if (list.firstElementChild) list.firstElementChild.after(series);   // "Loopt nu" under the first day (user wish Dec 2026)
   renderDayStrip([...days.keys()]);
-  if (!count) list.innerHTML = `<p class="empty">${tr("Geen events gevonden met deze filters.")}</p>`;
+  if (!count) list.innerHTML = nobodyHome("Geen events gevonden met deze filters.");
   $("#summary").textContent = `${count} event${count === 1 ? "" : "s"}`;
 }
 
@@ -558,6 +562,7 @@ function renderClubs() {
   }
   $("#club-grid").replaceChildren(...evs.map(posterNode));
   $("#club-empty").hidden = evs.length > 0;
+  if (!evs.length) $("#club-empty").innerHTML = nobodyHome("Geen clubavonden gevonden.");
   setTimeout(() => preloadClubs(keys.indexOf(state.night) + 1, 3), 300);
 }
 
@@ -958,9 +963,11 @@ function homeScreenSheet() {
       [ADD, add[1] + `<small>${say("Zie je die niet? Tik dan eerst op View More.")}</small>`]]
     : ios ? [share, add]
     : androidSteps();
+  // on some iPhones/browsers the share button is in sight at once, without the menu of step 1 (user wish Jan 2027)
+  if (ios && rows.length && rows[0][0] !== SHARE) rows[0][1] += `<small>${say("Zie je die niet? Ga door naar stap 2.")}</small>`;
   const layer = document.createElement("div");
   layer.className = "homescreen" + (installEvent ? " can-install" : "");
-  layer.innerHTML = `<div class="hs-card" role="dialog" aria-modal="true" aria-labelledby="hs-title"><h2 id="hs-title">${say("Zet mokumagenda op je beginscherm")}</h2>
+  layer.innerHTML = `<div class="hs-card" role="dialog" aria-modal="true" aria-labelledby="hs-title"><div class="hs-head"><img src="icons/icon.svg?v=2" width="60" height="60" alt=""><h2 id="hs-title">${say("Zet mokumagenda op je beginscherm")}</h2></div>
     ${noAdd ? `<p class="hs-text">${say(ios ? "Hier kan dat niet. In Safari zie je hoe het moet." : "Hier kan dat niet. In je browser zie je hoe het moet.")}</p>` : ""}<ol>${rows.map(([i, t, cls]) => `<li class="hs-step"><span class="${cls || ""}">${i}</span><div>${t}</div></li>`).join("")}</ol>
     <button class="hs-install" type="button">${say("Installeer app")}</button>${
       noAdd ? `<a class="hs-safari hs-main" href="${SAFARI}">${say(ios ? "Open in Safari" : "Open in je browser")}</a>` : ""}<div class="hs-foot">${
@@ -1095,6 +1102,13 @@ function startTour() {
   requestAnimationFrame(() => box.classList.add("in"));
 }
 
+// the opening screen stays just long enough to see the light go on, and never longer than the loading takes
+function hideSplash() {
+  const s = $("#splash");
+  if (!s) return;
+  setTimeout(() => { s.classList.add("out"); setTimeout(() => s.remove(), 260); }, Math.max(0, 750 - performance.now()));
+}
+
 async function load() {
   bind();
   try {
@@ -1113,11 +1127,13 @@ async function load() {
   } catch (err) {
     $("#list").innerHTML = `<p class="empty">${tr("Kon de agenda niet laden.")}</p>`;
     console.error(err);
+    hideSplash();
     return;
   }
   renderCats();
   render();
-  setTimeout(() => { if (!homeScreenSheet()) announce(); }, 700);   // never both on one visit
+  hideSplash();
+  setTimeout(() => { if (!homeScreenSheet()) announce(); }, 1100);   // never both on one visit
   preloadPils();
   setTimeout(preloadClubs, 1200);
 }

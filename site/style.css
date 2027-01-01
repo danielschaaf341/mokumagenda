@@ -1110,3 +1110,20 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .po-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
 .po-price { display: block; margin-top: 1px; color: var(--muted); font-size: 13.5px; }
 .poster .share { position: absolute; right: -6px; top: calc(125cqw + 2px); }   /* next to the venue name, under the 4:5 picture */
+
+/* the icon in the app (user choice Jan 2027): next to the title, on the opening screen, in the home screen popup, and with the lights out when there is nothing */
+.top-icon { flex: none; width: 38px; height: 38px; border-radius: 9px; }
+.splash { position: fixed; inset: 0; z-index: 9999; background: #d6402b; color: #fff; display: grid; place-content: center; justify-items: center; gap: 20px;
+  font: 600 22px "Space Grotesk", system-ui, sans-serif; transition: opacity .24s ease-out; animation: splash-gone 0s 6s forwards; }
+.splash.out { opacity: 0; pointer-events: none; }
+.splash .lamp { animation: lamp .3s .25s ease-out backwards; }
+@keyframes lamp { from { opacity: 0; } 35% { opacity: 1; } 55% { opacity: .35; } }
+@keyframes splash-gone { to { visibility: hidden; } }   /* should the script fail, the page still shows */
+@media (prefers-reduced-motion: reduce) { .splash .lamp { animation: none; } }
+.nobody { display: grid; justify-items: center; gap: 8px; padding: 64px 20px; text-align: center; color: var(--muted); }
+.nobody svg { margin-bottom: 8px; fill: var(--line); }
+.nobody .dark { fill: var(--muted); }
+.nobody b { color: var(--text); font-size: 20px; }
+.hs-head { display: flex; align-items: center; gap: 15px; margin-bottom: 14px; }
+.hs-head img { flex: none; border-radius: 14px; }
+.hs-head h2 { margin: 0; }

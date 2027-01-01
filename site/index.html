@@ -37,8 +37,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- opening screen (user wish Jan 2027): covers the loading, gone as soon as the agenda is there (app.js hideSplash); once per session -->
+<div id="splash" class="splash" aria-hidden="true"><svg width="150" viewBox="64 82 384 348"><path d="M84 410V206l86-104 86 104 86-104 86 104v204h-84V300l-88 96-88-96v110z" fill="#fff"/><path d="M146 186h48v56h-48zM318 186h48v56h-48z" fill="#d6402b"/><rect class="lamp" x="318" y="186" width="48" height="56" rx="4" fill="#ffd23f"/></svg><span>mokumagenda</span></div>
+<script>try { if (sessionStorage.getItem("splash")) document.getElementById("splash").remove(); sessionStorage.setItem("splash", "1"); } catch { /* no storage */ }</script>
 <header class="top">
   <div class="top-row">
+    <img class="top-icon" src="icons/icon.svg?v=2" width="38" height="38" alt="">
     <div class="top-title">
       <small id="top-sub">Mokumagenda</small>
       <h1 id="top-h1">Agenda</h1>
@@ -99,7 +103,7 @@
     <nav id="club-days" class="club-days" aria-label="Spring naar dag" data-t-aria></nav>
     <h2 id="club-title" class="club-title"></h2>
     <div id="club-grid" class="club-grid"></div>
-    <p id="club-empty" class="empty" data-t hidden>Geen clubavonden gevonden.</p>
+    <div id="club-empty" hidden></div>
   </section>
   <details id="series" class="weekly series" hidden>
     <summary><span data-t>Loopt nu</span> <small id="series-count"></small></summary>
