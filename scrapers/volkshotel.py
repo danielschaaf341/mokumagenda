@@ -26,7 +26,7 @@ def fetch(client, today: date) -> list[dict]:
             return clean(el.get_text(" ")) if el else ""
         bg = re.search(r"url\(['\"]?(.*?)['\"]?\)", str(a.select_one(".bg") or ""))
         out.append({"url": a.get("href"), "title": text("h2"), "date": text(".event-date"), "time": text(".event-time"),
-                    "price": text(".event-price"), "room": text(".post-type-tag"), "image": bg.group(1) if bg else None})
+                    "price": text(".event-price"), "room": text(".post-type-tag"), "image": re.sub(r"-\d+x\d+(?=\.\w+$)", "", bg.group(1)) if bg else None})
     return out
 
 

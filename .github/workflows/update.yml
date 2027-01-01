@@ -11,7 +11,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["site/**", "scrapers/**", "run.py", "ics.py", "build.py", "recurring.json", "venues.json", "notify.py", "instagram/events.json", "snapshots/**", ".github/workflows/update.yml"]
+    paths: ["site/**", "scrapers/**", "run.py", "ics.py", "build.py", "posters.py", "recurring.json", "venues.json", "notify.py", "instagram/events.json", "snapshots/**", ".github/workflows/update.yml"]
 
 permissions:
   contents: write   # commit refreshed data/ back to the repo
@@ -99,6 +99,21 @@ jobs:
           API=$(grep -oP 'api:\s*"\K[^"]*' site/pils/config.js || true)
           KEY=$(grep -oP 'key:\s*"\K[^"]*' site/pils/config.js || true)
           if [ -n "$API" ]; then curl -fsS -m 30 -o /dev/null "$API/pils_places?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" && echo "pils db ok"; else echo "pils not configured"; fi
+
+      - name: "Club posters: keep the small copies between runs"
+        if: steps.guard.outputs.run == 'true'
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: .posters
+          key: posters-${{ github.run_id }}
+          restore-keys: posters-
+
+      - name: "Club posters: make small copies of new ones"
+        if: steps.guard.outputs.run == 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python posters.py
 
       - name: Build site
         if: steps.guard.outputs.run == 'true'

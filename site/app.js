@@ -493,7 +493,18 @@ function clubNights() {
   for (const evs of nights.values()) evs.sort((x, y) => x.all_day - y.all_day || x._start - y._start || x.venue.localeCompare(y.venue));
   return nights;
 }
+const posters = new Map();                  // event → its card: pictures that were loaded once stay ready
 function posterNode(ev) {
+  if (!posters.has(ev)) posters.set(ev, makePoster(ev));
+  return posters.get(ev);
+}
+// fetch the posters of the next nights in the background, so they are there when the tab opens or another day is tapped (user wish Jan 2027)
+function preloadClubs(from = 0, n = 3) {
+  if (navigator.connection?.saveData) return;
+  const nights = clubNights(), keys = [...nights.keys()].sort();
+  for (const k of keys.slice(from, from + n)) for (const ev of nights.get(k)) if (ev.poster) posterNode(ev);
+}
+function makePoster(ev) {
   const card = document.createElement("article");
   card.className = "poster" + (ev.status === "cancelled" ? " dim" : "");
   const mk = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; if (text) n.textContent = text; return n; };
@@ -501,12 +512,12 @@ function posterNode(ev) {
   a.href = ev.url; a.target = "_blank"; a.rel = "noopener"; a.dataset.toVenue = ev.venue;
   const pic = mk("span", "po-pic"), initial = mk("span", "po-initial", ev.venue.replace(/^Club /, "").charAt(0));
   pic.append(initial);
-  if (ev.image) {
+  if (ev.poster || ev.image) {                                          // poster = our own small copy (posters.py)
     const img = new Image();
-    img.loading = "lazy"; img.decoding = "async"; img.alt = ""; img.referrerPolicy = "no-referrer";
+    img.loading = ev.poster ? "eager" : "lazy"; img.decoding = "async"; img.alt = ""; img.referrerPolicy = "no-referrer";
     img.onload = () => initial.remove();                                // some posters are see-through
-    img.onerror = () => img.remove();                                   // the pink tile with the initial stays
-    img.src = ev.image;
+    img.onerror = () => { if (ev.poster && ev.image && !img.dataset.own) { img.dataset.own = "1"; img.src = ev.image; } else img.remove(); };                                   // the pink tile with the initial stays
+    img.src = ev.poster || ev.image;
     pic.append(img);
   }
   const t = ev.all_day ? "" : fmtTime.format(ev._start).replace("23:59", "00:00");      // 23:59 = the venues' way to write midnight
@@ -547,6 +558,7 @@ function renderClubs() {
   }
   $("#club-grid").replaceChildren(...evs.map(posterNode));
   $("#club-empty").hidden = evs.length > 0;
+  setTimeout(() => preloadClubs(keys.indexOf(state.night) + 1, 3), 300);
 }
 
 function renderCats() {
@@ -1107,6 +1119,7 @@ async function load() {
   render();
   setTimeout(() => { if (!homeScreenSheet()) announce(); }, 700);   // never both on one visit
   preloadPils();
+  setTimeout(preloadClubs, 1200);
 }
 
 load();

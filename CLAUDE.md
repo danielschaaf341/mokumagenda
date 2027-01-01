@@ -169,7 +169,8 @@ not for a bare "club" (Club Amsterdam Klezmer, book club).
 
 `?view=clubs` (old `?view=week` links open the list). Everything with category `club` is shown only here, not in Lijst and not as a filter; it stays in `events.ics`.
 Mockup B (user choice): pink day strip + two posters next to each other per night (`renderClubs`, `clubNights`, `posterNode` in app.js). A night runs until 06:00 (`nightOf`), a party
-without an end counts until 05:00, a 48-hour party stays under tonight; 23:59 is shown as 00:00. No poster = pink tile with the initial of the venue. Opens on the first night that has something.
+without an end counts until 05:00, a 48-hour party stays under tonight; 23:59 is shown as 00:00. Posters are our own small copies (`posters.py` in the workflow → `_site/posters/`, field `poster` added by build.py;
+the venues' files are up to 6 MB); the next three nights are fetched in the background (`preloadClubs`). No poster = pink tile with the initial of the venue. Opens on the first night that has something.
 
 ## Feedback tab (tab 4, replaced Bewaard Dec 2026)
 

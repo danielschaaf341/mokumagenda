@@ -5,6 +5,7 @@ usage approved by the user). Paginated with `searchAfter` = the `sort` value of 
 """
 from __future__ import annotations
 
+import re
 from datetime import date, datetime, timedelta, timezone
 
 from .base import Event, clean, guess_category, make_id, parse_iso
@@ -57,6 +58,14 @@ STATUS_MAP = {"cancelled": "cancelled", "canceled": "cancelled", "postponed": "m
               "rescheduled": "moved", "verplaatst": "moved", "afgelast": "cancelled"}
 
 
+def _largest(urls: list[str]) -> str | None:
+    """The API lists the same picture in several sizes ('_100x100_crop…', '_1920x1080_crop…'); the first is a tiny thumbnail."""
+    def area(u: str) -> int:
+        m = re.search(r"/_(\d+)x(\d+)_", u)
+        return int(m.group(1)) * int(m.group(2)) if m else 0
+    return max(urls, key=area, default=None)
+
+
 def parse(raw: list[dict], today: date) -> list[Event]:
     out = []
     now = datetime.combine(today, datetime.max.time(), tzinfo=timezone.utc)
@@ -78,7 +87,7 @@ def parse(raw: list[dict], today: date) -> list[Event]:
         if status == "normal" and (e.get("soldOut") or "no").lower() in ("yes", "true", "soldout", "sold_out"):
             status = "sold_out"
         default_cat = "club" if start.hour >= 23 or start.hour < 5 else "music"
-        images = e.get("image") or []
+        images = [i["desktop"] for i in e.get("image") or [] if i.get("desktop")]
         out.append(Event(
             id=make_id(NAME, e["id"]),
             title=title,
@@ -88,6 +97,6 @@ def parse(raw: list[dict], today: date) -> list[Event]:
             url="https://www.paradiso.nl/" + e["uri"].lstrip("/"),
             category=guess_category(f"{title} {subtitle}", default_cat),
             status=status,
-            image=images[0].get("desktop") if images else None,
+            image=_largest(images),
         ))
     return out

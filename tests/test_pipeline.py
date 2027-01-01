@@ -308,3 +308,25 @@ def test_thuishaven_strips_lowercase_date_prefix():
             '<div class="agenda-item"><span class="qode-tab-title-inner">28 NOV | Old Style</span>'
             '<div class="agenda-details__date">28-11-2026</div></div>')
     assert [e.title for e in thuishaven.parse(html, date(2026, 11, 23))] == ["Gaskin / Joss Dean", "Old Style"]
+
+
+def test_club_posters_are_small():
+    import io
+    from PIL import Image
+    import posters
+    buf = io.BytesIO()
+    Image.effect_noise((2400, 1350), 40).convert("RGB").save(buf, "PNG")
+    out = posters.shrink(buf.getvalue())
+    img = Image.open(io.BytesIO(out))
+    assert img.size == (480, 600) and img.format == "WEBP" and len(out) < len(buf.getvalue()) / 5
+    small = io.BytesIO()
+    Image.new("RGBA", (100, 100), (0, 0, 0, 0)).save(small, "PNG")
+    tiny = Image.open(io.BytesIO(posters.shrink(small.getvalue())))
+    assert tiny.size[0] <= 100 and tiny.mode == "RGBA"          # not blown up, see-through stays see-through
+    assert posters.wanted([{"category": "club", "image": "a"}, {"category": "film", "image": "b"}, {"category": "club"}]) == ["a"]
+
+
+def test_paradiso_takes_the_largest_picture():
+    from scrapers.paradiso import _largest
+    assert _largest(["https://x/_100x100_crop/a.jpg", "https://x/_1920x1080_crop/a.jpg", "https://x/_300x360_crop/a.jpg"]).startswith("https://x/_1920")
+    assert _largest([]) is None
