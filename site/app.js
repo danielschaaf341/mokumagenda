@@ -66,7 +66,7 @@ const EN_TEXT = {
   "1e": "1st", "2e": "2nd", "3e": "3rd", "4e": "4th", "laatste": "last", "en": "and", "van de maand": "of the month", "per team": "per team",
   "vanavond": "tonight", "vandaag": "today", "morgen": "tomorrow", "Begintijd staat niet op de site": "The site gives no starting time",
   "Kijk op de site welke week": "Check the site for which week", "Info en aanmelden": "Info and sign-up", "gecheckt op": "checked on",
-  "Volgens de site van het café": "According to the bar's site", "Volgens pubquiznederland.nl": "According to pubquiznederland.nl",
+  "Volgens de site van het café": "According to the bar's site", "Volgens de Instagram van het café": "According to the bar's Instagram", "Volgens pubquiznederland.nl": "According to pubquiznederland.nl",
   "Kon de quizzen niet laden. Probeer het later opnieuw.": "Could not load the quizzes. Try again later.",
   "Vaasje": "Vaasje",
   "Pint": "Pint", "Andere maat": "Other size", "Maat in liter": "Size in litres", "voor": "for",

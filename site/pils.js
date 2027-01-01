@@ -323,7 +323,7 @@
       el("a", { class: "ps-go qz-link", href: c.url, target: "_blank", rel: "noopener", text: tr("Info en aanmelden") }),
       s ? el("button", { class: "qz-beer", type: "button", onclick: () => { setLayer("beer"); openPlace(c.id); } },
         el("span", { text: sizeName(s.size) }), el("b", {}, ...priceKids(s))) : null,
-      el("p", { class: "qz-src", text: `${tr(listed ? "Volgens pubquiznederland.nl" : "Volgens de site van het café")} · ${tr("gecheckt op")} ${fmtDayMonth.format(new Date(quizUpdated + "T12:00"))}` }));
+      el("p", { class: "qz-src", text: `${tr(listed ? "Volgens pubquiznederland.nl" : /instagram\.com/.test(c.url) ? "Volgens de Instagram van het café" : "Volgens de site van het café")} · ${tr("gecheckt op")} ${fmtDayMonth.format(new Date(quizUpdated + "T12:00"))}` }));
     requestAnimationFrame(() => focusMap(c));
   }
   // Bierprijs | Pubquiz, floating on the map (mockup A, user choice Jan 2027)

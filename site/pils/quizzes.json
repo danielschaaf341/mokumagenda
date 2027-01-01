@@ -162,7 +162,8 @@
    "quizzes": [
     {
      "day": 2,
-     "every": "week"
+     "every": "week",
+     "time": "20:00"
     }
    ]
   },
@@ -332,6 +333,24 @@
      "price": "€ 3 p.p.",
      "team": "max. 5",
      "lang": "NL + EN"
+    }
+   ]
+  },
+  {
+   "id": "osm-n2860104335",
+   "name": "Café Toeters en Bellen",
+   "lat": 52.309251,
+   "lng": 5.042683,
+   "addr": "Herengracht 1, Weesp",
+   "url": "https://www.instagram.com/p/DhNECdFovJg/",
+   "quizzes": [
+    {
+     "dates": [
+      "2027-01-03"
+     ],
+     "time": "13:00",
+     "price": "€ 10 per team",
+     "info": "Sportquiz"
     }
    ]
   },
@@ -549,12 +568,16 @@
    "lat": 52.345235,
    "lng": 4.894861,
    "addr": "Maasstraat 70",
-   "url": "https://www.tapzuid.amsterdam/pubquiz/",
+   "url": "https://www.instagram.com/p/Dhfgo0vuIP1/",
    "quizzes": [
     {
-     "day": 0,
-     "every": "2weeks",
-     "time": "20:00"
+     "dates": [
+      "2027-02-15"
+     ],
+     "time": "20:00",
+     "price": "€ 3,50 p.p.",
+     "team": "max. 5",
+     "info": "Het winnende team krijgt de drankrekening terug (tot € 100)"
     }
    ]
   },
