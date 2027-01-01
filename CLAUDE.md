@@ -160,7 +160,7 @@ venue pages show it (see `_cards.fetch_detail_times`, Lofi via its Weeztix shop 
 `?lang=en`). The site's own text is written in Dutch and translated by `tr()` via `EN_TEXT` in app.js (also used by
 map.js); static text in index.html is marked `data-t` / `data-t-aria` / `data-t-title` / `data-t-ph`. Switching reloads
 the page (dates via Intl `en-GB`). Event titles/descriptions stay as the venue wrote them; `localText()` only translates
-our own "Elke wo, do …" subtitles and "gratis". New UI text: write it in Dutch and add the English to `EN_TEXT`. Say "deze knop", never "dit knopje" (user wish).
+our own "Elke wo, do …" subtitles and "gratis". New UI text: write it in Dutch and add the English to `EN_TEXT`. Say "deze knop", never "dit knopje" (user wish). Keep every text as short as possible: a few words, no explaining sentences (the user finds those "AI-achtig", said twice in Jan 2027).
 Filters: categories only. The Wanneer (today/weekend/week), Clubavonden (on/only/off) and "€0 gratis" filters were
 removed on 23 Dec 2026 (user wish: hardly used); the day strip jumps to a day, "Club" is a category, `free` stays in the data. `guess_category` only says "club" for real club words (clubnacht, DJ, techno…),
 not for a bare "club" (Club Amsterdam Klezmer, book club).

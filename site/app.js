@@ -131,7 +131,7 @@ const EN_TEXT = {
   "Uitverkocht": "Sold out", "Afgelast": "Cancelled", "Verplaatst": "Moved",
   "Vandaag": "Today", "Morgen": "Tomorrow", "vandaag": "today",
   "Tijd onbekend": "Time unknown", "Tijd nog onbekend": "Time not known yet",
-  "Niemand thuis": "Nobody home", "Zie je die niet? Ga door naar stap 2.": "Can't find it? Go on to step 2.",
+  "Niemand thuis": "Nobody home", "Niet altijd nodig": "Not always needed",
   "Geen events gevonden met deze filters.": "No events match these filters.",
   "Agenda": "What's on",
   "Kaart": "Map", "Lijst": "List",
@@ -964,7 +964,7 @@ function homeScreenSheet() {
     : ios ? [share, add]
     : androidSteps();
   // on some iPhones/browsers the share button is in sight at once, without the menu of step 1 (user wish Jan 2027)
-  if (ios && rows.length && rows[0][0] !== SHARE) rows[0][1] += `<small>${say("Zie je die niet? Ga door naar stap 2.")}</small>`;
+  if (ios && rows.length && rows[0][0] !== SHARE) rows[0][1] += `<small>${say("Niet altijd nodig")}</small>`;
   const layer = document.createElement("div");
   layer.className = "homescreen" + (installEvent ? " can-install" : "");
   layer.innerHTML = `<div class="hs-card" role="dialog" aria-modal="true" aria-labelledby="hs-title"><div class="hs-head"><img src="icons/icon.svg?v=2" width="60" height="60" alt=""><h2 id="hs-title">${say("Zet mokumagenda op je beginscherm")}</h2></div>
