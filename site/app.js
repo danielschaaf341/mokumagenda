@@ -893,8 +893,18 @@ function bind() {
 
   // installable app: offline cache + install button where the browser offers one (Android/Chrome)
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    const first = !navigator.serviceWorker.controller;
     navigator.serviceWorker.register("sw.js").catch((err) => console.warn("service worker", err));
+    // first visit: hand over what was loaded before the service worker was active, so the next time works offline (sw.js)
+    if (first) setTimeout(() => navigator.serviceWorker.ready.then((reg) => {
+      const key = window.PILS_CONFIG?.key;
+      const keep = [...new Set(performance.getEntriesByType("resource").map((r) => r.name))].filter((u) => /^https?:/.test(u) && !/goatcounter/.test(u))
+        .map((url) => ({ url, headers: key && url.startsWith(window.PILS_CONFIG.api) ? { apikey: key } : {} }));
+      reg.active?.postMessage({ keep });
+    }), 9000);
   }
+  const net = () => document.documentElement.classList.toggle("offline", navigator.onLine === false);      // small "Offline" next to the title
+  net(); addEventListener("online", net); addEventListener("offline", net);
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault(); installEvent = e; $("#install-btn").hidden = false;
     document.querySelector(".homescreen")?.classList.add("can-install");

@@ -268,8 +268,9 @@ Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counte
 
 - **Findable in Google** (user wish, 23 Dec 2026; was noindex before): title, description, canonical and og: tags in index.html, plus
   `site/robots.txt` and `site/sitemap.xml` (one URL). The farewell page in `moved/` stays noindex.
-- **Installable app (PWA)**: `site/manifest.webmanifest`, `site/icons/`, `site/sw.js` (network-first for
-  same-origin files, cached copy offline; map tiles/fonts are not cached by us). Footer shows install tips
+- **Installable app (PWA)**: `site/manifest.webmanifest`, `site/icons/`, `site/sw.js`. **Works offline after one visit** (user wish 2 Jan 2027):
+  page/events/cafés/quizzes fresh from the network, the saved copy when there is none or it takes > 3.5 s; `?v=` files, posters, fonts, Leaflet and map tiles
+  saved first; beer prices: the last ones. A page is only saved together with all files it names (`savePage`). Small "Offline" next to the title (`html.offline`). Footer shows install tips
   (+ an install button where the browser fires `beforeinstallprompt`). Bump `CACHE` in sw.js only when the
   cache layout changes – content updates arrive anyway (network-first).
   Icon (user choice 1 Jan 2027): two canal houses forming an M with one yellow window; source `site/icons/icon.svg`, PNGs next to it (maskable = drawn at 84 %).
