@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-01T17:17:19+01:00",
+ "generated": "2027-01-01T18:18:15+01:00",
  "window_days": 42,
- "count": 1417,
+ "count": 1419,
  "events": [
   {
    "id": "eye-1633828",
@@ -317,18 +317,6 @@
    "status": "normal",
    "kind": "event",
    "source": "lofi",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "concertgebouw-cfb8bc38cb48",
-   "title": "Nieuwjaarsconcert 2027 - Nederlands Blazers Ensemble",
-   "venue": "Het Concertgebouw",
-   "start": "2027-01-01T16:30:00+01:00",
-   "url": "https://www.concertgebouw.nl/concerten/46174443-nieuwjaarsconcert-2027---nederlands-blazers-ensemble",
-   "category": "music",
-   "status": "normal",
-   "kind": "event",
-   "source": "concertgebouw",
    "added": "2026-12-02"
   },
   {
@@ -1299,6 +1287,18 @@
    "kind": "event",
    "subtitle": "René van Kooten / Alex van Bergen e.a.",
    "source": "delamar",
+   "added": "2027-01-01"
+  },
+  {
+   "id": "jazzin-57e50c24c063",
+   "title": "Gel geeft Feest!",
+   "venue": "Kompaszaal",
+   "start": "2027-01-03T14:30:00+01:00",
+   "url": "https://www.kompaszaal.nl/agenda/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
    "added": "2027-01-01"
   },
   {
@@ -4111,7 +4111,7 @@
    "start": "2027-01-10T14:30:00+01:00",
    "url": "https://delamar.nl/voorstellingen/we-zijn-toch-familie/2027-01-10-1430/",
    "category": "theatre",
-   "status": "normal",
+   "status": "sold_out",
    "price": "vanaf € 19,50",
    "image": "https://delamar.nl/media/encnah0f/we-zijn-toch-familie-fotografie-annemieke-van-der-togt-1.jpg",
    "kind": "event",
@@ -9688,20 +9688,6 @@
    "added": "2027-01-01"
   },
   {
-   "id": "richel-12984",
-   "title": "Klaplopers- Stand-up Comedy",
-   "venue": "Theater De Richel",
-   "start": "2027-01-22T00:00:00+01:00",
-   "url": "https://theaterderichel.nl/evenementen/klaplopers-stand-up-comedy-13/",
-   "category": "theatre",
-   "status": "normal",
-   "kind": "event",
-   "all_day": true,
-   "subtitle": "Comedy, Stand-Up",
-   "source": "richel",
-   "added": "2026-12-12"
-  },
-  {
    "id": "vrankrijk-dcfcd4f98a14",
    "title": "Friday Pirate Kitchen and Punk Night",
    "venue": "Vrankrijk",
@@ -10320,6 +10306,19 @@
    "added": "2026-12-29"
   },
   {
+   "id": "richel-12984",
+   "title": "Klaplopers- Stand-up Comedy",
+   "venue": "Theater De Richel",
+   "start": "2027-01-22T21:00:00+01:00",
+   "url": "https://theaterderichel.nl/evenementen/klaplopers-stand-up-comedy-13/",
+   "category": "theatre",
+   "status": "normal",
+   "kind": "event",
+   "subtitle": "Comedy, Stand-Up",
+   "source": "richel",
+   "added": "2026-12-12"
+  },
+  {
    "id": "rialto-2215",
    "title": "The Five Venoms - Rumble in Hong Kong (Met inleiding)",
    "venue": "Rialto De Pijp",
@@ -10542,6 +10541,18 @@
    "subtitle": "Ballet · Studio's",
    "source": "operaballet",
    "added": "2026-12-23"
+  },
+  {
+   "id": "jazzin-f95175537941",
+   "title": "Lindy Hop Crash Course",
+   "venue": "Kompaszaal",
+   "start": "2027-01-23T11:00:00+01:00",
+   "url": "https://www.kompaszaal.nl/agenda/",
+   "category": "other",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
+   "added": "2027-01-01"
   },
   {
    "id": "concertgebouw-9d24e2ff5e6f",
@@ -15624,6 +15635,18 @@
    "kind": "event",
    "source": "jazzin",
    "added": "2026-12-21"
+  },
+  {
+   "id": "jazzin-434d1e1d7ac2",
+   "title": "Sandunguera Party!",
+   "venue": "Kompaszaal",
+   "start": "2027-01-31T17:00:00+01:00",
+   "url": "https://www.kompaszaal.nl/agenda/",
+   "category": "jazz",
+   "status": "normal",
+   "kind": "event",
+   "source": "jazzin",
+   "added": "2027-01-01"
   },
   {
    "id": "melkweg-27559",
