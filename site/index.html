@@ -95,14 +95,12 @@
     <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> · <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre</a>.
     <span data-t>Cafés: OpenStreetMap; prijzen: bezoekers van deze site.</span>
   </p>
-  <div id="week" hidden>
-    <div class="week-nav">
-      <button id="prev-week" aria-label="Vorige week" data-t-aria>‹</button>
-      <span id="week-label"></span>
-      <button id="next-week" aria-label="Volgende week" data-t-aria>›</button>
-    </div>
-    <div class="week-grid" id="week-grid"></div>
-  </div>
+  <section id="clubs" class="clubs" aria-label="Clubs" hidden>
+    <nav id="club-days" class="club-days" aria-label="Spring naar dag" data-t-aria></nav>
+    <h2 id="club-title" class="club-title"></h2>
+    <div id="club-grid" class="club-grid"></div>
+    <p id="club-empty" class="empty" data-t hidden>Geen clubavonden gevonden.</p>
+  </section>
   <details id="series" class="weekly series" hidden>
     <summary><span data-t>Loopt nu</span> <small id="series-count"></small></summary>
     <div class="series-scroll" id="series-list"></div>
@@ -129,7 +127,7 @@
 
 <nav class="tabbar" aria-label="Weergave" data-t-aria>
   <button data-view="list" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span data-t>Lijst</span></button>
-  <button data-view="week" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Week</span></button>
+  <button data-view="club" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 6V2.5M5.2 10.5h13.6M5.2 16.5h13.6M12 6c-3 2.5-3 12.5 0 15M12 6c3 2.5 3 12.5 0 15"/></svg><span>Clubs</span></button>
   <button data-view="map" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h10l-1 13H7L6 7z"/><path d="M16 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2.4"/><path d="M6.5 7a2.5 2.5 0 0 1 1-4.5 3 3 0 0 1 5 0 2.5 2.5 0 0 1 3 4.5"/></svg><span data-t>Pils</span></button>
   <button data-view="feedback" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/></svg><span>Feedback</span></button>
 </nav>

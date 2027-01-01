@@ -136,26 +136,6 @@ main { padding: 0 16px 24px; max-width: 900px; margin: 0 auto; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wk-row > span { min-width: 0; }
 
-/* ---------- week view ---------- */
-.week-nav { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 8px; }
-.week-nav button { border: 1px solid var(--line); background: var(--card); width: 40px; height: 36px; border-radius: 10px; font-size: 1.2rem; }
-.week-nav button:disabled { opacity: .35; cursor: default; }
-#week-label { font-weight: 600; }
-.week-grid {
-  display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 8px;
-  overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 12px;
-}
-.wday { scroll-snap-align: start; min-width: 0; }
-.wday h3 { font-size: .85rem; margin: 0 0 6px; padding: 6px 8px; background: var(--chip); border-radius: 8px; position: sticky; top: 0; }
-.wday.today h3 { background: var(--accent); color: var(--accent-text); }
-.wev {
-  display: block; text-decoration: none; background: var(--card); border-radius: 8px; padding: 6px 8px; margin-bottom: 5px;
-  border-left: 3px solid var(--c); font-size: .8rem; line-height: 1.25;
-}
-.wev b { display: block; font-variant-numeric: tabular-nums; }
-.wev span { display: block; color: var(--muted); font-size: .74rem; }
-.wev.dim { opacity: .5; }
-
 /* ---------- footer ---------- */
 .foot { border-top: 1px solid var(--line); padding: 16px; font-size: .85rem; color: var(--muted); max-width: 900px; margin: 0 auto; }
 .foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
@@ -167,7 +147,6 @@ main { padding: 0 16px 24px; max-width: 900px; margin: 0 auto; }
 
 @media (min-width: 720px) {
   .series-card { flex-basis: 300px; }
-  .week-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; }
 }
 
 /* =====================================================================
@@ -377,7 +356,7 @@ body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 /* filter sheet */
 
 /* views: day strip only in the list; map leaves room for the tab bar */
-html[data-view="week"] #daystrip, html[data-view="feedback"] #daystrip, html[data-view="feedback"] #summary { display: none !important; }
+html[data-view="club"] #daystrip, html[data-view="club"] #summary, html[data-view="feedback"] #daystrip, html[data-view="feedback"] #summary { display: none !important; }
 .map { height: calc(100dvh - var(--header-h, 70px) - 128px - 68px - env(safe-area-inset-bottom)); }
 @media (max-width: 899px) { .map-sheet { bottom: calc(66px + env(safe-area-inset-bottom)); max-height: 55vh; } }
 
@@ -488,15 +467,6 @@ html[data-design="programma"] .ev .share { width: 32px; height: 32px; }
   }
   html[data-design="programma"] .ev-img { width: 160px; margin: 0; border-radius: 6px; }
 }
-
-/* week view */
-html[data-design="programma"] .wday h3 { background: none; border-bottom: 1px solid var(--line); border-radius: 0; font-weight: 500; padding: 8px 4px; }
-html[data-design="programma"] .wday.today h3 { background: none; color: var(--accent); border-bottom-color: var(--accent); }
-html[data-design="programma"] .wev { border: 1px solid var(--line); border-left: 1px solid var(--line); border-radius: 8px; padding: 8px; }
-html[data-design="programma"] .wev b { font-family: var(--mono); font-weight: 500; font-size: 12px; }
-html[data-design="programma"] .wev b::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--c); margin-right: 6px; vertical-align: 1px; }
-html[data-design="programma"] .week-nav button { border-radius: 8px; border-color: var(--line); }
 
 /* filter sheet */
 html[data-design="programma"] .chips button {
@@ -1050,26 +1020,24 @@ html.kb-open .tabbar { visibility: hidden; }
 .ps-flag.on svg { fill: currentColor; }
 #updated { touch-action: manipulation; -webkit-user-select: none; user-select: none; padding: 10px 0; }   /* five taps: see showUpdated() */
 
-/* Categories under the day strip (user choice C, 23 Dec 2026): all eight in view, no filter sheet any more.
+/* Categories under the day strip (user choice C, 23 Dec 2026): all seven in view, no filter sheet any more.
    They slide away behind the day strip while scrolling down and return after a small scroll up (app.js bindCats, user wish). */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 -16px; padding: 3px 16px 10px; border-bottom: 1px solid var(--line);
   position: sticky; top: calc(var(--header-h, 68px) + var(--strip-h, 62px)); z-index: 2; background: var(--bg); transition: transform .22s ease-out, visibility .22s; will-change: transform; }
 .cats.away { transform: translateY(-105%); visibility: hidden; }
-html[data-view="week"] .cats { top: var(--header-h, 68px); }
 @media (prefers-reduced-motion: reduce) { .cats { transition: none; } }
 .cats[hidden] { display: none; }
 .cats button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 31px; padding: 0 2px; border: 1px solid var(--line);
   border-radius: 8px; background: var(--card); color: var(--text); font-size: 13px; white-space: nowrap; }
 .cats .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; }
 .cats button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
-html[data-view="week"] .cats { padding-top: 10px; }
 /* the strip and the filters stand still from the first pixel (user wish): no margins above them, the space is padding.
    A line under the strip only while the filters are away. */
 html .daystrip.daystrip { border-bottom: 1px solid transparent; box-shadow: 0 1px 0 var(--bg); transition: border-color .2s; }
 html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 @media (max-width: 350px) { .cats button { font-size: 12.5px; gap: 4px; } .cats .dot { width: 6px; height: 6px; } }
-@media (min-width: 700px) { .cats { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (min-width: 700px) { .cats { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
 
 /* language and look, at the bottom of the Feedback menu */
 .settings { margin-top: 28px; border-top: 1px solid var(--line); }
@@ -1115,3 +1083,34 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .qz-beer.old { opacity: .6; }
 .qz-beer span { opacity: .8; }
 .pils-seg[hidden] { display: none; }
+
+/* Clubs (tab 2, Jan 2027, mockup B): pink day strip, two posters next to each other */
+.clubs { --pink: #c2187a; --pink-ink: #c2187a; --pink-soft: #f3d3e5; }
+:root[data-theme="dark"] .clubs { --pink-ink: #f58cc6; --pink-soft: #4a1a35; }
+.club-days { display: flex; gap: 2px; margin: 0 -16px; padding: 9px 16px; overflow-x: auto; scrollbar-width: none; position: sticky; top: var(--header-h, 68px); z-index: 3;
+  background: var(--bg); border-bottom: 1px solid var(--line); }
+.club-days::-webkit-scrollbar { display: none; }
+.club-days button { flex: none; width: 46px; height: 44px; padding: 0; border: 0; border-radius: 11px; background: none; color: var(--text); display: grid; place-content: center; justify-items: center; }
+.club-days small { font-size: 12px; line-height: 1.15; }
+.club-days small::first-letter { text-transform: uppercase; }
+.club-days b { font-size: 16px; line-height: 1.15; font-weight: 600; }
+.club-days button:disabled { opacity: .38; cursor: default; }
+.club-days button[aria-pressed="true"] { background: var(--pink); color: #fff; }
+.club-days button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.club-title { display: flex; align-items: baseline; gap: 7px; margin: 16px 0 10px; font-size: 1.05rem; font-weight: 400; color: var(--muted); }
+.club-title b { color: var(--text); font-size: 1.25rem; font-weight: 700; }
+.club-title b::first-letter { text-transform: uppercase; }
+.club-title .n { margin-left: auto; font-size: .9rem; }
+.club-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 46%), 1fr)); gap: 18px 12px; padding-bottom: 24px; }
+.poster { position: relative; min-width: 0; container-type: inline-size; }
+.poster.dim { opacity: .55; }
+.po-link { display: block; color: inherit; text-decoration: none; }
+.po-pic { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--pink-soft); color: var(--pink-ink); font-size: 54px; font-weight: 700; }
+.po-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.po-time, .po-status { position: absolute; top: 8px; padding: 3px 8px; border-radius: 8px; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.po-time { left: 8px; background: #fff; color: #1b1b1f; }
+.po-status { right: 8px; background: #1b1b1f; color: #fff; font-size: 12px; padding: 4px 7px; }
+.po-venue { display: block; margin: 8px 34px 0 0; color: var(--pink-ink); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.po-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.po-price { display: block; margin-top: 1px; color: var(--muted); font-size: 13.5px; }
+.poster .share { position: absolute; right: -6px; top: calc(125cqw + 2px); }   /* next to the venue name, under the 4:5 picture */

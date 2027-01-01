@@ -133,7 +133,7 @@ const EN_TEXT = {
   "Tijd onbekend": "Time unknown", "Tijd nog onbekend": "Time not known yet",
   "Geen events gevonden met deze filters.": "No events match these filters.",
   "Agenda": "What's on",
-  "Kaart": "Map", "Week": "Week", "Lijst": "List",
+  "Kaart": "Map", "Lijst": "List",
   "Wat mis je?": "What's missing?", "Ik mis een event of plek": "I'm missing an event or venue", "Een feest, café, theater…": "A party, bar, theatre…",
   "Ik mis een functie": "I'm missing a feature", "Iets wat de app nog niet kan": "Something the app can't do yet", "Algemene feedback": "General feedback", "Al het andere": "Anything else",
   "Welk event of welke plek?": "Which event or venue?", "Wat zou je willen kunnen?": "What would you like to be able to do?", "Wat wil je kwijt?": "What would you like to tell us?",
@@ -144,7 +144,7 @@ const EN_TEXT = {
   "Kon de kaart niet laden. Probeer het later opnieuw.": "Couldn't load the map. Please try again later.",
   "uitgeschakeld": "disabled", "nooit": "never", "Filters": "Filters", 
   "Klaar": "Done",
-  "Loopt nu": "Running now", "Spring naar dag": "Jump to day", "Vorige week": "Previous week", "Volgende week": "Next week",
+  "Loopt nu": "Running now", "Spring naar dag": "Jump to day", "Clubs": "Clubs", "Geen clubavonden gevonden.": "No club nights found.",
   "Vorige dag": "Previous day", "Volgende dag": "Next day", "Kies dag": "Pick a day", "Periode op de kaart": "Period on the map",
   "Dag": "Day", "Toon mijn locatie (wordt niet opgeslagen)": "Show my location (not stored)", "◎ Mijn locatie": "◎ My location",
   "⤢ Pas kaart aan": "⤢ Fit map", "Kaart laden…": "Loading map…", "Sluiten": "Close", "Alle events hier →": "All events here →",
@@ -173,7 +173,6 @@ function localText(s) {
 
 const CATS = { film: "Film", music: tr("Muziek"), club: "Club", talk: "Talk", theatre: tr("Theater"), jazz: "Jazz", food: tr("Eten"), other: tr("Overig") };
 const STATUS = { sold_out: tr("Uitverkocht"), cancelled: tr("Afgelast"), moved: tr("Verplaatst") };
-const WEEKS_AHEAD = 6;
 
 // ---------------------------------------------------------------- storage (never trust it)
 const store = {
@@ -184,15 +183,15 @@ const store = {
   set(key, value) { try { localStorage.setItem("agenda." + key, JSON.stringify(value)); } catch { /* private mode */ } },
 };
 
-const URL_VIEWS = { lijst: "list", week: "week", pils: "map", kaart: "map", feedback: "feedback", bewaard: "list" };   // "map" = the Pils view (kaart: old links); bewaard: the old Bewaard tab, now simply the list
+const URL_VIEWS = { lijst: "list", clubs: "club", week: "list", pils: "map", kaart: "map", feedback: "feedback", bewaard: "list" };   // "map" = the Pils view (kaart: old links); bewaard and week: old tabs, now simply the list
 const urlParams = new URLSearchParams(location.search);
 
 const state = {
   events: [],
-  view: URL_VIEWS[urlParams.get("view")] || (store.get("view", "list") === "saved" ? "list" : store.get("view", "list")),
-  cats: new Set(store.get("cats", [])),          // empty = all categories
+  view: URL_VIEWS[urlParams.get("view")] || (["saved", "week"].includes(store.get("view", "list")) ? "list" : store.get("view", "list")),
+  cats: new Set(store.get("cats", []).filter((c) => c !== "club")),          // empty = all categories
   design: "beeld",
-  weekOffset: 0,
+  night: null,                                   // Clubs: the chosen night ("2027-01-15"); null = the first one
 };
 
 // ---------------------------------------------------------------- date helpers (all in Amsterdam time)
@@ -405,10 +404,11 @@ function parseWeekly(ev) {
 function renderList() {
   const list = $("#list");
   const series = $("#series");
-  $("#week").after(series);   // its own place (Week view / empty list); out of #list before that is emptied
+  $("#clubs").after(series);  // its own place (empty list); out of #list before that is emptied
   const days = new Map();
   for (const ev of state.events) {
     if ((ev.kind !== "event" && ev.kind !== undefined) || !matches(ev)) continue;
+    if (ev.category === "club") continue;                     // club nights have their own tab (user wish Jan 2027)
     if ((ev.kind === "series" ? (ev._endDay || ev._day) : ev._day) < todayKey()) continue;   // the list starts today
     if (!days.has(ev._day)) days.set(ev._day, []);
     days.get(ev._day).push(ev);
@@ -475,48 +475,85 @@ function setDesign(name) {
   store.set("design", state.design);
 }
 
-function renderWeek() {
-  const t = todayKey();
-  const monday = addDays(mondayOf(t), 7 * state.weekOffset);
-  const sunday = addDays(monday, 6);
-  $("#week-label").textContent = `${fmtShort.format(keyToDate(monday))} – ${fmtShort.format(keyToDate(sunday))}`;
-  $("#prev-week").disabled = state.weekOffset <= 0;
-  $("#next-week").disabled = state.weekOffset >= WEEKS_AHEAD - 1;
-  const grid = $("#week-grid");
-  grid.replaceChildren();
-  let count = 0;
-  for (let i = 0; i < 7; i++) {
-    const k = addDays(monday, i);
-    const col = document.createElement("div");
-    col.className = "wday" + (k === t ? " today" : "");
-    const h = document.createElement("h3");
-    h.textContent = fmtShort.format(keyToDate(k));
-    col.append(h);
-    for (const ev of state.events) {
-      if (ev._day !== k || (ev.kind && ev.kind !== "event") || !matches(ev)) continue;
-      const a = document.createElement("a");
-      a.className = "wev" + (ev.status === "cancelled" ? " dim" : "");
-      a.dataset.cat = ev.category;
-      a.href = ev.url; a.target = "_blank"; a.rel = "noopener"; a.dataset.toVenue = ev.venue;
-      const b = document.createElement("b"); b.textContent = (ev.all_day ? "–" : fmtTime.format(ev._start)) + (STATUS[ev.status] ? " · " + STATUS[ev.status] : "");
-      const ti = document.createElement("div"); ti.textContent = ev.title;
-      const v = document.createElement("span"); v.textContent = ev.venue;
-      a.append(b, ti, v);
-      col.append(a);
-      count++;
-    }
-    grid.append(col);
+// ---------------------------------------------------------------- Clubs (tab 2, replaced Week in Jan 2027; mockup B: a wall of posters per night)
+// A night runs until 6 in the morning: a party that starts at 01:00 on Saturday belongs to Friday night.
+const NIGHT_MS = 6 * 3600e3;
+const nightOf = (d) => dayKey(new Date(d - NIGHT_MS));
+function clubNights() {
+  const now = Date.now(), tonight = nightOf(now), nights = new Map();
+  for (const ev of state.events) {
+    if (ev.category !== "club" || (ev.kind && ev.kind !== "event")) continue;
+    let k = ev.all_day ? ev._day : nightOf(ev._start);
+    const end = ev.end && !ev.all_day ? new Date(ev.end).getTime() : amsDate(addDays(k, 1), 5, 0).getTime();    // no end known: until 5
+    if (end < now) continue;
+    if (k < tonight) k = tonight;                                       // a 48-hour party that is still going
+    if (!nights.has(k)) nights.set(k, []);
+    nights.get(k).push(ev);
   }
-  $("#summary").textContent = `${count} event${count === 1 ? "" : "s"} ${EN ? "this week" : "deze week"}`;
-  const todayCol = grid.querySelector(".today");
-  if (todayCol && grid.scrollWidth > grid.clientWidth) grid.scrollLeft = todayCol.offsetLeft - 16;
+  for (const evs of nights.values()) evs.sort((x, y) => x.all_day - y.all_day || x._start - y._start || x.venue.localeCompare(y.venue));
+  return nights;
+}
+function posterNode(ev) {
+  const card = document.createElement("article");
+  card.className = "poster" + (ev.status === "cancelled" ? " dim" : "");
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; if (text) n.textContent = text; return n; };
+  const a = mk("a", "po-link");
+  a.href = ev.url; a.target = "_blank"; a.rel = "noopener"; a.dataset.toVenue = ev.venue;
+  const pic = mk("span", "po-pic"), initial = mk("span", "po-initial", ev.venue.replace(/^Club /, "").charAt(0));
+  pic.append(initial);
+  if (ev.image) {
+    const img = new Image();
+    img.loading = "lazy"; img.decoding = "async"; img.alt = ""; img.referrerPolicy = "no-referrer";
+    img.onload = () => initial.remove();                                // some posters are see-through
+    img.onerror = () => img.remove();                                   // the pink tile with the initial stays
+    img.src = ev.image;
+    pic.append(img);
+  }
+  const t = ev.all_day ? "" : fmtTime.format(ev._start).replace("23:59", "00:00");      // 23:59 = the venues' way to write midnight
+  if (t) pic.append(mk("span", "po-time", t));
+  if (STATUS[ev.status]) pic.append(mk("span", "po-status", STATUS[ev.status]));
+  a.append(pic, mk("b", "po-venue", ev.venue), mk("span", "po-title", ev.title));
+  const price = localText(ev.price || (ev.free ? "gratis" : ""));
+  if (price) a.append(mk("small", "po-price", price));
+  const share = tpl.content.querySelector(".share").cloneNode(true);
+  shareButton(share, ev);
+  card.append(a, share);
+  return card;
+}
+function renderClubs() {
+  const nights = clubNights(), keys = [...nights.keys()].sort(), strip = $("#club-days"), left = strip.scrollLeft;
+  if (!nights.has(state.night)) state.night = keys[0] || null;
+  strip.replaceChildren();
+  const first = nightOf(Date.now()), last = keys[keys.length - 1];
+  for (let k = first; last && k <= last; k = addDays(k, 1)) {
+    const b = document.createElement("button"), n = (nights.get(k) || []).length;
+    b.type = "button"; b.disabled = !n;
+    b.setAttribute("aria-pressed", String(k === state.night));
+    b.setAttribute("aria-label", `${fmtDay.format(keyToDate(k))}, ${n}`);
+    b.innerHTML = `<small>${fmtWeekday.format(keyToDate(k))}</small><b>${keyToDate(k).getUTCDate()}</b>`;
+    b.addEventListener("click", () => { state.night = k; renderClubs(); window.scrollTo({ top: 0 }); });
+    strip.append(b);
+  }
+  strip.scrollLeft = left;
+  const on = strip.querySelector('[aria-pressed="true"]');
+  if (on && (on.offsetLeft < strip.scrollLeft || on.offsetLeft + on.offsetWidth > strip.scrollLeft + strip.clientWidth)) strip.scrollLeft = on.offsetLeft - 16;
+  const evs = nights.get(state.night) || [], h = $("#club-title");
+  h.replaceChildren();
+  if (state.night) {
+    const [day, ...date] = fmtDay.format(keyToDate(state.night)).replace(",", "").split(" ");
+    const b = document.createElement("b"), n = document.createElement("span");
+    b.textContent = day; n.className = "n"; n.textContent = evs.length;
+    h.append(b, " " + date.join(" "), n);
+  }
+  $("#club-grid").replaceChildren(...evs.map(posterNode));
+  $("#club-empty").hidden = evs.length > 0;
 }
 
 function renderCats() {
   const box = $("#cats");
   box.replaceChildren();
   for (const [key, label] of Object.entries(CATS)) {
-    if (!state.events.some((e) => e.category === key)) continue;
+    if (key === "club" || !state.events.some((e) => e.category === key)) continue;      // Club = its own tab
     const b = document.createElement("button");
     b.dataset.cat = key;
     b.className = state.cats.has(key) ? "on" : "";
@@ -573,7 +610,7 @@ function tally(p, t, event = true) {
   new Image().src = "https://mokumagenda.goatcounter.com/count?" + q;
 }
 function countView() {
-  const [path, title] = { list: ["/lijst", "Lijst"], week: ["/week", "Week"], map: ["/pils", "Pils"], feedback: ["/feedback", "Feedback"] }[state.view] || [];
+  const [path, title] = { list: ["/lijst", "Lijst"], club: ["/clubs", "Clubs"], map: ["/pils", "Pils"], feedback: ["/feedback", "Feedback"] }[state.view] || [];
   if (path) tally(path, title, false);
   tally("bezoek", "Bezoeken (elk bezoek één keer)");
   if (navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) tally("app", "Geopend vanaf het beginscherm");
@@ -609,24 +646,25 @@ function render() {
   document.documentElement.dataset.view = state.view;
   $("#list").hidden = state.view !== "list";
   $("#feedback").hidden = state.view !== "feedback";
-  $("#week").hidden = state.view !== "week";
+  $("#clubs").hidden = state.view !== "club";
   $("#map-view").hidden = state.view !== "map";
   syncURL();
   renderChrome();
   if (state.view === "map") { markPilsSeen(); renderMapView(); return; }
+  if (state.view === "club") { $("#series").hidden = true; renderClubs(); return; }
   if (state.view === "feedback") { $("#series").hidden = true; $("#weekly").hidden = true; return; }
   renderSeries();
-  if (state.view === "list") renderList(); else { $("#week").after($("#series")); renderWeek(); }
+  renderList();
 }
 
 // ---------------------------------------------------------------- header title, tab bar, filter badge
 function renderChrome() {
   const quiz = document.documentElement.dataset.pils === "quiz";
-  const h1 = tr(state.view === "feedback" ? "Wat mis je?" : state.view === "map" ? (quiz ? "Pubquiz" : "Pils") : state.view === "week" ? "Week" : "Agenda");
+  const h1 = tr(state.view === "feedback" ? "Wat mis je?" : state.view === "map" ? (quiz ? "Pubquiz" : "Pils") : state.view === "club" ? "Clubs" : "Agenda");
   $("#top-h1").textContent = h1;
   $("#top-sub").textContent = state.view === "map" ? tr(quiz ? "Waar kun je quizzen?" : "Wat kost een vaasje?") : state.view === "feedback"
     ? "Feedback" : fmtDay.format(keyToDate(todayKey()));
-  $("#cats").hidden = state.view === "map" || state.view === "feedback";   // agenda filters don't apply there
+  $("#cats").hidden = state.view !== "list";   // agenda filters don't apply there
   $("#pils-plus").hidden = state.view !== "map" || quiz;   // quizzes come from our own search: nothing to add (user wish Jan 2027)
   $("#map-credits").hidden = state.view !== "feedback";   // map attribution lives here, not over the map (agreed with them, Dec 2026)
 }
@@ -809,8 +847,6 @@ function bind() {
     const share = e.target.closest(".share[data-url]");
     if (share) { e.preventDefault(); e.stopPropagation(); shareEvent(share); return; }
   });
-  $("#prev-week").addEventListener("click", () => { state.weekOffset = Math.max(0, state.weekOffset - 1); render(); });
-  $("#next-week").addEventListener("click", () => { state.weekOffset = Math.min(WEEKS_AHEAD - 1, state.weekOffset + 1); render(); });
 
   const sr = $("#series");
   sr.open = store.get("seriesOpen", false);

@@ -138,13 +138,13 @@ Validation (`Event.validate`) runs in run.py; invalid events are dropped with a 
 
 ## Site filters
 
-"Loopt nu" (kind=series) is collapsed by default (state remembered) and sits under the first day of the list / under the week grid (user wish Dec 2026). **Weekly items (kind=weekly) are shown as a
+"Loopt nu" (kind=series) is collapsed by default (state remembered) and sits under the first day of the list (user wish Dec 2026). **Weekly items (kind=weekly) are shown as a
 normal event on every day they run** (app.js `expandWeekly`, 6 weeks ahead, user wish Dec 2026: "Eten" must list
 all food places on each day) – there is no separate "Vaste prik" list any more. Days/time are parsed from the
 subtitle "Elke wo, do 12:00–14:00 · …" – keep that format in scrapers and recurring.json. Don't add a weekly
 item that an aggregator already lists per day (Zaal 100: jazzin has wo/do separately → recurring.json only ma).
-**Layout (Dec 2026)**: slim header (date + title that names the current view) and a **bottom tab bar** Lijst · Week · Pils · Feedback (floating pill ≥ 900 px). **Filters (user choice C, 23 Dec 2026)**: only the
-eight categories (`#cats`), two rows of four directly under the day strip (above the week in Week); several can be on, remembered in
+**Layout (Dec 2026)**: slim header (date + title that names the current view) and a **bottom tab bar** Lijst · Clubs · Pils · Feedback (floating pill ≥ 900 px). **Filters (user choice C, 23 Dec 2026)**: only the
+seven categories without Club (`#cats`), two rows directly under the day strip; several can be on, remembered in
 localStorage. They slide away behind the day strip while scrolling down and return after a small scroll up
 (`bindCats`, user wish), but stay near the top and when a day is tapped; the day strip always stays. Filtering halfway down keeps the day in view (`keepDay`). The Filters button, the filter sheet, the venue filter and ★ favourite
 venues were removed, and so was the search button (user wish, 23 Dec 2026; cafés in Pils can still be searched). Taal, Weergave and Kleur
@@ -164,6 +164,12 @@ our own "Elke wo, do …" subtitles and "gratis". New UI text: write it in Dutch
 Filters: categories only. The Wanneer (today/weekend/week), Clubavonden (on/only/off) and "€0 gratis" filters were
 removed on 23 Dec 2026 (user wish: hardly used); the day strip jumps to a day, "Club" is a category, `free` stays in the data. `guess_category` only says "club" for real club words (clubnacht, DJ, techno…),
 not for a bare "club" (Club Amsterdam Klezmer, book club).
+
+## Clubs (tab 2, replaced Week 1 Jan 2027, user wish)
+
+`?view=clubs` (old `?view=week` links open the list). Everything with category `club` is shown only here, not in Lijst and not as a filter; it stays in `events.ics`.
+Mockup B (user choice): pink day strip + two posters next to each other per night (`renderClubs`, `clubNights`, `posterNode` in app.js). A night runs until 06:00 (`nightOf`), a party
+without an end counts until 05:00, a 48-hour party stays under tonight; 23:59 is shown as 00:00. No poster = pink tile with the initial of the venue. Opens on the first night that has something.
 
 ## Feedback tab (tab 4, replaced Bewaard Dec 2026)
 
@@ -252,7 +258,7 @@ Safari's own button (people read over it). The farewell page opens Safari itself
 ## Visitor counter
 
 GoatCounter (`mokumagenda.goatcounter.com`, the user's account, Dec 2026): `countView()` in app.js sends one image ping per opened tab
-(/lijst, /week, /pils, /feedback) plus event `app` when started from the home screen. Events via `tally()` (also used by pils.js), each once per visit: `bezoek` (= the number of visits, ~8 h; the user chose to keep it at 8 h, no per-day counter in the site), `klik: <venue>`, `delen: event/café`,
+(/lijst, /clubs, /pils, /feedback) plus event `app` when started from the home screen. Events via `tally()` (also used by pils.js), each once per visit: `bezoek` (= the number of visits, ~8 h; the user chose to keep it at 8 h, no per-day counter in the site), `klik: <venue>`, `delen: event/café`,
 `gebruikt: filter wat`, `pils: café geopend / prijs gemeld / prijs bevestigd`. Never what someone typed. Only on mokumagenda.nl, never in automated browsers;
 no cookies, no script of theirs. Unique = recognised for ~8 hours, so not strictly per day.
 Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counted on that device (`nocount`), five more = counted again.
