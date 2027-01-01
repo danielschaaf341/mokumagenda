@@ -19,7 +19,6 @@ from bs4 import BeautifulSoup
 
 from .base import Event, clean
 
-CACHE = Path(__file__).resolve().parent.parent / "data" / "clubinfo.json"
 PER_RUN = 70                     # pages per run; the rest follows the next day
 log = logging.getLogger("clubinfo")
 
@@ -186,7 +185,7 @@ def _reader(url: str):
     return next((f for h, f in READERS.items() if host == h or host.endswith("." + h)), None)
 
 
-def enrich(events: list[Event], client, today: date, cache_path: Path = CACHE) -> dict:
+def enrich(events: list[Event], client, today: date, cache_path: Path) -> dict:
     """Fill lineup and price of club nights in place. Any failure leaves the event as it was. Returns the counts for status.json."""
     try:
         cache = json.loads(cache_path.read_text())

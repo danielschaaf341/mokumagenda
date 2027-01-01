@@ -328,7 +328,7 @@ def main(argv=None) -> int:
     DATA.mkdir(exist_ok=True)
     info, clubs = Client(use_cache=not args.no_cache), {}
     try:
-        clubs = enrich_clubs(events, info, today)
+        clubs = enrich_clubs(events, info, today, DATA / "clubinfo.json")
     except Exception as exc:  # line-ups and prices are a bonus
         log.warning("club info failed: %s", exc)
     finally:
