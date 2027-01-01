@@ -275,6 +275,9 @@ Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counte
   Icon (user choice 1 Jan 2027): two canal houses forming an M with one yellow window; source `site/icons/icon.svg`, PNGs next to it (maskable = drawn at 84 %).
   In the app (user choice): next to the title, opening screen (`#splash`, once per session, at least 2 s in sight; one still picture, only the yellow window lights up after 1 s (no flicker), the word is a drawing in the SVG, its spot is fixed in px for the height of last time (`splashHeight`), in the middle of the whole screen including the status bar (the iPhone changes the height while opening); quick fade, no sliding (user wish); on leaving it is no longer `fixed`, so iOS recolours the status bar along with it; map scripts, cafés and club posters load behind it), home screen popup, and "Niemand thuis" with both lights out for an empty list.
   Changed the icon? Raise `?v=` in index.html and the manifest, phones keep old ones for long.
+- **Page and scripts always from the same build** (2 Jan 2027: a new index.html with a script the phone still had for 10 minutes left the app empty):
+  build.py adds `?v=<hash>` to style.css and the scripts (`version_assets`; a new script in the site must be listed there), sw.js always checks the page with
+  the server, and a small script in index.html reloads everything once when the app breaks before `window.appReady`.
 - **Share button**: the standard share icon on each event in the list
   opens the phone's share sheet (`navigator.share({url})` – only the link, no pre-written message); without
   Web Share (most desktops) it opens WhatsApp (`wa.me/?text=<url>`). User wish Dec 2026. The Spotify/YouTube

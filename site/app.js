@@ -1144,7 +1144,8 @@ async function load() {
   setTimeout(splashHeight, 4000);
   if ($("#splash") && !navigator.connection?.saveData) loadMapAssets().catch(() => {});     // the map scripts come in together with the agenda
   try {
-    const evRes = await (window.eventsReq || fetch("data/events.json", { cache: "no-cache" }));      // already started in the head of index.html
+    const again = () => fetch("data/events.json", { cache: "no-cache" });
+    const evRes = await (window.eventsReq || again()).catch(() => new Promise((r) => setTimeout(r, 1500)).then(again));      // already started in the head of index.html
     const data = await evRes.json();
     const loaded = data.events.map((ev) => {
       const s = new Date(ev.start);
@@ -1164,6 +1165,7 @@ async function load() {
   }
   renderCats();
   render();
+  window.appReady = true;                // index.html: from here on an error no longer restarts the app
   hideSplash();
   setTimeout(() => { if (!homeScreenSheet()) announce(); }, 1600);   // never both on one visit
   const busy = !!$("#splash");

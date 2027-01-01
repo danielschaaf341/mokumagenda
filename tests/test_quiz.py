@@ -57,3 +57,16 @@ def test_unreadable_site_keeps_evidence(monkeypatch):
     ev = {"a": {"name": "A", "text": "pubquiz"}}
     scan.scan_sites([{"id": "a", "name": "A", "web": "a.nl"}], ev)
     assert ev["a"]["text"] == "pubquiz"
+
+
+def test_build_versions_assets(tmp_path):
+    """A page must never run with a script of another build (empty app on 2 Jan 2027)."""
+    import shutil
+    import sys
+    sys.path.insert(0, str(ROOT))
+    import build
+    shutil.copytree(ROOT / "site", tmp_path / "s")
+    build.version_assets(tmp_path / "s")
+    page, app = (tmp_path / "s" / "index.html").read_text(), (tmp_path / "s" / "app.js").read_text()
+    assert re.search(r'src="app\.js\?v=\w{10}"', page) and re.search(r'href="style\.css\?v=\w{10}"', page)
+    assert not re.search(r'"(pils|app)\.js"', app + page)

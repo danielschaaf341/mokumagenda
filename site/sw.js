@@ -32,15 +32,19 @@ self.addEventListener("fetch", (e) => {
     }));
     return;
   }
+  // the page itself is always checked with the server (GitHub lets browsers keep it for 10 minutes); it names its scripts with ?v=<hash>
   e.respondWith(
-    fetch(req).then((res) => {
+    (req.mode === "navigate" ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req)).then((res) => {
       if (res.ok) {
         const copy = res.clone();
         // one cache entry per path (ignore ?view=… so the app shell works for every deep link)
-        caches.open(CACHE).then((c) => c.put(url.pathname.endsWith("/") ? "./" : req, copy));
+        caches.open(CACHE).then(async (c) => {
+          if (url.searchParams.has("v")) await c.delete(req, { ignoreSearch: true });      // only the newest version of a script stays
+          return c.put(url.pathname.endsWith("/") ? "./" : req, copy);
+        });
       }
       return res;
-    }).catch(() => caches.match(req, { ignoreSearch: true })
+    }).catch(() => caches.match(req).then((hit) => hit || caches.match(req, { ignoreSearch: true }))
       .then((hit) => hit || caches.match(url.pathname.endsWith("/") || req.mode === "navigate" ? "./" : req)))
   );
 });

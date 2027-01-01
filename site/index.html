@@ -24,6 +24,18 @@
   applyTheme();
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 </script>
+<script>
+  // safety net: if the app breaks while starting (for example a page and a script from two different versions), fetch everything again, once
+  (() => {
+    const heal = () => {
+      if (window.appReady) return;
+      try { if (sessionStorage.getItem("healed")) return; sessionStorage.setItem("healed", "1"); } catch { return; }
+      const own = [...document.querySelectorAll('script[src], link[rel="stylesheet"]')].map((n) => n.src || n.href).filter((u) => u.startsWith(location.origin));
+      Promise.allSettled([location.pathname, ...own].map((u) => fetch(u, { cache: "reload" }))).then(() => location.reload());
+    };
+    addEventListener("error", heal); addEventListener("unhandledrejection", heal);
+  })();
+</script>
 <script>window.eventsReq = fetch("data/events.json", { cache: "no-cache" }); window.eventsReq.catch(() => {});</script>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
