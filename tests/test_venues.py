@@ -439,8 +439,10 @@ def test_more_venues_batch3():
     assert by_title(mm, "The chair, the wig").kind == "series"
     assert by_title(mm, "Waterzooi").category == "food"
     assert not any("Daily Tours" in e.title for e in mm)
-    mz = mozaiek.parse(load_fixture("mozaiek"), today)
-    assert any(e.title.startswith("Tula.Verse") for e in mz) or len(mz) > 10
+    mz = mozaiek.parse(load_fixture("mozaiek"), date(2027, 1, 1))       # new site, recorded 1 Jan 2027
+    licht = sorted(e.start for e in mz if e.title == "Licht")
+    assert licht == [datetime(2027, 1, 2, 11, 30, tzinfo=TZ), datetime(2027, 1, 2, 14, 0, tzinfo=TZ)]
+    assert by_title(mz, "Kameleon").status == "sold_out" and by_title(mz, "Na Ruinas").id == "mozaiek-11957"
 
 
 def test_plantagedok_and_robinfood():
@@ -699,3 +701,21 @@ def test_documentairepaviljoen():
     assert k.category == "film" and "/cinema/" in k.url
     assert by_title(ev, "Conversation with Orwa").category == "talk"
     assert "/composition/" in by_title(ev, "Pavilion Shorts").url
+
+
+def test_empty_agendas_are_not_errors():
+    """Akhnaton and Maloe Melo say so themselves when nothing is planned; anything else still fails loudly."""
+    from scrapers import akhnaton, maloemelo
+
+    class Page:
+        def __init__(self, text):
+            self.text = text
+
+        def get_text(self, url):
+            return self.text
+
+    assert akhnaton.parse(akhnaton.fetch(Page('<div class="e-loop-nothing-found-message">'), DEC23), DEC23) == []
+    assert maloemelo.parse(maloemelo.fetch(Page('<div class="ecs-no-events">Er zijn geen aankomende evenementen.</div>'), DEC23), DEC23) == []
+    for mod in (akhnaton, maloemelo):
+        with pytest.raises(RuntimeError):
+            mod.fetch(Page("<html></html>"), DEC23)

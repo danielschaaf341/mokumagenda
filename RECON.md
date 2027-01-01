@@ -61,13 +61,13 @@ Recon date: 2026-11-23. Build status updated after phase 2–4 (see "Status" col
 | Muziekgebouw aan 't IJ | `muziekgebouw` | Peppered (`_peppered`, Playwright), location key "muziekgebouw" | ✅ |
 | Bijlmer Parktheater | `bijlmerparktheater` | Peppered, location key "bijlmer" (tour dates elsewhere skipped) | ✅ |
 | Orgelpark | `orgelpark` | HTML `article.listitem` (`_cards`) | ✅ |
-| Akhnaton | `akhnaton` | HTML Elementor loop items (`_cards`) | ✅ |
+| Akhnaton | `akhnaton` | HTML Elementor loop items (`_cards`); agenda empty since late Dec 2026 (not an error) | ✅ |
 | Pllek | `pllek` | HTML grid (`_cards`); dinners → food (weekly), DJ nights → club | ✅ |
 | Westergas | `westergas` | HTML `div.agenda-grid__item` (`_cards`), hall as subtitle | ✅ |
 | Het Ketelhuis | `ketelhuis` | RSS `/feed/upcoming_events/` → specials by title → detail pages for times | ✅ specials only |
 | Studio/K | `studiok` | HTML `/events/` (`_cards`) | ⚠️ sometimes "no cards" (previous data kept) |
 | Boom Chicago | `boomchicago` | HTML activity grid (`_cards`); dated specials only | ✅ |
-| Podium Mozaïek | `mozaiek` | JSON `/api/events` | ✅ |
+| Podium Mozaïek | `mozaiek` | HTML rows on `/agenda/?toon=100` (new site, Dec 2026; the JSON API is gone) | ✅ |
 | W139 | `w139` | Events Calendar iCal | ✅ |
 | Plantage Dok | `plantagedok` | Events Calendar iCal; Dok Night dinners → food | ✅ |
 | Hartwig Proxy *(added Dec 2026)* | `hartwigproxy` | Inertia `data-page` JSON on /programme (dates) + item pages (`dateandtimedescription` → times); video room → series | ✅ ~10 req/run, no bot protection |
@@ -79,7 +79,7 @@ Recon date: 2026-11-23. Build status updated after phase 2–4 (see "Status" col
 | Sugar Factory | – | sugarfactory.nl is a Zaanstreek events venue, not the club | ✗ |
 | Cinecenter | – | no specials page (only 'Film van de week', newsletter) | ⛔ |
 | Comedy Café | `comedycafe` | Events Calendar iCal (`_tribe.py`) | ✅ |
-| Maloe Melo | `maloemelo` | Events Calendar iCal (`_tribe.py`); skipped in jazzin | ✅ |
+| Maloe Melo | `maloemelo` | Events Calendar iCal (`_tribe.py`); skipped in jazzin. Agenda empty: 24 Dec 2026 was announced as the "last jam", possibly closed | ✅ |
 | Bourbon Street | `bourbonstreet` | HTML `div.agenda-item` on /shows/ (`_cards`); only the current week is published | ✅ |
 | Het Concertgebouw | `concertgebouw` | HTML cards `/concerten-en-tickets?page=N` (15 per page, `<time datetime>` UTC) | ✅ |
 | Q-Factory | `qfactory` | Next.js RSC payload (Storyblok stories, component=event, startTime) on q-factory.com/nl | ✅ |

@@ -9,10 +9,16 @@ from ._tribe import feed_url, parse_feed
 NAME = "maloemelo"
 VENUE = "Maloe Melo"
 HOMEPAGE = "https://www.maloemelo.com/"
+MAY_BE_EMPTY = True  # only when the homepage itself says there is nothing, see fetch()
 
 
 def fetch(client, today: date) -> str:
-    return client.get_text(feed_url(HOMEPAGE))
+    if "ecs-no-events" in client.get_text(HOMEPAGE):
+        return "BEGIN:VCALENDAR\nEND:VCALENDAR\n"          # empty agenda: the feed is then an empty response
+    raw = client.get_text(feed_url(HOMEPAGE))
+    if "BEGIN:VEVENT" not in raw:
+        raise RuntimeError("empty iCal feed, but the homepage doesn't say the agenda is empty")
+    return raw
 
 
 def parse(raw: str, today: date):

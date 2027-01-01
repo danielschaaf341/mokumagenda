@@ -1,1117 +1,846 @@
 [
  {
-  "id": "11927",
-  "name": "Tula.Verse II: Sœurité",
-  "custom_titel": "Vernon Chatlein",
-  "custom_enegels": "Vernon Chatlein",
-  "startts": "2026-11-26 20:30:00",
-  "endts": "2026-11-26 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10213
+  "date": "2027-01-02",
+  "when": "ZA 2 JANUARI JAN 11.30U",
+  "title": "Mozaïek KIDS Winterfestival",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/mozaiek-kids-winterfestival/",
+  "maker": "",
+  "label": "Tickets Mozaïek KIDS Winterfestival",
+  "tags": [],
+  "event": "12190"
+ },
+ {
+  "date": "2027-01-02",
+  "when": "ZA 2 JANUARI JAN 11.30U & 14.00U",
+  "title": "Licht",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/licht/",
+  "maker": "Dadodans",
+  "label": "Tickets Licht",
+  "tags": [
+   "Dans",
+   "2+",
+   "Empathie"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/658244594693",
-  "currentstatus": 1
+  "event": "12189"
  },
  {
-  "id": "12043",
-  "name": "BECOMING: Ageless",
-  "custom_titel": "Black Silk",
-  "custom_enegels": "Black Silk",
-  "startts": "2026-11-27 20:00:00",
-  "endts": "2026-11-27 22:20:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10213
+  "date": "2027-01-02",
+  "when": "ZA 2 JANUARI JAN 12.30U",
+  "title": "Boekenwurmen van Mozaïek (alle leeftijden)",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/boekenwurmen-van-mozaiek-alle-leeftijden/",
+  "maker": "Mozaïek Kids",
+  "label": "Tickets Boekenwurmen van Mozaïek (alle leeftijden)",
+  "tags": [],
+  "event": "12191"
+ },
+ {
+  "date": "2027-01-02",
+  "when": "ZA 2 JANUARI JAN 12.30U & 15.00U",
+  "title": "Dansworkshop met een twist",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/dansworkshop-met-een-twist/",
+  "maker": "Podium Mozaïek Cultuurcoaches",
+  "label": "Tickets Dansworkshop met een twist",
+  "tags": [
+   "4+"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/417270923948",
-  "currentstatus": 1
+  "event": "12192"
  },
  {
-  "id": "11934",
-  "name": "Wachten op Marsha",
-  "custom_titel": "Raymi Sambo Maakt",
-  "custom_enegels": "Raymi Sambo Maakt",
-  "startts": "2026-11-28 20:30:00",
-  "endts": "2026-11-28 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10002
+  "date": "2027-01-02",
+  "when": "ZA 2 JANUARI JAN 13.00U",
+  "title": "Winterworkshop ‘Een tafel vol verhalen’",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/winterworkshop-een-tafel-vol-verhalen/",
+  "maker": "Khetam en Halima",
+  "label": "Tickets Winterworkshop ‘Een tafel vol verhalen’",
+  "tags": [
+   "4+"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/277471270085",
-  "currentstatus": 1
+  "event": "12193"
  },
  {
-  "id": "11974",
-  "name": "BRRRothers (6+)",
-  "custom_titel": "Danstheater AYA",
-  "custom_enegels": "AYA",
-  "startts": "2026-11-29 14:00:00",
-  "endts": "2026-11-29 15:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10013
+  "date": "2027-01-02",
+  "when": "ZA 2 JANUARI JAN 15.30U",
+  "title": "Silent Disco",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/silent-disco/",
+  "maker": "Podium Mozaïek Cultuurcoaches",
+  "label": "Tickets Silent Disco",
+  "tags": [
+   "2+"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/618116211559",
-  "currentstatus": 1
+  "event": "12195"
  },
  {
-  "id": "11892",
-  "name": "Stand up Comedy in broken English",
-  "custom_titel": "Victor Patrascan",
-  "custom_enegels": "Victor Patrascan",
-  "startts": "2026-12-01 19:00:00",
-  "endts": "2026-12-01 20:20:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": "Gastprogrammering",
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/274751890810",
-  "currentstatus": 1
- },
- {
-  "id": "11893",
-  "name": "Stand up Comedy in broken English",
-  "custom_titel": "Victor Patrascan",
-  "custom_enegels": "Victor Patrascan",
-  "startts": "2026-12-01 21:30:00",
-  "endts": "2026-12-01 22:50:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": "",
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/753021819403",
-  "currentstatus": 1
- },
- {
-  "id": "tm-11975-9c37ed1c",
-  "name": "Chinese Dinner",
-  "custom_titel": "GroundBreakers ",
-  "custom_enegels": "",
-  "startts": "2026-12-02T20:30:00",
-  "endts": "2026-12-02T21:30:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": "",
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/233943269382",
-  "currentstatus": 1
- },
- {
-  "id": "12095",
-  "name": "Ali Doğan Gönültaş",
-  "custom_titel": "Ali Doğan Gönültaş",
-  "custom_enegels": "Ali Doğan Gönültaş",
-  "startts": "2026-12-03 20:00:00",
-  "endts": "2026-12-03 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/695615226575",
-  "currentstatus": 1
- },
- {
-  "id": "11884",
-  "name": "Zelemele Live in Amsterdam",
-  "custom_titel": "Zelemele Live in Amsterdam",
-  "custom_enegels": "Zelemele",
-  "startts": "2026-12-04 20:00:00",
-  "endts": "2026-12-04 22:10:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": "Gastprogrammering",
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/142583769737",
-  "currentstatus": 1
- },
- {
-  "id": "11928",
-  "name": "Orchestre Partout Open Mic",
-  "custom_titel": "Orchestre Partout Open Mic",
-  "custom_enegels": "Orchestre Partout e.a.",
-  "startts": "2026-12-06 15:00:00",
-  "endts": "2026-12-06 17:30:00",
-  "locationname": "Foyer",
-  "custom_status": "online",
-  "custom_labels": [
-   10014
+  "date": "2027-01-03",
+  "when": "ZO 3 JANUARI JAN 11.00U & 14.00U",
+  "title": "Roodkapje",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/roodkapje/",
+  "maker": "Het kleine theater",
+  "label": "Tickets Roodkapje",
+  "tags": [
+   "Kindervoorstelling",
+   "3+"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/460652102754",
-  "currentstatus": 1
+  "event": "11940"
  },
  {
-  "id": "12063",
-  "name": "Innerlijk gefluister",
-  "custom_titel": "Hamid Motebassem, Sonia Sadr & Ensemble",
-  "custom_enegels": "Hamid Motebassem, Sonia Sadr & Ensemble",
-  "startts": "2026-12-06 19:00:00",
-  "endts": "2026-12-06 20:20:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/937879918814",
-  "currentstatus": 1
- },
- {
-  "id": "11691",
-  "name": "Liefhebben II",
-  "custom_titel": "Laura van Dolron",
-  "custom_enegels": "Laura van Dolron",
-  "startts": "2026-12-10 20:30:00",
-  "endts": "2026-12-10 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10002
+  "date": "2027-01-03",
+  "when": "ZO 3 JANUARI JAN 12.00U",
+  "title": "Sprookjesland dans en voorstelling",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/sprookjesland-dans-en-voorstelling/",
+  "maker": "Amsterdamse Jeugd Theaterschool (AJTS)",
+  "label": "Tickets Sprookjesland dans en voorstelling",
+  "tags": [
+   "Workshop",
+   "4+"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/133242776902",
-  "currentstatus": 1
+  "event": "12196"
  },
  {
-  "id": "11962",
-  "name": "A ticket to Aleppo",
-  "custom_titel": "Orchestre Partout & New European Ensemble ",
-  "custom_enegels": "Orchestre Partout & New European Ensemble",
-  "startts": "2026-12-11 20:30:00",
-  "endts": "2026-12-11 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10014
+  "date": "2027-01-03",
+  "when": "ZO 3 JANUARI JAN 12.30U",
+  "title": "Winterworkshop ‘Een tafel vol verhalen’",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/winterworkshop-een-tafel-vol-verhalen/",
+  "maker": "Khetam en Halima",
+  "label": "Tickets Winterworkshop ‘Een tafel vol verhalen’",
+  "tags": [
+   "4+"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/850126568984",
-  "currentstatus": 1
+  "event": "12198"
  },
  {
-  "id": "12065",
-  "name": "Ode to the icons",
-  "custom_titel": "Marmoucha Orchestra, Samia Sabri & Issam Serhan",
-  "custom_enegels": "Marmoucha Orchestra, Samia Sabri & Issam Serhan",
-  "startts": "2026-12-12 20:30:00",
-  "endts": "2026-12-12 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10014
+  "date": "2027-01-03",
+  "when": "ZO 3 JANUARI JAN 12.30U",
+  "title": "Boekenwurmen van Mozaïek (alle leeftijden)",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/boekenwurmen-van-mozaiek-alle-leeftijden/",
+  "maker": "Mozaïek Kids",
+  "label": "Tickets Boekenwurmen van Mozaïek (alle leeftijden)",
+  "tags": [],
+  "event": "12197"
+ },
+ {
+  "date": "2027-01-03",
+  "when": "ZO 3 JANUARI JAN 15.30U",
+  "title": "Silent Disco",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/silent-disco/",
+  "maker": "Podium Mozaïek Cultuurcoaches",
+  "label": "Tickets Silent Disco",
+  "tags": [
+   "2+"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/365485527731",
-  "currentstatus": 1
+  "event": "12200"
  },
  {
-  "id": "11911",
-  "name": "Onbegrijpelijk rijk (dernière)",
-  "custom_titel": "Theater RAST / Ferhat Kaplan",
-  "custom_enegels": "Theater RAST / Ferhat Kaplan",
-  "startts": "2026-12-18 20:30:00",
-  "endts": "2026-12-18 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10002
+  "date": "2027-01-08",
+  "when": "VR 8 JANUARI JAN 20.30U",
+  "title": "Na Ruinas",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/na-ruinas/",
+  "maker": "Allthingsafrica: Gary Mendes",
+  "label": "Tickets Na Ruinas",
+  "tags": [
+   "Multidisciplinair theater",
+   "Gedeeld Verleden - Gezamenlijke Toekomst"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/851354942228",
-  "currentstatus": 1
+  "event": "11957"
  },
  {
-  "id": "12154",
-  "name": "Yalda Night",
-  "custom_titel": "ASEMAN CULTURAL & ARTS CENTRE",
-  "custom_enegels": "ASEMAN CULTURAL & ARTS CENTRE",
-  "startts": "2026-12-19 19:00:00",
-  "endts": "2026-12-19 20:30:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": null,
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/283502785311",
-  "currentstatus": 1
+  "date": "2027-01-09",
+  "when": "ZA 9 JANUARI JAN 20.30U",
+  "title": "Ik, Frida Kahlo: Zelfportret",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/ik-frida-kahlo-zelfportret/",
+  "maker": "Bambu Theater",
+  "label": "Tickets Ik, Frida Kahlo: Zelfportret",
+  "tags": [],
+  "event": "12038"
  },
  {
-  "id": "11939",
-  "name": "Licht (2+)",
-  "custom_titel": "Dadodans",
-  "custom_enegels": "Dadodans",
-  "startts": "2027-01-02 14:00:00",
-  "endts": "2027-01-02 14:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10013
+  "date": "2027-01-14",
+  "when": "DO 14 JANUARI JAN 17.30U",
+  "title": "Expositie: De Heilige Drempel",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/expositie-de-heilige-drempel/",
+  "maker": "Anita Prins",
+  "label": "Tickets Expositie: De Heilige Drempel",
+  "tags": [],
+  "event": "12203"
+ },
+ {
+  "date": "2027-01-15",
+  "when": "VR 15 JANUARI JAN 20.30U",
+  "title": "De Surpriseshow",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/de-surpriseshow/",
+  "maker": "Via Rudolphi Producties | TOBAL | Nazanin Taheri",
+  "label": "Tickets De Surpriseshow",
+  "tags": [
+   "Theater",
+   "Sign of the Times"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/486145982548",
-  "currentstatus": 1
+  "event": "11913"
  },
  {
-  "id": "11940",
-  "name": "Roodkapje (3+)",
-  "custom_titel": "Het kleine theater",
-  "custom_enegels": "Het kleine theater",
-  "startts": "2027-01-03 11:00:00",
-  "endts": "2027-01-03 11:40:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10002
+  "date": "2027-01-16",
+  "when": "ZA 16 JANUARI JAN 20.30U",
+  "title": "Kameleon",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/kameleon/",
+  "maker": "Sadettin K.",
+  "label": "Uitverkocht Kameleon",
+  "tags": [
+   "Uitverkocht",
+   "Storytelling",
+   "Sign of the Times"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/289378510290",
-  "currentstatus": 1
+  "event": "11958"
  },
  {
-  "id": "11941",
-  "name": "Roodkapje (3+)",
-  "custom_titel": "Het kleine theater",
-  "custom_enegels": "Het kleine theater",
-  "startts": "2027-01-03 14:00:00",
-  "endts": "2027-01-03 14:40:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10013
+  "date": "2027-01-18",
+  "when": "MA 18 JANUARI JAN 20.00U",
+  "title": "Ramadan Bites Theater Night",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/ramadan-bites-theater-night/",
+  "maker": "NTR & The Media Brothers",
+  "label": "Tickets Ramadan Bites Theater Night",
+  "tags": [
+   "Community",
+   "Community"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/275789262627",
-  "currentstatus": 1
+  "event": "12205"
  },
  {
-  "id": "11957",
-  "name": "Na Ruinas",
-  "custom_titel": "AllthingsAfrica / Gery Mendes",
-  "custom_enegels": "Allthingsafrica: Gary Mendes",
-  "startts": "2027-01-08 20:30:00",
-  "endts": "2027-01-08 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10191
+  "date": "2027-01-22",
+  "when": "VR 22 JANUARI JAN 20.30U",
+  "title": "Teckel",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/teckel/",
+  "maker": "Nina van Tongeren / Theater Bellevue",
+  "label": "Laatste kaarten Teckel",
+  "tags": [
+   "Laatste kaarten",
+   "Theater",
+   "Sign of the Times"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/256436212594",
-  "currentstatus": 1
+  "event": "11914"
  },
  {
-  "id": "12038",
-  "name": "Ik, Frida Kahlo: Zelfportret",
-  "custom_titel": "Bambu Theater",
-  "custom_enegels": "Bambu Theater",
-  "startts": "2027-01-09 20:30:00",
-  "endts": "2027-01-09 21:30:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": "",
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/967370696699",
-  "currentstatus": 1
+  "date": "2027-01-31",
+  "when": "ZO 31 JANUARI JAN 15.00U",
+  "title": "Orchestre Partout Open Mic",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/orchestre-partout-open-mic/",
+  "maker": "Orchestre Partout e.a.",
+  "label": "Tickets Orchestre Partout Open Mic",
+  "tags": [],
+  "event": "12035"
  },
  {
-  "id": "11913",
-  "name": "De Surpriseshow",
-  "custom_titel": "Nazanin Taheri",
-  "custom_enegels": "Via Rudolphi Producties | TOBAL | Nazanin Taheri",
-  "startts": "2027-01-15 20:30:00",
-  "endts": "2027-01-15 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10084
+  "date": "2027-02-03",
+  "when": "WO 3 FEBRUARI FEB 20.00U",
+  "title": "Çok Tatlı Bi Hikâye",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/cok-tatli-bi-hikaye/",
+  "maker": "Alper Kul",
+  "label": "Tickets Çok Tatlı Bi Hikâye",
+  "tags": [],
+  "event": "12201"
+ },
+ {
+  "date": "2027-02-04",
+  "when": "DO 4 FEBRUARI FEB 20.30U",
+  "title": "Café Kafávis",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/cafe-kafavis/",
+  "maker": "Club Classique, Abdelkader Benali & Orchestre Partout",
+  "label": "Tickets Café Kafávis",
+  "tags": [
+   "Roots & Wings"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/410061344167",
-  "currentstatus": 1
+  "event": "11915"
  },
  {
-  "id": "11958",
-  "name": "Kameleon",
-  "custom_titel": "Sadettin K.",
-  "custom_enegels": "Sadettin K.",
-  "startts": "2027-01-16 20:30:00",
-  "endts": "2027-01-16 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10002
+  "date": "2027-02-05",
+  "when": "VR 5 FEBRUARI FEB 20.00U",
+  "title": "BECOMING: Adopted",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/becoming-adopted/",
+  "maker": "Black Silk",
+  "label": "Tickets BECOMING: Adopted",
+  "tags": [
+   "Community"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/754534190361",
-  "currentstatus": 1
+  "event": "12044"
  },
  {
-  "id": "11914",
-  "name": "Teckel",
-  "custom_titel": "Nina van Tongeren / Theater Bellevue",
-  "custom_enegels": "Nina van Tongeren / Theater Bellevue",
-  "startts": "2027-01-22 20:30:00",
-  "endts": "2027-01-22 21:30:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10084
+  "date": "2027-02-06",
+  "when": "ZA 6 FEBRUARI FEB 20.30U",
+  "title": "Cem Erdost İleri",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/cem-erdost-ileri/",
+  "maker": "Een Avond van Authentieke Anatolische Volksmuziek",
+  "label": "Tickets Cem Erdost İleri",
+  "tags": [],
+  "event": "12204"
+ },
+ {
+  "date": "2027-02-07",
+  "when": "ZO 7 FEBRUARI FEB 14.00U",
+  "title": "VIJF!",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/vijf/",
+  "maker": "OOrkaan",
+  "label": "Tickets VIJF!",
+  "tags": [
+   "Muziektheater"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/308933645323",
-  "currentstatus": 1
+  "event": "12042"
  },
  {
-  "id": "12035",
-  "name": "Open Mic",
-  "custom_titel": "Orchestre Partout",
-  "custom_enegels": "Orchestre Partout e.a.",
-  "startts": "2027-01-31 15:00:00",
-  "endts": "2027-01-31 17:30:00",
-  "locationname": "Foyer",
-  "custom_status": "online",
-  "custom_labels": [
-   10014
+  "date": "2027-02-12",
+  "when": "VR 12 FEBRUARI FEB 20.30U",
+  "title": "NBE Next",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/nbe-next/",
+  "maker": "Nederlands Blazers Ensemble & JongNBE",
+  "label": "Tickets NBE Next",
+  "tags": [
+   "Community"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/212284943352",
-  "currentstatus": 1
+  "event": "12002"
  },
  {
-  "id": "11915",
-  "name": "Café Kafávis",
-  "custom_titel": "Club Classique & Abdelkader Benali",
-  "custom_enegels": "Club Classique, Abdelkader Benali & Orchestre Partout",
-  "startts": "2027-02-04 20:30:00",
-  "endts": "2027-02-04 21:55:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10191
+  "date": "2027-02-13",
+  "when": "ZA 13 FEBRUARI FEB 20.30U",
+  "title": "De poes van usi Loes",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/de-poes-van-usi-loes/",
+  "maker": "Joshua Timisela",
+  "label": "Tickets De poes van usi Loes",
+  "tags": [
+   "Community"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/663212595608",
-  "currentstatus": 1
+  "event": "12064"
  },
  {
-  "id": "12044",
-  "name": "BECOMING: Adopted",
-  "custom_titel": "Black Silk",
-  "custom_enegels": "Black Silk",
-  "startts": "2027-02-05 20:00:00",
-  "endts": "2027-02-05 22:20:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10213
+  "date": "2027-02-18",
+  "when": "DO 18 FEBRUARI FEB 06.00U",
+  "title": "Nieuwe Makers Festival RRReuring 2027",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/nieuwe-makers-festival-rrreuring-2027/",
+  "maker": "",
+  "label": "Tickets Nieuwe Makers Festival RRReuring 2027",
+  "tags": [],
+  "event": "12173"
+ },
+ {
+  "date": "2027-02-18",
+  "when": "DO 18 FEBRUARI FEB 19.00U",
+  "title": "Opening RRReuring Expo",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/opening-rrreuring-expo/",
+  "maker": "",
+  "label": "Tickets Opening RRReuring Expo",
+  "tags": [],
+  "event": "12174"
+ },
+ {
+  "date": "2027-02-18",
+  "when": "DO 18 FEBRUARI FEB 20.30U",
+  "title": "RRReuring | Gewoon Ik, Toch?",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-gewoon-ik-toch/",
+  "maker": "Shaynah",
+  "label": "Tickets RRReuring | Gewoon Ik, Toch?",
+  "tags": [
+   "Multidisciplinair theater",
+   "Onze Makers"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/575831193934",
-  "currentstatus": 1
+  "event": "12156"
  },
  {
-  "id": "12042",
-  "name": "VIJF!",
-  "custom_titel": "Oorkaan Ensemble",
-  "custom_enegels": "OOrkaan",
-  "startts": "2027-02-07 14:00:00",
-  "endts": "2027-02-07 15:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10013
+  "date": "2027-02-18",
+  "when": "DO 18 FEBRUARI FEB 21.45U",
+  "title": "Rep & RRReuring",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rep-rrreuring/",
+  "maker": "",
+  "label": "Tickets Rep & RRReuring",
+  "tags": [],
+  "event": "12175"
+ },
+ {
+  "date": "2027-02-19",
+  "when": "VR 19 FEBRUARI FEB 19.00U",
+  "title": "RRReuring | Route",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-route/",
+  "maker": "Oudail el Omari",
+  "label": "Tickets RRReuring | Route",
+  "tags": [
+   "Multidisciplinair theater",
+   "Onze Makers"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/278590241806",
-  "currentstatus": 1
+  "event": "12158"
  },
  {
-  "id": "12002",
-  "name": "NBE Next",
-  "custom_titel": "Nederlands Blazers Ensemble & JongNBE",
-  "custom_enegels": "Nederlands Blazers Ensemble & JongNBE",
-  "startts": "2027-02-12 20:30:00",
-  "endts": "2027-02-12 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10014
+  "date": "2027-02-19",
+  "when": "VR 19 FEBRUARI FEB 20.00U",
+  "title": "Rep & RRReuring",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rep-rrreuring/",
+  "maker": "",
+  "label": "Tickets Rep & RRReuring",
+  "tags": [],
+  "event": "12176"
+ },
+ {
+  "date": "2027-02-19",
+  "when": "VR 19 FEBRUARI FEB 20.30U",
+  "title": "RRReuring | Gewoon Ik, Toch?",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-gewoon-ik-toch/",
+  "maker": "Shaynah",
+  "label": "Tickets RRReuring | Gewoon Ik, Toch?",
+  "tags": [
+   "Multidisciplinair theater",
+   "Onze Makers"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/952210875263",
-  "currentstatus": 1
+  "event": "12157"
  },
  {
-  "id": "12064",
-  "name": "De poes van usi Loes",
-  "custom_titel": "Joshua Timisela",
-  "custom_enegels": "Joshua Timisela",
-  "startts": "2027-02-13 20:30:00",
-  "endts": "2027-02-13 22:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10015
+  "date": "2027-02-20",
+  "when": "ZA 20 FEBRUARI FEB 19.00U",
+  "title": "RRReuring | Route",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-route/",
+  "maker": "Oudail el Omari",
+  "label": "Tickets RRReuring | Route",
+  "tags": [
+   "Multidisciplinair theater",
+   "Onze Makers"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/841962356579",
-  "currentstatus": 1
+  "event": "12159"
  },
  {
-  "id": "12173",
-  "name": "Nieuwe Makers Festival RRReuring 2027",
-  "custom_titel": "RRReuring nieuwe makers festival",
-  "custom_enegels": "",
-  "startts": "2027-02-18 06:00:00",
-  "endts": "2027-02-19 06:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/245779758399",
-  "currentstatus": 1
- },
- {
-  "id": "12174",
-  "name": "Opening RRReuring Expo",
-  "custom_titel": "Xaveer May",
-  "custom_enegels": "",
-  "startts": "2027-02-18 17:30:00",
-  "endts": "2027-02-18 20:00:00",
-  "locationname": "Foyer",
-  "custom_status": "online",
-  "custom_labels": [],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/302531325296",
-  "currentstatus": 1
- },
- {
-  "id": "12156",
-  "name": "RRReuring | Gewoon Ik, Toch?",
-  "custom_titel": "Shaynah",
-  "custom_enegels": "Shaynah",
-  "startts": "2027-02-18 20:30:00",
-  "endts": "2027-02-18 21:20:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10330
+  "date": "2027-02-20",
+  "when": "ZA 20 FEBRUARI FEB 20.30U",
+  "title": "RRReuring | Kupu-Kupu",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-kupu-kupu/",
+  "maker": "Collectief Pulang",
+  "label": "Tickets RRReuring | Kupu-Kupu",
+  "tags": [
+   "Multidisciplinair theater",
+   "Gedeeld Verleden - Gezamenlijke Toekomst"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/858996488179",
-  "currentstatus": 1
+  "event": "12160"
  },
  {
-  "id": "12175",
-  "name": "Rep & RRReuring",
-  "custom_titel": "Rep & RRReuring",
-  "custom_enegels": "",
-  "startts": "2027-02-18 21:45:00",
-  "endts": "2027-02-18 22:15:00",
-  "locationname": "Foyer",
-  "custom_status": "online",
-  "custom_labels": null,
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/560181854950",
-  "currentstatus": 1
+  "date": "2027-02-20",
+  "when": "ZA 20 FEBRUARI FEB 21.45U",
+  "title": "Rep & RRReuring",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rep-rrreuring/",
+  "maker": "",
+  "label": "Tickets Rep & RRReuring",
+  "tags": [],
+  "event": "12177"
  },
  {
-  "id": "12158",
-  "name": "RRReuring | Route",
-  "custom_titel": "Oudail el Omari",
-  "custom_enegels": "Oudail el Omari",
-  "startts": "2027-02-19 19:00:00",
-  "endts": "2027-02-19 19:50:00",
-  "locationname": "Studio 1",
-  "custom_status": "online",
-  "custom_labels": [
-   10084
+  "date": "2027-02-21",
+  "when": "ZO 21 FEBRUARI FEB 15.00U",
+  "title": "RRReuring | Kupu-Kupu",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-kupu-kupu/",
+  "maker": "Collectief Pulang",
+  "label": "Tickets RRReuring | Kupu-Kupu",
+  "tags": [
+   "Multidisciplinair theater",
+   "Gedeeld Verleden - Gezamenlijke Toekomst"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/108233973690",
-  "currentstatus": 1
+  "event": "12161"
  },
  {
-  "id": "12176",
-  "name": "Rep & RRReuring",
-  "custom_titel": "Rep & RRReuring",
-  "custom_enegels": "",
-  "startts": "2027-02-19 20:00:00",
-  "endts": "2027-02-19 20:20:00",
-  "locationname": "Foyer",
-  "custom_status": "online",
-  "custom_labels": null,
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/941573713420",
-  "currentstatus": 1
- },
- {
-  "id": "12157",
-  "name": "RRReuring | Gewoon Ik, Toch?",
-  "custom_titel": "Shaynah",
-  "custom_enegels": "Shaynah",
-  "startts": "2027-02-19 20:30:00",
-  "endts": "2027-02-19 21:20:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10330
+  "date": "2027-02-23",
+  "when": "DI 23 FEBRUARI FEB 20.30U",
+  "title": "RRReuring | Kala Pani (Het Zwarte Water)",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-kala-pani-het-zwarte-water/",
+  "maker": "Devika Chotoe",
+  "label": "Tickets RRReuring | Kala Pani (Het Zwarte Water)",
+  "tags": [
+   "Multidisciplinair theater",
+   "Gedeeld Verleden - Gezamenlijke Toekomst"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/989203758890",
-  "currentstatus": 1
+  "event": "12163"
  },
  {
-  "id": "12159",
-  "name": "RRReuring | Route",
-  "custom_titel": "Oudail el Omari",
-  "custom_enegels": "Oudail el Omari",
-  "startts": "2027-02-20 19:00:00",
-  "endts": "2027-02-20 19:50:00",
-  "locationname": "Studio 1",
-  "custom_status": "online",
-  "custom_labels": [
-   10084
+  "date": "2027-02-23",
+  "when": "DI 23 FEBRUARI FEB 21.45U",
+  "title": "Rep & RRReuring",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rep-rrreuring/",
+  "maker": "",
+  "label": "Tickets Rep & RRReuring",
+  "tags": [],
+  "event": "12178"
+ },
+ {
+  "date": "2027-02-24",
+  "when": "WO 24 FEBRUARI FEB 19.00U",
+  "title": "RRReuring | Princess van Paramaribo",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-princess-van-paramaribo/",
+  "maker": "Kim Aikman",
+  "label": "Tickets RRReuring | Princess van Paramaribo",
+  "tags": [
+   "Multidisciplinair theater",
+   "Onze Makers"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/747173757614",
-  "currentstatus": 1
+  "event": "12164"
  },
  {
-  "id": "12160",
-  "name": "RRReuring | Kupu-Kupu",
-  "custom_titel": "Collectief Pulang",
-  "custom_enegels": "Collectief Pulang",
-  "startts": "2027-02-20 20:30:00",
-  "endts": "2027-02-20 21:30:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10330
+  "date": "2027-02-24",
+  "when": "WO 24 FEBRUARI FEB 19.45U",
+  "title": "Rep & RRReuring",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rep-rrreuring/",
+  "maker": "",
+  "label": "Tickets Rep & RRReuring",
+  "tags": [],
+  "event": "12179"
+ },
+ {
+  "date": "2027-02-24",
+  "when": "WO 24 FEBRUARI FEB 20.30U",
+  "title": "RRReuring | Kala Pani (Het Zwarte Water)",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-kala-pani-het-zwarte-water/",
+  "maker": "Devika Chotoe",
+  "label": "Tickets RRReuring | Kala Pani (Het Zwarte Water)",
+  "tags": [
+   "Multidisciplinair theater",
+   "Gedeeld Verleden - Gezamenlijke Toekomst"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/890048765361",
-  "currentstatus": 1
+  "event": "12165"
  },
  {
-  "id": "12177",
-  "name": "Rep & RRReuring",
-  "custom_titel": "Rep & RRReuring",
-  "custom_enegels": "",
-  "startts": "2027-02-20 21:45:00",
-  "endts": "2027-02-20 22:15:00",
-  "locationname": "Foyer",
-  "custom_status": "online",
-  "custom_labels": null,
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/395597224601",
-  "currentstatus": 1
- },
- {
-  "id": "12161",
-  "name": "RRReuring | Kupu-Kupu",
-  "custom_titel": "Collectief Pulang",
-  "custom_enegels": "Collectief Pulang",
-  "startts": "2027-02-21 15:00:00",
-  "endts": "2027-02-21 16:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": null,
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/603793669015",
-  "currentstatus": 1
- },
- {
-  "id": "12163",
-  "name": "RRReuring | Kala Pani (Het Zwarte Water)",
-  "custom_titel": "Devika Chotoe",
-  "custom_enegels": "Devika Chotoe",
-  "startts": "2027-02-23 20:30:00",
-  "endts": "2027-02-23 21:20:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10330
+  "date": "2027-02-25",
+  "when": "DO 25 FEBRUARI FEB 19.00U",
+  "title": "RRReuring | Princess van Paramaribo",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-princess-van-paramaribo/",
+  "maker": "Kim Aikman",
+  "label": "Tickets RRReuring | Princess van Paramaribo",
+  "tags": [
+   "Multidisciplinair theater",
+   "Onze Makers"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/362905540098",
-  "currentstatus": 1
+  "event": "12166"
  },
  {
-  "id": "12178",
-  "name": "Rep & RRReuring",
-  "custom_titel": "Rep & RRReuring",
-  "custom_enegels": "",
-  "startts": "2027-02-23 21:45:00",
-  "endts": "2027-02-23 22:15:00",
-  "locationname": "Foyer",
-  "custom_status": "online",
-  "custom_labels": null,
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/976593102513",
-  "currentstatus": 1
- },
- {
-  "id": "12164",
-  "name": "RRReuring | Princess van Paramaribo",
-  "custom_titel": "Kim Aikman",
-  "custom_enegels": "Kim Aikman",
-  "startts": "2027-02-24 19:00:00",
-  "endts": "2027-02-25 06:00:00",
-  "locationname": "Studio 1",
-  "custom_status": "online",
-  "custom_labels": [
-   10330
+  "date": "2027-02-25",
+  "when": "DO 25 FEBRUARI FEB 20.30U",
+  "title": "RRReuring | Daddy, I made it!",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-daddy-i-made-it/",
+  "maker": "Gianine Strang",
+  "label": "Tickets RRReuring | Daddy, I made it!",
+  "tags": [
+   "Dans",
+   "Onze Makers"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/391324109275",
-  "currentstatus": 1
+  "event": "12167"
  },
  {
-  "id": "12179",
-  "name": "Rep & RRReuring",
-  "custom_titel": "Rep & RRReuring",
-  "custom_enegels": "",
-  "startts": "2027-02-24 19:45:00",
-  "endts": "2027-02-24 20:15:00",
-  "locationname": "Foyer",
-  "custom_status": "online",
-  "custom_labels": null,
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/276298313754",
-  "currentstatus": 1
+  "date": "2027-02-25",
+  "when": "DO 25 FEBRUARI FEB 21.45U",
+  "title": "Rep & RRReuring",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rep-rrreuring/",
+  "maker": "",
+  "label": "Tickets Rep & RRReuring",
+  "tags": [],
+  "event": "12184"
  },
  {
-  "id": "12165",
-  "name": "RRReuring | Kala Pani (Het Zwarte Water)",
-  "custom_titel": "Devika Chotoe",
-  "custom_enegels": "Devika Chotoe",
-  "startts": "2027-02-24 20:30:00",
-  "endts": "2027-02-24 21:20:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10330
+  "date": "2027-02-26",
+  "when": "VR 26 FEBRUARI FEB 20.30U",
+  "title": "RRReuring | Daddy, I made it!",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-daddy-i-made-it/",
+  "maker": "Gianine Strang",
+  "label": "Tickets RRReuring | Daddy, I made it!",
+  "tags": [
+   "Dans",
+   "Onze Makers"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/818281733509",
-  "currentstatus": 1
+  "event": "12168"
  },
  {
-  "id": "12166",
-  "name": "RRReuring | Princess van Paramaribo",
-  "custom_titel": "Kim Aikman",
-  "custom_enegels": "Kim Aikman",
-  "startts": "2027-02-25 19:00:00",
-  "endts": "2027-02-26 06:00:00",
-  "locationname": "Studio 1",
-  "custom_status": "online",
-  "custom_labels": [
-   10330
+  "date": "2027-02-27",
+  "when": "ZA 27 FEBRUARI FEB 20.30U",
+  "title": "RRReuring | HALF of HOME",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-half-of-home/",
+  "maker": "Vainergill Thurnim",
+  "label": "Tickets RRReuring | HALF of HOME",
+  "tags": [
+   "Community",
+   "Empathie"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/489113586267",
-  "currentstatus": 1
+  "event": "12169"
  },
  {
-  "id": "12167",
-  "name": "RRReuring | Daddy, I made it!",
-  "custom_titel": "Gianine Strang",
-  "custom_enegels": "Gianine Strang",
-  "startts": "2027-02-25 20:30:00",
-  "endts": "2027-02-25 21:20:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10330
+  "date": "2027-02-27",
+  "when": "ZA 27 FEBRUARI FEB 21.45U",
+  "title": "Rep & RRReuring – Vain",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rep-rrreuring-vain/",
+  "maker": "",
+  "label": "Tickets Rep & RRReuring – Vain",
+  "tags": [],
+  "event": "12180"
+ },
+ {
+  "date": "2027-02-28",
+  "when": "ZO 28 FEBRUARI FEB 15.00U",
+  "title": "RRReuring | HALF of HOME",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/rrreuring-half-of-home/",
+  "maker": "Vainergill Thurnim",
+  "label": "Tickets RRReuring | HALF of HOME",
+  "tags": [
+   "Community",
+   "Empathie"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/755258107541",
-  "currentstatus": 1
+  "event": "12170"
  },
  {
-  "id": "12168",
-  "name": "RRReuring | Daddy, I made it!",
-  "custom_titel": "Gianine Strang",
-  "custom_enegels": "Gianine Strang",
-  "startts": "2027-02-26 20:30:00",
-  "endts": "2027-02-26 21:30:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10330
+  "date": "2027-03-04",
+  "when": "DO 4 MAART MRT 20.30U",
+  "title": "Weet je het zeker?",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/weet-je-het-zeker/",
+  "maker": "Nilgun Yerli",
+  "label": "Tickets Weet je het zeker?",
+  "tags": [],
+  "event": "11929"
+ },
+ {
+  "date": "2027-03-06",
+  "when": "ZA 6 MAART MRT 15.00U",
+  "title": "BONKAR",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/bonkar/",
+  "maker": "The Lucu Factory",
+  "label": "Tickets BONKAR",
+  "tags": [],
+  "event": "12116"
+ },
+ {
+  "date": "2027-03-07",
+  "when": "ZO 7 MAART MRT 14.00U",
+  "title": "Bon Dia in de Jungle",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/bon-dia-in-de-jungle/",
+  "maker": "Izaline Calister & Thijs Borsten",
+  "label": "Tickets Bon Dia in de Jungle",
+  "tags": [
+   "Muziek",
+   "4+",
+   "Roots & Wings"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/770908408666",
-  "currentstatus": 1
+  "event": "11943"
  },
  {
-  "id": "12169",
-  "name": "RRReuring | HALF of HOME",
-  "custom_titel": "Vainergill Thurnim",
-  "custom_enegels": "Vainergill Thurnim",
-  "startts": "2027-02-27 20:30:00",
-  "endts": "2027-02-27 21:30:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10001
+  "date": "2027-03-13",
+  "when": "ZA 13 MAART MRT 15.30U",
+  "title": "Woestijnwind",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/woestijnwind/",
+  "maker": "reART Collective & Jonge Strijkers Ensemble",
+  "label": "Tickets Woestijnwind",
+  "tags": [
+   "Kindervoorstelling",
+   "6+",
+   "Radicale Verbeelding"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/438992197970",
-  "currentstatus": 1
+  "event": "12202"
  },
  {
-  "id": "12180",
-  "name": "Rep & RRReuring - Vain",
-  "custom_titel": "Rep & RRReuring - Vain",
-  "custom_enegels": "",
-  "startts": "2027-02-27 21:45:00",
-  "endts": "2027-02-27 22:15:00",
-  "locationname": "Foyer",
-  "custom_status": "online",
-  "custom_labels": null,
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/602039440671",
-  "currentstatus": 1
+  "date": "2027-03-27",
+  "when": "ZA 27 MAART MRT 18.00U",
+  "title": "Nene vertelt Tru Tori",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/nene-vertelt-tru-tori/",
+  "maker": "Theatergroep Nene",
+  "label": "Tickets Nene vertelt Tru Tori",
+  "tags": [],
+  "event": "12185"
  },
  {
-  "id": "12170",
-  "name": "RRReuring | HALF of HOME",
-  "custom_titel": "Vainergill Thurnim",
-  "custom_enegels": "Vainergill Thurnim",
-  "startts": "2027-02-28 15:00:00",
-  "endts": "2027-02-28 16:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10001
+  "date": "2027-03-29",
+  "when": "MA 29 MAART MRT 14.00U",
+  "title": "Vlucht",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/vlucht/",
+  "maker": "Raaf",
+  "label": "Tickets Vlucht",
+  "tags": [
+   "Kindervoorstelling",
+   "6+",
+   "Empathie"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/499536533162",
-  "currentstatus": 1
+  "event": "11956"
  },
  {
-  "id": "11929",
-  "name": "Weet je het zeker?",
-  "custom_titel": "Nilgün Yerli",
-  "custom_enegels": "Nilgun Yerli",
-  "startts": "2027-03-04 20:30:00",
-  "endts": "2027-03-04 22:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10015
+  "date": "2027-04-01",
+  "when": "DO 1 APRIL APR 20.30U",
+  "title": "Een Tribute aan Marokkaanse Klassiekers – Aghani zaman",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/een-tribute-aan-marokkaanse-klassiekers-aghani-zaman/",
+  "maker": "Fatiha Alyoud & Ensemble",
+  "label": "Tickets Een Tribute aan Marokkaanse Klassiekers – Aghani zaman",
+  "tags": [],
+  "event": "12034"
+ },
+ {
+  "date": "2027-04-02",
+  "when": "VR 2 APRIL APR 20.30U",
+  "title": "Wat een gezeik!",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/wat-een-gezeik/",
+  "maker": "Lovella Telesford",
+  "label": "Tickets Wat een gezeik!",
+  "tags": [],
+  "event": "11933"
+ },
+ {
+  "date": "2027-04-08",
+  "when": "DO 8 APRIL APR 20.30U",
+  "title": "Verklaar de Nacht: Strauss en Schönberg",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/verklaar-de-nacht-strauss-en-schonberg/",
+  "maker": "Nederlands Blazers Ensemble",
+  "label": "Tickets Verklaar de Nacht: Strauss en Schönberg",
+  "tags": [],
+  "event": "11916"
+ },
+ {
+  "date": "2027-04-09",
+  "when": "VR 9 APRIL APR 20.00U",
+  "title": "BECOMING: A pleasure activist",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/becoming-a-pleasure-activist/",
+  "maker": "Black Silk",
+  "label": "Tickets BECOMING: A pleasure activist",
+  "tags": [
+   "Community"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/659642514113",
-  "currentstatus": 1
+  "event": "12045"
  },
  {
-  "id": "12116",
-  "name": "BONKAR",
-  "custom_titel": "BONKAR",
-  "custom_enegels": "The Lucu Factory",
-  "startts": "2027-03-06 15:00:00",
-  "endts": "2027-03-06 17:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": null,
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/600060958956",
-  "currentstatus": 1
- },
- {
-  "id": "11943",
-  "name": "Bon Dia in de Jungle (4+)",
-  "custom_titel": "Izaline Calister & Thijs Borsten",
-  "custom_enegels": "Izaline Calister & Thijs Borsten",
-  "startts": "2027-03-07 14:00:00",
-  "endts": "2027-03-07 15:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10013
+  "date": "2027-04-10",
+  "when": "ZA 10 APRIL APR 19.00U & 21.00U",
+  "title": "Final presentation – Part 1",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/final-presentation-part-1/",
+  "maker": "Mezrab Storytelling School",
+  "label": "Tickets Final presentation – Part 1",
+  "tags": [
+   "Radicale Verbeelding"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/963520120250",
-  "currentstatus": 1
+  "event": "12152"
  },
  {
-  "id": "11930",
-  "name": "Blauwzwart (try-out)",
-  "custom_titel": "Gershwin Bonevacia/ Productiehuis Mozaïek",
-  "custom_enegels": "Gershwin Bonevacia",
-  "startts": "2027-03-18 20:30:00",
-  "endts": "2027-03-18 21:30:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10191
+  "date": "2027-04-21",
+  "when": "WO 21 APRIL APR 10.30U",
+  "title": "Umi 0.5 – 1.5 jr",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/umi-0-5-1-5-jr/",
+  "maker": "Wonderland Collectief",
+  "label": "Tickets Umi 0.5 – 1.5 jr",
+  "tags": [
+   "Muziek",
+   "Empathie"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/246615298685",
-  "currentstatus": 1
+  "event": "11944"
  },
  {
-  "id": "12041",
-  "name": "Theatertour: Blauwzwart",
-  "custom_titel": "Gershwin Bonevacia/ Productiehuis Mozaïek",
-  "custom_enegels": "Gershwin Bonevacia/ Productiehuis Mozaïek",
-  "startts": "2027-03-18 20:30:00",
-  "endts": "2027-05-28 21:30:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/573429829223",
-  "currentstatus": 1
- },
- {
-  "id": "11931",
-  "name": "Blauwzwart (try-out)",
-  "custom_titel": "Gershwin Bonevacia/ Productiehuis Mozaïek",
-  "custom_enegels": "Gershwin Bonevacia",
-  "startts": "2027-03-19 20:30:00",
-  "endts": "2027-03-19 21:30:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10191
+  "date": "2027-04-22",
+  "when": "DO 22 APRIL APR 20.30U",
+  "title": "Try-out Special",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/try-out-special/",
+  "maker": "Leon van der Zanden",
+  "label": "Tickets Try-out Special",
+  "tags": [
+   "Try-out"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/905107565930",
-  "currentstatus": 1
+  "event": "11945"
  },
  {
-  "id": "11932",
-  "name": "Blauwzwart (première)",
-  "custom_titel": "Gershwin Bonevacia/ Productiehuis Mozaïek",
-  "custom_enegels": "Gershwin Bonevacia",
-  "startts": "2027-03-20 20:30:00",
-  "endts": "2027-03-20 21:30:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10191
+  "date": "2027-05-01",
+  "when": "ZA 1 MEI MEI 20.30U",
+  "title": "Ğelukkig Ğeboren",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/gelukkig-geboren/",
+  "maker": "Bugra Gedik",
+  "label": "Laatste kaarten Ğelukkig Ğeboren",
+  "tags": [
+   "Laatste kaarten"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/369763556228",
-  "currentstatus": 1
+  "event": "12030"
  },
  {
-  "id": "11956",
-  "name": "Vlucht (6+)",
-  "custom_titel": "RAAF",
-  "custom_enegels": "Raaf",
-  "startts": "2027-03-29 14:00:00",
-  "endts": "2027-03-29 15:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10002
+  "date": "2027-05-02",
+  "when": "ZO 2 MEI MEI 13.30U",
+  "title": "Empathie Marathon",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/empathie-marathon/",
+  "maker": "diversen",
+  "label": "Tickets Empathie Marathon",
+  "tags": [],
+  "event": "12162"
+ },
+ {
+  "date": "2027-05-06",
+  "when": "DO 6 MEI MEI 20.30U",
+  "title": "Raga & Rasa",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/raga-rasa/",
+  "maker": "Nederlands Blazers Ensemble",
+  "label": "Tickets Raga & Rasa",
+  "tags": [
+   "Sign of the Times"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/959321124050",
-  "currentstatus": 1
+  "event": "11946"
  },
  {
-  "id": "12034",
-  "name": "Een Tribute aan Marokkaanse Klassiekers - Aghani zaman",
-  "custom_titel": "Fatiha Alyoud & Ensemble",
-  "custom_enegels": "Fatiha Alyoud & Ensemble",
-  "startts": "2027-04-01 20:30:00",
-  "endts": "2027-04-01 22:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": "",
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/604484784751",
-  "currentstatus": 1
- },
- {
-  "id": "11933",
-  "name": "Wat een gezeik!",
-  "custom_titel": "Lovella Telesford",
-  "custom_enegels": "Lovella Telesford",
-  "startts": "2027-04-02 20:30:00",
-  "endts": "2027-04-02 22:10:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10015
+  "date": "2027-05-07",
+  "when": "VR 7 MEI MEI 20.30U",
+  "title": "Djangan!",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/djangan/",
+  "maker": "Cheroney Pelupessy & ISH Dance Collective",
+  "label": "Tickets Djangan!",
+  "tags": [
+   "Gedeeld Verleden - Gezamenlijke Toekomst"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/960065929598",
-  "currentstatus": 1
+  "event": "12115"
  },
  {
-  "id": "11916",
-  "name": "Verklaar de Nacht: Strauss en Schönberg (voorpremière)",
-  "custom_titel": "Nederlands Blazers Ensemble",
-  "custom_enegels": "Nederlands Blazers Ensemble",
-  "startts": "2027-04-08 20:30:00",
-  "endts": "2027-04-08 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10014
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/995520439641",
-  "currentstatus": 1
+  "date": "2027-05-15",
+  "when": "ZA 15 MEI MEI 20.30U",
+  "title": "In de hemel ken ik jullie niet",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/in-de-hemel-ken-ik-jullie-niet/",
+  "maker": "Glodi Lugungu",
+  "label": "Tickets In de hemel ken ik jullie niet",
+  "tags": [],
+  "event": "11947"
  },
  {
-  "id": "12045",
-  "name": "BECOMING: A pleasure activist",
-  "custom_titel": "Black Silk",
-  "custom_enegels": "Black Silk",
-  "startts": "2027-04-09 20:00:00",
-  "endts": "2027-04-09 22:20:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10213
+  "date": "2027-05-17",
+  "when": "MA 17 MEI MEI 14.00U",
+  "title": "Anansi de spin en de gulzige tijger",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/anansi-de-spin-en-de-gulzige-tijger/",
+  "maker": "Vanaf2 producties i.s.m. Iven Cudogham",
+  "label": "Tickets Anansi de spin en de gulzige tijger",
+  "tags": [
+   "Theater",
+   "3+",
+   "Empathie"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/894547857584",
-  "currentstatus": 1
+  "event": "11948"
  },
  {
-  "id": "12152",
-  "name": "Final presentation - Part 1",
-  "custom_titel": "Mezrab Storytelling School",
-  "custom_enegels": "Mezrab Storytelling School",
-  "startts": "2027-04-10 19:00:00",
-  "endts": "2027-04-10 20:15:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10084
+  "date": "2027-05-20",
+  "when": "DO 20 MEI MEI 20.30U",
+  "title": "We zien wel",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/we-zien-wel/",
+  "maker": "Yunus Aktaş",
+  "label": "Tickets We zien wel",
+  "tags": [
+   "Try-out"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/955849186135",
-  "currentstatus": 1
+  "event": "12031"
  },
  {
-  "id": "12153",
-  "name": "Final presentation - Part 2",
-  "custom_titel": "Mezrab Storytelling School",
-  "custom_enegels": "Mezrab Storytelling School",
-  "startts": "2027-04-10 21:00:00",
-  "endts": "2027-04-10 22:15:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10084
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/894234353319",
-  "currentstatus": 1
+  "date": "2027-05-23",
+  "when": "ZO 23 MEI MEI 15.00U",
+  "title": "Open Mic",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/open-mic/",
+  "maker": "Orchestre Partout e.a.",
+  "label": "Tickets Open Mic",
+  "tags": [],
+  "event": "12036"
  },
  {
-  "id": "11944",
-  "name": "Umi 0.5 - 1.5 jr",
-  "custom_titel": "Wonderland Collectief",
-  "custom_enegels": "Wonderland Collectief",
-  "startts": "2027-04-21 10:30:00",
-  "endts": "2027-04-21 14:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10013
+  "date": "2027-05-28",
+  "when": "VR 28 MEI MEI 20.00U",
+  "title": "BECOMING: Softness",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/becoming-softness/",
+  "maker": "Black Silk",
+  "label": "Tickets BECOMING: Softness",
+  "tags": [
+   "Community"
   ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/556894228852",
-  "currentstatus": 1
+  "event": "12046"
  },
  {
-  "id": "11945",
-  "name": "Try-out Special (try-out)",
-  "custom_titel": "Leon van der Zanden",
-  "custom_enegels": "Leon van der Zanden",
-  "startts": "2027-04-22 20:30:00",
-  "endts": "2027-04-22 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10015
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/449724678478",
-  "currentstatus": 1
- },
- {
-  "id": "12030",
-  "name": "Ğelukkig Ğeboren ",
-  "custom_titel": "Bugra Gedik",
-  "custom_enegels": "Bugra Gedik",
-  "startts": "2027-05-01 20:30:00",
-  "endts": "2027-05-01 22:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10015
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/257443903580",
-  "currentstatus": 1
- },
- {
-  "id": "12162",
-  "name": "Empathie Marathon",
-  "custom_titel": "Empathie Marathon",
-  "custom_enegels": "diversen",
-  "startts": "2027-05-02 13:30:00",
-  "endts": "2027-05-02 17:30:00",
-  "locationname": "Foyer",
-  "custom_status": "online",
-  "custom_labels": [
-   10512
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/913477863235",
-  "currentstatus": 1
- },
- {
-  "id": "11946",
-  "name": "Raga & Rasa (voorpremière)",
-  "custom_titel": "Nederlands Blazers Ensemble (NBE)",
-  "custom_enegels": "Nederlands Blazers Ensemble",
-  "startts": "2027-05-06 20:30:00",
-  "endts": "2027-05-06 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10014
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/493685112729",
-  "currentstatus": 1
- },
- {
-  "id": "12115",
-  "name": "Djangan!",
-  "custom_titel": "Cheroney Pelupessy & ISH Dance Collective",
-  "custom_enegels": "Cheroney Pelupessy & ISH Dance Collective",
-  "startts": "2027-05-07 20:30:00",
-  "endts": "2027-05-07 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10001
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/996301881215",
-  "currentstatus": 1
- },
- {
-  "id": "11947",
-  "name": "In de hemel ken ik jullie niet",
-  "custom_titel": "Glodi Lugungu",
-  "custom_enegels": "Glodi Lugungu",
-  "startts": "2027-05-15 20:30:00",
-  "endts": "2027-05-15 22:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10015
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/754979777268",
-  "currentstatus": 1
- },
- {
-  "id": "11948",
-  "name": "Anansi de spin en de gulzige tijger (3+)",
-  "custom_titel": "Vanaf2 Producties",
-  "custom_enegels": "Vanaf2 producties i.s.m. Iven Cudogham",
-  "startts": "2027-05-17 14:00:00",
-  "endts": "2027-05-17 15:00:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10013
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/613090529725",
-  "currentstatus": 1
- },
- {
-  "id": "12031",
-  "name": "We zien wel (try-out)",
-  "custom_titel": "Yunus Aktaş",
-  "custom_enegels": "Yunus Aktaş",
-  "startts": "2027-05-20 20:30:00",
-  "endts": "2027-05-20 21:45:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10015
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/477894622894",
-  "currentstatus": 1
- },
- {
-  "id": "12036",
-  "name": "Open Mic",
-  "custom_titel": "Orchestre Partout",
-  "custom_enegels": "Orchestre Partout e.a.",
-  "startts": "2027-05-23 15:00:00",
-  "endts": "2027-05-23 17:30:00",
-  "locationname": "Foyer",
-  "custom_status": "online",
-  "custom_labels": [
-   10014
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/430068500247",
-  "currentstatus": 1
- },
- {
-  "id": "12046",
-  "name": "BECOMING: Softness",
-  "custom_titel": "Black Silk",
-  "custom_enegels": "Black Silk",
-  "startts": "2027-05-28 20:00:00",
-  "endts": "2027-05-28 22:20:00",
-  "locationname": "Theaterzaal",
-  "custom_status": "online",
-  "custom_labels": [
-   10213
-  ],
-  "ticket_url": "https://ticketshop.ticketmatic.com/podium_mozaiek/shop/event/623366387813",
-  "currentstatus": 1
+  "date": "2027-05-30",
+  "when": "ZO 30 MEI MEI 19.30U",
+  "title": "CAIRO NOIR",
+  "url": "https://podiummozaiek.nl/programma/voorstellingen/cairo-noir/",
+  "maker": "Oriental Princesses of the World – International Bellydance Gala",
+  "label": "Tickets CAIRO NOIR",
+  "tags": [],
+  "event": "12206"
  }
 ]
