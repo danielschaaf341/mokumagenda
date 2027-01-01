@@ -737,3 +737,12 @@ def test_comedy_category():
     from scrapers.base import guess_category
     assert guess_category("Stand-up night") == guess_category("Cabaret") == "comedy"
     assert guess_category("Comedy Party met DJ") == "comedy" and guess_category("Moderne dansvoorstelling") == "theatre"
+
+
+def test_club_posters_found():
+    from scrapers import ot301, pllek, thuishaven
+    assert all(e.image.startswith("https://") for e in thuishaven.parse(load_fixture("thuishaven"), FIXTURE_DATE) if e.image)
+    assert any(e.image for e in thuishaven.parse(load_fixture("thuishaven"), FIXTURE_DATE))
+    ot = ot301.parse(load_fixture("ot301"), FIXTURE_DATE)
+    assert any(e.image for e in ot if e.category == "club") and not any(e.image for e in ot if e.category != "club")
+    assert not any("Ruige Rakkers" in e.title and e.category == "club" for e in pllek.parse(load_fixture("pllek"), FIXTURE_DATE))

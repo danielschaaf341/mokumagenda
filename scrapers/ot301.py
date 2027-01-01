@@ -74,6 +74,8 @@ def parse_items(raw: list[dict], venue: str | None, source: str = NAME) -> list[
         lineup = clean(x.get("lineup"))
         room = clean(x.get("venue_room")).lstrip("-").strip()
         price = clean(str(x.get("price") or ""))
+        category = TYPE_CATEGORY.get(kind) or guess_category(f"{title} {kind}")
+        header = x.get("header") or {}
         out.append(Event(
             id=make_id(source, x["id"]),
             title=title,
@@ -82,7 +84,10 @@ def parse_items(raw: list[dict], venue: str | None, source: str = NAME) -> list[
             start=datetime.fromtimestamp(int(x["start"]), TZ),
             url=f"https://www.ot301.nl/agenda/{x['id']}" if source == NAME
             else f"https://amsterdamalternative.nl/agenda/{x['id']}",
-            category=TYPE_CATEGORY.get(kind) or guess_category(f"{title} {kind}"),
+            category=category,
+            # only for the posters in the Clubs tab; the list stays as it was
+            image=f"https://amsterdamalternative.nl/media/content/{header['id']}_large.jpg"
+            if category == "club" and header.get("kind") == "image" and header.get("id") else None,
             price=_price(price),
         ))
     return out

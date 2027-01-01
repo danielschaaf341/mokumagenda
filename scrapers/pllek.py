@@ -21,9 +21,11 @@ def fetch(client, today: date) -> str:
 def parse(raw: str, today: date):
     def cat(title, text):
         t = title.lower()
+        if "ruige rakkers" in t:          # Sunday afternoons for children, not a club night
+            return "other"
         if re.search(r"dine|diner|dinner|brunch|lunch", t):
             return "food"
-        if re.search(r"ruige rakkers|dj|party|rave", t):
+        if re.search(r"\bdj|party|rave", t):
             return "club"
         if re.search(r"film|cinema|screening", t):
             return "film"

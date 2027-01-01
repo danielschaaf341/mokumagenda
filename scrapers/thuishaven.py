@@ -50,6 +50,7 @@ def parse(raw: str, today: date) -> list[Event]:
         if ev_id in seen:
             continue  # the page repeats some items
         seen.add(ev_id)
+        pics = [i.get("data-lazy-src") or i.get("src") or "" for i in p.select("img")]      # lazy loading hides the real one now and then
         out.append(Event(
             id=ev_id,
             title=title,
@@ -60,6 +61,7 @@ def parse(raw: str, today: date) -> list[Event]:
             all_day=not hhmm,
             url=link,
             category="club",
+            image=next((x for x in pics if x.startswith("http")), None),
             status="sold_out" if "sold out" in text or "uitverkocht" in text else "normal",
             price=price_txt if price_txt.startswith("€") else None,
         ))
