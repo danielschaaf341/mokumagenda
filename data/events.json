@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-01T21:53:29+01:00",
+ "generated": "2027-01-01T22:13:41+01:00",
  "window_days": 42,
- "count": 1441,
+ "count": 1440,
  "events": [
   {
    "id": "eye-1633828",
@@ -179,20 +179,6 @@
    "kind": "event",
    "subtitle": "Het jaar loopt ten einde en daar is hij weer: de vraag \"wat doe jij met oud en nieuw?\" Al jaren is Het Goede Voornemen de place to be om het nieuwe jaar in te luiden met warmte, dans en gezelligheid. · Club",
    "source": "tolhuistuin",
-   "added": "2027-01-01"
-  },
-  {
-   "id": "melkweg-28653",
-   "title": "Encore New Years Eve 2026",
-   "venue": "Melkweg",
-   "start": "2026-12-31T22:00:00+01:00",
-   "url": "https://www.melkweg.nl/nl/agenda/encore-new-years-eve-2026-31-12-2026",
-   "category": "club",
-   "end": "2027-01-01T06:00:00+01:00",
-   "status": "sold_out",
-   "image": "https://assets.melkweg.nl/eventpages/7eec5be0-fa46-4f5a-8771-056ca942b395/encore.png",
-   "kind": "event",
-   "source": "melkweg",
    "added": "2027-01-01"
   },
   {
@@ -2587,7 +2573,7 @@
    "url": "https://torpedotheater.weticket.io/rottenberg-donderdag-7-januari",
    "category": "theatre",
    "end": "2027-01-07T22:00:00+01:00",
-   "status": "normal",
+   "status": "sold_out",
    "image": "https://weticket.ams3.digitaloceanspaces.com/event/rottenberg-dec26__by_torpedotheater__cover_photo-01a1c5dc-c293-724c-b2c6-cba381ae716b.jpg",
    "kind": "event",
    "source": "torpedotheater",
@@ -3772,7 +3758,7 @@
    "start": "2027-01-09T20:30:00+01:00",
    "url": "https://delamar.nl/voorstellingen/we-zijn-toch-familie/2027-01-09-2030/",
    "category": "comedy",
-   "status": "sold_out",
+   "status": "normal",
    "price": "vanaf € 19,50",
    "image": "https://delamar.nl/media/encnah0f/we-zijn-toch-familie-fotografie-annemieke-van-der-togt-1.jpg",
    "kind": "event",
