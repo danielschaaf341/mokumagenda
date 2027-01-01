@@ -508,6 +508,10 @@ function preloadClubs(from = 0, n = 3) {
   const nights = clubNights(), keys = [...nights.keys()].sort();
   for (const k of keys.slice(from, from + n)) for (const ev of nights.get(k)) if (ev.poster) posterNode(ev);
 }
+// no poster: a tile in the club's own colour with the name of the night (user choice F, Jan 2027). All dark enough for white letters.
+const TILE = ["#2448c8", "#c2410c", "#0b7a4b", "#7a2fc0", "#b91c3c", "#0e7490", "#8a5a00", "#a8156b"];
+const TILE_OF = { Shelter: 0, Lofi: 1, Doka: 2, Thuishaven: 3, OT301: 4, "Warehouse Elementenstraat": 5, Nachbar: 6, "Café 40": 7 };     // the clubs that often have none: never the same colour
+const tileColor = (venue) => TILE[TILE_OF[venue] ?? [...venue].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % TILE.length];
 function makePoster(ev) {
   const card = document.createElement("article");
   card.className = "poster" + (ev.status === "cancelled" ? " dim" : "");
@@ -516,14 +520,20 @@ function makePoster(ev) {
   a.href = ev.url; a.target = "_blank"; a.rel = "noopener"; a.dataset.toVenue = ev.venue;
   const pic = mk("span", "po-pic"), initial = mk("span", "po-initial", ev.venue.replace(/^Club /, "").charAt(0));
   pic.append(initial);
+  const tile = () => {
+    const name = mk("span", "po-name" + (ev.title.length > 70 ? " xs" : ev.title.length > 38 ? " s" : ""));
+    name.append(mk("span", "", ev.title));
+    pic.style.setProperty("--tile", tileColor(ev.venue));
+    initial.replaceWith(name); card.classList.add("tile");
+  };
   if (ev.poster || ev.image) {                                          // poster = our own small copy (posters.py)
     const img = new Image();
     img.loading = ev.poster ? "eager" : "lazy"; img.decoding = "async"; img.alt = ""; img.referrerPolicy = "no-referrer";
     img.onload = () => initial.remove();                                // some posters are see-through
-    img.onerror = () => { if (ev.poster && ev.image && !img.dataset.own) { img.dataset.own = "1"; img.src = ev.image; } else img.remove(); };                                   // the pink tile with the initial stays
+    img.onerror = () => { if (ev.poster && ev.image && !img.dataset.own) { img.dataset.own = "1"; img.src = ev.image; } else { img.remove(); tile(); } };
     img.src = ev.poster || ev.image;
     pic.append(img);
-  }
+  } else tile();
   const t = ev.all_day ? "" : fmtTime.format(ev._start).replace("23:59", "00:00");      // 23:59 = the venues' way to write midnight
   if (t) pic.append(mk("span", "po-time", t));
   if (STATUS[ev.status]) pic.append(mk("span", "po-status", STATUS[ev.status]));
