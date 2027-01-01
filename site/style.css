@@ -527,7 +527,7 @@ html[data-view="map"] main { max-width: none; padding-bottom: 0; }
 .pils-bar.finding > .pils-search, .pils-bar.finding > .pils-find-done { display: block; }
 .pils-note { margin: 0 16px 8px; padding: 8px 12px; border-radius: 10px; background: var(--chip); font-size: .88rem; }
 .pils-note[hidden] { display: none; }
-.pils-map { height: calc(100dvh - var(--header-h, 70px) - 50px - 68px - env(safe-area-inset-bottom)); min-height: 360px; }
+.pils-map { height: calc(100dvh - var(--header-h, 70px) - 62px - 68px - env(safe-area-inset-bottom)); min-height: 360px; }
 .pils-map[hidden], .pils-list[hidden] { display: none; }
 
 /* price labels on the map */
@@ -590,7 +590,7 @@ html[data-view="map"] main { max-width: none; padding-bottom: 0; }
 @media (min-width: 900px) { .pils-sheet { top: calc(var(--header-h, 70px) + 74px); } }
 .icon-btn[hidden] { display: none; }
 html[data-view="map"] #summary, html[data-view="map"] #series, html[data-view="map"] #daystrip { display: none !important; }
-.pils-bar { flex-wrap: wrap; overflow: visible; padding-top: 12px; }
+.pils-bar { flex-wrap: wrap; overflow: visible; overflow-x: clip; padding: 10px 16px; min-height: 62px; }   /* same height in both layers, so the map stands still while switching */
 .pl-note { margin: -4px 0 8px; color: var(--muted); font-size: .82rem; }
 .pils-plus[hidden] { display: none; }
 .pils-plus { background: var(--text); color: var(--bg); border-color: var(--text); }
@@ -1040,8 +1040,16 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .pils-layer { position: absolute; z-index: 900; left: 50%; top: 12px; transform: translateX(-50%); display: flex; padding: 3px; border-radius: 14px;
   background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
 .pils-layer button { min-height: 40px; border: 0; background: none; border-radius: 11px; padding: 0 18px; font-weight: 600; font-size: 15px; color: #6b6a70; white-space: nowrap; }
-.pils-layer button[aria-checked="true"] { background: #f6e7c1; color: #5c4100; }
-.pils-layer button[data-layer="quiz"][aria-checked="true"] { background: #2f4b9e; color: #fff; }
+.pils-layer::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--w, 0); border-radius: 11px; background: #f6e7c1; transform: translateX(var(--x, 0));
+  transition: transform .32s cubic-bezier(.3,1.25,.5,1), width .32s ease-out, background-color .25s ease-out; }
+.pils-layer:has([data-layer="quiz"][aria-checked="true"])::before { background: #2f4b9e; }
+.pils-layer button { position: relative; transition: color .2s; }
+.pils-layer button[aria-checked="true"] { color: #5c4100; }
+.pils-layer button[data-layer="quiz"][aria-checked="true"] { color: #fff; }
+.tags-out .pm:not(.pm-sel) { scale: .5; opacity: 0; transition: scale .15s ease-in, opacity .15s ease-in; }
+.pm.tag-in { animation: tagIn .3s cubic-bezier(.3,1.5,.5,1) var(--wait, 0ms) backwards; }
+@keyframes tagIn { from { scale: .4; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pils-layer::before, .pils-layer button { transition: none; } }
 .pils-layer button:focus-visible { outline: 2px solid #1f1b16; outline-offset: 1px; }
 .pm.qz { background: #2f4b9e; color: #fff; }
 .pils-days { flex: 1; min-width: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; position: relative; margin-right: -16px; padding-right: 16px; }

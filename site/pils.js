@@ -209,6 +209,7 @@
         "aria-checked": String(l === layer), text: tr(text), onclick: () => setLayer(l) })));
     L.DomEvent.disableClickPropagation(pick);
     box.append(pick);
+    requestAnimationFrame(moveThumb); document.fonts?.ready.then(moveThumb);
     const en = el("button", { type: "button", class: "pils-en", id: "pils-en", hidden: true, "aria-pressed": String(onlyEn), text: tr("Alleen Engels"), onclick: () => {
       onlyEn = !onlyEn; store.set("pilsQuizEn", onlyEn);
       en.setAttribute("aria-pressed", String(onlyEn));
@@ -379,6 +380,40 @@
     setTimeout(() => focusMap(c), 400);                     // again once a map move (shared link, search) has settled
   }
   // Bierprijs | Pubquiz, floating on the map (mockup A, user choice Jan 2027)
+  // the switch glides, the old tags shrink away and the new ones pop up from the middle outwards; title and buttons fade along
+  const calm = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;      // false = no animation at all
+  let swap = 0;
+  function swapTags(draw) {
+    const box = $("#pils-map"), turn = ++swap;
+    if (!calm || box.hidden) { draw(); return; }
+    box.classList.add("tags-out");
+    setTimeout(() => {
+      if (turn !== swap) return;                                   // tapped again in the meantime
+      box.classList.remove("tags-out");
+      draw();
+      const b = box.getBoundingClientRect(), far = Math.hypot(b.width, b.height) / 2;
+      for (const t of box.querySelectorAll(".pm:not(.pm-sel)")) {
+        const q = t.getBoundingClientRect();
+        t.style.setProperty("--wait", Math.round(Math.min(1, Math.hypot(q.x + q.width / 2 - b.x - b.width / 2, q.y + q.height / 2 - b.y - b.height / 2) / far) * 220) + "ms");
+        t.classList.add("tag-in");
+      }
+    }, 150);
+  }
+  function moveThumb() {
+    const box = $("#pils-layer"), on = box?.querySelector('[aria-checked="true"]');
+    if (!on) return;
+    box.style.setProperty("--x", on.offsetLeft + "px"); box.style.setProperty("--w", on.offsetWidth + "px");
+  }
+  function smoothSwitch() {
+    moveThumb();
+    if (!calm) return;
+    for (const n of [$("#top-h1"), $("#top-sub")]) n.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
+    const parts = [...document.querySelectorAll(".pils-bar > :not([hidden])"), $("#pils-en")].filter((n) => n && n.offsetWidth && n.id !== "pils-days");
+    parts.forEach(slideIn);
+  }
+  function slideIn(n, i) {
+    if (calm && n) n.animate([{ opacity: 0, transform: `translateX(${layer === "quiz" ? 18 : -18}px)` }, { opacity: 1, transform: "none" }], { duration: 280, delay: i * 30, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" });
+  }
   function setLayer(l) {
     if (l === layer) return;
     layer = l;
@@ -388,13 +423,17 @@
     $("#pils-search").placeholder = tr(l === "quiz" ? "Zoek quizcafé" : "Zoek café");
     if (window.pilsChrome) window.pilsChrome();
     setMode(mode);
-    if (l !== "quiz") { drawMarkers(); return; }
+    smoothSwitch();
+    if (l !== "quiz") { swapTags(drawMarkers); return; }
     tally("gebruikt: pubquizkaart", "Filters");
     loadQuizzes().then(() => {
       if (layer !== "quiz") return;
-      drawMarkers();
-      if (map.getZoom() > 13) map.setZoom(13, { animate: false });
-      if ($("#pils-sheet").hidden) pickDay(quizDay);              // brings a quiz into view when they are all off screen
+      drawDays(); slideIn($("#pils-days"), 1);
+      swapTags(() => {
+        if (map.getZoom() > 13) map.setZoom(13, { animate: calm });
+        drawMarkers();
+        if ($("#pils-sheet").hidden) pickDay(quizDay);            // brings a quiz into view when they are all off screen
+      });
     },
       () => toast(tr("Kon de quizzen niet laden. Probeer het later opnieuw.")));
   }
