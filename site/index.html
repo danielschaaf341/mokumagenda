@@ -22,6 +22,7 @@
     document.querySelector("meta[name=theme-color]").content = t === "dark" ? "#151412" : "#f3efe7";
   }
   applyTheme();
+  try { if (!sessionStorage.getItem("splash")) document.documentElement.classList.add("booting"); } catch { /* no storage */ }
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 </script>
 <script>
@@ -42,14 +43,39 @@
 <link rel="icon" href="icons/icon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mokumagenda">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="style.css">
+<style>
+html.booting { background: #d6402b; }
+/* one still picture, only the lamp goes on halfway (user wish): the word is drawn in the SVG (no font that swaps), nothing moves */
+.splash { position: fixed; inset: 0; z-index: 9999; background: #d6402b; transition: opacity .2s ease-out; animation: splash-gone 0s 6s forwards; }
+.splash svg { position: absolute; left: calc(50% - 80px); top: calc(50% - 93px); }      /* index.html sets one fixed spot in px: both 50% and svh moved on iPhone */
+.splash .lamp { opacity: 0; will-change: opacity; animation: lamp .2s 1s ease-out forwards; }      /* its own layer: also smooth while the page loads */
+@keyframes lamp { to { opacity: 1; } }
+/* a quick fade (user choice). iOS colours the status bar after a fixed element at the top edge and only lets go when it is gone:
+   no longer fixed from the first moment of the fade, so the bar changes along instead of leaving a red strip */
+.splash.out { position: absolute; bottom: auto; height: 100lvh; opacity: 0; pointer-events: none; }
+@keyframes splash-gone { to { visibility: hidden; } }   /* should the script fail, the page still shows */
+@media (prefers-reduced-motion: reduce) { .splash { transition: none; } .splash .lamp { animation: none; opacity: 1; } }
+</style>
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/start/320x568@2.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/start/375x667@2.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/start/375x812@3.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/start/390x844@3.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/start/393x852@3.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/start/402x874@3.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/start/414x736@3.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/start/414x896@2.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/start/414x896@3.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/start/420x912@3.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/start/428x926@3.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/start/430x932@3.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/start/440x956@3.png">
 </head>
 <body>
 <!-- opening screen (user wish Jan 2027): covers the loading, gone as soon as the agenda is there (app.js hideSplash); once per session -->
@@ -66,6 +92,7 @@
     const mid = navigator.standalone && innerHeight > innerWidth ? h - screen.height / 2 : h / 2;
     for (const s of document.querySelectorAll("#splash svg")) s.style.top = Math.round(mid - 94) + "px"; }
   requestAnimationFrame((t) => { window.splashAt = t; });   // the moment it is really on the screen</script>
+<link rel="stylesheet" href="style.css">      <!-- here and not in the head: the red screen above does not wait for it -->
 <header class="top">
   <div class="top-row">
     <img class="top-icon" src="icons/icon.svg?v=2" width="38" height="38" alt="">
@@ -93,8 +120,6 @@
       <div class="settings">
         <div><span data-t>Taal</span><div class="seg lang-pick" role="radiogroup" aria-label="Taal · Language">
           <button type="button" role="radio" data-lang="nl" lang="nl">Nederlands</button><button type="button" role="radio" data-lang="en" lang="en">English</button></div></div>
-        <div><span data-t>Weergave</span><div id="design-panel" class="seg" role="radiogroup" aria-label="Weergave" data-t-aria>
-          <button type="button" role="radio" data-design="beeld" data-t>Beeld</button><button type="button" role="radio" data-design="programma" data-t>Programma</button></div></div>
         <div><span data-t>Kleur</span><div id="theme-pick" class="seg" role="radiogroup" aria-label="Kleur" data-t-aria>
           <button type="button" role="radio" data-theme-pick="auto">Auto</button><button type="button" role="radio" data-theme-pick="light" data-t>Licht</button><button type="button" role="radio" data-theme-pick="dark" data-t>Donker</button></div></div>
       </div>

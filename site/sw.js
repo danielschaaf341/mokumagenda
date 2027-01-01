@@ -1,5 +1,6 @@
 /* Service worker: one visit is enough to use the app without a connection (user wish Jan 2027).
-   - page, events, cafés, quizzes: fresh from the network; no connection, or nothing after 3.5 s → the saved copy
+   - the page: the saved one at once, a new version is fetched meanwhile for the next time
+   - events, cafés, quizzes: fresh from the network; no connection, or nothing after 3.5 s → the saved copy
    - scripts and styles with ?v=<hash> (build.py), posters, fonts, Leaflet, map tiles: saved copy first, they never change under the same address
    - beer prices: fresh, and the last ones when that fails
    The page is only saved once all files it names are saved too, so the saved app is always one complete version. */
@@ -81,8 +82,11 @@ self.addEventListener("fetch", (e) => {
   if (req.mode === "navigate") {
     const net = fetch(req.url, { cache: "no-cache", credentials: "same-origin" });      // GitHub lets browsers keep the page for 10 minutes: always ask
     e.waitUntil(net.then((res) => res.ok && savePage(res.clone())).catch(() => {}));
-    return e.respondWith(fresh(net, () => caches.match("./")));
+    // the saved page at once (user wish: no black screen while waiting); a new version is saved meanwhile and shows at the next opening
+    return e.respondWith(caches.open(CACHE).then((c) => c.match("./")).then((hit) => hit || net));
   }
+  if (url.href === self.registration.scope && req.cache === "reload")                   // index.html repairs itself: replace the saved page first
+    return e.respondWith(fetch(req).then(async (res) => { if (res.ok) await savePage(res.clone()).catch(() => {}); return res; }));
   if (kind === "posters") return e.respondWith(savedFirst(POSTERS, req, 250));
   if (kind === "file") return e.respondWith(savedFirst(CACHE, req));
   if (kind === "lasting") return e.respondWith(savedFirst(MAP, req, 300));

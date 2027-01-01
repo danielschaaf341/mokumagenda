@@ -191,7 +191,6 @@ const state = {
   events: [],
   view: URL_VIEWS[urlParams.get("view")] || (["saved", "week"].includes(store.get("view", "list")) ? "list" : store.get("view", "list")),
   cats: new Set(store.get("cats", []).filter((c) => c !== "club")),          // empty = all categories
-  design: "beeld",
   night: null,                                   // Clubs: the chosen night ("2027-01-15"); null = the first one
 };
 
@@ -259,10 +258,8 @@ function eventNode(ev) {
   if (ev.status === "cancelled") node.classList.add("dim");
   shareButton(node.querySelector(".share"), ev);
   const img = node.querySelector(".ev-img");
-  if (state.design === "beeld" || state.design === "programma") {
-    if (ev.image) { img.src = ev.image; img.hidden = false; img.onerror = () => { img.hidden = true; node.classList.add("no-img"); }; }
-    else node.classList.add("no-img");
-  }
+  if (ev.image) { img.src = ev.image; img.hidden = false; img.onerror = () => { img.hidden = true; node.classList.add("no-img"); }; }
+  else node.classList.add("no-img");
   return node;
 }
 
@@ -469,14 +466,6 @@ function renderDayStrip(keys) {
     });
     strip.append(b);
   }
-}
-
-function setDesign(name) {
-  const ok = ["programma", "beeld"];   // beeld = default again (user wish, 23 Dec 2026); compact was removed
-  state.design = ok.includes(name) ? name : "beeld";
-  document.documentElement.dataset.design = state.design;
-  document.querySelectorAll("#design-panel button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.design === state.design)));
-  store.set("design", state.design);
 }
 
 // ---------------------------------------------------------------- Clubs (tab 2, replaced Week in Jan 2027; mockup B: a wall of posters per night)
@@ -851,11 +840,6 @@ function bind() {
     state.view = v; store.set("view", v); render(); window.scrollTo({ top: 0 });
   });
   $("#pils-plus").addEventListener("click", () => { renderMapView(); mapReady && mapReady.then(() => window.PilsMap.add()); });
-  document.querySelector("#design-panel").addEventListener("click", (e) => {
-    const d = e.target.closest("button")?.dataset.design;
-    if (!d) return;
-    setDesign(d); render();
-  });
   const pickTheme = () => document.querySelectorAll("#theme-pick button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.themePick === store.get("theme", "auto"))));
   $("#theme-pick").addEventListener("click", (e) => {
     const v = e.target.closest("button")?.dataset.themePick;
@@ -863,9 +847,6 @@ function bind() {
     store.set("theme", v); applyTheme(); pickTheme();    // applyTheme: in the head of index.html
   });
   pickTheme();
-  // once for everyone: earlier choices (beeld/compact) are reset to beeld; choosing programma afterwards sticks
-  if (!store.get("designV3", false)) { store.set("design", "beeld"); store.set("designV3", true); }
-  setDesign(new URLSearchParams(location.search).get("design") || store.get("design", "beeld"));
   bindFeedback();
   $("#cats").addEventListener("click", (e) => {
     const c = e.target.closest("button")?.dataset.cat;
@@ -1132,10 +1113,10 @@ const SPLASH_MS = 2000;
 window.splashLeft = () => ($("#splash") ? Math.max(0, (window.splashAt ?? performance.now()) + SPLASH_MS - performance.now()) : 0);      // pils.js: heavy work only while it covers the page
 function hideSplash() {
   const s = $("#splash");
-  if (!s) return;
+  if (!s) { document.documentElement.classList.remove("booting"); return; }
   requestAnimationFrame((t) => {
     setTimeout(() => {
-      s.classList.add("out");
+      s.classList.add("out"); document.documentElement.classList.remove("booting");
       s.addEventListener("transitionend", () => s.remove(), { once: true });
       setTimeout(() => s.remove(), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 260);
     }, Math.max(0, (window.splashAt ?? t) + SPLASH_MS - performance.now()));

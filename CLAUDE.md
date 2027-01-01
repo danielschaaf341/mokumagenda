@@ -147,12 +147,10 @@ item that an aggregator already lists per day (Zaal 100: jazzin has wo/do separa
 eight categories without Club (`#cats`), two rows directly under the day strip; several can be on, remembered in
 localStorage. They slide away behind the day strip while scrolling down and return after a small scroll up
 (`bindCats`, user wish), but stay near the top and when a day is tapped; the day strip always stays. Filtering halfway down keeps the day in view (`keepDay`). The Filters button, the filter sheet, the venue filter and ★ favourite
-venues were removed, and so was the search button (user wish, 23 Dec 2026; cafés in Pils can still be searched). Taal, Weergave and Kleur
+venues were removed, and so was the search button (user wish, 23 Dec 2026; cafés in Pils can still be searched). Taal and Kleur
 (Auto/Licht/Donker: `applyTheme()` in the head of index.html sets `data-theme` on <html>; dark CSS uses `[data-theme="dark"]`, never the media query)
-are switches at the bottom of the Feedback menu (`.settings`). Design: **beeld** (default for everyone again since 23 Dec 2026, user wish – earlier choices were reset once via `designV3`; thin 5 px colour
-bar above events without a picture) or **programma** (`?design=`, remembered); compact was removed. Programma = the unslopped variant (made with the unslop
-plugin by @heydamir, CC BY 4.0): warm paper/ink chrome, mono time column, category dot, posters carry the colour; its CSS
-is one block at the end of style.css – Beeld stays untouched. The list starts today (past days of yesterday's data are hidden).
+are switches at the bottom of the Feedback menu (`.settings`). Design: only **beeld** is left (thin 5 px colour
+bar above events without a picture); the switch "Weergave" with Programma was removed on 2 Jan 2027 (user wish). The list starts today (past days of yesterday's data are hidden).
 Per day, timed events come first; date-only events (all_day) follow under a small "Tijd nog onbekend" heading
 (user wish Dec 2026: they cluttered the top of each day). Better still: get the time from the source – many
 venue pages show it (see `_cards.fetch_detail_times`, Lofi via its Weeztix shop JSON).
@@ -269,7 +267,7 @@ Owner's devices: five taps on "Bijgewerkt …" (footer of the list) = not counte
 - **Findable in Google** (user wish, 23 Dec 2026; was noindex before): title, description, canonical and og: tags in index.html, plus
   `site/robots.txt` and `site/sitemap.xml` (one URL). The farewell page in `moved/` stays noindex.
 - **Installable app (PWA)**: `site/manifest.webmanifest`, `site/icons/`, `site/sw.js`. **Works offline after one visit** (user wish 2 Jan 2027):
-  page/events/cafés/quizzes fresh from the network, the saved copy when there is none or it takes > 3.5 s; `?v=` files, posters, fonts, Leaflet and map tiles
+  the page opens from the saved copy at once (a new version shows at the **second** opening), events/cafés/quizzes fresh from the network, the saved copy when there is none or it takes > 3.5 s; `?v=` files, posters, fonts, Leaflet and map tiles
   saved first; beer prices: the last ones. A page is only saved together with all files it names (`savePage`). Small "Offline" next to the title (`html.offline`). Footer shows install tips
   (+ an install button where the browser fires `beforeinstallprompt`). Bump `CACHE` in sw.js only when the
   cache layout changes – content updates arrive anyway (network-first).
