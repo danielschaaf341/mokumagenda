@@ -1,11 +1,11 @@
 {
- "generated": "2027-01-01T18:32:44+01:00",
+ "generated": "2027-01-01T18:47:14+01:00",
  "venues": {
   "akhnaton": {
    "name": "Akhnaton",
    "url": "https://akhnaton.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 0,
    "error": null,
    "fail_streak": 0
@@ -13,8 +13,8 @@
   "amsterdamalternative": {
    "name": "Amsterdam Alternative (netwerk)",
    "url": "https://amsterdamalternative.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 61,
    "error": null,
    "fail_streak": 0
@@ -22,8 +22,8 @@
   "bellevue": {
    "name": "Theater Bellevue",
    "url": "https://www.theaterbellevue.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 37,
    "error": null,
    "fail_streak": 0
@@ -31,8 +31,8 @@
   "bijlmerparktheater": {
    "name": "Bijlmer Parktheater",
    "url": "https://www.bijlmerparktheater.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 20,
    "error": null,
    "fail_streak": 0
@@ -40,8 +40,8 @@
   "bimhuis": {
    "name": "Bimhuis",
    "url": "https://www.bimhuis.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 32,
    "error": null,
    "fail_streak": 0
@@ -49,8 +49,8 @@
   "bitterzoet": {
    "name": "Bitterzoet",
    "url": "https://bitterzoet.weticket.io/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 9,
    "error": null,
    "fail_streak": 0
@@ -58,8 +58,8 @@
   "boomchicago": {
    "name": "Boom Chicago",
    "url": "https://boomchicago.nl/shows/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 4,
    "error": null,
    "fail_streak": 0
@@ -67,8 +67,8 @@
   "bourbonstreet": {
    "name": "Bourbon Street",
    "url": "https://www.bourbonstreet.nl/shows/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 5,
    "error": null,
    "fail_streak": 0
@@ -76,8 +76,8 @@
   "brakkegrond": {
    "name": "De Brakke Grond",
    "url": "https://brakkegrond.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 7,
    "error": null,
    "fail_streak": 0
@@ -85,8 +85,8 @@
   "bret": {
    "name": "BRET",
    "url": "https://www.bret.bar/ticketshop",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 5,
    "error": null,
    "fail_streak": 0
@@ -94,8 +94,8 @@
   "cafevoorwaarts": {
    "name": "Café Voorwaarts",
    "url": "https://cafevoorwaarts.nl/index.php/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 2,
    "error": null,
    "fail_streak": 0
@@ -103,8 +103,8 @@
   "carre": {
    "name": "Carré",
    "url": "https://carre.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 18,
    "error": null,
    "fail_streak": 0
@@ -112,8 +112,8 @@
   "cavia": {
    "name": "Filmhuis Cavia",
    "url": "https://www.filmhuiscavia.nl/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 8,
    "error": null,
    "fail_streak": 0
@@ -121,8 +121,8 @@
   "ccamstel": {
    "name": "CC Amstel",
    "url": "https://ccamstel.nl/programma/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 10,
    "error": null,
    "fail_streak": 0
@@ -130,8 +130,8 @@
   "cinetol": {
    "name": "Cinetol",
    "url": "https://cinetol.stager.co/shop/cinetol-tickets",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 20,
    "error": null,
    "fail_streak": 0
@@ -139,8 +139,8 @@
   "comedycafe": {
    "name": "Comedy Café",
    "url": "https://www.comedycafe.nl/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 30,
    "error": null,
    "fail_streak": 0
@@ -148,8 +148,8 @@
   "concertgebouw": {
    "name": "Het Concertgebouw",
    "url": "https://www.concertgebouw.nl/concerten-en-tickets",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 80,
    "error": null,
    "fail_streak": 0
@@ -157,8 +157,8 @@
   "conservatorium": {
    "name": "Conservatorium van Amsterdam",
    "url": "https://www.conservatoriumvanamsterdam.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 11,
    "error": null,
    "fail_streak": 0
@@ -166,8 +166,8 @@
   "deappel": {
    "name": "De Appel",
    "url": "https://www.deappel.nl/nl/events/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 0,
    "error": null,
    "fail_streak": 0
@@ -175,8 +175,8 @@
   "debalie": {
    "name": "De Balie",
    "url": "https://debalie.nl/programma/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 30,
    "error": null,
    "fail_streak": 0
@@ -184,8 +184,8 @@
   "delamar": {
    "name": "DeLaMar",
    "url": "https://delamar.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 31,
    "error": null,
    "fail_streak": 0
@@ -193,17 +193,26 @@
   "documentairepaviljoen": {
    "name": "Het Documentaire Paviljoen",
    "url": "https://www.idfa.nl/vondelpark/agenda-het-documentaire-paviljoen/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 33,
+   "error": null,
+   "fail_streak": 0
+  },
+  "elementenstraat": {
+   "name": "Warehouse Elementenstraat",
+   "url": "https://elementenstraat.nl/events",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
+   "events": 1,
    "error": null,
    "fail_streak": 0
   },
   "eye": {
    "name": "Eye Filmmuseum",
    "url": "https://www.eyefilm.nl/whats-on",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 2,
    "error": null,
    "fail_streak": 0
@@ -211,8 +220,8 @@
   "fchyena": {
    "name": "FC Hyena",
    "url": "https://fchyena.nl/films",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 0,
    "error": null,
    "fail_streak": 0
@@ -220,8 +229,8 @@
   "felixmeritis": {
    "name": "Felix Meritis",
    "url": "https://felixmeritis.nl/programma/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 6,
    "error": null,
    "fail_streak": 0
@@ -229,8 +238,8 @@
   "filmhallen": {
    "name": "Filmhallen",
    "url": "https://filmhallen.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 3,
    "error": null,
    "fail_streak": 0
@@ -238,8 +247,8 @@
   "framerframed": {
    "name": "Framer Framed",
    "url": "https://framerframed.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 9,
    "error": null,
    "fail_streak": 0
@@ -247,8 +256,8 @@
   "frascati": {
    "name": "Frascati",
    "url": "https://www.frascatitheater.nl/nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 43,
    "error": null,
    "fail_streak": 0
@@ -256,8 +265,8 @@
   "garagenoord": {
    "name": "Garage Noord",
    "url": "https://www.garagenoord.com/club",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 9,
    "error": null,
    "fail_streak": 0
@@ -265,8 +274,8 @@
   "hartwigproxy": {
    "name": "Hartwig Proxy",
    "url": "https://www.hartwigproxy.nl/programme",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 12,
    "error": null,
    "fail_streak": 0
@@ -274,8 +283,8 @@
   "ingang": {
    "name": "Ingang",
    "url": "https://ingang.weticket.io/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 1,
    "error": null,
    "fail_streak": 0
@@ -283,8 +292,8 @@
   "instagram": {
    "name": "Instagram",
    "url": "https://github.com/danielschaaf341/mokumagenda/blob/main/instagram/events.json",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 33,
    "error": null,
    "fail_streak": 0
@@ -292,8 +301,8 @@
   "ita": {
    "name": "Stadsschouwburg (ITA)",
    "url": "https://ita.nl/nl/agenda-stadsschouwburg",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 52,
    "error": null,
    "fail_streak": 0
@@ -301,8 +310,8 @@
   "jazzin": {
    "name": "jazzin.amsterdam",
    "url": "https://jazzin.amsterdam/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 125,
    "error": null,
    "fail_streak": 0
@@ -310,18 +319,17 @@
   "joesgarage": {
    "name": "Joe's Garage",
    "url": "https://joesgarage.nl/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 8,
-   "error": "HTTPError: 403 Client Error: Forbidden for url: https://radar.squat.net/api/1.2/search/events.json?facets%5Bgroup%5D%5B%5D=41&limit=50&page=0&fields=title%2Cdate_time%2Ccategory%2Curl%2Cprice%2Coffline%2Cuuid%2Cbody%2Cevent_status",
-   "stale": true,
-   "fail_streak": 1
+   "error": null,
+   "fail_streak": 0
   },
   "ketelhuis": {
    "name": "Het Ketelhuis",
    "url": "https://www.ketelhuis.nl/specials/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 13,
    "error": null,
    "fail_streak": 0
@@ -329,8 +337,8 @@
   "kleinekomedie": {
    "name": "De Kleine Komedie",
    "url": "https://www.dekleinekomedie.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 31,
    "error": null,
    "fail_streak": 0
@@ -338,8 +346,8 @@
   "kriterion": {
    "name": "Kriterion",
    "url": "https://www.kriterion.nl/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 2,
    "error": null,
    "fail_streak": 0
@@ -347,8 +355,8 @@
   "lofi": {
    "name": "Lofi",
    "url": "https://lofi.amsterdam/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 10,
    "error": null,
    "fail_streak": 0
@@ -356,8 +364,8 @@
   "maloemelo": {
    "name": "Maloe Melo",
    "url": "https://www.maloemelo.com/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 0,
    "error": null,
    "fail_streak": 0
@@ -365,8 +373,8 @@
   "mediamatic": {
    "name": "Mediamatic",
    "url": "https://www.mediamatic.net/en/events",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 4,
    "error": null,
    "fail_streak": 0
@@ -374,8 +382,8 @@
   "meervaart": {
    "name": "Meervaart",
    "url": "https://meervaart.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 44,
    "error": null,
    "fail_streak": 0
@@ -383,8 +391,8 @@
   "melkweg": {
    "name": "Melkweg",
    "url": "https://www.melkweg.nl/nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 72,
    "error": null,
    "fail_streak": 0
@@ -392,8 +400,8 @@
   "mezrab": {
    "name": "Mezrab",
    "url": "https://mezrab.nl/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 33,
    "error": null,
    "fail_streak": 0
@@ -401,8 +409,8 @@
   "mkz": {
    "name": "MKZ",
    "url": "https://radar.squat.net/en/node/4932",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 3,
    "error": null,
    "fail_streak": 0
@@ -410,18 +418,17 @@
   "mollichaoot": {
    "name": "Molli Chaoot",
    "url": "https://radar.squat.net/en/molli-chaoot",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 3,
-   "error": "HTTPError: 403 Client Error: Forbidden for url: https://radar.squat.net/api/1.2/search/events.json?facets%5Bgroup%5D%5B%5D=567796&limit=50&page=0&fields=title%2Cdate_time%2Ccategory%2Curl%2Cprice%2Coffline%2Cuuid%2Cbody%2Cevent_status",
-   "stale": true,
-   "fail_streak": 1
+   "error": null,
+   "fail_streak": 0
   },
   "mozaiek": {
    "name": "Podium Mozaïek",
    "url": "https://podiummozaiek.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 27,
    "error": null,
    "fail_streak": 0
@@ -429,8 +436,8 @@
   "muziekgebouw": {
    "name": "Muziekgebouw aan 't IJ",
    "url": "https://www.muziekgebouw.nl/nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 49,
    "error": null,
    "fail_streak": 0
@@ -438,8 +445,8 @@
   "nachbar": {
    "name": "Nachbar",
    "url": "https://nachbar.stager.co/shop/nachbar",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 14,
    "error": null,
    "fail_streak": 0
@@ -447,8 +454,8 @@
   "nieuweanita": {
    "name": "De Nieuwe Anita",
    "url": "https://denieuweanita.nl/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 25,
    "error": null,
    "fail_streak": 0
@@ -456,8 +463,8 @@
   "occii": {
    "name": "OCCII",
    "url": "https://occii.org/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 9,
    "error": null,
    "fail_streak": 0
@@ -465,8 +472,8 @@
   "operaballet": {
    "name": "Nationale Opera & Ballet",
    "url": "https://www.operaballet.nl/programma/kalender",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 8,
    "error": null,
    "fail_streak": 0
@@ -474,8 +481,8 @@
   "orgelpark": {
    "name": "Orgelpark",
    "url": "https://www.orgelpark.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 15,
    "error": null,
    "fail_streak": 0
@@ -483,8 +490,8 @@
   "ot301": {
    "name": "OT301",
    "url": "https://www.ot301.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 9,
    "error": null,
    "fail_streak": 0
@@ -492,8 +499,8 @@
   "paradiso": {
    "name": "Paradiso",
    "url": "https://www.paradiso.nl/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 91,
    "error": null,
    "fail_streak": 0
@@ -501,8 +508,8 @@
   "perdu": {
    "name": "Perdu",
    "url": "https://perdu.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 4,
    "error": null,
    "fail_streak": 0
@@ -510,8 +517,8 @@
   "plantagedok": {
    "name": "Plantage Dok",
    "url": "https://plantagedok.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 1,
    "error": null,
    "fail_streak": 0
@@ -519,8 +526,8 @@
   "pllek": {
    "name": "Pllek",
    "url": "https://pllek.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 14,
    "error": null,
    "fail_streak": 0
@@ -528,8 +535,8 @@
   "qfactory": {
    "name": "Q-Factory",
    "url": "https://q-factory.com/nl",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 4,
    "error": null,
    "fail_streak": 0
@@ -537,8 +544,8 @@
   "radion": {
    "name": "Radion",
    "url": "https://radionamsterdam.stager.co/shop/default",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 8,
    "error": null,
    "fail_streak": 0
@@ -546,8 +553,8 @@
   "radioradio": {
    "name": "Radio Radio",
    "url": "https://radioradio.weticket.io/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 14,
    "error": null,
    "fail_streak": 0
@@ -555,8 +562,8 @@
   "raum": {
    "name": "Club RAUM",
    "url": "https://www.clubraum.nl/program",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 8,
    "error": null,
    "fail_streak": 0
@@ -564,8 +571,8 @@
   "recurring": {
    "name": "Vaste prik (recurring.json)",
    "url": "https://github.com/danielschaaf341/mokumagenda/blob/main/recurring.json",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 4,
    "error": null,
    "fail_streak": 0
@@ -573,8 +580,8 @@
   "rialto": {
    "name": "Rialto",
    "url": "https://depijp.rialtofilm.nl/nl/specials",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 11,
    "error": null,
    "fail_streak": 0
@@ -582,8 +589,8 @@
   "richel": {
    "name": "Theater De Richel",
    "url": "https://theaterderichel.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 27,
    "error": null,
    "fail_streak": 0
@@ -591,8 +598,8 @@
   "rodehoed": {
    "name": "De Rode Hoed",
    "url": "https://rodehoed.nl/programma/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 2,
    "error": null,
    "fail_streak": 0
@@ -600,8 +607,8 @@
   "roodebioscoop": {
    "name": "De Roode Bioscoop",
    "url": "https://www.roodebioscoop.nl/programma",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 4,
    "error": null,
    "fail_streak": 0
@@ -609,17 +616,35 @@
   "sexyland": {
    "name": "Sexyland",
    "url": "https://sexyland.world/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 0,
+   "error": null,
+   "fail_streak": 0
+  },
+  "shelter": {
+   "name": "Shelter",
+   "url": "https://shelteramsterdam.nl/",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
+   "events": 12,
+   "error": null,
+   "fail_streak": 0
+  },
+  "sissis": {
+   "name": "Sissi's",
+   "url": "https://sissisamsterdam.nl/agenda",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
+   "events": 9,
    "error": null,
    "fail_streak": 0
   },
   "skatecafe": {
    "name": "Skatecafé",
    "url": "https://skatecafe.weticket.io/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 9,
    "error": null,
    "fail_streak": 0
@@ -627,8 +652,8 @@
   "splendor": {
    "name": "Splendor",
    "url": "https://splendor.stager.co/shop/default",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 22,
    "error": null,
    "fail_streak": 0
@@ -636,8 +661,8 @@
   "studiok": {
    "name": "Studio/K",
    "url": "https://studio-k.nu/events/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 3,
    "error": null,
    "fail_streak": 0
@@ -645,8 +670,8 @@
   "themovies": {
    "name": "The Movies",
    "url": "https://themovies.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 1,
    "error": null,
    "fail_streak": 0
@@ -654,8 +679,8 @@
   "thuishaven": {
    "name": "Thuishaven",
    "url": "https://thuishaven.nl/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 7,
    "error": null,
    "fail_streak": 0
@@ -663,8 +688,8 @@
   "tolhuistuin": {
    "name": "Tolhuistuin",
    "url": "https://tolhuistuin.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 14,
    "error": null,
    "fail_streak": 0
@@ -672,8 +697,8 @@
   "torpedotheater": {
    "name": "Torpedo Theater",
    "url": "https://torpedotheater.nl/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 8,
    "error": null,
    "fail_streak": 0
@@ -681,8 +706,8 @@
   "uitkijk": {
    "name": "De Uitkijk",
    "url": "https://uitkijk.nl/specials",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 11,
    "error": null,
    "fail_streak": 0
@@ -690,8 +715,8 @@
   "volkshotel": {
    "name": "Volkshotel",
    "url": "https://www.volkshotel.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 9,
    "error": null,
    "fail_streak": 0
@@ -699,18 +724,17 @@
   "vrankrijk": {
    "name": "Vrankrijk",
    "url": "https://vrankrijk.org/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 5,
-   "error": "HTTPError: 403 Client Error: Forbidden for url: https://radar.squat.net/api/1.2/search/events.json?facets%5Bgroup%5D%5B%5D=137050&limit=50&page=0&fields=title%2Cdate_time%2Ccategory%2Curl%2Cprice%2Coffline%2Cuuid%2Cbody%2Cevent_status",
-   "stale": true,
-   "fail_streak": 1
+   "error": null,
+   "fail_streak": 0
   },
   "w139": {
    "name": "W139",
    "url": "https://w139.nl/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 6,
    "error": null,
    "fail_streak": 0
@@ -718,8 +742,8 @@
   "westergas": {
    "name": "Westergas",
    "url": "https://westergas.nl/agenda/",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 14,
    "error": null,
    "fail_streak": 0
@@ -727,8 +751,8 @@
   "zwijger": {
    "name": "Pakhuis de Zwijger",
    "url": "https://dezwijger.nl/agenda",
-   "last_attempt": "2027-01-01T18:32:44+01:00",
-   "last_success": "2027-01-01T18:32:44+01:00",
+   "last_attempt": "2027-01-01T18:47:14+01:00",
+   "last_success": "2027-01-01T18:47:14+01:00",
    "events": 20,
    "error": null,
    "fail_streak": 0
