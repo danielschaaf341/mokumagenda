@@ -1120,7 +1120,7 @@ html .daystrip.stuck:has(+ .cats.away) { border-bottom-color: var(--line); }
 .top-icon { flex: none; width: 38px; height: 38px; border-radius: 9px; }
 /* one still picture, only the lamp goes on halfway (user wish): the word is drawn in the SVG (no font that swaps), nothing moves */
 .splash { position: fixed; inset: 0; z-index: 9999; background: #d6402b; transition: opacity .2s ease-out; animation: splash-gone 0s 6s forwards; }
-.splash svg { position: absolute; left: calc(50% - 80px); top: calc(50% - 93px); top: calc(50svh - 93px); }      /* svh: the visible height, and it stays the same while loading (a height measured in script was wrong on iPhone) */
+.splash svg { position: absolute; left: calc(50% - 80px); top: calc(50% - 93px); }      /* index.html sets one fixed spot in px: both 50% and svh moved on iPhone */
 .splash .lamp { opacity: 0; will-change: opacity; animation: lamp .2s 1s ease-out forwards; }      /* its own layer: also smooth while the page loads */
 @keyframes lamp { to { opacity: 1; } }
 /* a quick fade (user choice). iOS colours the status bar after a fixed element at the top edge and only lets go when it is gone:

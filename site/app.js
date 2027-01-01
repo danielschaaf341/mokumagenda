@@ -1134,8 +1134,16 @@ function hideSplash() {
   });
 }
 
+// remembers the height of the page once it has settled, so the logo on the opening screen is in the middle next time
+function splashHeight() {
+  const h = document.documentElement.clientHeight;
+  if (!window.splashKey || h < innerWidth || document.documentElement.classList.contains("kb-open")) return;
+  try { localStorage.setItem(window.splashKey, h); } catch { /* no storage */ }
+}
+
 async function load() {
   bind();
+  setTimeout(splashHeight, 4000);
   if ($("#splash") && !navigator.connection?.saveData) loadMapAssets().catch(() => {});     // the map scripts come in together with the agenda
   try {
     const evRes = await (window.eventsReq || fetch("data/events.json", { cache: "no-cache" }));      // already started in the head of index.html
