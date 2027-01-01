@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-01T18:47:14+01:00",
+ "generated": "2027-01-01T21:22:57+01:00",
  "window_days": 42,
- "count": 1441,
+ "count": 1440,
  "events": [
   {
    "id": "eye-1633828",
@@ -182,20 +182,6 @@
    "added": "2027-01-01"
   },
   {
-   "id": "melkweg-28653",
-   "title": "Encore New Years Eve 2026",
-   "venue": "Melkweg",
-   "start": "2026-12-31T22:00:00+01:00",
-   "url": "https://www.melkweg.nl/nl/agenda/encore-new-years-eve-2026-31-12-2026",
-   "category": "club",
-   "end": "2027-01-01T06:00:00+01:00",
-   "status": "sold_out",
-   "image": "https://assets.melkweg.nl/eventpages/7eec5be0-fa46-4f5a-8771-056ca942b395/encore.png",
-   "kind": "event",
-   "source": "melkweg",
-   "added": "2027-01-01"
-  },
-  {
    "id": "instagram-18100898762112654",
    "title": "New Year's Eve",
    "venue": "Shelter",
@@ -294,20 +280,6 @@
    "added": "2026-12-02"
   },
   {
-   "id": "ketelhuis-5f456ef2c898",
-   "title": "You Can See Everything",
-   "venue": "Het Ketelhuis",
-   "start": "2027-01-01T13:00:00+01:00",
-   "url": "https://www.ketelhuis.nl/films/you-can-see-everything-voorpremiere/",
-   "category": "film",
-   "status": "normal",
-   "image": "https://www.ketelhuis.nl/wp-content/uploads/2026/11/You-Can-See-Everything_st_1_jpg_sd-high.jpg",
-   "kind": "event",
-   "subtitle": "Voorpremière",
-   "source": "ketelhuis",
-   "added": "2026-12-18"
-  },
-  {
    "id": "thuishaven-20270101denieuwjaarsdanswtja",
    "title": "De Nieuwjaarsdans w/ Tjade & Friends",
    "venue": "Thuishaven",
@@ -373,34 +345,6 @@
    "subtitle": "Elke ma, di, wo, do, vr, za 18:00–21:00 · Rhôneweg 6 (Sloterdijk) · ook lunch ma–vr 12:00–14:00",
    "source": "recurring",
    "added": "2026-12-02"
-  },
-  {
-   "id": "mkz-21ba7c2bde45",
-   "title": "MKZ Eetcafé",
-   "venue": "MKZ",
-   "start": "2027-01-01T19:00:00+01:00",
-   "url": "https://radar.squat.net/en/node/596301",
-   "category": "food",
-   "status": "cancelled",
-   "price": "€5",
-   "kind": "weekly",
-   "subtitle": "Elke do, vr, za 19:00",
-   "source": "mkz",
-   "added": "2026-12-27"
-  },
-  {
-   "id": "rialto-3654",
-   "title": "La bola negra (Voorpremière)",
-   "venue": "Rialto De Pijp",
-   "start": "2027-01-01T19:15:00+01:00",
-   "url": "https://depijp.rialtofilm.nl/nl/films/la-bola-negra",
-   "category": "film",
-   "end": "2027-01-01T22:05:00+01:00",
-   "status": "normal",
-   "image": "https://depijp.rialtofilm.nl/prod/media/la-bola-negra-poster.jpg?guid=cc15bb2d-00e2-4d64-bf2c-992fdaaea4ef",
-   "kind": "event",
-   "source": "rialto",
-   "added": "2026-12-18"
   },
   {
    "id": "jazzin-64aa1a2fb553",
@@ -927,7 +871,7 @@
    "url": "https://depijp.rialtofilm.nl/nl/films/you-can-see-everything",
    "category": "film",
    "end": "2027-01-02T23:20:00+01:00",
-   "status": "sold_out",
+   "status": "normal",
    "image": "https://depijp.rialtofilm.nl/prod/media/you-can-see-everything-poster.jpg?guid=f55e2962-831e-4074-b1d6-aa730bed53b5",
    "kind": "event",
    "source": "rialto",
@@ -2082,6 +2026,19 @@
    "added": "2026-12-02"
   },
   {
+   "id": "joesgarage-a230c6706c84",
+   "title": "Dutch Language Exchange Class",
+   "venue": "Joe's Garage",
+   "start": "2027-01-06T16:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/joes-garage/2027-01-06/dutch-language-exchange-class",
+   "category": "other",
+   "end": "2027-01-06T18:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "joesgarage",
+   "added": "2027-01-01"
+  },
+  {
    "id": "documentairepaviljoen-1bac333a-7c42-4885-aaaf-114e3de8561f",
    "title": "Four Journeys",
    "venue": "Het Documentaire Paviljoen",
@@ -2413,6 +2370,20 @@
    "kind": "event",
    "source": "joesgarage",
    "added": "2026-12-29"
+  },
+  {
+   "id": "mkz-21ba7c2bde45",
+   "title": "MKZ Eetcafé",
+   "venue": "MKZ",
+   "start": "2027-01-07T19:00:00+01:00",
+   "url": "https://radar.squat.net/en/node/596303",
+   "category": "food",
+   "status": "normal",
+   "price": "€5",
+   "kind": "weekly",
+   "subtitle": "Elke do, vr, za 19:00",
+   "source": "mkz",
+   "added": "2026-12-27"
   },
   {
    "id": "jazzin-a39bef544492",
@@ -4968,7 +4939,6 @@
    "category": "comedy",
    "end": "2027-01-16T20:15:00+01:00",
    "status": "sold_out",
-   "price": "€ 29,00",
    "image": "https://img.dekleinekomedie.nl/R0p3Cyv0euKXjMQhyasFEno3_gaU2AnmMZfA3zEm7XU/c:2362:1335:nowe:0:1044/s:690:390:1/aHR0cHM6Ly93d3cuZGVrbGVpbmVrb21lZGllLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcxNjk5N19vcmlnLmpwZw",
    "kind": "series",
    "subtitle": "Micha Wertheim voor iedereen - reprise",
@@ -8584,7 +8554,7 @@
    "start": "2027-01-18T20:15:00+01:00",
    "url": "https://www.muziekgebouw.nl/nl/agenda/maria-joao-pires-academy-h1hb",
    "category": "music",
-   "status": "normal",
+   "status": "sold_out",
    "image": "https://img.muziekgebouw.nl/HHeRyFu_OB-KY9GPhVum5glDrfNTAySUBTNmeV5XCx8/c:1920:1084:nowe:0:99/s:690:390:1/aHR0cHM6Ly93d3cubXV6aWVrZ2Vib3V3Lm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWc4NjU2NV9vcmlnLmpwZw",
    "kind": "event",
    "subtitle": "Maria João Pires + studenten Conservatorium van Amsterdam",
@@ -8949,6 +8919,19 @@
    "kind": "event",
    "source": "concertgebouw",
    "added": "2026-12-12"
+  },
+  {
+   "id": "joesgarage-ac450ce21806",
+   "title": "Dutch Language Exchange Class",
+   "venue": "Joe's Garage",
+   "start": "2027-01-20T16:00:00+01:00",
+   "url": "https://radar.squat.net/en/event/amsterdam/joes-garage/2027-01-20/dutch-language-exchange-class",
+   "category": "other",
+   "end": "2027-01-20T18:00:00+01:00",
+   "status": "normal",
+   "kind": "event",
+   "source": "joesgarage",
+   "added": "2027-01-01"
   },
   {
    "id": "ita-1067",
