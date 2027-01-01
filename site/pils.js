@@ -251,7 +251,7 @@
 
   // ------------------------------------------------------------ pub quizzes (user wish Jan 2027: a second layer on the same map)
   // pils/quizzes.json: reviewed by hand/Claude from the weekly search (pils/quiz/); visitors can't add any (user wish)
-  let layer = "beer", quizzes = null, quizUpdated = null;
+  let layer = "beer", quizzes = null;
   const DAY = 864e5;
   const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -261,7 +261,6 @@
   async function loadQuizzes() {
     if (quizzes) return quizzes;
     const d = await (await fetch("pils/quizzes.json", { cache: "no-cache" })).json();
-    quizUpdated = d.updated;
     return (quizzes = d.cafes);
   }
   // the next evening of a quiz; null = the rule gives no date ("every other week") or all its dates are over
@@ -286,7 +285,6 @@
   const upcoming = (c, now = new Date()) => c.quizzes.map((q) => ({ q, d: nextQuiz(q, now) })).filter((x) => x.d || x.q.every === "2weeks")
     .sort((a, b) => (a.d || Infinity) - (b.d || Infinity) || (a.q.time || "").localeCompare(b.q.time || ""));
   const isToday = (d) => d && +d === +midnight(new Date());
-  const LANG = { NL: "in het Nederlands", EN: "in het Engels", "NL + EN": "Nederlands en Engels" };
   const NTH = { 1: "1e", 2: "2e", 3: "3e", 4: "4e", "-1": "laatste" };
   function howOften({ q }) {
     if (q.every) return tr(q.every === "week" ? "elke week" : "om de week");
@@ -354,17 +352,15 @@
       const days = d ? Math.round((d - midnight(new Date())) / DAY) : null;
       const when = days === 0 ? tr(!q.time || q.time >= "18" ? "vanavond" : "vandaag") : days === 1 ? tr("morgen") : d ? fmtDayMonth.format(d) : "";
       const facts = [howOften(x), q.price && (q.price === "gratis" ? tr("gratis") : q.price),
-        q.team && `${q.team} ${tr("per team")}`, q.lang && tr(LANG[q.lang])].filter(Boolean).join(" · ");
+        q.team && `${q.team} ${tr("per team")}`, q.lang].filter(Boolean).join(" · ");
       return el("div", { class: "qz-block" },
         el("p", { class: "qz-when" }, el("b", { text: `${cap(fmtWeekday.format(d || aDay(q.day)))} ${q.time || ""}`.trim() }), el("span", { text: when })),
         facts ? el("p", { class: "qz-facts", text: facts }) : null,
         q.time ? null : el("p", { class: "qz-info", text: tr("Begintijd staat niet op de site") }),
         q.every === "2weeks" ? el("p", { class: "qz-info", text: tr("Kijk op de site welke week") }) : null,
-        EN && !q.lang ? el("p", { class: "qz-info", text: tr("Taal staat niet op de site, waarschijnlijk Nederlands") }) : null,
         q.info ? el("p", { class: "qz-info", text: q.info }) : null);
     });
     const s = score(c.id);
-    const listed = list.some((x) => x.q.listed);
     // the beer price, only when we have one (mockup A, user choice Jan 2027); a tap opens the café in the Bierprijs layer
     const beer = s ? el("button", { class: "qz-beer" + (isOld(s.last) ? " old" : ""), type: "button", onclick: () => { setLayer("beer"); openPlace(c.id); } }) : null;
     if (beer) {
@@ -378,8 +374,7 @@
         iconBtn("share", tr("Delen"), { onclick: () => shareCafe(c, "quiz") }),
         iconBtn("close", tr("Sluiten"), { onclick: closeSheet }))),
       ...blocks,
-      el("a", { class: "ps-go qz-link", href: c.url, target: "_blank", rel: "noopener", text: tr("Info en aanmelden") }),
-      el("p", { class: "qz-src", text: `${tr(listed ? "Volgens pubquiznederland.nl" : /instagram\.com/.test(c.url) ? "Volgens de Instagram van het café" : "Volgens de site van het café")} · ${tr("gecheckt op")} ${fmtDayMonth.format(new Date(quizUpdated + "T12:00"))}` }));
+      el("a", { class: "ps-go qz-link", href: c.url, target: "_blank", rel: "noopener", text: tr("Info en aanmelden") }));
     requestAnimationFrame(() => focusMap(c));
     setTimeout(() => focusMap(c), 400);                     // again once a map move (shared link, search) has settled
   }
