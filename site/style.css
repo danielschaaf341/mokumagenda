@@ -331,7 +331,8 @@ html[data-design="beeld"] .map-sheet { border-radius: 22px 22px 0 0; }
    ===================================================================== */
 .top { padding: 8px 16px 8px; padding-top: max(8px, env(safe-area-inset-top)); }
 .top-row { display: flex; align-items: center; gap: 10px; }
-.top-title { flex: 1; min-width: 0; }
+.top-title { flex: 1; min-width: 0; min-height: 41px; display: flex; flex-direction: column; justify-content: center; }      /* same height with and without the small line */
+.top-title small:empty { display: none; }
 .top-title small { display: block; color: var(--muted); font-size: .78rem; line-height: 1.2; }
 .top-title small::first-letter { text-transform: uppercase; }
 .top-title h1 { font-size: 1.45rem; line-height: 1.1; margin: 0; letter-spacing: -.01em; }
