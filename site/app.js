@@ -552,12 +552,13 @@ let closePoster = null;
 function openPoster(ev, from) {
   if (closePoster) return;
   const mk = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; if (text) n.textContent = text; return n; };
-  const view = mk("div", "pv clubs"), scroll = mk("div", "pv-scroll"), art = mk("div", "pv-art"), txt = mk("div", "pv-txt"), pic = from.querySelector(".po-pic"), tile = from.classList.contains("tile");
+  const view = mk("div", "pv clubs"), under = mk("div", "pv-bg"), scroll = mk("div", "pv-scroll"), art = mk("div", "pv-art"), big = mk("div", "pv-pic"), txt = mk("div", "pv-txt"), pic = from.querySelector(".po-pic"), tile = from.classList.contains("tile");
   view.setAttribute("role", "dialog"); view.setAttribute("aria-modal", "true"); view.setAttribute("aria-label", `${ev.venue}: ${ev.title}`);
-  if (tile) { art.classList.add("pv-tile"); art.style.setProperty("--tile", tileColor(ev.venue)); art.append(mk("span", "pv-name" + (ev.title.length > 70 ? " xs" : ev.title.length > 38 ? " s" : ""), ev.title)); }
+  art.append(big);                                             // always the whole picture (4:5); .pv-art shows the part there is room for
+  if (tile) { big.classList.add("pv-tile"); big.style.setProperty("--tile", tileColor(ev.venue)); big.append(mk("span", "pv-name" + (ev.title.length > 70 ? " xs" : ev.title.length > 38 ? " s" : ""), ev.title)); }
   else {
-    const small = new Image(); small.alt = ""; small.referrerPolicy = "no-referrer"; small.src = pic.querySelector("img").currentSrc || ev.poster || ev.image; art.append(small);
-    if (ev.big) { const big = new Image(); big.alt = ""; big.onload = () => { art.append(big); fadeIn(big, 200); }; big.src = ev.poster.replace(".webp", "-l.webp"); }      // sharper, as soon as it is in
+    const small = new Image(); small.alt = ""; small.referrerPolicy = "no-referrer"; small.src = pic.querySelector("img").currentSrc || ev.poster || ev.image; big.append(small);
+    if (ev.big) { const sharp = new Image(); sharp.alt = ""; sharp.onload = () => { const add = () => { big.append(sharp); fadeIn(sharp, 200); }; busy.then(add); }; sharp.src = ev.poster.replace(".webp", "-l.webp"); }      // sharper, as soon as it is in
   }
   const x = mk("button", "pv-btn pv-x"); x.type = "button"; x.setAttribute("aria-label", tr("Sluiten")); x.append(icon("x"));
   const share = tpl.content.querySelector(".share").cloneNode(true); share.classList.add("pv-btn", "pv-share"); shareButton(share, ev);
@@ -581,51 +582,76 @@ function openPoster(ev, from) {
   else if (ev.subtitle && !ev.about && ev.subtitle !== ev.genre) txt.append(mk("p", "pv-sub", localText(ev.subtitle)));
   const foot = mk("div", "pv-foot"), buy = mk("a", "pv-buy", tr(ev.status === "normal" && !/instagram\.com/.test(ev.url) && !ev.free ? "Tickets" : "Meer info"));
   buy.href = ev.url; buy.target = "_blank"; buy.rel = "noopener"; buy.dataset.toVenue = ev.venue; foot.append(buy);
-  scroll.append(art, txt); view.append(scroll, x, share, foot); document.body.append(view);
+  scroll.append(art, txt); view.append(under, scroll, x, share, foot); document.body.append(view);
+  big.style.setProperty("--cut", Math.max(0, (big.offsetHeight - art.offsetHeight) / 2) + "px");      // the name stays in the part you see
   document.documentElement.classList.add("pv-open");
   tally("clubs: poster geopend", "Poster geopend");
   history.pushState({ poster: 1 }, "");                         // the phone's "back" closes it
 
-  // the picture travels between its place in the grid and the top of the screen
+  // The picture travels between its place in the grid and the top of the screen. Only transform and opacity move (the phone's graphics chip does
+  // those, also while the page is busy), and closing starts from wherever the finger let go.
+  let pull = 0, size = 1;                                       // how far the view is pulled down, and its scale
   const fly = (out) => {
-    const a = pic.getBoundingClientRect(), b = art.getBoundingClientRect(), seen = a.bottom > 0 && a.top < innerHeight, o = { duration: out ? 260 : 340, easing: EASE, fill: "both" };
     if (!calm) return Promise.resolve();
-    const rest = [txt, foot, x, share].map((n) => n.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { ...o, direction: out ? "reverse" : "normal", duration: out ? 140 : 260, delay: out ? 0 : 110 }));
-    view.animate([{ backgroundColor: "transparent" }, {}], { ...o, direction: out ? "reverse" : "normal", fill: "backwards" });
-    if (!seen || !b.width) return view.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "both" }).finished;
-    const ghost = art.cloneNode(true); ghost.classList.add("pv-ghost"); view.append(ghost); art.style.visibility = "hidden"; pic.style.visibility = "hidden";
-    const at = (r, radius) => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", borderRadius: radius });
-    const small = at(a, "14px"), large = at(b, "0px");
-    return ghost.animate(out ? [large, small] : [small, large], o).finished.then(() => { if (!out) { art.style.visibility = ""; ghost.remove(); rest.forEach((r) => r.cancel()); } pic.style.visibility = ""; });
+    view.classList.add("moving");
+    const a = pic.getBoundingClientRect(), v = view.getBoundingClientRect(), b = big.getBoundingClientRect(), k = a.width / (b.width / size);
+    const o = { duration: out ? 300 : 360, easing: out ? "cubic-bezier(.3, .1, .2, 1)" : EASE, fill: "both" };
+    if (out) o.duration = 300;
+    const home = `translate(${(a.left - b.left) / size}px, ${(a.top - b.top) / size}px) scale(${k / size})`, full = "translate(0, 0) scale(1)";
+    big.style.borderRadius = 14 / k + "px"; pic.style.visibility = "hidden";
+    const seen = a.bottom > 0 && a.top < innerHeight && v.width;
+    const moves = [
+      seen ? big.animate({ transform: out ? [full, home] : [home, full] }, o) : big.animate({ opacity: out ? [1, 0] : [0, 1] }, o),
+      under.animate({ opacity: out ? [getComputedStyle(under).opacity, 0] : [0, 1] }, { ...o, duration: out ? 240 : 300, easing: "linear" }),
+      ...[txt, foot, x, share].map((n) => n.animate(out ? { opacity: [1, 0] } : { opacity: [0, 1], transform: ["translateY(18px)", "none"] },
+        out ? { duration: 130, easing: "linear", fill: "both" } : { duration: 260, delay: 100, easing: EASE, fill: "both" }))];
+    return moves[0].finished.then(() => {
+      pic.style.visibility = "";
+      if (out) return big.animate({ opacity: [1, 0] }, { duration: 80, fill: "both" }).finished;       // melts into the card underneath
+      moves.forEach((m) => m.cancel()); big.style.borderRadius = ""; view.classList.remove("moving");
+    });
   };
-  let busy = fly(false).catch(() => {}), leaving = false;
-  const back = () => { if (!leaving) { leaving = true; history.back(); } };      // once: two quick taps must not leave the site
-  const keys = (e) => { if (e.key === "Escape") back(); else if (e.key === "Tab") { const f = [...view.querySelectorAll("a, button:not([hidden])")], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); } };
-  closePoster = async () => {
+  const busy = fly(false).catch(() => {});
+  const shut = async (own, still) => {                           // own = by our button or finger: then the history step follows
+    if (!closePoster) return;
     closePoster = null; document.removeEventListener("keydown", keys);
-    await busy; scroll.scrollTop = Math.min(scroll.scrollTop, 400);
-    await fly(true).catch(() => {});
-    view.remove(); document.documentElement.classList.remove("pv-open"); from.querySelector(".po-link").focus({ preventScroll: true });
+    if (own) history.back();
+    await busy;
+    if (!still) { const y = scroll.scrollTop; if (y) { scroll.scrollTop = 0; txt.style.marginTop = -22 - Math.min(y, art.offsetHeight) + "px"; } await fly(true).catch(() => {}); }
+    pic.style.visibility = ""; view.remove(); document.documentElement.classList.remove("pv-open"); from.querySelector(".po-link").focus({ preventScroll: true });
   };
+  closePoster = (still) => shut(false, still);
+  const keys = (e) => { if (e.key === "Escape") shut(true); else if (e.key === "Tab") { const f = [...view.querySelectorAll("a, button:not([hidden])")], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); } };
   document.addEventListener("keydown", keys);
-  x.addEventListener("click", back);
-  // pull down at the top to close, as in the phone's own apps
-  let y0 = null, x0 = 0, dy = 0;
-  scroll.addEventListener("touchstart", (e) => { y0 = scroll.scrollTop <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null; x0 = e.touches[0].clientX; dy = 0; }, { passive: true });
+  x.addEventListener("click", () => shut(true));
+  // pull down at the top to close: the poster stays under the finger, a short flick is enough
+  let y0 = null, x0 = 0, going = false, last = [];
+  const at = (d) => { pull = d; size = 1 - Math.min(.14, d / 2600); view.style.transform = d ? `translateY(${d}px) scale(${size})` : ""; under.style.opacity = d ? 1 - Math.min(.55, d / 500) : ""; };
+  scroll.addEventListener("touchstart", (e) => { const t = e.touches[0]; y0 = scroll.scrollTop <= 0 && e.touches.length === 1 && closePoster ? t.clientY : null; x0 = t.clientX; going = false; last = []; }, { passive: true });
   scroll.addEventListener("touchmove", (e) => {
     if (y0 === null) return;
-    dy = e.touches[0].clientY - y0;
-    if (dy <= 0 || Math.abs(e.touches[0].clientX - x0) > dy) { if (!view.style.transform) y0 = null; dy = Math.max(0, dy); if (y0 === null) return; }
-    e.preventDefault(); view.style.transform = `translateY(${dy * .55}px) scale(${1 - Math.min(.08, dy / 3000)})`; view.style.borderRadius = "22px";
+    const t = e.touches[0], dy = t.clientY - y0;
+    if (!going) {
+      if (dy < 0 || Math.abs(t.clientX - x0) > Math.max(8, dy)) { y0 = null; return; }        // scrolling or sideways
+      if (dy < 6) { e.preventDefault(); return; }
+      going = true; y0 = t.clientY; view.classList.add("pulled");
+    }
+    e.preventDefault();
+    last = [...last, [e.timeStamp, t.clientY]].slice(-4);
+    at(Math.max(0, t.clientY - y0));
   }, { passive: false });
-  scroll.addEventListener("touchend", () => {
-    if (y0 === null || !view.style.transform) return;
-    y0 = null; const was = view.style.transform; view.style.transform = ""; view.style.borderRadius = "";
-    if (dy > 110) back(); else if (calm) view.animate([{ transform: was }, { transform: "none" }], { duration: 220, easing: EASE });
-  });
+  const release = () => {
+    if (!going) return;
+    going = false; y0 = null;
+    const [a, b] = [last[0], last[last.length - 1]], speed = b && b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) : 0;      // px per ms
+    if (pull > 90 && speed > -.2 || pull > 12 && speed > .45) { shut(true); return; }
+    const was = view.style.transform, dim = under.style.opacity; at(0);
+    if (calm) { view.animate({ transform: [was, "translateY(0) scale(1)"] }, { duration: 260, easing: EASE }).finished.then(() => view.classList.remove("pulled")); under.animate({ opacity: [dim, 1] }, 260); } else view.classList.remove("pulled");
+  };
+  scroll.addEventListener("touchend", release); scroll.addEventListener("touchcancel", release);
   x.focus({ preventScroll: true });
 }
-addEventListener("popstate", () => { if (closePoster) closePoster(); });
+addEventListener("popstate", (e) => { if (closePoster) closePoster(e.hasUAVisualTransition); });       // the iPhone's swipe from the edge already shows its own motion
 
 function makePoster(ev) {
   const card = document.createElement("article");

@@ -171,7 +171,8 @@ Mockup B (user choice): pink day strip + two posters next to each other per nigh
 without an end counts until 05:00, a 48-hour party stays under tonight; 23:59 is shown as 00:00. Posters are our own small copies (`posters.py` in the workflow → `_site/posters/`, field `poster` added by build.py;
 the venues' files are up to 6 MB); the next three nights are fetched in the background (`preloadClubs`). No poster = tile in the club's own colour with the name of the night (`tileColor`, user choice F). Opens on the first night that has something.
 **Poster view** (user choice A, 2 Jan 2027; `openPoster` in app.js): a tap lets the poster grow to the full screen with date, times, address + route, price, line-up and "Tickets"
-(the venue's page; "Meer info" when sold out, free or from Instagram). Close: X, the phone's back, pull down, Esc. Uses `<hash>-l.webp`, a copy of twice the size, only fetched on opening.
+(the venue's page; "Meer info" when sold out, free or from Instagram). Close: X, the phone's back, pull down, Esc. Closing (`fly`/`shut`, user 2 Jan 2027: was not smooth) starts from where the finger let go and lands exactly on the card;
+only transform and opacity move, never size or layout. Uses `<hash>-l.webp`, a copy of twice the size, only fetched on opening.
 **Line-ups and prices** (`scrapers/_clubinfo.py`, run by every `run.py`): line-up from the venue's own data or a title that is a list of names, never guessed; price incl. fees from the event
 page, once a week per night (WeTicket, Club RAUM, Paradiso; Lofi via Weeztix, Melkweg via the snapshot), kept in `data/clubinfo.json`. Counts in `status.json → clubs` (QA.md).
 `genre` (Melkweg, Bitterzoet, Thuishaven) and `about` (the club's own first sentences, ≤ 300 characters, `about()` leaves out house rules and sales talk) because the view felt empty
