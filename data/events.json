@@ -1,7 +1,7 @@
 {
- "generated": "2027-01-02T00:18:30+01:00",
+ "generated": "2027-01-02T09:53:05+01:00",
  "window_days": 42,
- "count": 1457,
+ "count": 1456,
  "events": [
   {
    "id": "eye-1633828",
@@ -225,62 +225,6 @@
    "kind": "event",
    "source": "skatecafe",
    "added": "2026-12-02"
-  },
-  {
-   "id": "lofi-c37a15742685",
-   "title": "Ratherlost – New Year’s Day",
-   "venue": "Lofi",
-   "start": "2027-01-01T15:00:00+01:00",
-   "url": "https://weeztix.shop/zatnq2yb",
-   "category": "club",
-   "end": "2027-01-02T10:00:00+01:00",
-   "status": "normal",
-   "price": "€ 27,50",
-   "kind": "event",
-   "source": "lofi",
-   "added": "2026-12-02"
-  },
-  {
-   "id": "radioradio-e07a1d69-64f1-4a88-a71a-80fa0d4d41ad",
-   "title": "NYD: Doppelgang • Elias Mazian • Emvae & Moxes • Laura Meester • Makam • powered by BUD",
-   "venue": "Radio Radio",
-   "start": "2027-01-01T17:00:00+01:00",
-   "url": "https://radioradio.weticket.io/nyd",
-   "category": "club",
-   "end": "2027-01-02T05:00:00+01:00",
-   "status": "normal",
-   "price": "€ 21,50–€ 26,50",
-   "image": "https://weticket.ams3.digitaloceanspaces.com/event/nyd__by_radioradio__cover_photo-01a27514-43d9-7e9b-b78a-f487f137bf90.jpg",
-   "kind": "event",
-   "lineup": [
-    "Doppelgang",
-    "Elias Mazian",
-    "Emvae & Moxes",
-    "Laura Meester",
-    "Makam"
-   ],
-   "source": "radioradio",
-   "added": "2026-12-23"
-  },
-  {
-   "id": "shelter-20270101",
-   "title": "BIBI",
-   "venue": "Shelter",
-   "start": "2027-01-01T23:00:00+01:00",
-   "url": "https://www.fourvenues.com/shelter-amsterdam/AOQM",
-   "category": "club",
-   "end": "2027-01-02T06:00:00+01:00",
-   "status": "normal",
-   "kind": "event",
-   "subtitle": "Eileen, HUNEE B2B Ryan Elliott, Tonno Disko, Tourist Trap Soundsystem (all night)",
-   "lineup": [
-    "Eileen",
-    "HUNEE B2B Ryan Elliott",
-    "Tonno Disko",
-    "Tourist Trap Soundsystem (all night)"
-   ],
-   "source": "shelter",
-   "added": "2027-01-01"
   },
   {
    "id": "instagram-18357524902268382",
@@ -1653,7 +1597,6 @@
    "url": "https://www.frascatitheater.nl/nl/agenda/silence-of-the-dogs-12fx",
    "category": "theatre",
    "status": "sold_out",
-   "price": "€ 14,00–€ 20,00",
    "image": "https://img.frascatitheater.nl/P9LNCcMwYqWHtTVvrebVSBM4WVHd7G1ONWcKwmdY24k/c:3500:1978:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cuZnJhc2NhdGl0aGVhdGVyLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcyNTQ4MV9vcmlnLmpwZw",
    "kind": "event",
    "subtitle": "Het Zuidelijk Toneel / Ada Ozdogan",
@@ -2022,7 +1965,7 @@
    "start": "2027-01-06T20:15:00+01:00",
    "url": "https://www.concertgebouw.nl/concerten/45939255-master-of-film-music-ennio-morricone",
    "category": "music",
-   "status": "normal",
+   "status": "sold_out",
    "kind": "event",
    "source": "concertgebouw",
    "added": "2026-12-02"
@@ -2050,7 +1993,6 @@
    "url": "https://www.frascatitheater.nl/nl/agenda/silence-of-the-dogs-12fx",
    "category": "theatre",
    "status": "sold_out",
-   "price": "€ 14,00–€ 20,00",
    "image": "https://img.frascatitheater.nl/P9LNCcMwYqWHtTVvrebVSBM4WVHd7G1ONWcKwmdY24k/c:3500:1978:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cuZnJhc2NhdGl0aGVhdGVyLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcyNTQ4MV9vcmlnLmpwZw",
    "kind": "event",
    "subtitle": "Het Zuidelijk Toneel / Ada Ozdogan",
@@ -2331,6 +2273,20 @@
    "added": "2026-12-09"
   },
   {
+   "id": "amsterdamalternative-23884",
+   "title": "The satellite of love : Audio workshops & Listening parties",
+   "venue": "Nieuwland",
+   "start": "2027-01-07T20:00:00+01:00",
+   "url": "https://amsterdamalternative.nl/agenda/23884",
+   "category": "other",
+   "status": "normal",
+   "price": "gratis",
+   "kind": "event",
+   "free": true,
+   "source": "amsterdamalternative",
+   "added": "2027-01-02"
+  },
+  {
    "id": "amsterdamalternative-23848",
    "title": "Kromme Stad x KRUISPUNT x DROP SOUL CLAN x Smokeshow x Friends",
    "venue": "Tetterode",
@@ -2489,7 +2445,6 @@
    "url": "https://www.frascatitheater.nl/nl/agenda/silence-of-the-dogs-12fx",
    "category": "theatre",
    "status": "sold_out",
-   "price": "€ 14,00–€ 20,00",
    "image": "https://img.frascatitheater.nl/P9LNCcMwYqWHtTVvrebVSBM4WVHd7G1ONWcKwmdY24k/c:3500:1978:fp:0.5:0.33/s:690:390:1/aHR0cHM6Ly93d3cuZnJhc2NhdGl0aGVhdGVyLm5sLy9jbXNfZmlsZXMvc3lzdGVtL2ltYWdlcy9pbWcyNTQ4MV9vcmlnLmpwZw",
    "kind": "event",
    "subtitle": "Het Zuidelijk Toneel / Ada Ozdogan",
@@ -2853,7 +2808,7 @@
    "start": "2027-01-08T20:30:00+01:00",
    "url": "https://delamar.nl/voorstellingen/anuar/2027-01-08-2030/",
    "category": "comedy",
-   "status": "normal",
+   "status": "sold_out",
    "price": "vanaf € 19,50",
    "image": "https://delamar.nl/media/w0rhwmnz/anuar-fotografie-juri-hiensch-1.jpg",
    "kind": "event",
@@ -16707,6 +16662,21 @@
    "subtitle": "Zaal 1",
    "source": "filmhallen",
    "added": "2026-12-24"
+  },
+  {
+   "id": "hartwigproxy-95ec5e6aba94",
+   "title": "Boardgames & Bitterballen",
+   "venue": "Hartwig Proxy",
+   "start": "2027-02-03T17:30:00+01:00",
+   "url": "https://www.hartwigproxy.nl/programme/boardgames-bitterballen",
+   "category": "other",
+   "end": "2027-02-03T21:00:00+01:00",
+   "status": "normal",
+   "image": "https://www.hartwigproxy.nl/media/pages/programme/boardgames-bitterballen/0f107f5ae9-1792583346/an-evening-at-hartwig-proxy-proxy-family-table-photo-lucciana-bolivar-1200x.jpg",
+   "kind": "event",
+   "subtitle": "Boardgames",
+   "source": "hartwigproxy",
+   "added": "2027-01-02"
   },
   {
    "id": "bellevue-run6044",
